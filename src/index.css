@@ -55,39 +55,56 @@
    text-ink, border-line...), rien d'autre à changer dans les composants :
    les mêmes classes changent de valeur automatiquement. */
 .dark {
-  /* Refonte : un vrai noir chaud (pas un brun "boueux") pour un mode sombre
-     premium — fond profond, cartes légèrement plus claires pour créer de la
-     profondeur, accent café/or qui ressort net dessus. */
-  --color-ink: #F1EAE0;
-  --color-ink-soft: #C7BCA9;
-  --color-ink-faint: #9C917E;
-  --color-cream: #14100C;
-  --color-line: #2A2319;
-  --color-stone: #B7AC98;
+  /* Mode sombre « pro » : graphite chaud quasi neutre (plus de brun boueux),
+     trois niveaux d'élévation nets (fond < surface < survol), bordures fines,
+     texte crème désaturé et un seul accent ambre sobre. Contrastes vérifiés
+     WCAG AA : texte principal > 14:1, secondaire > 8:1, discret > 5:1. */
+  --color-ink: #ECE8E2;
+  --color-ink-soft: #BAB4AB;
+  --color-ink-faint: #908A81;
+  --color-cream: #121110;      /* fond de page */
+  --color-line: #2D2A27;       /* bordures et séparateurs */
+  --color-stone: #A9A39A;
 
-  --color-coffee: #D7A467;
-  /* Plus clair et plus saturé qu'avant — se détache franchement du fond noir. */
-  --color-coffee-light: #EAC38F;
-  --color-coffee-dark: #A97A47;
+  --color-coffee: #D6A56C;     /* accent : liens, icônes actives, chiffres clés */
+  --color-coffee-light: #E6C294;
+  --color-coffee-dark: #CE9A5E; /* texte d'un élément actif posé sur latte-soft */
 
-  /* Cartes/panneaux : un cran au-dessus du fond de page, pour une vraie
-     sensation d'élévation plutôt qu'un aplat brun uniforme. */
-  --color-surface: #1E1812;
-  --color-chocolate: #0A0705;
+  --color-surface: #1A1918;    /* cartes et panneaux */
+  --color-chocolate: #0B0A09;  /* panneaux profonds */
 
-  --color-on-coffee: #14100C;
+  --color-on-coffee: #17130F;
 
-  --color-latte: #D7A467;
-  --color-latte-light: #3A2E1E;
-  --color-latte-soft: #241C13;
+  --color-latte: #D6A56C;
+  --color-latte-light: #2C2824; /* remplissages doux, pastilles */
+  --color-latte-soft: #232120;  /* survol, élément actif */
 }
 
 .dark body {
-  /* Léger halo radial derrière le contenu — évite le plat uniforme d'un
-     simple background-color sur toute la page. */
-  background-image: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(215, 164, 103, 0.08), transparent);
+  /* Halo très discret en haut de page : donne de la profondeur sans teinter le fond. */
+  background-image: radial-gradient(ellipse 70% 40% at 50% -10%, rgba(214, 165, 108, 0.05), transparent);
   background-repeat: no-repeat;
 }
+
+/* Barre latérale de /app : un cran plus sombre que le contenu, séparée par une bordure fine. */
+.dark [data-app-sidebar] { background-color: #0E0D0C; }
+.dark [data-app-topbar] { background-color: rgba(18, 17, 16, 0.88); backdrop-filter: blur(10px); }
+
+.dark ::selection { background: rgba(214, 165, 108, 0.32); color: #fff; }
+.dark { scrollbar-color: #3A3631 transparent; }
+.dark ::-webkit-scrollbar { width: 10px; height: 10px; }
+.dark ::-webkit-scrollbar-thumb { background: #3A3631; border-radius: 8px; border: 2px solid #121110; }
+.dark :focus-visible { outline: 2px solid var(--color-coffee); outline-offset: 2px; }
+
+/* Cartes Leaflet (bus, colis, logements) : fond et tuiles assombris pour ne pas
+   créer un bloc blanc aveuglant ; popups et contrôles restent lisibles. */
+.dark { --map-bg: #1A1918; }
+.dark .leaflet-container { background: #1A1918; }
+.dark .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(0.82) contrast(0.92) saturate(0.7); }
+.dark .leaflet-bar a { background-color: #232120; color: #ECE8E2; border-color: #2D2A27; }
+.dark .leaflet-bar a:hover { background-color: #2C2824; }
+.dark .leaflet-container .leaflet-control-attribution { background: rgba(18, 17, 16, 0.78); color: #908A81; }
+.dark .leaflet-container .leaflet-control-attribution a { color: #D6A56C; }
 
 html {
   scroll-behavior: smooth;

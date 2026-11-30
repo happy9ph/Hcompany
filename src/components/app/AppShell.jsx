@@ -127,7 +127,7 @@ export default function AppShell() {
   return (
     <div className="min-h-screen bg-cream text-ink flex" style={{ "--sbw": `${w}px` }}>
       {/* Barre latérale — bureau */}
-      <aside ref={aside} aria-label={fr ? "Navigation" : "Navigation"} data-testid="sidebar"
+      <aside data-app-sidebar ref={aside} aria-label={fr ? "Navigation" : "Navigation"} data-testid="sidebar"
         className={`hidden md:flex fixed inset-y-0 left-0 z-30 flex-col bg-surface text-ink border-r border-line overflow-hidden ${dragging ? "" : "transition-[width] duration-200"}`} style={{ width: w }}>
         <div className={`h-16 shrink-0 flex items-center ${prefs.rail ? "justify-center" : "justify-between px-4"} border-b border-line`}>
           <Link to="/" className="flex items-center gap-2.5 min-w-0"><Logo size={30} />{!prefs.rail && <span className="font-display text-lg truncate">H-Company</span>}</Link>
@@ -172,17 +172,17 @@ export default function AppShell() {
 
       {/* Contenu */}
       <div className={`flex-1 min-w-0 flex flex-col md:ml-[var(--sbw)] ${dragging ? "" : "md:transition-[margin] md:duration-200"}`}>
-        <header className="sticky top-0 z-20 h-16 bg-cream/90 backdrop-blur border-b border-line flex items-center gap-2 px-3 sm:px-5">
+        <header data-app-topbar className="sticky top-0 z-20 h-16 bg-cream/90 backdrop-blur border-b border-line flex items-center gap-2 px-3 sm:px-5">
           <button onClick={() => setDrawer(true)} aria-label="Menu" className="md:hidden w-10 h-10 rounded-xl hover:bg-latte-soft flex items-center justify-center"><Menu size={20} /></button>
           <button onClick={() => set({ hidden: !prefs.hidden })} aria-pressed={prefs.hidden} aria-label={prefs.hidden ? (fr ? "Afficher la barre latérale" : "Show sidebar") : (fr ? "Masquer la barre latérale" : "Hide sidebar")} className="hidden md:flex w-10 h-10 rounded-xl hover:bg-latte-soft items-center justify-center text-ink-soft"><PanelLeft size={19} /></button>
           {location.pathname !== "/app" ? <BackButton fallback="/app" compact className="md:hidden" /> : <Link to="/app" className="md:hidden flex items-center gap-2"><Logo size={26} /></Link>}
           {location.pathname !== "/app" && <BackButton fallback="/app" className="hidden md:inline-flex" />}
-          <button onClick={() => setPalette(true)} className="hidden md:flex flex-1 max-w-xl items-center gap-2.5 rounded-xl bg-latte-soft/60 hover:bg-latte-soft px-4 py-2.5 text-sm text-ink-soft text-left"><Search size={16} />{fr ? "Rechercher un service, une page…" : "Search a service, a page…"}</button>
+          <button onClick={() => setPalette(true)} className="hidden md:flex flex-1 min-w-0 max-w-xl items-center gap-2.5 whitespace-nowrap overflow-hidden rounded-xl bg-latte-soft/60 hover:bg-latte-soft px-4 py-2.5 text-sm text-ink-soft text-left"><Search size={16} />{fr ? "Rechercher un service, une page…" : "Search a service, a page…"}</button>
           <div className="flex-1" />
-          <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1.5 text-xs text-ink-soft" title={fr ? "Modifiable en bas du site" : "Change it in the site footer"}>{region.info.flag} {region.currency}</span>
-          <Link to="/infos#rejoindre" className="hidden sm:inline-flex items-center gap-2 rounded-full bg-[#2F6B3F] text-white text-sm font-medium px-4 py-2 hover:bg-[#265733] transition-colors"><Handshake size={15} />{fr ? "Devenir partenaire" : "Become a partner"}</Link>
+          <span className="hidden sm:inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1.5 text-xs text-ink-soft" title={fr ? "Modifiable en bas du site" : "Change it in the site footer"}>{region.info.flag} {region.currency}</span>
+          <Link to="/infos#rejoindre" className="hidden sm:inline-flex md:hidden xl:inline-flex shrink-0 whitespace-nowrap items-center gap-2 rounded-full bg-[#2F6B3F] text-white text-sm font-medium px-4 py-2 hover:bg-[#265733] transition-colors"><Handshake size={15} />{fr ? "Devenir partenaire" : "Become a partner"}</Link>
           {isAuthenticated ? (<><NotificationBell /><AccountMenu /></>) : (<>
-            <Link to="/connexion" state={{ redirectTo: location.pathname }} className="inline-flex items-center rounded-full bg-ink text-cream text-sm font-medium px-4 py-2 hover:bg-coffee-dark">{fr ? "Se connecter" : "Sign in"}</Link>
+            <Link to="/connexion" state={{ redirectTo: location.pathname }} className="inline-flex shrink-0 whitespace-nowrap items-center rounded-full bg-ink text-cream text-sm font-medium px-4 py-2 hover:bg-coffee-dark">{fr ? "Se connecter" : "Sign in"}</Link>
           </>)}
         </header>
         <main id="app-main" className="flex-1 min-w-0 pb-24 md:pb-10"><Outlet context={{ first }} /></main>

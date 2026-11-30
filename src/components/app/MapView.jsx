@@ -48,5 +48,5 @@ export default function MapView({ markers = [], lines = [], center = [-14.5, 28.
     else if (fit.length === 1) m.setView(fit[0], Math.max(m.getZoom(), 11), { animate: true });
   }, [markers, lines, fitTo]);
 
-  return <div ref={el} className={`z-0 ${className}`} style={{ height, width: "100%", background: "#E8DFD0" }} role="region" aria-label="Carte" />;
+  return <div ref={el} className={`z-0 ${className}`} style={{ height, width: "100%", background: "var(--map-bg, #E8DFD0)" }} role="region" aria-label="Carte" />;
 }
