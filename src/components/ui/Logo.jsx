@@ -15,7 +15,7 @@ export default function Logo({ size = 32, className = "", title = "H-Company" })
       <path d="M31 2c1 9-3 13-8 19-6 7-10 12-10 21 0 12 8 20 20 20s19-8 19-19c0-6-2-10-5-14-1 4-3 6-6 7 2-9-1-19-10-34z" fill={`url(#${g})`} />
       <path d="M31 2c-3 10-6 13-10 19 5-2 9-1 11 3 1-7 0-14-1-22z" fill="#fff" fillOpacity=".12" />
       <ellipse cx="32" cy="42" rx="12" ry="13" fill="#fff" fillOpacity=".16" />
-      <text x="32" y="49" textAnchor="middle" fontFamily="Georgia, 'Times New Roman', serif" fontWeight="700" fontSize="24" fill="#fff">h</text>
+      <text x="32" y="49" textAnchor="middle" style={{ fontFamily: "var(--font-display)" }} fontWeight="700" fontSize="24" fill="#fff">h</text>
     </svg>
   );
 }

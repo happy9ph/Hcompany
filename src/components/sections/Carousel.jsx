@@ -81,7 +81,7 @@ export default function Carousel({ children, gap = 24 }) {
           margin-bottom: 2.25rem;
         }
         .hc-carousel-count {
-          font-family: 'Inter', sans-serif;
+          font-family: var(--font-sans);
           font-weight: 600;
           font-size: 0.78rem;
           color: var(--hc-mist, #656B58);

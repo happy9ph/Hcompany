@@ -15,8 +15,8 @@ export default {
         line: "#E7E0D6",
       },
       fontFamily: {
-        display: ["Fraunces", "serif"],
-        sans: ["Inter", "sans-serif"],
+        display: ["Fraunces Variable", "Fraunces", "Iowan Old Style", "Palatino Linotype", "Georgia", "serif"],
+        sans: ["Inter Variable", "Inter", "Inter Fallback", "ui-sans-serif", "system-ui", "sans-serif"],
       },
       maxWidth: {
         content: "1180px",

@@ -2,6 +2,10 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import App from "./App.jsx";
+// Polices auto-hébergées (aucune requête vers Google Fonts : plus rapide, fiable hors ligne, sans fuite d'adresse IP).
+import "@fontsource-variable/inter/wght.css";
+import "@fontsource-variable/fraunces/opsz.css";
+import "@fontsource-variable/fraunces/opsz-italic.css";
 import "./index.css";
 import { UserProvider } from "./context/Usercontext.jsx";
 import { ToastProvider } from "./context/ToastContext.jsx";

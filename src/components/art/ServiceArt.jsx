@@ -219,7 +219,7 @@ function Pin({ x, y, label, color = GOLD }) {
       <path d="M0 0 C-16 -22 -22 -32 -22 -44 a22 22 0 0 1 44 0 C22 -32 16 -22 0 0 z" fill={color} />
       <circle cx="0" cy="-44" r="9" fill={CREAM} />
       {label && (
-        <text y="-40.5" textAnchor="middle" fontFamily="Inter, sans-serif" fontSize="8.5" fontWeight="800" fill={INK}>
+        <text y="-40.5" textAnchor="middle" fontFamily="Inter Variable, Inter, sans-serif" fontSize="8.5" fontWeight="800" fill={INK}>
           {label}
         </text>
       )}
@@ -249,7 +249,7 @@ function Bus({ id }) {
             <circle cx={cx} cy="330" r="13" fill={CREAM_2} />
           </g>
         ))}
-        <text x="182" y="278" fontFamily="Inter, sans-serif" fontSize="12" fontWeight="800" fill={INK} letterSpacing="2">H-TRANSPORT</text>
+        <text x="182" y="278" fontFamily="Inter Variable, Inter, sans-serif" fontSize="12" fontWeight="800" fill={INK} letterSpacing="2">H-TRANSPORT</text>
       </g>
     </>
   );
@@ -368,12 +368,12 @@ function Money({ id }) {
       <g transform="translate(150 230)">
         <circle r="74" fill={GOLD} />
         <circle r="58" fill="none" stroke="#FFFFFF" strokeOpacity="0.5" strokeWidth="3" strokeDasharray="3 6" />
-        <text y="18" textAnchor="middle" fontFamily="Fraunces, serif" fontSize="56" fontWeight="700" fill={INK}>$</text>
+        <text y="18" textAnchor="middle" fontFamily="Fraunces Variable, Fraunces, serif" fontSize="56" fontWeight="700" fill={INK}>$</text>
       </g>
       <g transform="translate(450 230)">
         <circle r="74" fill={CREAM} />
         <circle r="58" fill="none" stroke="#2F7A5C" strokeOpacity="0.5" strokeWidth="3" strokeDasharray="3 6" />
-        <text y="14" textAnchor="middle" fontFamily="Inter, sans-serif" fontSize="34" fontWeight="800" fill="#1E4D3A">FC</text>
+        <text y="14" textAnchor="middle" fontFamily="Inter Variable, Inter, sans-serif" fontSize="34" fontWeight="800" fill="#1E4D3A">FC</text>
       </g>
       <path d="M214 182 C260 130 340 130 386 182" fill="none" stroke={CREAM} strokeWidth="5" strokeLinecap="round" />
       <path d="M386 182 l-16 -2 8 14 z" fill={CREAM} />
@@ -399,12 +399,12 @@ function Translate({ id }) {
       <g transform="translate(118 112)">
         <rect width="230" height="96" rx="24" fill={CREAM} />
         <polygon points="40,96 40,128 76,96" fill={CREAM} />
-        <text x="115" y="58" textAnchor="middle" fontFamily="Fraunces, serif" fontSize="32" fontStyle="italic" fontWeight="600" fill="#3A2A5C">Hello!</text>
+        <text x="115" y="58" textAnchor="middle" fontFamily="Fraunces Variable, Fraunces, serif" fontSize="32" fontStyle="italic" fontWeight="600" fill="#3A2A5C">Hello!</text>
       </g>
       <g transform="translate(250 232)">
         <rect width="236" height="96" rx="24" fill={`url(#${id}-bub)`} />
         <polygon points="196,96 196,128 160,96" fill="#8A6FD0" />
-        <text x="118" y="58" textAnchor="middle" fontFamily="Fraunces, serif" fontSize="32" fontStyle="italic" fontWeight="600" fill="#FFFFFF">Mbote!</text>
+        <text x="118" y="58" textAnchor="middle" fontFamily="Fraunces Variable, Fraunces, serif" fontSize="32" fontStyle="italic" fontWeight="600" fill="#FFFFFF">Mbote!</text>
       </g>
       <defs>
         <linearGradient id={`${id}-bub`} x1="0" y1="0" x2="1" y2="1">
@@ -415,7 +415,7 @@ function Translate({ id }) {
       {[[98, 300, 6], [506, 130, 8], [86, 86, 4]].map(([x, y, r], i) => (
         <circle key={i} cx={x} cy={y} r={r} fill="#FFFFFF" opacity="0.5" />
       ))}
-      <text x="470" y="368" fontFamily="Inter, sans-serif" fontSize="30" fontWeight="800" fill="#FFFFFF" fillOpacity="0.2">A↔文</text>
+      <text x="470" y="368" fontFamily="Inter Variable, Inter, sans-serif" fontSize="30" fontWeight="800" fill="#FFFFFF" fillOpacity="0.2">A↔文</text>
     </>
   );
 }
@@ -431,7 +431,7 @@ function Shopping({ id }) {
       <g transform="translate(300 262)">
         <circle r="40" fill="#B9763C" />
         <path d="M-16 4 q16 -34 32 0 v8 q-16 22 -32 0 z" fill={CREAM} opacity="0.95" />
-        <text y="12" textAnchor="middle" fontFamily="Fraunces, serif" fontSize="34" fontWeight="700" fill={CREAM}>H</text>
+        <text y="12" textAnchor="middle" fontFamily="Fraunces Variable, Fraunces, serif" fontSize="34" fontWeight="700" fill={CREAM}>H</text>
       </g>
       <g transform="translate(116 244) rotate(-12)">
         <rect width="66" height="66" rx="10" fill="#F3E3C8" />
@@ -441,7 +441,7 @@ function Shopping({ id }) {
       <g transform="translate(436 214) rotate(10)">
         <rect width="90" height="48" rx="12" fill="#E07A5F" />
         <circle cx="16" cy="24" r="6" fill={CREAM} />
-        <text x="58" y="31" textAnchor="middle" fontFamily="Inter, sans-serif" fontSize="22" fontWeight="800" fill={CREAM}>-20%</text>
+        <text x="58" y="31" textAnchor="middle" fontFamily="Inter Variable, Inter, sans-serif" fontSize="22" fontWeight="800" fill={CREAM}>-20%</text>
       </g>
       {[[470, 120, 6], [124, 150, 8], [514, 330, 5]].map(([x, y, r], i) => (
         <circle key={i} cx={x} cy={y} r={r} fill="#FFFFFF" opacity="0.5" />
