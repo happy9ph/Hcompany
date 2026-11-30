@@ -25,7 +25,7 @@ export default function Learning() {
           --hc-mist: #656B58;
           --hc-line: rgba(243,238,223,0.16);
           --hc-line-strong: rgba(243,238,223,0.35);
-          font-family: 'Inter', sans-serif;
+          font-family: var(--font-sans);
         }
 
         .hc-learning-head {
@@ -44,7 +44,7 @@ export default function Learning() {
           margin-bottom: 1.25rem;
         }
         .hc-heading {
-          font-family: 'Instrument Serif', serif;
+          font-family: var(--font-display);
           font-style: italic;
           font-weight: 400;
           font-size: clamp(2.2rem, 1.6rem + 2.4vw, 3.4rem);
@@ -99,7 +99,7 @@ export default function Learning() {
         .hc-course-level[data-tone="coffee"] { background: rgba(30,68,54,0.12); color: #4A3020; }
 
         .hc-course-title {
-          font-family: 'Instrument Serif', serif;
+          font-family: var(--font-display);
           font-weight: 400; font-size: 1.35rem;
           line-height: 1.28; margin-bottom: 0.85rem; color: var(--hc-ink);
         }

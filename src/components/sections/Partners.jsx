@@ -31,7 +31,7 @@ export default function Partners() {
           --hc-line-strong: #D4D8CB;
           background: #FFFFFF;
           color: var(--hc-ink);
-          font-family: 'Inter', sans-serif;
+          font-family: var(--font-sans);
           padding-bottom: 6rem;
         }
         .hc-partners-banner {
@@ -52,7 +52,7 @@ export default function Partners() {
         }
         .hc-partners-label { font-size: 0.85rem; font-weight: 600; color: var(--hc-gold); margin-bottom: 1rem; }
         .hc-heading {
-          font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400;
+          font-family: var(--font-display); font-style: italic; font-weight: 400;
           font-size: clamp(2rem, 1.5rem + 2vw, 3rem); line-height: 1.15; letter-spacing: -0.01em;
           color: var(--hc-canvas); max-width: 18ch;
         }
@@ -68,7 +68,7 @@ export default function Partners() {
         .hc-roster-row:hover { background: rgba(74,48,32,0.04); }
         .hc-roster-row:last-child { border-bottom: 1px solid var(--hc-line); }
         .hc-roster-index { font-size: 0.78rem; font-weight: 600; color: #7D5F1A; width: 1.4rem; }
-        .hc-roster-name { font-family: 'Instrument Serif', serif; font-style: italic; font-size: 1.15rem; min-width: 9rem; }
+        .hc-roster-name { font-family: var(--font-display); font-style: italic; font-size: 1.15rem; min-width: 9rem; }
         .hc-roster-role { font-size: 0.85rem; color: var(--hc-mist); flex: 1; }
         .hc-roster-arrow { color: var(--hc-mist); transition: transform 0.2s ease, color 0.2s ease; }
         .hc-roster-row:hover .hc-roster-arrow { color: var(--hc-clay); transform: translate(2px, -2px); }
@@ -83,8 +83,8 @@ export default function Partners() {
           width: 46px; height: 46px; border-radius: 50%; border: 1.5px solid var(--hc-gold);
           display: flex; align-items: center; justify-content: center; margin-bottom: 1.25rem;
         }
-        .hc-monogram span { font-family: 'Instrument Serif', serif; font-style: italic; font-size: 1.3rem; color: var(--hc-ink); }
-        .hc-partner-name { font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; font-size: 1.35rem; margin-bottom: 0.75rem; }
+        .hc-monogram span { font-family: var(--font-display); font-style: italic; font-size: 1.3rem; color: var(--hc-ink); }
+        .hc-partner-name { font-family: var(--font-display); font-style: italic; font-weight: 400; font-size: 1.35rem; margin-bottom: 0.75rem; }
         .hc-partner-text { font-size: 0.92rem; line-height: 1.65; color: #5C6357; flex: 1; }
         .hc-partner-link { margin-top: 1.25rem; display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.85rem; font-weight: 600; color: var(--hc-clay); }
 
@@ -93,7 +93,7 @@ export default function Partners() {
           display: flex; flex-direction: column; justify-content: space-between;
         }
         @media (min-width: 640px) { .hc-join-card { width: 320px; } }
-        .hc-join-title { font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; font-size: 1.35rem; margin-bottom: 0.85rem; }
+        .hc-join-title { font-family: var(--font-display); font-style: italic; font-weight: 400; font-size: 1.35rem; margin-bottom: 0.85rem; }
         .hc-join-text { font-size: 0.92rem; line-height: 1.65; color: #5C6357; }
         .hc-join-link {
           margin-top: 1.5rem; display: inline-flex; align-items: center; gap: 0.4rem;

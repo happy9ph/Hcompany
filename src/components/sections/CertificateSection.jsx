@@ -70,7 +70,7 @@ function Diploma({ t }) {
               <Award size={11} style={{ color: T.gold }} />
               <span
                 className="text-[9px] font-bold tracking-[.16em] uppercase"
-                style={{ fontFamily: "var(--font-display, 'Cormorant Garamond', serif)", color: T.gold }}
+                style={{ fontFamily: "var(--font-display)", color: T.gold }}
               >
                 {t("cert.mock.brand")}
               </span>
@@ -82,7 +82,7 @@ function Diploma({ t }) {
             <h3
               className="text-[17px] leading-snug"
               style={{
-                fontFamily: "var(--font-display, 'Cormorant Garamond', serif)",
+                fontFamily: "var(--font-display)",
                 fontStyle: "italic",
                 color: T.ink2,
                 letterSpacing: "-.01em",
@@ -105,7 +105,7 @@ function Diploma({ t }) {
             <p
               className="text-[22px]"
               style={{
-                fontFamily: "var(--font-display, 'Cormorant Garamond', serif)",
+                fontFamily: "var(--font-display)",
                 fontWeight: 600,
                 color: T.ink2,
                 letterSpacing: "-.01em",
@@ -130,7 +130,7 @@ function Diploma({ t }) {
                 </p>
                 <p
                   className="text-[12px] font-semibold"
-                  style={{ fontFamily: "var(--font-display, 'Cormorant Garamond', serif)", color: T.ink2 }}
+                  style={{ fontFamily: "var(--font-display)", color: T.ink2 }}
                 >
                   {val}
                 </p>
@@ -169,7 +169,7 @@ function Diploma({ t }) {
           className="absolute -bottom-3 -right-3 w-16 h-16 rounded-full flex items-center justify-center"
           style={{ background: `radial-gradient(circle, #8B1A1A 60%, #6B0F0F 100%)`, boxShadow: "0 4px 14px rgba(139,26,26,.5)" }}
         >
-          <span className="font-serif text-[7px] font-bold uppercase tracking-[.06em] text-center text-red-100 leading-tight px-1">
+          <span className="font-display text-[7px] font-bold uppercase tracking-[.06em] text-center text-red-100 leading-tight px-1">
             {t("cert.mock.seal1")}<br />{t("cert.mock.seal2")}
           </span>
         </div>
@@ -209,7 +209,7 @@ export default function CertificateSection({ onGetStarted }) {
                 initial={{ opacity: 0, y: 16 }} animate={heroInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.5, ease, delay: 0.07 }}
                 className="text-[40px] sm:text-[52px] leading-[.95] tracking-[-0.03em] mb-4"
-                style={{ fontFamily: "var(--font-display, 'Cormorant Garamond', serif)", fontWeight: 600, color: "#F5F0E4" }}
+                style={{ fontFamily: "var(--font-display)", fontWeight: 600, color: "#F5F0E4" }}
               >
                 {t("cert.title1")}
                 <br />
@@ -284,7 +284,7 @@ export default function CertificateSection({ onGetStarted }) {
                 </span>
                 <h3
                   className="mt-2 mb-2 text-[20px] leading-tight"
-                  style={{ fontFamily: "var(--font-display, 'Cormorant Garamond', serif)", fontWeight: 600, color: T.ink2 }}
+                  style={{ fontFamily: "var(--font-display)", fontWeight: 600, color: T.ink2 }}
                 >
                   {t(`cert.step${n}.title`)}
                 </h3>
@@ -318,7 +318,7 @@ export default function CertificateSection({ onGetStarted }) {
               </p>
               <p
                 className="text-[20px] sm:text-[24px] leading-[1.15] tracking-[-0.02em]"
-                style={{ fontFamily: "var(--font-display, 'Cormorant Garamond', serif)", fontWeight: 600, color: "#F5F0E4" }}
+                style={{ fontFamily: "var(--font-display)", fontWeight: 600, color: "#F5F0E4" }}
               >
                 {t("cert.cta.title")}
               </p>

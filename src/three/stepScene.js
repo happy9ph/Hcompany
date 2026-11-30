@@ -8,7 +8,7 @@ const GOLD = 0xc89a3d, GREEN = 0x34d399;
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const ease = (x) => x * x * (3 - 2 * x);
-const SANS = "Inter, system-ui, sans-serif", SERIF = "Fraunces, Georgia, serif";
+const SANS = "Inter Variable, Inter, system-ui, sans-serif", SERIF = "Fraunces Variable, Fraunces, Georgia, serif";
 
 // Contour de la flamme (même dessin que le logo), repère 512×512.
 const FLAME = [[256, 496], [[190, 452], [92, 392], [92, 296]], [[92, 224], [124, 168], [178, 116]], [[168, 148], [176, 184], [204, 182]],

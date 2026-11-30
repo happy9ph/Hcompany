@@ -69,7 +69,7 @@ export default function LukondoRouteMap() {
               textAnchor="middle"
               fontSize="9"
               fill="rgba(255,255,255,0.85)"
-              fontFamily="'IBM Plex Sans', sans-serif"
+              style={{ fontFamily: "var(--font-sans)" }}
             >
               {c.label}
             </text>
