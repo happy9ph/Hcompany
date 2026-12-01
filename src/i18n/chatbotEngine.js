@@ -63,7 +63,8 @@ function tokenScore(kw, toks) {
   let best = 0;
   for (const t of toks) {
     if (t === kw) return kw.length >= 4 ? 3 : 2;
-    if (kw.length >= 4 && t.length >= 4 && (kw.startsWith(t) || t.startsWith(kw)) && Math.abs(kw.length - t.length) <= 3) best = Math.max(best, 2);
+    if (kw.length >= 5 && t.length > kw.length && t.startsWith(kw)) best = Math.max(best, 3); // radical : rembours -> remboursement
+    else if (kw.length >= 4 && t.length >= 4 && (kw.startsWith(t) || t.startsWith(kw)) && Math.abs(kw.length - t.length) <= 3) best = Math.max(best, 2);
     else if (kw.length >= 5 && t.length >= 5) {
       const max = kw.length >= 9 ? 2 : 1;
       if (lev(kw, t, max) <= max) best = Math.max(best, 2);
@@ -139,7 +140,7 @@ const KB = [
   },
   {
     id: "trades",
-    kw: ["metiers", "metier", "cybersecurite", "cyber", "developpement", "design", "infrastructure", "maintenance", "five trades", "cinq metiers", "trades", "securite informatique", "web", "mobile", "application", "site internet", "website", "logiciel"],
+    kw: ["metiers", "metier", "cybersecurite", "cyber", "developpement", "design", "infrastructure", "maintenance", "five trades", "cinq metiers", "trades", "securite informatique", "web", "mobile", "application", "site internet", "site web", "sites web", "creation de site", "creer un site", "web site", "websites", "website", "logiciel"],
     fr: "Côté entreprises, nous couvrons cinq métiers : cybersécurité, développement web et mobile, design, infrastructure IT et maintenance. Chacun a sa page avec le détail de ce que nous faisons.",
     en: "For businesses we cover five trades: cybersecurity, web and mobile development, design, IT infrastructure and maintenance. Each has its own page with the details.",
     to: ["services"], follow: ["pricing", "contact"],
@@ -165,7 +166,7 @@ const KB = [
   /* ── Devenir partenaire ── */
   {
     id: "join",
-    kw: ["devenir partenaire", "rejoindre", "candidater", "candidature", "adherer", "inscrire mon agence", "commission", "become a partner", "join the network", "apply", "agence", "ouvrir une boutique", "vendre", "vendeur", "seller", "sell"],
+    kw: ["ouvrir un restaurant", "mon restaurant", "inscrire mon restaurant", "mon hotel", "mon agence", "ma boutique", "my restaurant", "my agency", "my hotel", "partner agency", "agence partenaire", "devenir partenaire", "rejoindre", "candidater", "candidature", "adherer", "inscrire mon agence", "commission", "become a partner", "join the network", "apply", "agence", "ouvrir une boutique", "vendre", "vendeur", "seller", "sell"],
     fr: "Pour une agence, l'outil est gratuit : H-Company prend seulement une commission sur les nouveaux clients qu'elle vous apporte, sans coût ni engagement. Vous devez être connecté, puis remplir le formulaire « Rejoindre le réseau » (société, contact, pièce d'identité). Un agent vérifie le dossier, l'administrateur décide, puis vous recevez un contrat et des offres dans votre espace partenaire.",
     en: "For agencies the tool is free: H-Company only takes a commission on the new customers it brings you, with no cost or commitment. You need to be signed in, then fill in the “Join the network” form (company, contact, ID document). An agent checks the file, the administrator decides, then you receive a contract and offers in your partner space.",
     to: ["join", "seller"], cta: true, follow: ["partner_flow", "trial"],
@@ -186,7 +187,8 @@ const KB = [
   },
   {
     id: "payment",
-    kw: ["paiement", "payer", "carte", "visa", "mastercard", "airtel", "mtn", "momo", "mobile money", "payment", "card", "pay"],
+    w: 1.6,
+    kw: ["moyens de paiement", "modes de paiement", "mode de paiement", "payment methods", "payment options", "how to pay", "comment payer", "paiement", "payer", "carte", "visa", "mastercard", "airtel", "mtn", "momo", "mobile money", "payment", "card", "pay"],
     fr: "Les partenaires peuvent régler une offre par carte, Airtel Money ou MTN MoMo depuis le lien de paiement de leur offre. Le branchement des paiements réels est en cours de finalisation : l'équipe vous confirme ce qui est actif au moment de votre paiement. Pour un trajet, un colis ou un repas, les modalités sont confirmées par l'agence.",
     en: "Partners can pay an offer by card, Airtel Money or MTN MoMo from their offer's payment link. Live payment connections are being finalised: the team confirms what is active when you pay. For a trip, parcel or meal, the agency confirms the payment terms.",
     follow: ["contact"],
@@ -263,7 +265,9 @@ const KB = [
     to: ["join"], cta: true,
   },
   { id: "hours", kw: ["horaires", "heures d ouverture", "ouvert", "opening hours", "open", "disponible quand", "quand etes vous"], fr: "Je n'ai pas d'horaires d'ouverture validés à vous donner : écrivez-nous via le formulaire de contact, l'équipe vous répond dès qu'elle est disponible.", en: "I don't have confirmed opening hours to give you: write to us through the contact form and the team will reply as soon as they can.", to: ["join"], cta: true },
-  { id: "countries", kw: ["pays", "zone", "ou opere", "ou travaillez", "country", "countries", "where do you operate", "congo", "rdc", "zambie", "zambia", "lubumbashi", "lusaka", "diaspora", "drc"], fr: "H-Company opère principalement entre la RDC et la Zambie, et sert aussi la diaspora. Les villes desservies dépendent des agences partenaires de chaque service.", en: "H-Company mainly operates between the DRC and Zambia, and also serves the diaspora. The cities served depend on each service's partner agencies.", to: ["explore"] },
+  { id: "response_time", kw: ["combien de temps", "delai de reponse", "sous combien de temps", "temps de reponse", "repondez vous vite", "how long", "response time", "how fast", "how quickly", "reply time"], w: 1.4, fr: "Je n'ai pas de délai garanti à vous annoncer. L'équipe répond le plus vite possible, en français ou en anglais, via le formulaire de contact. Pour un trajet, un colis, un logement ou un repas, le délai dépend de l'agence partenaire.", en: "I don't have a guaranteed response time to give you. The team replies as quickly as it can, in French or English, through the contact form. For a trip, parcel, stay or meal, the timing depends on the partner agency.", to: ["join"], cta: true },
+  { id: "host", kw: ["devenir hote", "etre hote", "je suis hote", "proposer mon logement", "mettre mon logement", "publier mon logement", "louer mon logement", "louer ma maison", "become a host", "list my property", "list my place", "rent out my"], w: 1.6, fr: "Pour proposer un logement, ouvrez l'espace hôte de H-Logement : vous y publiez votre annonce, ses photos, ses prix et vos règles. Les conditions (annulation, remboursement) sont celles que vous fixez et qui s'affichent avant la réservation.", en: "To list a stay, open the H-Lodging host space: you publish your listing with photos, prices and your rules. Terms such as cancellation and refunds are the ones you set, shown before booking.", to: ["host", "lodge"] },
+  { id: "countries", pri: -1, kw: ["bureau", "bureaux", "office", "located", "location", "localisation", "siege", "headquarters", "pays", "zone", "ou opere", "ou travaillez", "country", "countries", "where do you operate", "congo", "rdc", "zambie", "zambia", "lubumbashi", "lusaka", "diaspora", "drc"], fr: "H-Company opère principalement entre la RDC et la Zambie, et sert aussi la diaspora. Les villes desservies dépendent des agences partenaires de chaque service.", en: "H-Company mainly operates between the DRC and Zambia, and also serves the diaspora. The cities served depend on each service's partner agencies.", to: ["explore"] },
 
   /* ── Formation, interprétation, marketplace ── */
   {
@@ -296,7 +300,8 @@ const KB = [
   },
   {
     id: "interpretation",
-    kw: ["interprete", "interpretation", "traduction", "traducteur", "traduire", "interpreter", "translation", "translator", "conference"],
+    w: 1.5,
+    kw: ["service d interpretation", "interpretation service", "interpreting service", "interprete", "interpretation", "traduction", "traducteur", "traduire", "interpreter", "translation", "translator", "conference"],
     fr: "H-Translate (bientôt) et notre service d'interprétation couvrent l'interprétation et la traduction. Dans l'idéal, réservez un interprète 48 h à l'avance ; des demandes urgentes peuvent parfois être satisfaites selon les disponibilités.",
     en: "H-Translate (coming soon) and our interpretation service cover interpretation and translation. Ideally book an interpreter 48 hours ahead; urgent requests can sometimes be met depending on availability.",
     to: ["interp"],
@@ -330,9 +335,9 @@ const KB = [
     to: ["ustudy"],
   },
   { id: "jobs", kw: ["emploi", "recrutement", "travailler chez", "job", "jobs", "career", "careers", "hiring", "stage", "internship"], fr: "Je n'ai pas d'offres d'emploi à vous présenter. Écrivez-nous via le formulaire de contact en précisant votre profil, l'équipe vous répondra.", en: "I have no job openings to show you. Write to us through the contact form with your profile and the team will reply.", to: ["join"], cta: true },
-  { id: "refund", kw: ["rembours", "annuler", "annulation", "refund", "cancel", "cancellation", "litige", "reclamation", "plainte", "complaint", "dispute", "probleme avec"], fr: "Pour une annulation, un remboursement ou un litige, les règles dépendent de l'agence partenaire concernée. Contactez-nous avec votre référence : l'équipe fait le lien avec l'agence.", en: "For a cancellation, refund or dispute, the rules depend on the partner agency involved. Contact us with your reference: the team will liaise with the agency.", to: ["join"], cta: true },
+  { id: "refund", w: 1.8, kw: ["rembours", "annuler", "annulation", "refund", "cancel", "cancellation", "litige", "reclamation", "plainte", "complaint", "dispute", "probleme avec"], fr: "Pour une annulation, un remboursement ou un litige, les règles dépendent de l'agence partenaire concernée. Contactez-nous avec votre référence : l'équipe fait le lien avec l'agence.", en: "For a cancellation, refund or dispute, the rules depend on the partner agency involved. Contact us with your reference: the team will liaise with the agency.", to: ["join"], cta: true },
   { id: "free_use", kw: ["gratuit pour les clients", "est ce gratuit", "frais", "is it free", "fees", "frais d inscription"], fr: "Créer un compte est gratuit. Le prix d'un trajet, d'un colis, d'un logement ou d'un repas est fixé et confirmé par l'agence partenaire.", en: "Creating an account is free. The price of a trip, parcel, stay or meal is set and confirmed by the partner agency." },
-  { id: "team_who", kw: ["fondateur", "equipe", "qui a cree", "founder", "team", "who created", "who built", "ceo"], fr: "H-Company est portée par une équipe basée entre la RDC et la Zambie. Pour en savoir plus, consultez la section « À propos » de la page d'accueil.", en: "H-Company is run by a team based between the DRC and Zambia. To learn more, see the “About” section on the home page.", to: ["home"] },
+  { id: "team_who", kw: ["qui t a cree", "qui t a fait", "qui t a programme", "qui vous a cree", "who made you", "who built you", "who created you", "fondateur", "equipe", "qui a cree", "founder", "team", "who created", "who built", "ceo"], fr: "H-Company est portée par une équipe basée entre la RDC et la Zambie. Pour en savoir plus, consultez la section « À propos » de la page d'accueil.", en: "H-Company is run by a team based between the DRC and Zambia. To learn more, see the “About” section on the home page.", to: ["home"] },
 ];
 
 /* ── Fiches de service : générées depuis hServicePages.js ── */
@@ -340,7 +345,7 @@ const SERVICE_ALIASES = {
   h_transport_bus: ["bus", "book a bus", "reserver un bus", "reserver un trajet", "book a trip", "reserver une place", "autocar", "trajet", "voyage", "billet", "ticket", "itineraire", "route", "trip", "travel", "lubumbashi", "ndola"],
   h_transport_colis: ["colis", "colis", "parcel", "package", "envoyer un colis", "suivi", "tracking", "expedier", "ship"],
   h_logement: ["logement", "book a room", "reserver une chambre", "book accommodation", "hebergement", "hotel", "chambre", "lodge", "sejour", "lodging", "accommodation", "room", "stay", "dormir"],
-  h_restaurant: ["restaurant", "manger", "repas", "table", "commander", "food", "meal", "dine", "order food", "reserver une table"],
+  h_restaurant: ["h-food", "hfood", "restaurant", "manger", "repas", "table", "commander", "food", "meal", "dine", "order food", "reserver une table"],
   h_tourisme: ["h-tourisme", "tourisme", "tourism", "excursion", "excursions", "safari", "victoria", "chutes", "tour", "tours", "visite", "croisiere"],
   h_learning: ["h-learning", "learning", "formation", "formations", "cours", "apprendre", "course", "courses", "training", "learn", "etudier"],
   h_money: ["h-money", "argent", "transfert d argent", "envoyer de l argent", "money", "transfer money", "send money", "mobile money", "remittance"],
@@ -395,8 +400,8 @@ const SMALL = [
   { id: "bye", re: /^(au revoir|a bientot|bye|goodbye|a plus|see you|bonne soiree|ciao)\b/, fr: "À bientôt ! Si vous avez besoin de nous, je suis là.", en: "See you soon! If you need us, I'm here." },
   { id: "how", re: /\b(comment vas tu|comment allez vous|ca va|how are you|how r u|tu vas bien)\b/, fr: "Très bien, merci ! Et vous, comment puis-je vous aider ?", en: "Doing great, thanks! How can I help you?" },
   { id: "who", re: /\b(qui es tu|qui etes vous|tu es qui|comment t appelles|ton nom|who are you|your name|what are you)\b/, fr: "Je m'appelle Avila, l'assistante de H-Company. Je suis un programme codé par l'équipe : je ne suis pas relié à une IA externe, donc je réponds à partir de ce que H-Company m'a appris, et je vous le dis quand je ne sais pas.", en: "I'm Avila, H-Company's assistant. I'm a program coded by the team: I'm not connected to any external AI, so I answer from what H-Company taught me, and I tell you when I don't know." },
-  { id: "human", re: /\b(es tu un robot|tu es un robot|are you a bot|are you human|vraie personne|real person|une ia|an ai)\b/, fr: "Je suis un assistant automatique, sans IA externe. Pour parler à une vraie personne, utilisez le formulaire de contact : l'équipe vous répond.", en: "I'm an automated assistant with no external AI. To talk to a real person, use the contact form: the team will reply.", cta: true, to: ["join"] },
-  { id: "joke", re: /\b(blague|raconte moi une blague|joke|fais moi rire|make me laugh)\b/, fr: "Pourquoi le bus a-t-il de bonnes notes ? Parce qu'il ne rate jamais un arrêt. 😄 Revenons à vos projets : je peux vous aider sur quoi ?", en: "Why does the bus get good grades? It never misses a stop. 😄 Back to your plans: what can I help with?" },
+  { id: "human", re: /\b(es tu un robot|tu es un robot|are you a bot|are you a robot|are you human|vraie personne|real person|une ia|an ai)\b/, fr: "Je suis un assistant automatique, sans IA externe. Pour parler à une vraie personne, utilisez le formulaire de contact : l'équipe vous répond.", en: "I'm an automated assistant with no external AI. To talk to a real person, use the contact form: the team will reply.", cta: true, to: ["join"] },
+  { id: "joke", re: /\b(blague|raconte moi une blague|joke|fais moi rire|make me laugh)\b/, fr: "Pourquoi le bus a-t-il de bonnes notes ? Parce qu'il ne rate jamais un arrêt. Revenons à vos projets : je peux vous aider sur quoi ?", en: "Why does the bus get good grades? It never misses a stop. Back to your plans: what can I help with?" },
   { id: "compliment", re: /\b(bravo|bien joue|tu es genial|genial|super|excellent|great job|well done|awesome|nice)\b/, fr: "Merci, ça fait plaisir ! Je continue à m'améliorer avec l'équipe.", en: "Thank you, that's kind! I keep improving with the team." },
   { id: "rude", re: /\b(nul|idiot|stupide|bete|con|merde|stupid|dumb|useless|shut up)\b/, fr: "Désolée que je n'aie pas pu vous aider. Dites-moi ce que vous cherchez ou écrivez à l'équipe via le formulaire : une vraie personne vous répondra.", en: "Sorry I couldn't help. Tell me what you're looking for or write to the team through the form: a real person will reply.", cta: true, to: ["join"] },
   { id: "yes", re: /^(oui|ok|okay|d accord|yes|yep|ouais|bien sur|sure|go|vas y|continue|plus|details|plus de details|more|tell me more|et ensuite|and then)\b/, follow: true },
@@ -484,7 +489,7 @@ function rank(text) {
     else s = scoreKeywords(e.kw || [], nText, toks) * (e.w || 1);
     if (s > 0) scored.push({ e, s });
   }
-  scored.sort((a, b) => b.s - a.s);
+  scored.sort((a, b) => b.s - a.s || (b.e.pri || 0) - (a.e.pri || 0));
   return scored;
 }
 
