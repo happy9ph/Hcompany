@@ -1,3 +1,4 @@
+// TEMPORAIRE (M1/M2) : vérification technique, à SUPPRIMER avant toute mise en production.
 import Link from "next/link";
 
 export default function Page() {

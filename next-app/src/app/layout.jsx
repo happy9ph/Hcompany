@@ -17,7 +17,10 @@ export default function RootLayout({ children }) {
   return (
     <html lang="fr" suppressHydrationWarning>
       <head><script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} /></head>
-      <body className="bg-cream text-ink font-sans antialiased"><Providers>{children}</Providers></body>
+      <body className="bg-cream text-ink font-sans antialiased">
+        <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[500] focus:bg-ink focus:text-cream focus:px-4 focus:py-2 focus:rounded-full focus:text-sm">Aller au contenu principal</a>
+        <Providers><div id="main-content">{children}</div></Providers>
+      </body>
     </html>
   );
 }
