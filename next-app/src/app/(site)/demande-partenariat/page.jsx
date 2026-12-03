@@ -1,7 +1,7 @@
-import RoutePlaceholder from "@/components/RoutePlaceholder.jsx";
+import PageRenderer from "@/components/PageRenderer.jsx";
 
 export const metadata = { title: "Partner Apply — migration M2" };
 
 export default async function Page({ params }) {
-  return <RoutePlaceholder id="/demande-partenariat" params={await params} />;
+  return <PageRenderer id="/demande-partenariat" params={await params} />;
 }

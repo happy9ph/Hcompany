@@ -1,7 +1,7 @@
-import RoutePlaceholder from "@/components/RoutePlaceholder.jsx";
+import PageRenderer from "@/components/PageRenderer.jsx";
 
 export const metadata = { title: "Ticket Detail — migration M2" };
 
 export default async function Page({ params }) {
-  return <RoutePlaceholder id="/transport/mes-billets/:code" params={await params} />;
+  return <PageRenderer id="/transport/mes-billets/:code" params={await params} />;
 }

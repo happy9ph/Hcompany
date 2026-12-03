@@ -13,7 +13,7 @@ Projet **isolé** du frontend Vite de production (dossier parent, inchangé). Vo
 
 - `src/lib/routes-manifest.js` : inventaire des 101 entrées du routeur Vite (`src/App.jsx`) et leur équivalent App Router (généré, vérifié par `tests/routes.test.js`).
 - Groupes de routes : `(site)` public, `(auth)` connexion, `(console)` partenaire/agent/admin, `app/` (coque `/app`). Chaque coque est statique : aucun provider M3, aucun appel réseau.
-- 94 pages = **emplacements temporaires** (`RoutePlaceholder`) ; le contenu réel est migré après M3. 4 redirections dans `next.config.mjs` (307).
+- 94 pages = **emplacements temporaires** (`PageRenderer` (M3 : interfaces à données fictives)) ; le contenu réel est migré après M3. 4 redirections dans `next.config.mjs` (307).
 - Contrôle d'accès : `src/lib/access.js` (`canAccess`, `homeFor`) + `AccessGate`. En M2 il n'y a **pas de session** : toute route non publique n'affiche aucun contenu. Règles de rôle **provisoires**.
 - **À SUPPRIMER avant la production** : `/` (page technique M1), `/m1-check`, `/m2-check`, `/m2-check/crash` et leurs composants de contrôle.
 - Vérifications : `npm test`, puis `npm run build && env -u API_ORIGIN npx next start -p 3200` et `npm run verify:routes`.

@@ -1,7 +1,7 @@
-import RoutePlaceholder from "@/components/RoutePlaceholder.jsx";
+import PageRenderer from "@/components/PageRenderer.jsx";
 
 export const metadata = { title: "Service Detail — migration M2" };
 
 export default async function Page({ params }) {
-  return <RoutePlaceholder id="/services/:slug" params={await params} />;
+  return <PageRenderer id="/services/:slug" params={await params} />;
 }

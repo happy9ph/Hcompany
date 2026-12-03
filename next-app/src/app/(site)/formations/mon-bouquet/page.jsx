@@ -1,7 +1,7 @@
-import RoutePlaceholder from "@/components/RoutePlaceholder.jsx";
+import PageRenderer from "@/components/PageRenderer.jsx";
 
 export const metadata = { title: "My Subscription — migration M2" };
 
 export default async function Page({ params }) {
-  return <RoutePlaceholder id="/formations/mon-bouquet" params={await params} />;
+  return <PageRenderer id="/formations/mon-bouquet" params={await params} />;
 }

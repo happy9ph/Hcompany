@@ -14,7 +14,7 @@ for (const r of ROUTES) {
   if (r.kind === "page" || r.kind === "temporary") {
     const res = await get(fill(r.next)); const html = await res.text();
     check(`200 ${r.vite}`, res.status === 200, String(res.status));
-    if (r.kind === "page") check(`marqueur placeholder ${r.vite}`, html.includes(`data-route-placeholder="${r.vite}"`));
+    if (r.kind === "page") check(`marqueur de page ${r.vite}`, html.includes(`data-route="${r.vite}"`));
     if (r.kind === "page" && r.access !== "public") check(`garde d'accès (aucun contenu) ${r.vite}`, html.includes(`data-access-gate="${r.access}"`));
     if (r.kind === "page" && r.access === "public") check(`pas de garde sur page publique ${r.vite}`, !html.includes("data-access-gate"));
     check(`noindex ${r.vite}`, /name="robots" content="noindex, nofollow"/.test(html));

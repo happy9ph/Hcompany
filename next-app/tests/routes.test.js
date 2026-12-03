@@ -48,14 +48,15 @@ describe("inventaire des routes (Vite → Next)", () => {
     const orphans = walk(appDir).filter((f) => !expected.has(f) && !allowed.has(f));
     expect(orphans).toEqual([]);
   });
-  it("chaque page appelle RoutePlaceholder avec sa propre route", () => {
+  it("chaque page appelle PageRenderer avec sa propre route", () => {
     for (const r of pages) {
       const src = fs.readFileSync(pageFile(r), "utf8");
       expect(src, r.vite).toContain(`id=${JSON.stringify(r.vite)}`);
     }
   });
   it("aucune page ne fait d'appel réseau ni n'utilise de stockage navigateur", () => {
-    const files = [...pages.map(pageFile), path.join(root, "src/components/RoutePlaceholder.jsx"), path.join(root, "src/components/AccessGate.jsx")];
+    const dirs = ["ui", "templates", "layout", "shells"].flatMap((d) => fs.readdirSync(path.join(root, "src/components", d)).map((n) => path.join(root, "src/components", d, n)));
+    const files = [...pages.map(pageFile), ...dirs, path.join(root, "src/components/PageRenderer.jsx"), path.join(root, "src/components/AccessGate.jsx"), path.join(root, "src/lib/page-specs.js"), path.join(root, "src/lib/mock.js")];
     for (const f of files) {
       const src = fs.readFileSync(f, "utf8").replace(/\/\/.*$/gm, "");
       expect(src, f).not.toMatch(/fetch\(|axios|XMLHttpRequest|localStorage|sessionStorage|api\/v1/);
