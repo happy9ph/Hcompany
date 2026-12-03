@@ -27,7 +27,7 @@ Statut : **toutes les décisions ont été exécutées dans leur périmètre. M3
 |---|---|
 | Branche M2 | `nextjs-m2-routes-layouts` |
 | Commit M2 initial | `232ee39` |
-| Commit de clôture | voir §4bis (hash indiqué après le push) |
+| Commit de clôture | `7cf625e` (+ un commit de documentation contenant ce rapport finalisé) |
 | Branche M1 | `nextjs-m1-foundation` (inchangée) |
 | `main` | non touchée |
 
@@ -108,7 +108,14 @@ Captures de M2 déjà transmises (`app-private.png`, `error.png`) : route proté
 
 ## 11. Vérification Vercel du commit de clôture
 
-À la date de ce rapport, voir le complément transmis dans le message final (déploiement de la preview READY et build du projet Vite annulé, avec identifiants de déploiement).
+Commit `7cf625e` (branche `nextjs-m2-routes-layouts`), vérifié le 3 décembre 2026 :
+
+| Projet | Déploiement | État |
+|---|---|---|
+| `hcompany-next-preview` | `dpl_8dFA2GszvZnqJcy9HWFBqS7ePNHf` | **READY** |
+| `hcompany` (Vite, production) | `dpl_i3rmPNt4rtiMshfPMKEMGrdDJS8Y` | **CANCELED** (ignored-build-step, comme prévu) |
+
+Le commit de ce rapport (documentation seule) déclenchera lui-même un nouveau build de la preview ; le build Vite y sera de nouveau annulé. Aucune action sur la production, aucune fusion.
 
 ## 12. Recommandations et prérequis pour M3
 
