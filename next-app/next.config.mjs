@@ -1,8 +1,11 @@
-// Hcompany — configuration Next.js (M1).
+// Hcompany — configuration Next.js (M1, étendue en M2).
 // - rewrites same-origin vers le backend FastAPI : le cookie refresh_token reste « first-party »
 //   (voir rapport M0 §3) — le navigateur ne parle jamais directement au backend.
 // - en-têtes de sécurité repris de vercel.json (frontend Vite de référence).
 // - API_ORIGIN est une variable SERVEUR : jamais préfixée NEXT_PUBLIC_.
+
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 export const SECURITY_HEADERS = [
   { key: "X-Content-Type-Options", value: "nosniff" },
@@ -22,14 +25,27 @@ export function buildRewrites(origin = process.env.API_ORIGIN) {
   ];
 }
 
+// M2 — redirections de l'ancien routeur Vite (App.jsx). Temporaires (307) tant que la migration n'est pas validée :
+// un 308 serait mis en cache par les navigateurs. Le fragment (#ancre) de l'URL d'origine est conservé par le navigateur
+// lorsque Location n'en porte pas (RFC 9110 §10.2.2) — vérifié en navigateur dans le rapport M2.
+export const REDIRECTS = [
+  { source: "/partenaires", destination: "/infos", permanent: false },
+  { source: "/cours/:id", destination: "/formations/:id", permanent: false },
+  { source: "/formation-equipe", destination: "/formations/bouquets?plan=equipe#equipe", permanent: false },
+  { source: "/logement/quartier", destination: "/app/logement", permanent: false },
+];
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Le dépôt contient aussi le projet Vite (package-lock.json parent) : on fixe la racine pour éviter l'inférence ambiguë.
+  turbopack: { root: path.dirname(fileURLToPath(import.meta.url)) },
   reactStrictMode: true,
   poweredByHeader: false,
   // Par défaut Next.js ne met en mémoire que 10 Mo du corps d'une requête relayée et TRONQUE le reste
   // (constaté en M1 : upload multipart de 12 Mo -> « socket hang up »). On relève la limite ; la vraie limite
   // métier reste celle du backend (images 5 Mo par défaut). À revérifier sur la preview Vercel (routage différent).
   experimental: { proxyClientMaxBodySize: "50mb" },
+  async redirects() { return REDIRECTS; },
   async rewrites() { return buildRewrites(); },
   async headers() { return [{ source: "/:path*", headers: SECURITY_HEADERS }]; },
 };

@@ -1,3 +1,4 @@
+// TEMPORAIRE (M1/M2) : vérification technique, à SUPPRIMER avant toute mise en production.
 import CompatCheck from "@/components/CompatCheck.jsx";
 export const metadata = { title: "Contrôles M1", robots: { index: false, follow: false } };
 export default function Page() {
