@@ -1,20 +1,29 @@
 "use client";
+import dynamic from "next/dynamic";
 import { LanguageProvider } from "@/port/context/LanguageContext.jsx";
 import { RegionProvider } from "@/port/context/RegionContext.jsx";
 import { ToastProvider } from "@/port/context/ToastContext.jsx";
 import { CartProvider } from "@/port/context/CartContext.jsx";
 import { UserProvider } from "@/port/context/Usercontext.jsx";
+import { HeadManager } from "@/port/components/ui/HeadManager.jsx";
+import ScrollToTop from "@/port/components/ui/ScrollToTop.jsx";
 import CookieNotice from "@/port/components/ui/CookieNotice.jsx";
+import Chatbot from "@/port/components/chatbot/Chatbot.jsx";
 import ClientOnly from "@/port/ClientOnly.jsx";
-import SupportChat from "@/port/components/support/SupportChat.jsx";
+import PortBanner from "@/port/PortBanner.jsx";
 
-// Providers provisoires pour les pages portées de Vite (langue, région, toasts, utilisateur factice).
+const FloatingPromo = dynamic(() => import("@/port/components/app/FloatingPromo.jsx"), { ssr: false });
+
+// Providers et éléments globaux de App.jsx (Vite) : langue, région, toasts, utilisateur factice (aucune session),
+// titres de page, remontée en haut, bandeau cookies, assistant (Avila), bannière promo.
+// clientOnly=true : rendu 100 % client (voir docs/m3/SSR_SEO_ANALYSIS.md).
 export default function PortProviders({ children, clientOnly = false }) {
+  // HeadManager/ScrollToTop lisent useSearchParams : ils ne sont montés qu'en mode client, pour ne pas faire basculer
+  // l'accueil (rendu serveur conservé) en rendu client. L'accueil garde son <title> statique (metadata).
+  const chrome = (<><FloatingPromo /><CookieNotice /><Chatbot />{clientOnly && <PortBanner />}</>);
   const body = (
     <LanguageProvider><RegionProvider><ToastProvider><UserProvider><CartProvider>
-      {children}
-      <CookieNotice />
-      <SupportChat />
+      {clientOnly ? <HeadManager><ScrollToTop />{children}{chrome}</HeadManager> : <>{children}{chrome}</>}
     </CartProvider></UserProvider></ToastProvider></RegionProvider></LanguageProvider>
   );
   return clientOnly ? <ClientOnly>{body}</ClientOnly> : body;

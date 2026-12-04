@@ -250,3 +250,6 @@ body {
 
 /* Cibles tactiles confortables sur écran tactile (≥ 44 px) sans alourdir le bureau. */
 @media (pointer: coarse) { .tap { min-height: 44px; } }
+
+/* Leaflet : lien d'attribution distinguable du texte (WCAG 1.4.1) */
+.leaflet-container .leaflet-control-attribution a { text-decoration: underline !important; }

@@ -8,7 +8,7 @@ import { canAccess, homeFor } from "../src/lib/access.js";
 
 const root = process.cwd();
 const appDir = path.join(root, "src/app");
-const GROUPS = { site: "(site)", auth: "(auth)", console: "(console)", app: "app", home: "(home)" };
+const GROUPS = { site: "(site)", auth: "(auth)", console: "(console)", app: "app", home: "(home)", port: "(port)" };
 
 function pageFile(r) {
   let segs = r.vite.split("/").filter(Boolean).map((s) => s.replace(/^:(\w+)$/, "[$1]"));
@@ -49,8 +49,9 @@ describe("inventaire des routes (Vite → Next)", () => {
     expect(orphans).toEqual([]);
   });
   it("chaque page appelle PageRenderer avec sa propre route", () => {
-    for (const r of pages) {
+    for (const r of pages.filter((x) => x.layout !== "home" && x.layout !== "port")) {
       const src = fs.readFileSync(pageFile(r), "utf8");
+      if (src.includes("@/port/")) continue; // page reprise de Vite (src/port)
       expect(src, r.vite).toContain(`id=${JSON.stringify(r.vite)}`);
     }
   });

@@ -1,7 +1,4 @@
-import PageRenderer from "@/components/PageRenderer.jsx";
+import Page from "@/port/pages/app/LogementMap.jsx";
 
-export const metadata = { title: "Logement Map — migration M2" };
-
-export default async function Page({ params }) {
-  return <PageRenderer id="/app/logement" params={await params} />;
-}
+export const metadata = { title: "Logement Map — H-Company" };
+export default function P() { return <Page />; }

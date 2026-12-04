@@ -1,7 +1,4 @@
-import PageRenderer from "@/components/PageRenderer.jsx";
+import Page from "@/port/pages/money/Invoices.jsx";
 
-export const metadata = { title: "Invoices — migration M2" };
-
-export default async function Page({ params }) {
-  return <PageRenderer id="/app/factures" params={await params} />;
-}
+export const metadata = { title: "Invoices — H-Company" };
+export default function P() { return <Page />; }

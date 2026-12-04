@@ -185,7 +185,7 @@ export default function Learning() {
                   transition={{ duration: 0.5, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
                   whileHover={{ y: -6 }}
                 >
-                  <Link to={`/formations/${c.id}`} className="hc-course-photo" data-tone={tone}>
+                  <Link to={`/formations/${c.id}`} className="hc-course-photo" data-tone={tone} aria-label={c.title || c.name || "Formation"}>
                     <CourseCover course={c} className="absolute inset-0" showPlay />
                   </Link>
                   <div className="hc-course-content">

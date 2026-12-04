@@ -1,2 +1,8 @@
-import AppShellPlaceholder from "@/components/shells/AppShellPlaceholder.jsx";
-export default function Layout({ children }) { return <AppShellPlaceholder>{children}</AppShellPlaceholder>; }
+import { Suspense } from "react";
+import PortProviders from "@/port/PortProviders.jsx";
+import AppShell from "@/port/components/app/AppShell.jsx";
+import { OutletProvider } from "@/port/router.jsx";
+// Coque /app reprise de Vite (AppShell + Outlet). Rendu client pour l'instant.
+export default function AppLayout({ children }) {
+  return <PortProviders clientOnly><Suspense fallback={null}><OutletProvider outlet={children}><AppShell /></OutletProvider></Suspense></PortProviders>;
+}

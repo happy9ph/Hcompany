@@ -40,11 +40,7 @@ export function RegionProvider({ children }) {
     let alive = true;
     (async () => {
       let code = null;
-      try {
-        const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 2500);
-        const r = await fetch("/api/geo", { signal: ctl.signal }); clearTimeout(t);
-        if (r.ok && (r.headers.get("content-type") || "").includes("json")) code = (await r.json()).country;
-      } catch { /* pas d'IP : on passe au fuseau horaire */ }
+      // Port Next (Phase 1) : aucune requête réseau (/api/geo de Vite non branché) ; on se base sur le fuseau horaire.
       if (!code) { try { code = TZ[Intl.DateTimeFormat().resolvedOptions().timeZone] || null; } catch { code = null; } }
       if (alive && code && FALLBACK[code]) { setCountryState(code); setCurrencyState(FALLBACK[code].currency); }
     })();

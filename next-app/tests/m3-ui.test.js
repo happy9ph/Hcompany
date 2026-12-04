@@ -6,7 +6,7 @@ import { DATA } from "../src/lib/mock.js";
 import { SITE_NAV, APP_NAV, CONSOLE_NAV } from "../src/lib/nav.js";
 
 // Les pages du groupe « home » sont portées depuis Vite (src/port) et n'ont pas de spécification générique.
-const pages = ROUTES.filter((r) => r.kind === "page" && r.layout && r.layout !== "home");
+const pages = ROUTES.filter((r) => r.kind === "page" && r.layout && r.layout !== "home" && r.layout !== "port");
 const known = ROUTES.map((r) => r.vite);
 // /shopping/produit/{id} → motif de route Vite /shopping/produit/:id
 const resolves = (href) => {
@@ -23,7 +23,9 @@ describe("M3 Phase 1 — interfaces", () => {
   it("chaque page du manifeste a une spécification de présentation", () => {
     const ids = new Set(pages.map((p) => p.vite));
     expect([...ids].filter((id) => !SPECS[id])).toEqual([]);
-    expect(Object.keys(SPECS).filter((id) => !ids.has(id))).toEqual([]);
+    // Les spécifications des routes portées depuis Vite sont conservées comme maquettes de secours (non routées).
+    const ported = new Set(ROUTES.filter((r) => r.layout === "port").map((r) => r.vite));
+    expect(Object.keys(SPECS).filter((id) => !ids.has(id) && !ported.has(id))).toEqual([]);
   });
   it("tous les liens des spécifications et des menus pointent vers une route existante", () => {
     const bad = [];

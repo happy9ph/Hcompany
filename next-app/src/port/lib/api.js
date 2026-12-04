@@ -4,10 +4,10 @@
 export class ApiError extends Error { constructor(m, status = 0, data = null) { super(m); this.name = "ApiError"; this.status = status; this.data = data; } }
 export class NetworkError extends ApiError { constructor(m) { super(m); this.name = "NetworkError"; } }
 const OFF = "Non branché dans cette phase : aucune donnée n'est envoyée.";
-const EMPTY = new Set(["services.catalog", "shop.categories", "auth.warmup"]);
+const EMPTY = new Set(["services.catalog", "shop.categories", "auth.warmup", "promos.seen", "promos.clicked"]);
 const make = (path) => new Proxy(() => {}, {
   get: (_, k) => (typeof k === "string" ? make(path ? `${path}.${k}` : k) : undefined),
-  apply: () => (EMPTY.has(path) ? Promise.resolve(path === "auth.warmup" ? null : []) : Promise.reject(new NetworkError(OFF))),
+  apply: () => (EMPTY.has(path) ? Promise.resolve(/^(auth\.warmup|promos\.)/.test(path) ? null : []) : Promise.reject(new NetworkError(OFF))),
 });
 export const api = make("");
 export const uploadUrl = () => null;

@@ -1,7 +1,4 @@
-import PageRenderer from "@/components/PageRenderer.jsx";
+import Page from "@/port/pages/app/ColisMap.jsx";
 
-export const metadata = { title: "Colis Map — migration M2" };
-
-export default async function Page({ params }) {
-  return <PageRenderer id="/app/colis" params={await params} />;
-}
+export const metadata = { title: "Colis Map — H-Company" };
+export default function P() { return <Page />; }

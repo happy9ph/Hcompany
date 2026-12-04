@@ -2,11 +2,17 @@
 // Usage : npm run build && npx next start -p 3200   puis   BASE=http://127.0.0.1:3200 node scripts/verify-routes.mjs
 // Lancer SANS API_ORIGIN : aucun relais vers un backend n'existe, donc aucune opération réelle n'est possible.
 import { ROUTES } from "../src/lib/routes-manifest.js";
+import fs from "node:fs";
+import path from "node:path";
 import { REDIRECTS } from "../next.config.mjs";
 
 const BASE = process.env.BASE || "http://127.0.0.1:3200";
 let ok = 0, ko = 0;
 const check = (name, cond, detail = "") => { cond ? ok++ : ko++; if (!cond) console.log(`ECHEC ${name}${detail ? " — " + detail : ""}`); };
+const APP_DIR = path.join(path.dirname(new URL(import.meta.url).pathname), "../src/app");
+const GROUPS = { site: "(site)", auth: "(auth)", console: "(console)", app: "app", home: "(home)", port: "(port)" };
+// Page reprise de Vite (src/port) : rendu client, donc pas de marqueur data-route ni de garde dans le HTML serveur (vérifiés en navigateur par pcheck).
+const isPorted = (r) => { let segs = r.vite.split("/").filter(Boolean).map((x) => x.replace(/^:(\w+)$/, "[$1]")); if (r.layout === "app") segs = segs.slice(1); const f = path.join(APP_DIR, GROUPS[r.layout] || "", ...segs, "page.jsx"); return fs.existsSync(f) && fs.readFileSync(f, "utf8").includes("@/port/"); };
 const fill = (p) => p.replace(/:(\w+)/g, "exemple");
 const get = (p, init = {}) => fetch(BASE + p, { redirect: "manual", ...init });
 
@@ -14,9 +20,9 @@ for (const r of ROUTES) {
   if (r.kind === "page" || r.kind === "temporary") {
     const res = await get(fill(r.next)); const html = await res.text();
     check(`200 ${r.vite}`, res.status === 200, String(res.status));
-    if (r.kind === "page") check(`marqueur de page ${r.vite}`, html.includes(`data-route="${r.vite}"`));
-    if (r.kind === "page" && r.access !== "public") check(`garde d'accès (aucun contenu) ${r.vite}`, html.includes(`data-access-gate="${r.access}"`));
-    if (r.kind === "page" && r.access === "public") check(`pas de garde sur page publique ${r.vite}`, !html.includes("data-access-gate"));
+    if (r.kind === "page" && !isPorted(r)) check(`marqueur de page ${r.vite}`, html.includes(`data-route="${r.vite}"`));
+    if (r.kind === "page" && !isPorted(r) && r.access !== "public") check(`garde d'accès (aucun contenu) ${r.vite}`, html.includes(`data-access-gate="${r.access}"`));
+    if (r.kind === "page" && !isPorted(r) && r.access === "public") check(`pas de garde sur page publique ${r.vite}`, !html.includes("data-access-gate"));
     check(`noindex ${r.vite}`, /name="robots" content="noindex, nofollow"/.test(html));
     check(`lang=fr ${r.vite}`, /<html lang="fr"/.test(html));
     check(`pas de Set-Cookie ${r.vite}`, res.headers.getSetCookie().length === 0);

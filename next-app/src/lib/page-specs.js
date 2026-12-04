@@ -38,7 +38,7 @@ export const SPECS = {
   "/verifier": { t: "auth", variant: "otp", title: "Vérification", desc: "Entrez le code de vérification." },
   "/mot-de-passe-oublie": { t: "auth", variant: "forgot", title: "Mot de passe oublié", desc: "Nous vous enverrons un lien de réinitialisation." },
   "/nouveau-mot-de-passe": { t: "auth", variant: "reset", title: "Nouveau mot de passe", desc: "Choisissez un mot de passe solide." },
-  "/oauth-callback": { t: "auth", variant: "oauth", title: "Connexion en cours…", desc: "Veuillez patienter." },
+  "/oauth-callback": { t: "auth", variant: "oauth", title: "Retour de connexion", desc: "Cette page n'est jamais utilisée directement : elle sert de point de retour technique." },
 
   // ——— Espaces de gestion
   "/dashboard": { t: "dashboard", eyebrow: "Espace partenaire", title: "Tableau de bord partenaire", desc: "Votre activité sur H-Company.", warning: "Accès réservé aux partenaires approuvés (règle à appliquer avec la session réelle).", actions: [{ label: "Voir le catalogue", icon: "Store" }] },
