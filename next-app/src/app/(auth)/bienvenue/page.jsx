@@ -1,7 +1,0 @@
-import RoutePlaceholder from "@/components/RoutePlaceholder.jsx";
-
-export const metadata = { title: "Onboarding — migration M2" };
-
-export default async function Page({ params }) {
-  return <RoutePlaceholder id="/bienvenue" params={await params} />;
-}

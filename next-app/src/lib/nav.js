@@ -1,20 +1,20 @@
 // Structure de navigation (M2). Tous les liens pointent vers des routes du manifeste (testé).
 export const SITE_NAV = [
-  { label: "Formations", href: "/formations" },
-  { label: "Shopping", href: "/shopping" },
-  { label: "Transport", href: "/transport" },
-  { label: "Restaurant", href: "/restaurant" },
-  { label: "Tourisme", href: "/tourisme" },
-  { label: "Logement", href: "/logement" },
-  { label: "Money", href: "/money" },
+  { label: "Formations", href: "/formations", icon: "GraduationCap", service: "learning" },
+  { label: "Shopping", href: "/shopping", icon: "ShoppingBag", service: "shopping" },
+  { label: "Transport", href: "/transport", icon: "Bus", service: "transport" },
+  { label: "Restaurant", href: "/restaurant", icon: "UtensilsCrossed", service: "food" },
+  { label: "Tourisme", href: "/tourisme", icon: "Compass", service: "tourism" },
+  { label: "Logement", href: "/logement", icon: "BedDouble", service: "stays" },
+  { label: "Money", href: "/money", icon: "Wallet", service: "money" },
 ];
 export const APP_NAV = [
-  { label: "Accueil", href: "/app" },
-  { label: "Money", href: "/app/money" },
-  { label: "Factures", href: "/app/factures" },
-  { label: "Transport", href: "/app/transport" },
-  { label: "Colis", href: "/app/colis" },
-  { label: "Logement", href: "/app/logement" },
+  { label: "Accueil", href: "/app", icon: "House" },
+  { label: "Money", href: "/app/money", icon: "Wallet" },
+  { label: "Factures", href: "/app/factures", icon: "Receipt" },
+  { label: "Transport", href: "/app/transport", icon: "Bus" },
+  { label: "Colis", href: "/app/colis", icon: "Package" },
+  { label: "Logement", href: "/app/logement", icon: "BedDouble" },
 ];
 export const FOOTER_NAV = [
   { label: "Confidentialité", href: "/confidentialite" },
@@ -22,7 +22,7 @@ export const FOOTER_NAV = [
   { label: "Infos", href: "/infos" },
 ];
 export const CONSOLE_NAV = [
-  { label: "Partenaire", href: "/dashboard" },
-  { label: "Agent", href: "/agent" },
-  { label: "Admin", href: "/admin" },
+  { label: "Partenaire", href: "/dashboard", icon: "Store" },
+  { label: "Agent", href: "/agent", icon: "Headset" },
+  { label: "Admin", href: "/admin", icon: "ShieldCheck" },
 ];

@@ -211,3 +211,45 @@ body {
   .font-mono { font-family: var(--font-mono); }
   table, [data-tabular] { font-variant-numeric: tabular-nums; }
 }
+
+/* ---------------------------------------------------------------------------
+   M3 · Identité par service. Chaque service pose ses variables sur un
+   conteneur [data-service="…"] ; les composants n'utilisent que bg-svc,
+   text-svc-ink, bg-svc-soft, text-on-svc : un seul composant, huit identités.
+   Couleurs relevées dans l'app Vite (hero H-Food jaune, H-Stays vert profond,
+   H-Money bleu ardoise, H-Learning brun, etc.). Contrastes texte/fond ≥ 4,5:1.
+   --------------------------------------------------------------------------- */
+@theme inline {
+  --color-svc: var(--svc);
+  --color-svc-soft: var(--svc-soft);
+  --color-svc-ink: var(--svc-ink);
+  --color-on-svc: var(--on-svc);
+  --color-svc-accent: var(--svc-accent);
+}
+:root, [data-service="brand"] { --svc:#6F4A34; --svc-soft:#F3EBE0; --svc-ink:#4A3226; --on-svc:#FAF7F2; --svc-accent:#C49A6C; }
+[data-service="food"]      { --svc:#F2C230; --svc-soft:#FFF6D8; --svc-ink:#6B4A00; --on-svc:#2A1A10; --svc-accent:#2A1A10; }
+[data-service="stays"]     { --svc:#2F5D46; --svc-soft:#E6F1E9; --svc-ink:#16261E; --on-svc:#FFFFFF; --svc-accent:#A8D5B5; }
+[data-service="learning"]  { --svc:#2E1D12; --svc-soft:#F5F0E4; --svc-ink:#2E1D12; --on-svc:#F5F0E4; --svc-accent:#C49A6C; }
+[data-service="money"]     { --svc:#32465E; --svc-soft:#E8EDF3; --svc-ink:#32465E; --on-svc:#FFFFFF; --svc-accent:#E8735A; }
+[data-service="shopping"]  { --svc:#8A5A2B; --svc-soft:#F6EADB; --svc-ink:#5E3B18; --on-svc:#FFFFFF; --svc-accent:#C49A6C; }
+[data-service="transport"] { --svc:#1F1A15; --svc-soft:#F4EEE2; --svc-ink:#7A5712; --on-svc:#FAF7F2; --svc-accent:#C89A3D; }
+[data-service="tourism"]   { --svc:#1F6F78; --svc-soft:#E3F1F2; --svc-ink:#14484E; --on-svc:#FFFFFF; --svc-accent:#F7B267; }
+.dark [data-service="brand"], .dark:root { --svc:#D6A56C; --svc-soft:#232120; --svc-ink:#E6C294; --on-svc:#17130F; --svc-accent:#D6A56C; }
+.dark [data-service="food"]      { --svc:#F2C230; --svc-soft:#2A2310; --svc-ink:#F5D56A; --on-svc:#2A1A10; --svc-accent:#F2C230; }
+.dark [data-service="stays"]     { --svc:#7FB896; --svc-soft:#18241E; --svc-ink:#A8D5B5; --on-svc:#0F1A14; --svc-accent:#A8D5B5; }
+.dark [data-service="learning"]  { --svc:#D6A56C; --svc-soft:#25201B; --svc-ink:#E4D2BC; --on-svc:#17130F; --svc-accent:#D6A56C; }
+.dark [data-service="money"]     { --svc:#8FA9C8; --svc-soft:#182029; --svc-ink:#B5C8DE; --on-svc:#0E1620; --svc-accent:#E8735A; }
+.dark [data-service="shopping"]  { --svc:#D6A56C; --svc-soft:#27211B; --svc-ink:#E6C294; --on-svc:#17130F; --svc-accent:#D6A56C; }
+.dark [data-service="transport"] { --svc:#C89A3D; --svc-soft:#25211A; --svc-ink:#E3BC6A; --on-svc:#14110E; --svc-accent:#C89A3D; }
+.dark [data-service="tourism"]   { --svc:#6BB8C0; --svc-soft:#15262A; --svc-ink:#9BD3D9; --on-svc:#0C1A1C; --svc-accent:#F7B267; }
+
+/* Chargement : lueur discrète (désactivée si l'utilisateur réduit les animations). */
+@keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+.skeleton { background: linear-gradient(90deg, var(--color-latte-soft) 25%, var(--color-latte-light) 50%, var(--color-latte-soft) 75%); background-size: 200% 100%; animation: shimmer 1.6s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } }
+
+/* Cibles tactiles confortables sur écran tactile (≥ 44 px) sans alourdir le bureau. */
+@media (pointer: coarse) { .tap { min-height: 44px; } }
+
+/* Leaflet : lien d'attribution distinguable du texte (WCAG 1.4.1) */
+.leaflet-container .leaflet-control-attribution a { text-decoration: underline !important; }

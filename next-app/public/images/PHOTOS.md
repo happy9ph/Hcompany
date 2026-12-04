@@ -1,0 +1,42 @@
+# Images — registre, licences et emplacements à remplir
+
+Statut au 4 décembre 2026 (M3 Phase 1). **Aucune image de banque n'a été intégrée.**
+
+## Pourquoi rien n'est intégré
+Le sandbox de développement n'a accès qu'à un petit nombre de domaines (registres npm/pip, GitHub). Unsplash, Pexels, Pixabay, Wikimedia Commons et équivalents sont **bloqués** : impossible d'y télécharger un fichier et d'en vérifier la licence à la source.
+Les moteurs de recherche d'images disponibles ne fournissent que des aperçus, pas des fichiers réutilisables avec preuve de licence : ils ne sont donc pas utilisés.
+Rien n'est copié « à l'aveugle » : une image sans licence vérifiée n'entre pas dans le dépôt.
+
+## Images déjà présentes (reprises de Vite, fournies par le propriétaire)
+| Fichier | Taille | Usage | Licence / auteur |
+|---|---|---|---|
+| `hero.jpg` | 1672×941, 189 Ko | Accueil, bandeau principal | **À confirmer par le propriétaire** (reprise de la version Vite) |
+| `interpretation.jpg` | 792×881, 84 Ko | H-Translate / interprétation | idem |
+| `partners.jpg` | 1672×612, 126 Ko | Bandeau partenaires | idem |
+
+## Emplacements prévus (aujourd'hui : illustration de marque, aucune requête réseau)
+Clé = nom de fichier `public/images/services/<clé>.jpg`. Contexte visé : **humain et local (Zambie, RD Congo)**, éviter les visuels « tech » génériques.
+
+| Clé | Service | Sujet souhaité |
+|---|---|---|
+| `h_transport_bus` | H-Transport (bus) | Gare routière / minibus à Lusaka, voyageurs |
+| `h_transport_colis` | H-Transport (colis) | Remise d'un colis, agent de livraison |
+| `h_logement` | H-Stays | Logement familial / résidentiel local |
+| `h_restaurant` | H-Food | Plat local (nshima, poulet), cuisine ou service |
+| `h_tourisme` | H-Tourism | Chutes Victoria, safari, lodge |
+| `h_learning` | H-Learning | Étudiants en salle ou sur ordinateur, campus local |
+| `h_money` | H-Money | Paiement mobile en boutique ou au marché |
+| `h_translate` | H-Translate | Deux personnes conversant (FR/EN/langues locales) |
+| `h_shopping` | H-Shopping | Étal de marché, commerçant local |
+
+## Procédure d'intégration (quand des fichiers à licence vérifiée sont disponibles)
+1. Obtenir le fichier **depuis la source** et conserver la preuve (URL de la page, nom de l'auteur, texte de la licence). Licences acceptables : Unsplash License, Pexels License, Pixabay Content License, CC0, CC BY / CC BY-SA (attribution à afficher). **Refuser** : CC BY-NC, CC BY-ND, tout « droits réservés ».
+2. Vérifier les droits à l'image des personnes (pas de visage identifiable sans autorisation pour un usage commercial) et l'absence de marques visibles.
+3. Optimiser : largeur 1200 px, JPEG/WebP qualité ~75, ≤ 150 Ko, avec `alt` descriptif.
+4. Déposer dans `public/images/services/`, ajouter la clé dans `src/port/data/photos.js`, puis ajouter une ligne ci-dessous.
+5. Remplacement ultérieur prévu par les **photos officielles H-Company** : même clé, même nom de fichier.
+
+## Registre des images intégrées
+| Fichier | Source (URL) | Auteur | Licence | Date de vérification |
+|---|---|---|---|---|
+| _(aucune)_ | | | | |

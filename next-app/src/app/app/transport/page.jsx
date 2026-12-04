@@ -1,7 +1,4 @@
-import RoutePlaceholder from "@/components/RoutePlaceholder.jsx";
+import Page from "@/port/pages/app/TransportMap.jsx";
 
-export const metadata = { title: "Transport Map — migration M2" };
-
-export default async function Page({ params }) {
-  return <RoutePlaceholder id="/app/transport" params={await params} />;
-}
+export const metadata = { title: "Transport Map — H-Company" };
+export default function P() { return <Page />; }
