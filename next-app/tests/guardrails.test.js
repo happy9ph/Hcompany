@@ -16,10 +16,10 @@ const rel = (p) => path.relative(SRC, p).split(path.sep).join("/");
 
 // D-09 : seules les 4 routes d'aperçu dépendent du système générique. Toute autre dépendance est une régression à signaler.
 const PREVIEW_PAGES = [
-  "app/(console)/dashboard/page.jsx",
-  "app/(site)/settings/page.jsx",
-  "app/(auth)/nouveau-mot-de-passe/page.jsx",
-  "app/(auth)/oauth-callback/page.jsx",
+  "app/(legacy)/(console)/dashboard/page.jsx",
+  "app/(legacy)/(site)/settings/page.jsx",
+  "app/(legacy)/(auth)/nouveau-mot-de-passe/page.jsx",
+  "app/(legacy)/(auth)/oauth-callback/page.jsx",
 ];
 describe("D-09 — dépendances du système générique (PageRenderer / page-specs)", () => {
   const files = walk(SRC);
@@ -42,15 +42,15 @@ describe("D-09 — dépendances du système générique (PageRenderer / page-spe
 const TEMP_ROUTES_REMOVED = false;
 const TEMP_DIRS = ["m1-check", "m2-check"];
 describe("D-10 — routes techniques temporaires", () => {
-  const app = path.join(SRC, "app");
+  const app = path.join(SRC, "app/(legacy)"); // M3-P2-M1 : routes historiques dans (legacy)
   it("état courant : les routes temporaires identifiées sont les seules routes techniques", () => {
     const technical = fs.readdirSync(app, { withFileTypes: true }).filter((e) => e.isDirectory() && /^m\d+-check/.test(e.name)).map((e) => e.name).sort();
     expect(technical).toEqual(TEMP_ROUTES_REMOVED ? [] : TEMP_DIRS);
   });
   it("aucun code métier n'importe les pages techniques", () => {
-    const users = walk(SRC).filter((f) => !/^app\/(m1-check|m2-check)\//.test(rel(f)) && /["'`]\/?(m1|m2)-check/.test(fs.readFileSync(f, "utf8"))).map(rel).sort();
+    const users = walk(SRC).filter((f) => !/^app\/\(legacy\)\/(m1-check|m2-check)\//.test(rel(f)) && /["'`]\/?(m1|m2)-check/.test(fs.readFileSync(f, "utf8"))).map(rel).sort();
     // /page.jsx (M1) et m2-check/page.jsx pointent vers les autres pages techniques ; rien d'autre ne doit le faire.
-    expect(users).toEqual(["app/page.jsx"]);
+    expect(users).toEqual(["app/(legacy)/page.jsx"]);
   });
 });
 

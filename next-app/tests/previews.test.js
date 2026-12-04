@@ -5,10 +5,10 @@ import path from "node:path";
 
 const SRC = path.join(process.cwd(), "src");
 const PREVIEW_PAGES = [
-  "app/(console)/dashboard/page.jsx",
-  "app/(site)/settings/page.jsx",
-  "app/(auth)/nouveau-mot-de-passe/page.jsx",
-  "app/(auth)/oauth-callback/page.jsx",
+  "app/(legacy)/(console)/dashboard/page.jsx",
+  "app/(legacy)/(site)/settings/page.jsx",
+  "app/(legacy)/(auth)/nouveau-mot-de-passe/page.jsx",
+  "app/(legacy)/(auth)/oauth-callback/page.jsx",
 ];
 
 // D-07 : les 4 aperçus portent la mention « Aperçu de conception — données fictives » (ou la formulation prévue par le projet).
