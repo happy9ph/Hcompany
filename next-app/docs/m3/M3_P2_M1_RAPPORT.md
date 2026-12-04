@@ -2,7 +2,7 @@
 
 **Exécution selon** `M3_P2_M1_CADRAGE_FINAL_v5.md` — autorisation écrite du propriétaire (4 déc. 2026, 22:34 Lusaka).
 **Statut global : performance NON VALIDÉE — validation suspendue selon B-1.** Tout le reste des vérifications est vert. Rien n'est mergé ni déployé.
-**Écarts E-a et E-b : NON ACCEPTÉS** par le propriétaire à ce jour — éléments de décision aux §10 et §11.
+**Écarts E-a et E-b : décisions du propriétaire du 5 déc. 2026 (01:03)** — E-a : équivalence sémantique acceptée **pour M1 uniquement, sous conditions** (la garantie octet pour octet n'est **pas** déclarée satisfaite) ; E-b : les deux rewrites acceptés comme **exception de configuration propre à M1**, sous conditions. Voir §10 et §11.
 **Version corrigée** après la revue de conformité du 5 déc. 2026 (journal des corrections : §12).
 
 - Branche : `m3-p2-m1-foundations` (base : `nextjs-m3-ux-ui` @ `05ff2e0`)
@@ -12,7 +12,7 @@
 
 ---
 
-## 1. Branche et commits (16 au moment de la revue ; du plus ancien au plus récent)
+## 1. Branche et commits (18, dont le commit portant cette version du rapport ; du plus ancien au plus récent)
 
 | Commit | Objet |
 |---|---|
@@ -31,7 +31,8 @@
 | 21be6d1 | Mesures de performance brutes, série 2 complète |
 | 2cdc5d1 | Rapport final, TTFB et vérification HTTP à froid |
 | e2726bc | Lien de la Draft PR dans le rapport |
-| (commit de corrections) | Corrections A1–A7 du rapport, vérification `standalone`, éléments de décision E-a / E-b |
+| 630ff87 | Rapport corrigé après revue (A1–A7), vérification `standalone`, éléments de décision E-a / E-b |
+| (commit de cette version) | Statuts E-a / E-b selon la décision du propriétaire, tableau §5.3, décompte des commits |
 
 ## 2. Fichiers
 
@@ -123,14 +124,18 @@ Tous répondent **404** avec page 404 affichée et `noindex` (19 URL testées da
 
 ### 5.3 En-têtes HTTP par classe (v5 §5.3, §10.7 — relevé sur le build `standalone`)
 
-| Classe | Exemple | Statut | `Cache-Control` | `x-nextjs-cache` | `Vary` | `Set-Cookie` |
+| Classe | Exemples | Statut | `Cache-Control` | `x-nextjs-cache` | `Vary` | `Set-Cookie` |
 |---|---|---|---|---|---|---|
-| SSG (36 pages) | `/fr/infos`, `/fr/h/learning`, `/fr/formations` | 200 | `s-maxage=31536000` | HIT | `rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding` | 0 |
-| ISR (id valide, après 1re requête) | `/fr/formations/1` | 200 | `s-maxage=3600, stale-while-revalidate=31532400` | HIT (1re : MISS) | idem | 0 |
+| SSG (36 pages) | `/fr/infos`, `/fr/h/learning`, `/fr/formations` | 200 | `s-maxage=31536000` | HIT | (a) | 0 |
+| ISR (id valide) | `/fr/formations/1` | 200 | `s-maxage=3600, stale-while-revalidate=31532400` | HIT (1re requête : MISS) | (a) | 0 |
 | Redirection du proxy | `/infos`, `/formations/1` | 307 | `private, no-store` | — | `Cookie, Accept-Language` | 0 |
-| P3 (historique) | `/money/facture/EX-1`, `/shopping/mes-commandes/EX-1` | 200 | `private, no-cache, no-store, max-age=0, must-revalidate` | — | `rsc, next-router-state-tree, …` | 0 |
-| Neutre (historique) | `/qr/EX-1`, `/oauth-callback` | 200 | `private, no-cache, no-store, max-age=0, must-revalidate` | — | idem | 0 |
-| 404 temporaires | `/fr`, `/fr/restaurant`, `/xx/infos`, `/fr/h/inconnu`, `/fr/formations/0|abc|100000` | 404 | `private, no-cache, no-store, max-age=0, must-revalidate` | — | idem | 0 |
+| P3 (historique) | `/money/facture/EX-1`, `/shopping/mes-commandes/EX-1` | 200 | (b) | — | (a) | 0 |
+| Neutre (historique) | `/qr/EX-1`, `/oauth-callback` | 200 | (b) | — | (a) | 0 |
+| 404 temporaires | `/fr`, `/fr/restaurant`, `/xx/infos`, `/fr/h/inconnu`, `/fr/formations/abc` | 404 | (b) | — | (a) | 0 |
+
+- (a) `Vary` émis par Next : `rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding`.
+- (b) `Cache-Control: private, no-cache, no-store, max-age=0, must-revalidate`.
+- Autres 404 relevées avec le même `Cache-Control` (b) : `/en/h/demo`, `/fr/formations/0`, `/fr/formations/100000`, `/en/formations/-3`, `/de/formations`.
 
 Aucune donnée personnelle dans un cache partagé : les routes P3 et neutres sont `no-store`. Les en-têtes `Vary` des pages SSG/ISR sont ceux de Next (aucune supposition sur le CDN).
 
@@ -194,8 +199,8 @@ Distinct des observations ci-dessus : l'écart de débit sous charge pourrait ve
 
 | # | Écart | Justification / effet |
 |---|---|---|
-| a | Intégrité des jetons vérifiée **sémantiquement**, pas octet par octet (v5 §6.3) — **NON ACCEPTÉ** | Voir §10 : octet pour octet démontré seulement dans la fonction du proxy ; **non démontré** de bout en bout (18/72 cas identiques sur HTTP réel). |
-| b | `next.config.mjs` : 2 rewrites ajoutés en plus du flag `globalNotFound` — **NON ACCEPTÉ** | Voir §11 (rewrites exacts, justification, nécessité, tests). |
+| a | Intégrité des jetons vérifiée **sémantiquement**, pas octet par octet (v5 §6.3) — **ACCEPTÉ pour M1 uniquement, sous conditions** (décision du 5 déc.) | Voir §10 : octet pour octet démontré seulement dans la fonction du proxy ; **non démontré** de bout en bout (18/72 cas identiques sur HTTP réel). La garantie octet pour octet **n'est pas déclarée satisfaite**. |
+| b | `next.config.mjs` : 2 rewrites ajoutés en plus du flag `globalNotFound` — **ACCEPTÉ comme exception de configuration propre à M1, sous conditions** (décision du 5 déc.) | Voir §11 (rewrites exacts, justification, nécessité, tests, portée de la règle 2). |
 | c | `dynamicParams=false` posé **page par page**, pas au niveau layout | Au niveau layout il se propage et écrase le `true` de `[id]`. |
 | d | `(neutral)` : layout sans page | Accepté par le build ; le repli prévu n'a pas été nécessaire. |
 | e | `global-not-found` stable pour les URL non appariées | Le défaut `notFound()` ISR en 200 est indépendant et traité par (b). |
@@ -219,11 +224,22 @@ https://github.com/happy9ph/Hcompany/pull/35 — État : **Draft, ouverte**, bas
 
 ## 9. Recommandation
 
-**M1 acceptée avec réserve** (statut retenu par le propriétaire). Fonctionnellement conforme (tests, SSG/ISR, cache, 404, redirections, hydratation, routes privées, build `standalone`). La performance sous charge n'est pas validée (B-1 suspendue). **E-a et E-b ne sont pas acceptés** : aucune décision de merge ne peut être prise tant que le propriétaire n'a pas statué sur B-1, E-a et E-b.
+**M1 acceptée avec réserve** (statut retenu par le propriétaire). Fonctionnellement conforme (tests, SSG/ISR, cache, 404, redirections, hydratation, routes privées, build `standalone`). La performance sous charge n'est pas validée (B-1 suspendue). E-a (pour M1 uniquement, sans déclarer l'octet pour octet satisfait) et E-b (exception de configuration propre à M1) sont acceptés sous conditions (§10, §11). **Aucune décision de merge ne peut être prise tant que B-1 reste suspendue.**
 
 ---
 
-## 10. Éléments de décision — E-a : intégrité des paramètres (octet pour octet vs sémantique) — **NON ACCEPTÉ**
+## 10. E-a : intégrité des paramètres (octet pour octet vs sémantique) — **ACCEPTÉ POUR M1 UNIQUEMENT, SOUS CONDITIONS**
+
+### Décision du propriétaire (5 déc. 2026, 01:03)
+
+L'équivalence sémantique est acceptée **pour M1 uniquement**. La garantie octet pour octet **n'est pas déclarée satisfaite** pour M1. Conditions :
+
+1. Les routes actuelles restent inchangées.
+2. Aucune route qui lit ou traite des jetons ne peut être ajoutée au matcher sur cette seule base.
+3. Avant toute extension du matcher à une route de ce type, un **test HTTP de bout en bout** devra démontrer la conservation des paramètres **octet pour octet**.
+4. La transformation `%20` → `+` et ses limites restent documentées (ci-dessous).
+
+Les éléments de décision présentés au propriétaire sont conservés ci-après tels quels.
 
 **Garantie du cadrage v5** : §6.3 « requête de `Location` identique octet pour octet » ; D-03 « paramètres conservés intégralement » ; §9.1 « jetons intacts ».
 
@@ -257,7 +273,22 @@ https://github.com/happy9ph/Hcompany/pull/35 — État : **Draft, ouverte**, bas
 2. **Accepter pour M1 seulement**, et rendre obligatoire un test octet pour octet de bout en bout avant d'ajouter au matcher une route qui lit un jeton (M2 et suivantes).
 3. **Exiger l'octet pour octet dès M1** : cela demanderait un autre mécanisme de redirection ou de ne pas rediriger les URL avec requête. **Aucune de ces voies n'a été testée** ; elle exigerait une autorisation de modifier le proxy ou la configuration.
 
-## 11. Éléments de décision — E-b : les deux rewrites de `next.config.mjs` — **NON ACCEPTÉ**
+## 11. E-b : les deux rewrites de `next.config.mjs` — **ACCEPTÉS COMME EXCEPTION DE CONFIGURATION PROPRE À M1, SOUS CONDITIONS**
+
+### Décision du propriétaire (5 déc. 2026, 01:03)
+
+Les deux rewrites sont autorisés comme **exception de configuration propre à M1**. Conditions :
+
+1. **Conserver les tests de non-collision** (`m1-foundations.test.js` : complément exact du motif d'id, aucune route historique du manifeste interceptée, `dynamicParams` par page).
+2. **Documenter explicitement la portée du deuxième rewrite** (voir « Portée de la règle 2 » ci-dessous).
+3. **Toute future route historique susceptible d'être interceptée par ce rewrite doit être vérifiée avant son ajout.**
+4. **Aucune modification supplémentaire du proxy ou de `next.config.mjs`** n'est autorisée à cette étape.
+
+### Portée de la règle 2 (documentation explicite)
+
+La règle 2, `/:lang((?!(?:fr|en)(?:/|$))[^/]+)/formations/:id`, s'applique à **toute URL à exactement trois segments** de la forme `/<segment1>/formations/<segment3>` dont le premier segment n'est ni `fr` ni `en` (avec ou sans barre finale) : la requête est envoyée vers une route inexistante et répond **404**, quel que soit `<segment3>`. Elle ne concerne ni `/fr/…` ni `/en/…` (règle 1, ids hors format seulement), ni les URL sans préfixe qui commencent par `/formations/…` (`/formations/5`, `/formations/5/regarder/2`, etc. : premier segment `formations`), ni les URL à quatre segments ou plus. Au moment de M1, **aucune route du manifeste (95 routes + redirections) n'a cette forme** (test de non-collision). **Une route historique future de la forme `/<segment>/formations/<x>` serait interceptée (404) et doit être vérifiée avant son ajout** ; cette vérification est une condition de la décision.
+
+Éléments de décision présentés au propriétaire (conservés tels quels) :
 
 ### Le code exact (seule modification de configuration avec le drapeau `globalNotFound`)
 
@@ -315,10 +346,12 @@ Rejouer « sans les rewrites » exigerait de modifier la configuration : non fai
 | A1 | Vérification `standalone` + `verify:proxy` exécutées (§5.1) : 286 OK / 0 échec et 34 OK / 0 échec. |
 | A2 | Ajouts : tableau avant/après des tests et correspondance des 3 réécrits (§3.1–3.2), liste des 404 temporaires (§5.2), en-têtes HTTP par classe (§5.3). |
 | A3 | Complément de traçabilité (§6) : REF-S/REF-D vérifiés identiques aux commits ; build M1 mesuré **non prouvé** (empreinte absente, build 20 s après la dernière modification de source). JSON bruts non modifiés. |
-| A4 | Nombre de commits corrigé (16 ; hash des deux derniers ajoutés, §1). |
+| A4 | Nombre de commits corrigé (§1) : 16 au moment de la revue, 17 après le commit `630ff87`, **18** avec le commit portant cette version (vérifié sur la PR #35). |
 | A5 | « 3 000 requêtes par point » précisé : 1 500 à 1 connexion (§6, écart o). |
 | A6 | Écarts m et n ajoutés (§7). |
 | A7 | Limite d'attestation « backend » ajoutée (en-tête). |
-| Autres | Écart h corrigé (`Location` relatif sur le fil) ; écart i corrigé (404 `no-store`, mention d'un `s-maxage` retirée) ; écarts a et b marqués **NON ACCEPTÉS** ; écart p ajouté (commentaire inexact). |
+| Autres | Écart h corrigé (`Location` relatif sur le fil) ; écart i corrigé (404 `no-store`, mention d'un `s-maxage` retirée) ; écarts a et b : marqués « non acceptés » dans la version `630ff87`, puis **acceptés sous conditions pour M1** par la décision du 5 déc. (01:03) ; écart p ajouté (commentaire inexact). |
 
 Aucune modification du code applicatif, de la configuration, des seuils, ni des JSON bruts de mesures ; aucune nouvelle mesure de performance ; aucun merge ni déploiement.
+
+**Version finale (décision du 5 déc. 2026, 01:03)** : statuts E-a et E-b mis à jour selon la décision du propriétaire ; tableau §5.3 corrigé (une cellule contenait des barres verticales qui cassaient les colonnes ; la colonne `Vary` est reportée en note) ; décompte des commits confirmé (18). **Toutes les données brutes et tous les résultats existants sont conservés** ; aucun code, aucune configuration, aucun seuil, aucune mesure.
