@@ -4,7 +4,7 @@
 **Statut global : performance NON VALIDÉE — validation suspendue selon B-1.** Tout le reste des vérifications est vert. Rien n'est mergé ni déployé.
 
 - Branche : `m3-p2-m1-foundations` (base : `nextjs-m3-ux-ui` @ `05ff2e0`)
-- Draft PR : voir §8
+- Draft PR : https://github.com/happy9ph/Hcompany/pull/35 (voir §8)
 - Vite (`../src`) et backend : **0 fichier modifié** (`git diff` hors `next-app/` = vide). `src/app/api` inchangé.
 
 ---
@@ -139,7 +139,7 @@ Distinct des observations ci-dessus : l'écart de débit sous charge pourrait ve
 
 ## 8. Draft PR
 
-Voir le lien en tête de la réponse (ajouté après création). État : **Draft**, base `nextjs-m3-ux-ui`, titre/statut « Performance non validée — validation suspendue selon B-1 ». PR #34 inchangée (reste Draft).
+https://github.com/happy9ph/Hcompany/pull/35 — État : **Draft, ouverte**, base `nextjs-m3-ux-ui`, titre/statut « Performance non validée — validation suspendue selon B-1 ». PR #34 inchangée (reste Draft).
 
 ## 9. Recommandation
 
