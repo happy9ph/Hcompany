@@ -34,8 +34,10 @@ export function LanguageProvider({ children, initialLang = "fr" }) {
   const switchLanguage = useCallback((next) => {
     if (next === lang) return;
     setSwitching(true);
-    cookie.set("hc_lang", next);
-    setTimeout(() => window.location.reload(), 450);
+    cookie.set("hc_lang", next); // écrit seulement si le consentement le permet (memStore) ; sinon sans effet
+    // M3-P2-M1 : sous /fr/… ou /en/…, la langue est dans l'URL → on navigue vers l'autre préfixe (aucun cookie requis).
+    const here = window.location; const swapped = here.pathname.replace(/^\/(fr|en)(?=\/|$)/, `/${next}`);
+    setTimeout(() => (swapped !== here.pathname ? window.location.assign(swapped + here.search + here.hash) : window.location.reload()), 450);
   }, [lang]);
 
   const toggleLang = useCallback(() => {
