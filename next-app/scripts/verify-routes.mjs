@@ -12,13 +12,22 @@ const check = (name, cond, detail = "") => { cond ? ok++ : ko++; if (!cond) cons
 const APP_DIR = path.join(path.dirname(new URL(import.meta.url).pathname), "../src/app");
 const GROUPS = { site: "(site)", auth: "(auth)", console: "(console)", app: "app", home: "(home)", port: "(port)" };
 // Page reprise de Vite (src/port) : rendu client, donc pas de marqueur data-route ni de garde dans le HTML serveur (vérifiés en navigateur par pcheck).
-const isPorted = (r) => { let segs = r.vite.split("/").filter(Boolean).map((x) => x.replace(/^:(\w+)$/, "[$1]")); if (r.layout === "app") segs = segs.slice(1); const f = path.join(APP_DIR, GROUPS[r.layout] || "", ...segs, "page.jsx"); return fs.existsSync(f) && fs.readFileSync(f, "utf8").includes("@/port/"); };
+const isPorted = (r) => { let segs = r.vite.split("/").filter(Boolean).map((x) => x.replace(/^:(\w+)$/, "[$1]")); if (r.layout === "app") segs = segs.slice(1); const f = path.join(APP_DIR, "(legacy)", GROUPS[r.layout] || "", ...segs, "page.jsx"); return fs.existsSync(f) && fs.readFileSync(f, "utf8").includes("@/port/"); };
 const fill = (p) => p.replace(/:(\w+)/g, "exemple");
 const get = (p, init = {}) => fetch(BASE + p, { redirect: "manual", ...init });
+// M3-P2-M1 : /infos, /formations, /connexion, /compte sont migrées (redirigées par le proxy vers /{lang}…). Pour elles,
+// on contrôle le 307 puis on lit la page préfixée : tous les contrôles suivants s'appliquent donc à la page réellement servie.
+const PILOT_FIXED = new Set(["/infos", "/formations", "/connexion", "/compte"]);
+const getFollow = async (p, init = {}) => {
+  if (!PILOT_FIXED.has(p)) return get(p, init);
+  const first = await get(p, init); const loc = first.headers.get("location") || "";
+  check(`pilote ${p} : 307 vers /{lang}${p}`, first.status === 307 && /^\/?(https?:\/\/[^/]+)?\/(fr|en)\//.test(loc.replace(BASE, "")) && loc.endsWith(p), `${first.status} ${loc}`);
+  return get(loc.replace(BASE, ""), init);
+};
 
 for (const r of ROUTES) {
   if (r.kind === "page" || r.kind === "temporary") {
-    const res = await get(fill(r.next)); const html = await res.text();
+    const res = await getFollow(fill(r.next)); const html = await res.text();
     check(`200 ${r.vite}`, res.status === 200, String(res.status));
     if (r.kind === "page" && !isPorted(r)) check(`marqueur de page ${r.vite}`, html.includes(`data-route="${r.vite}"`));
     if (r.kind === "page" && !isPorted(r) && r.access !== "public") check(`garde d'accès (aucun contenu) ${r.vite}`, html.includes(`data-access-gate="${r.access}"`));
@@ -61,7 +70,7 @@ const LANG_CASES = [
 ];
 for (const r of ROUTES.filter((x) => x.kind === "page" || x.kind === "temporary")) {
   for (const [name, headers, expected] of LANG_CASES) {
-    const res = await get(fill(r.next), { headers }); const html = await res.text();
+    const res = await getFollow(fill(r.next), { headers }); const html = await res.text();
     check(`<html lang=${expected}> (${name}) ${r.vite}`, htmlLang(html) === expected, String(htmlLang(html)));
     check(`aucun Set-Cookie (${name}) ${r.vite}`, res.headers.getSetCookie().length === 0);
   }

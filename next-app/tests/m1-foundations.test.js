@@ -10,6 +10,7 @@ import {
   isValidFormationId, matchMigrated, localizePath, stripLang, isExcludedFromLangRedirect,
 } from "../src/lib/migrated-routes.js";
 import { KEY_BY_SLUG } from "../src/port/data/hServicePages.js";
+import { INVALID_FORMATION_ID_REWRITES } from "../next.config.mjs";
 
 const root = process.cwd();
 const read = (p) => fs.readFileSync(path.join(root, p), "utf8");
@@ -34,8 +35,8 @@ describe("registre des routes migrées (contrats)", () => {
     expect(patterns).toEqual(MIGRATED_ROUTES.map((r) => r.pattern).sort());
   });
   it("les pages /[lang] réutilisent les pages historiques (aucune copie) et celles-ci existent toujours dans (legacy)", () => {
-    for (const f of ["(home)/infos", "(port)/formations", "(port)/connexion", "(port)/compte", "(port)/h/[slug]", "(port)/formations/[id]"]) {
-      expect(fs.existsSync(path.join(root, "src/app/(legacy)", f, "page.jsx")), f).toBe(true);
+    for (const [f, legacy] of [["(home)/infos"], ["(port)/formations"], ["(port)/connexion"], ["(port)/compte"], ["(port)/h/[slug]"], ["(port)/formations/[id]"]]) {
+      expect(fs.existsSync(path.join(root, "src/app/(legacy)", legacy ?? f, "page.jsx")), f).toBe(true);
       expect(read(`src/app/[lang]/${f}/page.jsx`), f).toMatch(/@\/app\/\(legacy\)\//);
     }
   });
@@ -51,6 +52,29 @@ describe("registre des routes migrées (contrats)", () => {
   it("les ids négatifs de démonstration restent dans les données (non modifiées) et ne sont jamais préfixés (B-4)", () => {
     expect(read("src/port/data/courses.js")).toMatch(/id:\s*-1/);
     for (const n of [1, 2, 3, 4, 5]) expect(localizePath(`/formations/-${n}`, "en")).toBe(`/formations/-${n}`);
+  });
+});
+
+describe("règle next.config : identifiants de formation hors format → 404 sans rendu (N-3, N-6b)", () => {
+  const group = INVALID_FORMATION_ID_REWRITES[0].source.match(/:id\((.*)\)$/)[1];
+  const invalid = new RegExp("^" + group + "$");
+  it("le motif est le complément exact de FORMATION_ID_PATTERN", () => {
+    const samples = ["0", "1", "5", "9", "10", "99999", "100000", "123456", "00001", "01", "-1", "-5", "abc", "1a", "a1", "1e3", "1.5", "bouquets", "inscription", "mon-bouquet", "%20", "١", "12345", "9999", "99998", "100001"];
+    for (const x of samples) expect(invalid.test(x), x).toBe(!isValidFormationId(x));
+    for (let n = 1; n <= 120000; n += 37) { const x = String(n); expect(invalid.test(x), x).toBe(!isValidFormationId(x)); }
+  });
+  it("règles : 2 entrées, destination inexistante ; aucune route historique du manifeste n'est interceptée (aucun changement des routes non migrées)", () => {
+    expect(INVALID_FORMATION_ID_REWRITES).toHaveLength(2);
+    expect(INVALID_FORMATION_ID_REWRITES[0].source.startsWith("/:lang(fr|en)/formations/:id(")).toBe(true);
+    for (const r of INVALID_FORMATION_ID_REWRITES) expect(r.destination).toBe("/__id-formation-invalide");
+    const unknownLang = new RegExp("^/(?!(?:fr|en)(?:/|$))[^/]+/formations/[^/]+$");
+    const legacy = ROUTES.map((r) => r.vite.replace(/:\w+/g, "x1"));
+    for (const p of legacy) { expect(unknownLang.test(p), p).toBe(false); expect(/^\/(fr|en)\/formations\//.test(p), p).toBe(false); }
+    expect(unknownLang.test("/xx/formations/5")).toBe(true); expect(unknownLang.test("/fr/formations/5")).toBe(false);
+  });
+  it("les 4 pages SSG et /h/:slug déclarent dynamicParams = false (langue inconnue : 404 sans rendu ni cache)", () => {
+    for (const f of ["(home)/infos", "(port)/formations", "(port)/connexion", "(port)/compte", "(port)/h/[slug]"]) expect(read(`src/app/[lang]/${f}/page.jsx`), f).toMatch(/export const dynamicParams = false;/);
+    expect(read("src/app/[lang]/layout.jsx")).not.toMatch(/export const dynamicParams/); // au niveau layout il se propagerait à [id] (N-6a)
   });
 });
 

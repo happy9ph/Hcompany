@@ -12,8 +12,9 @@ export function proxy(request) {
   if (isExcludedFromLangRedirect(pathname) || !matchMigrated(pathname)) return NextResponse.next();
   const lang = resolveLang({ cookie: request.cookies.get("hc_lang")?.value, acceptLanguage: request.headers.get("accept-language") });
   const url = request.nextUrl.clone();
-  url.pathname = `/${lang}${pathname}`;
-  url.search = search; // requête conservée à l'identique ; l'ancre (#…) n'est jamais envoyée au serveur : le navigateur la garde
+  url.pathname = `/${lang}${pathname}`; // seule la partie chemin change : requête (search) laissée telle que reçue, jamais relue ni reconstruite
+  // NB : Next normalise l'URL entrante AVANT le proxy (%c3→%C3, ~→%7E, « flag »→« flag= », %20→+) ; les paires nom/valeur décodées,
+  // leur ordre et leurs répétitions sont conservés (vérifié en HTTP réel par scripts/verify-m1.mjs). L'ancre (#…) n'est jamais envoyée au serveur.
   const res = NextResponse.redirect(url, 307); // temporaire (D-09 : 308 non décidé)
   res.headers.set("Cache-Control", "private, no-store");
   res.headers.set("Vary", "Cookie, Accept-Language");
