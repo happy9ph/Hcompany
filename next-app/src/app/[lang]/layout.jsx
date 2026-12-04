@@ -4,9 +4,10 @@ import "@fontsource-variable/inter/wght.css";
 import "@fontsource-variable/fraunces/opsz.css";
 import "@fontsource-variable/fraunces/opsz-italic.css";
 import "../globals.css";
+import { notFound } from "next/navigation";
 import Providers from "../(legacy)/providers.jsx";
 
-export const dynamicParams = false; // seules les langues fr et en existent : /xx/… → 404
+// dynamicParams reste à true : `false` s'appliquerait aussi aux segments [id]/[slug] sous-jacents et ferait 404 sur tout id non prégénéré.
 export function generateStaticParams() { return [{ lang: "fr" }, { lang: "en" }]; }
 export const metadata = {
   title: "H-Company (fondation Next.js)",
@@ -17,6 +18,7 @@ const THEME_SCRIPT = `(function(){try{var m=(document.cookie.match(/(?:^|; )hc_t
 
 export default async function LangRootLayout({ children, params }) {
   const { lang } = await params;
+  if (lang !== "fr" && lang !== "en") notFound(); // /xx/… → 404
   return (
     <html lang={lang} suppressHydrationWarning>
       <head><script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} /></head>
