@@ -1,7 +1,7 @@
 import "@fontsource-variable/inter/wght.css";
 import "@fontsource-variable/fraunces/opsz.css";
 import "@fontsource-variable/fraunces/opsz-italic.css";
-import "./globals.css";
+import "../globals.css";
 import Providers from "./providers.jsx";
 import { getRequestLang } from "@/lib/lang-server.js";
 
