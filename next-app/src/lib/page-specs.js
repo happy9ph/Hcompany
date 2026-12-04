@@ -46,7 +46,6 @@ export const SPECS = {
   "/admin": { t: "dashboard", eyebrow: "Administration", title: "Console d'administration", desc: "Vue d'ensemble de la plateforme.", warning: "Aperçu visuel : aucune action d'administration n'est disponible.", stats: [["Utilisateurs", "12 480", "Users", ""], ["Partenaires", "312", "Handshake", ""], ["Demandes en attente", "18", "Inbox", ""], ["Incidents", "0", "ShieldCheck", ""]], tableTitle: "Demandes de partenariat" },
 
   // ——— Pages d'information
-  "/infos": { t: "legal", title: "À propos de H-Company", desc: "Notre mission et nos services.", sections: [["Notre mission", "Rapprocher les services du quotidien dans une seule plateforme claire."], ["Nos services", "Paiement, transport, logement, restauration, formation, shopping et tourisme."], ["Nous contacter", "Les coordonnées officielles seront reprises de la version Vite."]] },
   "/confidentialite": { t: "legal", title: "Politique de confidentialité", desc: "Comment nous traitons vos données." },
   "/conditions": { t: "legal", title: "Conditions d'utilisation", desc: "Les règles d'usage de la plateforme." },
   "/interpretation": { t: "detail", svc: "brand", title: "Interprétation", desc: "Service d'interprétation.", dataset: "partners", breadcrumb: [home, T("Interprétation")], aside: { cta: "Demander un interprète" } },

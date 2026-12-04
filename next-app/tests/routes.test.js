@@ -8,7 +8,7 @@ import { canAccess, homeFor } from "../src/lib/access.js";
 
 const root = process.cwd();
 const appDir = path.join(root, "src/app");
-const GROUPS = { site: "(site)", auth: "(auth)", console: "(console)", app: "app" };
+const GROUPS = { site: "(site)", auth: "(auth)", console: "(console)", app: "app", home: "(home)" };
 
 function pageFile(r) {
   let segs = r.vite.split("/").filter(Boolean).map((s) => s.replace(/^:(\w+)$/, "[$1]"));

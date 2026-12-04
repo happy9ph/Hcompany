@@ -2,7 +2,7 @@
 // access = règle PROVISOIRE (scan statique + nommage) à confirmer en M3 ; aucune garde réelle n'est branchée en M2.
 export const ROUTES = [
   {"vite": "/", "next": "/", "kind": "temporary", "layout": null, "access": "public", "module": "racine", "title": "Root Gate", "source": null, "note": "RootGate (redirection selon session) différé : nécessite UserProvider (M3). En M2, '/' reste la page technique M1, TEMPORAIRE."},
-  {"vite": "/infos", "next": "/infos", "kind": "page", "layout": "site", "access": "public", "module": "infos", "title": "Home", "source": "pages/Home.jsx", "note": ""},
+  {"vite": "/infos", "next": "/infos", "kind": "page", "layout": "home", "access": "public", "module": "infos", "title": "Home", "source": "pages/Home.jsx", "note": ""},
   {"vite": "/partenaires", "next": "/infos", "kind": "redirect", "layout": null, "access": "public", "module": "partenaires", "title": "Old Infos Redirect", "source": null, "note": "redirection déclarée dans next.config.mjs (307)"},
   {"vite": "/dashboard", "next": "/dashboard", "kind": "page", "layout": "console", "access": "partner", "module": "dashboard", "title": "Partner Dashboard", "source": "pages/PartnerDashboard.jsx", "note": ""},
   {"vite": "/app", "next": "/app", "kind": "layout", "layout": "app", "access": "public", "module": "app", "title": "App Shell", "source": "components/app/AppShell.jsx", "note": "AppShell → src/app/app/layout.jsx (coque statique, sans données)"},

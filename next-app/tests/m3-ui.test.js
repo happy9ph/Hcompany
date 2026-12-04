@@ -5,7 +5,8 @@ import { SERVICES, MODULE_SERVICE } from "../src/lib/services.js";
 import { DATA } from "../src/lib/mock.js";
 import { SITE_NAV, APP_NAV, CONSOLE_NAV } from "../src/lib/nav.js";
 
-const pages = ROUTES.filter((r) => r.kind === "page" && r.layout);
+// Les pages du groupe « home » sont portées depuis Vite (src/port) et n'ont pas de spécification générique.
+const pages = ROUTES.filter((r) => r.kind === "page" && r.layout && r.layout !== "home");
 const known = ROUTES.map((r) => r.vite);
 // /shopping/produit/{id} → motif de route Vite /shopping/produit/:id
 const resolves = (href) => {
