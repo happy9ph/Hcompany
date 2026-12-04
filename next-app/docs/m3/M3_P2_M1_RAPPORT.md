@@ -12,7 +12,7 @@
 
 ---
 
-## 1. Branche et commits (18, dont le commit portant cette version du rapport ; du plus ancien au plus récent)
+## 1. Branche et commits (18 commits confirmés par le propriétaire + 1 commit de clôture documentaire = 19 ; du plus ancien au plus récent)
 
 | Commit | Objet |
 |---|---|
@@ -32,7 +32,8 @@
 | 2cdc5d1 | Rapport final, TTFB et vérification HTTP à froid |
 | e2726bc | Lien de la Draft PR dans le rapport |
 | 630ff87 | Rapport corrigé après revue (A1–A7), vérification `standalone`, éléments de décision E-a / E-b |
-| (commit de cette version) | Statuts E-a / E-b selon la décision du propriétaire, tableau §5.3, décompte des commits |
+| f1f8cb8 | Statuts E-a / E-b selon la décision du propriétaire, tableau §5.3, décompte des commits (18e commit) |
+| (commit de clôture documentaire) | Remplacement des formulations « options pour votre décision » par une mention d'historique ; décompte mis à jour. Documentation seulement ; son hash figure dans le rapport de clôture |
 
 ## 2. Fichiers
 
@@ -239,7 +240,7 @@ L'équivalence sémantique est acceptée **pour M1 uniquement**. La garantie oct
 3. Avant toute extension du matcher à une route de ce type, un **test HTTP de bout en bout** devra démontrer la conservation des paramètres **octet pour octet**.
 4. La transformation `%20` → `+` et ses limites restent documentées (ci-dessous).
 
-Les éléments de décision présentés au propriétaire sont conservés ci-après tels quels.
+Les alternatives examinées avant cette décision sont conservées ci-après **uniquement comme historique** ; elles ne sont plus des options ouvertes.
 
 **Garantie du cadrage v5** : §6.3 « requête de `Location` identique octet pour octet » ; D-03 « paramètres conservés intégralement » ; §9.1 « jetons intacts ».
 
@@ -267,11 +268,13 @@ Les éléments de décision présentés au propriétaire sont conservés ci-apr�
 
 **Portée actuelle** : les composants des 6 routes pilotes (`SignIn`, `Account`, etc.) **ne lisent aucun paramètre de requête** (recherche dans le code). Les pages qui lisent des jetons (`/oauth-callback`, réinitialisation de mot de passe, candidature partenaire) ne sont **pas** dans le matcher du proxy : aucun lien à jeton ne traverse le proxy en M1. Le risque concret en M1 est donc faible ; la garantie du cadrage reste néanmoins littéralement non satisfaite.
 
-### Options pour votre décision (aucune n'est appliquée)
+### Historique des alternatives examinées (conservé pour mémoire ; décision prise, voir ci-dessus)
 
 1. **Accepter l'équivalence sémantique**, en amendant le critère (§6.3, §9.1) : « paires nom/valeur décodées identiques », en consignant la réserve `%20` → `+`.
 2. **Accepter pour M1 seulement**, et rendre obligatoire un test octet pour octet de bout en bout avant d'ajouter au matcher une route qui lit un jeton (M2 et suivantes).
 3. **Exiger l'octet pour octet dès M1** : cela demanderait un autre mécanisme de redirection ou de ne pas rediriger les URL avec requête. **Aucune de ces voies n'a été testée** ; elle exigerait une autorisation de modifier le proxy ou la configuration.
+
+Décision enregistrée : équivalence sémantique pour M1 uniquement (alternative 2), avec les conditions 1 à 4 ci-dessus. L'alternative 3 n'est pas retenue.
 
 ## 11. E-b : les deux rewrites de `next.config.mjs` — **ACCEPTÉS COMME EXCEPTION DE CONFIGURATION PROPRE À M1, SOUS CONDITIONS**
 
@@ -288,7 +291,7 @@ Les deux rewrites sont autorisés comme **exception de configuration propre à M
 
 La règle 2, `/:lang((?!(?:fr|en)(?:/|$))[^/]+)/formations/:id`, s'applique à **toute URL à exactement trois segments** de la forme `/<segment1>/formations/<segment3>` dont le premier segment n'est ni `fr` ni `en` (avec ou sans barre finale) : la requête est envoyée vers une route inexistante et répond **404**, quel que soit `<segment3>`. Elle ne concerne ni `/fr/…` ni `/en/…` (règle 1, ids hors format seulement), ni les URL sans préfixe qui commencent par `/formations/…` (`/formations/5`, `/formations/5/regarder/2`, etc. : premier segment `formations`), ni les URL à quatre segments ou plus. Au moment de M1, **aucune route du manifeste (95 routes + redirections) n'a cette forme** (test de non-collision). **Une route historique future de la forme `/<segment>/formations/<x>` serait interceptée (404) et doit être vérifiée avant son ajout** ; cette vérification est une condition de la décision.
 
-Éléments de décision présentés au propriétaire (conservés tels quels) :
+Éléments examinés avant la décision (conservés uniquement comme historique) :
 
 ### Le code exact (seule modification de configuration avec le drapeau `globalNotFound`)
 
@@ -337,7 +340,7 @@ Rejouer « sans les rewrites » exigerait de modifier la configuration : non fai
 - Commentaire inexact dans `next.config.mjs` (renvoie à `tests/config.test.js` ; le test est dans `m1-foundations.test.js`) : non corrigé (aucun changement de code).
 - Les motifs sont synchronisés avec le registre par test, pas par construction : modifier `FORMATION_ID_PATTERN` sans mettre à jour la regex de la règle 1 fait échouer le test de complément.
 
-**Options pour votre décision** : (1) accepter les deux rewrites comme écart de configuration de M1 ; (2) les accepter avec la règle 2 restreinte (ou supprimée) si la protection « langue inconnue » est jugée non nécessaire en M1 — **non testé** ; (3) les refuser et demander une autre approche (non évaluée, à étudier avec autorisation).
+**Historique des alternatives examinées (non ouvertes ; décision enregistrée : alternative 1, avec les conditions ci-dessus)** : (1) accepter les deux rewrites comme écart de configuration de M1 ; (2) les accepter avec la règle 2 restreinte (ou supprimée) si la protection « langue inconnue » est jugée non nécessaire en M1 — **non testé** ; (3) les refuser et demander une autre approche (non évaluée, à étudier avec autorisation).
 
 ## 12. Journal des corrections de ce rapport (après la revue de conformité)
 
@@ -355,3 +358,5 @@ Rejouer « sans les rewrites » exigerait de modifier la configuration : non fai
 Aucune modification du code applicatif, de la configuration, des seuils, ni des JSON bruts de mesures ; aucune nouvelle mesure de performance ; aucun merge ni déploiement.
 
 **Version finale (décision du 5 déc. 2026, 01:03)** : statuts E-a et E-b mis à jour selon la décision du propriétaire ; tableau §5.3 corrigé (une cellule contenait des barres verticales qui cassaient les colonnes ; la colonne `Vary` est reportée en note) ; décompte des commits confirmé (18). **Toutes les données brutes et tous les résultats existants sont conservés** ; aucun code, aucune configuration, aucun seuil, aucune mesure.
+
+**Clôture documentaire M1 (instruction du 5 déc. 2026, 01:08)** : formulations « options pour votre décision » remplacées par une mention d'historique (§10, §11) ; décisions E-a / E-b enregistrées ; hash du commit f1f8cb8 ajouté au §1 ; décompte : 18 commits confirmés + 1 commit de clôture documentaire = 19. Aucun code, aucune configuration, aucun seuil, aucune mesure ; les deux JSON bruts de performance sont inchangés.
