@@ -1,0 +1,56 @@
+## REF-S (3a5bffc, statique, :3201)
+# REF-S — N=40 par route et par variante de requête
+route | variante | TTFB médian ms | TTFB p95 ms | HTML Ko | cache-control | x-nextjs-cache | vary | lang
+/infos | aucune | 2.8 | 6.6 | 15.7 | s-maxage=31536000 | HIT | rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding | fr
+/infos | cookie hc_lang=en | 2.7 | 4.9 | 15.7 | s-maxage=31536000 | HIT | rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding | fr
+/infos | Accept-Language en | 2.3 | 8.3 | 15.7 | s-maxage=31536000 | HIT | rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding | fr
+/formations | aucune | 2.5 | 9.2 | 10.6 | s-maxage=31536000 | HIT | rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding | fr
+/formations | cookie hc_lang=en | 2.5 | 4.9 | 10.6 | s-maxage=31536000 | HIT | rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding | fr
+/formations | Accept-Language en | 2.1 | 4.3 | 10.6 | s-maxage=31536000 | HIT | rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding | fr
+/connexion | aucune | 2.2 | 3.3 | 10.6 | s-maxage=31536000 | HIT | rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding | fr
+/connexion | cookie hc_lang=en | 2.1 | 4.2 | 10.6 | s-maxage=31536000 | HIT | rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding | fr
+/connexion | Accept-Language en | 2.4 | 4.4 | 10.6 | s-maxage=31536000 | HIT | rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding | fr
+/compte | aucune | 2.0 | 6.5 | 10.6 | s-maxage=31536000 | HIT | rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding | fr
+/compte | cookie hc_lang=en | 2.2 | 11.8 | 10.6 | s-maxage=31536000 | HIT | rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding | fr
+/compte | Accept-Language en | 2.3 | 5.6 | 10.6 | s-maxage=31536000 | HIT | rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding | fr
+
+## REF-D (05ff2e0, dynamique, :3202)
+# REF-D — N=40 par route et par variante de requête
+route | variante | TTFB médian ms | TTFB p95 ms | HTML Ko | cache-control | x-nextjs-cache | vary | lang
+/infos | aucune | 9.1 | 14.5 | 15.7 | private, no-cache, no-store, max-age=0, must-revalidate | - | rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding | fr
+/infos | cookie hc_lang=en | 6.0 | 15.4 | 15.6 | private, no-cache, no-store, max-age=0, must-revalidate | - | rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding | en
+/infos | Accept-Language en | 5.6 | 12.7 | 15.6 | private, no-cache, no-store, max-age=0, must-revalidate | - | rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding | en
+/formations | aucune | 4.9 | 9.2 | 10.6 | private, no-cache, no-store, max-age=0, must-revalidate | - | rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding | fr
+/formations | cookie hc_lang=en | 3.8 | 8.9 | 10.6 | private, no-cache, no-store, max-age=0, must-revalidate | - | rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding | en
+/formations | Accept-Language en | 3.8 | 6.7 | 10.6 | private, no-cache, no-store, max-age=0, must-revalidate | - | rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding | en
+/connexion | aucune | 4.9 | 8.2 | 10.6 | private, no-cache, no-store, max-age=0, must-revalidate | - | rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding | fr
+/connexion | cookie hc_lang=en | 3.9 | 11.7 | 10.6 | private, no-cache, no-store, max-age=0, must-revalidate | - | rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding | en
+/connexion | Accept-Language en | 3.8 | 8.3 | 10.6 | private, no-cache, no-store, max-age=0, must-revalidate | - | rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding | en
+/compte | aucune | 3.7 | 8.3 | 10.6 | private, no-cache, no-store, max-age=0, must-revalidate | - | rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding | fr
+/compte | cookie hc_lang=en | 4.2 | 10.3 | 10.6 | private, no-cache, no-store, max-age=0, must-revalidate | - | rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding | en
+/compte | Accept-Language en | 3.8 | 11.0 | 10.6 | private, no-cache, no-store, max-age=0, must-revalidate | - | rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding | en
+
+## M1 (:3300) — 307 du proxy (/x) puis pages préfixées (/fr/x)
+# M1 — N=40 par route et par variante de requête
+route | variante | TTFB médian ms | TTFB p95 ms | HTML Ko | cache-control | x-nextjs-cache | vary | lang
+/infos | aucune | 2.4 | 6.8 | 0.0 | private, no-store | - | Cookie, Accept-Language | -
+/infos | cookie hc_lang=en | 2.1 | 4.4 | 0.0 | private, no-store | - | Cookie, Accept-Language | -
+/infos | Accept-Language en | 1.9 | 3.9 | 0.0 | private, no-store | - | Cookie, Accept-Language | -
+/fr/infos | aucune | 3.1 | 5.7 | 16.5 | s-maxage=31536000 | HIT | rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding | fr
+/fr/infos | cookie hc_lang=en | 2.7 | 4.9 | 16.5 | s-maxage=31536000 | HIT | rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding | fr
+/fr/infos | Accept-Language en | 3.0 | 7.6 | 16.5 | s-maxage=31536000 | HIT | rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding | fr
+/fr/formations | aucune | 2.8 | 4.4 | 11.4 | s-maxage=31536000 | HIT | rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding | fr
+/fr/formations | cookie hc_lang=en | 2.5 | 5.6 | 11.4 | s-maxage=31536000 | HIT | rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding | fr
+/fr/formations | Accept-Language en | 2.5 | 4.7 | 11.4 | s-maxage=31536000 | HIT | rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding | fr
+/fr/formations/1 | aucune | 2.2 | 3.6 | 12.1 | s-maxage=3600, stale-while-revalidate=31532400 | HIT | rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding | fr
+/fr/formations/1 | cookie hc_lang=en | 2.3 | 12.0 | 12.1 | s-maxage=3600, stale-while-revalidate=31532400 | HIT | rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding | fr
+/fr/formations/1 | Accept-Language en | 2.3 | 4.1 | 12.1 | s-maxage=3600, stale-while-revalidate=31532400 | HIT | rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding | fr
+/formations/1 | aucune | 1.6 | 3.4 | 0.0 | private, no-store | - | Cookie, Accept-Language | -
+/formations/1 | cookie hc_lang=en | 1.6 | 5.1 | 0.0 | private, no-store | - | Cookie, Accept-Language | -
+/formations/1 | Accept-Language en | 1.4 | 4.7 | 0.0 | private, no-store | - | Cookie, Accept-Language | -
+/fr/connexion | aucune | 2.2 | 5.6 | 11.3 | s-maxage=31536000 | HIT | rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding | fr
+/fr/connexion | cookie hc_lang=en | 2.1 | 2.7 | 11.3 | s-maxage=31536000 | HIT | rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding | fr
+/fr/connexion | Accept-Language en | 2.2 | 5.8 | 11.3 | s-maxage=31536000 | HIT | rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding | fr
+/fr/compte | aucune | 2.1 | 9.9 | 11.3 | s-maxage=31536000 | HIT | rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding | fr
+/fr/compte | cookie hc_lang=en | 2.4 | 3.8 | 11.3 | s-maxage=31536000 | HIT | rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding | fr
+/fr/compte | Accept-Language en | 2.2 | 5.4 | 11.3 | s-maxage=31536000 | HIT | rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding | fr
