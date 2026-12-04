@@ -17,12 +17,12 @@ const FloatingPromo = dynamic(() => import("@/port/components/app/FloatingPromo.
 // Providers et éléments globaux de App.jsx (Vite) : langue, région, toasts, utilisateur factice (aucune session),
 // titres de page, remontée en haut, bandeau cookies, assistant (Avila), bannière promo.
 // clientOnly=true : rendu 100 % client (voir docs/m3/SSR_SEO_ANALYSIS.md).
-export default function PortProviders({ children, clientOnly = false }) {
+export default function PortProviders({ children, clientOnly = false, lang = "fr" }) {
   // HeadManager/ScrollToTop lisent useSearchParams : ils ne sont montés qu'en mode client, pour ne pas faire basculer
   // l'accueil (rendu serveur conservé) en rendu client. L'accueil garde son <title> statique (metadata).
   const chrome = (<><FloatingPromo /><CookieNotice /><Chatbot />{clientOnly && <PortBanner />}</>);
   const body = (
-    <LanguageProvider><RegionProvider><ToastProvider><UserProvider><CartProvider>
+    <LanguageProvider initialLang={lang}><RegionProvider><ToastProvider><UserProvider><CartProvider>
       {clientOnly ? <HeadManager><ScrollToTop />{children}{chrome}</HeadManager> : <>{children}{chrome}</>}
     </CartProvider></UserProvider></ToastProvider></RegionProvider></LanguageProvider>
   );

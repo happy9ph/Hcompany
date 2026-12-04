@@ -24,7 +24,7 @@ for (const r of ROUTES) {
     if (r.kind === "page" && !isPorted(r) && r.access !== "public") check(`garde d'accès (aucun contenu) ${r.vite}`, html.includes(`data-access-gate="${r.access}"`));
     if (r.kind === "page" && !isPorted(r) && r.access === "public") check(`pas de garde sur page publique ${r.vite}`, !html.includes("data-access-gate"));
     check(`noindex ${r.vite}`, /name="robots" content="noindex, nofollow"/.test(html));
-    check(`lang=fr ${r.vite}`, /<html lang="fr"/.test(html));
+    check(`lang=fr par défaut (ni cookie ni Accept-Language) ${r.vite}`, /<html lang="fr"/.test(html));
     check(`pas de Set-Cookie ${r.vite}`, res.headers.getSetCookie().length === 0);
     check(`en-têtes de sécurité ${r.vite}`, res.headers.get("x-frame-options") === "DENY" && res.headers.get("x-content-type-options") === "nosniff" && !res.headers.get("x-powered-by"));
     check(`aucune variable serveur dans le HTML ${r.vite}`, !/API_ORIGIN/.test(html));
@@ -48,5 +48,24 @@ for (const p of ["/route-inexistante", "/shopping/inconnu/x/y", "/app/inconnu", 
   check("erreur applicative : le message interne n'est pas exposé", !html.includes("erreur volontaire pour tester")); }
 // pas de backend : /api/v1 ne doit rien relayer (API_ORIGIN absent)
 { const res = await get("/api/v1/auth/login", { method: "POST" }); check("aucun relais /api/v1 sans API_ORIGIN", res.status === 404, String(res.status)); }
+// Langue du serveur (M3 étape 3) : cookie hc_lang > Accept-Language > fr ; aucun cookie créé ; sur toutes les routes
+const htmlLang = (h) => (h.match(/<html[^>]*\blang="([^"]*)"/) || [])[1];
+const LANG_CASES = [
+  ["cookie en", { cookie: "hc_lang=en" }, "en"],
+  ["cookie fr + Accept-Language en", { cookie: "hc_lang=fr", "accept-language": "en-US,en;q=0.9" }, "fr"],
+  ["cookie invalide + Accept-Language en", { cookie: "hc_lang=de", "accept-language": "de,en;q=0.5" }, "en"],
+  ["Accept-Language en-GB", { "accept-language": "en-GB,en;q=0.9" }, "en"],
+  ["Accept-Language fr-FR", { "accept-language": "fr-FR,fr;q=0.9,en;q=0.8" }, "fr"],
+  ["Accept-Language non pris en charge", { "accept-language": "de-DE,es;q=0.8" }, "fr"],
+  ["Accept-Language *", { "accept-language": "*" }, "fr"],
+];
+for (const r of ROUTES.filter((x) => x.kind === "page" || x.kind === "temporary")) {
+  for (const [name, headers, expected] of LANG_CASES) {
+    const res = await get(fill(r.next), { headers }); const html = await res.text();
+    check(`<html lang=${expected}> (${name}) ${r.vite}`, htmlLang(html) === expected, String(htmlLang(html)));
+    check(`aucun Set-Cookie (${name}) ${r.vite}`, res.headers.getSetCookie().length === 0);
+  }
+}
+for (const [name, headers, expected] of LANG_CASES) { const res = await get("/route-inexistante", { headers }); check(`404 : <html lang=${expected}> (${name})`, htmlLang(await res.text()) === expected); }
 console.log(`\n${ok} vérifications OK, ${ko} en échec`);
 process.exit(ko ? 1 : 0);
