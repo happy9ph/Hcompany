@@ -51,6 +51,8 @@ function walk(node) {
 export function startAutoTranslate() {
   if (typeof document === "undefined") return () => {};
   let scheduled = false;
+  // Port Next : la traduction des nœuds ajoutés s'exécute en micro-tâche (avant tout affichage) et non à l'image suivante,
+  // pour qu'un texte français inséré à l'hydratation ne soit jamais peint avant sa traduction.
   const pending = new Set();
   const flush = () => {
     scheduled = false;
@@ -62,7 +64,7 @@ export function startAutoTranslate() {
   const cfg = { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS };
   const obs = new MutationObserver((muts) => {
     for (const m of muts) pending.add(m.type === "childList" ? m.target : m.target.nodeType === 3 ? m.target.parentNode : m.target);
-    if (!scheduled) { scheduled = true; requestAnimationFrame(flush); }
+    if (!scheduled) { scheduled = true; queueMicrotask(flush); }
   });
   walk(document.body);
   obs.observe(document.body, cfg);

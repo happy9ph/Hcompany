@@ -13,7 +13,8 @@ Environ 250 fichiers ne diffèrent que par : la directive `"use client";` en tê
 | `lib/api.js` | Remplacé en entier | Aucun appel réseau en Phase 1 : chaque appel est rejeté avec « Non branché dans cette phase » ; les listes publiques (`services.catalog`, `shop.categories`) se résolvent à vide ; `auth.warmup`, `promos.seen/clicked` se résolvent sans erreur | Règles de Phase 1 ; D-07 |
 | `context/Usercontext.jsx` | Remplacé en entier | Aucune session : utilisateur « aucun », toute connexion/rafraîchissement/OAuth échoue | Règles de Phase 1 ; D-07 |
 | `context/ThemeContext.jsx` | Remplacé (réexport) | Réutilise le fournisseur de thème Next (cookie `hc_theme`, anti-flash) | M1 |
-| `context/LanguageContext.jsx` | Modifié | Premier rendu toujours `fr`, langue réelle appliquée après montage (évite l'écart d'hydratation). **À remplacer à l'étape 3 (D-06)** : langue lue côté serveur depuis `hc_lang` | Correctif hydratation #418 ; D-06 |
+| `context/LanguageContext.jsx` | Modifié | La langue initiale vient du serveur (prop `initialLang` : cookie `hc_lang` > `Accept-Language` > `fr`, `src/lib/lang.js`) ; plus de lecture de `navigator.language` ni de bascule après montage. La traduction automatique (EN) est armée dans un `useLayoutEffect` (avant la première peinture). La suite (changement de langue par l'utilisateur, cookie `hc_lang` déjà existant dans Vite, rechargement) est inchangée | D-06 ; étape 3 |
+| `i18n/autoTranslate.js` | Modifié | La traduction des nœuds ajoutés se fait en micro-tâche (`queueMicrotask`) au lieu de l'image suivante (`requestAnimationFrame`) : un texte français inséré pendant l'hydratation n'est plus peint avant sa traduction (EN). Dictionnaire et règles inchangés | D-06 ; étape 3 |
 | `context/RegionContext.jsx` | Modifié | Appel `/api/geo` supprimé ; détection par fuseau horaire seulement | Aucun appel réseau en Phase 1 |
 | `components/art/ServicePhoto.jsx` | Modifié | Affiche l'illustration de marque tant qu'aucune photo n'est enregistrée dans `data/photos.js` (supprime les requêtes 404) | D-05 |
 | `components/sections/Learning.jsx` | Modifié | `aria-label` ajouté au lien de couverture de cours (défaut `link-name`) | D-03 ; A11Y-08 |
@@ -22,7 +23,7 @@ Environ 250 fichiers ne diffèrent que par : la directive `"use client";` en tê
 | Fichier (relatif à `src/port/`) | Rôle |
 |---|---|
 | `router.jsx` | Adaptateur de `react-router-dom` : `Link`, `NavLink`, `useNavigate`, `useLocation`, `useParams`, `useSearchParams`, `Navigate`, `Outlet`, `matchPath` au-dessus du routeur Next |
-| `PortProviders.jsx` | Fournisseurs et éléments globaux de `App.jsx` (langue, région, toasts, utilisateur factice, panier, titres, remontée en haut, cookies, assistant, promo, bannière) |
+| `PortProviders.jsx` | Fournisseurs (reçoit `lang` du serveur) et éléments globaux de `App.jsx` (langue, région, toasts, utilisateur factice, panier, titres, remontée en haut, cookies, assistant, promo, bannière) |
 | `ClientOnly.jsx` | Rendu client uniquement après montage (D-01, option A) |
 | `PortBanner.jsx` | Bannière « Aperçu hors ligne · données fictives » |
 | `data/photos.js` | Registre des photos de service réellement présentes (vide) |

@@ -1,34 +1,21 @@
 "use client";
 import { cookie } from "../lib/memStore.js";
-import { createContext, useContext, useState, useCallback, useEffect } from "react";
+import { createContext, useContext, useState, useCallback, useEffect, useLayoutEffect } from "react";
 import { translations } from "../i18n/translations.js";
 import { startAutoTranslate } from "../i18n/autoTranslate.js";
 import LanguageSwitchOverlay from "../components/ui/LanguageSwitchOverlay.jsx";
 
 const LanguageContext = createContext(null);
 
-function getInitialLang() {
-  // Port Next : le premier rendu (serveur ET client) est toujours "fr" pour
-  // éviter l'erreur d'hydratation ; la langue réelle est appliquée après montage.
-  return "fr";
-}
+// Port Next (M3 étape 3) : la langue initiale est décidée côté serveur (cookie hc_lang > Accept-Language > fr, voir
+// src/lib/lang.js) et transmise par la prop `initialLang`. Le premier rendu serveur et le premier rendu client sont donc
+// identiques : plus de bascule fr → en, plus d'écart d'hydratation dû à la langue du navigateur lue côté client.
+export function LanguageProvider({ children, initialLang = "fr" }) {
+  const [lang, setLangState] = useState(initialLang === "en" ? "en" : "fr");
 
-function detectLang() {
-  const stored = cookie.get("hc_lang");
-  if (stored === "fr" || stored === "en") return stored;
-  const browserLang = typeof navigator !== "undefined" ? navigator.language : "fr";
-  return browserLang.startsWith("en") ? "en" : "fr";
-}
-
-export function LanguageProvider({ children }) {
-  const [lang, setLangState] = useState(getInitialLang);
-
-  useEffect(() => {
-    const real = detectLang();
-    if (real !== "fr") setLangState(real);
-  }, []);
-
-  useEffect(() => {
+  // useLayoutEffect : la traduction automatique est armée avant le premier affichage (un effet passif s'exécute après la
+  // peinture, ce qui laissait apparaître une image en français avant la traduction).
+  useLayoutEffect(() => {
     document.documentElement.lang = lang;
     if (lang === "en") return startAutoTranslate();
   }, [lang]);
