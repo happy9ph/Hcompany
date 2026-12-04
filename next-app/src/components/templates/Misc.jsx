@@ -47,7 +47,7 @@ export function MapView({ spec }) {
     <Container wide className="pb-16"><PageHeader breadcrumb={spec.breadcrumb} title={spec.title} description={spec.desc} />
       <div className="grid gap-4 lg:grid-cols-[22rem_1fr]">
         <Card><CardTitle action={<DemoBadge />}>À proximité</CardTitle><ul className="divide-y divide-line">{(DATA[spec.dataset] ?? []).map((i) => <li key={i.id} className="py-3"><p className="text-sm font-medium">{i.title}</p><p className="text-xs text-ink-soft">{i.sub}</p></li>)}</ul></Card>
-        <div role="img" aria-label="Emplacement de la carte (illustratif)" className="grid min-h-[22rem] place-items-center rounded-2xl border border-line bg-svc-soft text-svc-ink"><div className="text-center"><Icon name="MapPin" size={36} className="mx-auto" /><p className="mt-2 text-sm font-medium">Carte interactive</p><p className="text-xs opacity-80">Intégration Leaflet : phase ultérieure</p></div></div>
+        <div role="img" aria-label="Emplacement de la carte (illustratif)" className="grid min-h-[22rem] place-items-center rounded-2xl border border-line bg-svc-soft text-svc-ink"><div className="text-center"><Icon name="MapPin" size={36} className="mx-auto" /><p className="mt-2 text-sm font-medium">Carte interactive</p><p className="text-xs">Intégration Leaflet : phase ultérieure</p></div></div>
       </div>
     </Container>
   );

@@ -1,6 +1,6 @@
 "use client";
 import { useMemo, useState } from "react";
-import { Container } from "@/components/ui/PageHeader.jsx";
+import PageHeader, { Container } from "@/components/ui/PageHeader.jsx";
 import Chips from "@/components/ui/Chips.jsx";
 import { EmptyState, SkeletonCards, ErrorState } from "@/components/ui/States.jsx";
 import Button from "@/components/ui/Button.jsx";
@@ -24,6 +24,7 @@ export default function SearchView({ spec }) {
   }, [all, q, sort]);
   return (
     <Container className="pb-14">
+      <PageHeader breadcrumb={spec.breadcrumb} eyebrow={spec.eyebrow} title={spec.title} description={spec.desc} className="!pb-4" />
       <div className="sticky top-16 z-20 -mx-4 border-b border-line bg-cream/95 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6">
         <div className="flex flex-col gap-3 md:flex-row md:items-center">
           <div className="relative flex-1"><label htmlFor="sv-q" className="sr-only">{spec.placeholder}</label><Icon name="Search" size={17} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-faint" /><input id="sv-q" value={q} onChange={(e) => setQ(e.target.value)} placeholder={spec.placeholder} className="tap w-full rounded-full border border-line bg-surface py-2.5 pl-10 pr-4 text-sm focus-visible:outline-svc" /></div>
@@ -32,6 +33,7 @@ export default function SearchView({ spec }) {
         {spec.chips && <div className="mt-2"><Chips options={spec.chips} label="Filtres rapides" onChange={setChip} /></div>}
       </div>
       <div className="mt-5 flex flex-wrap items-center justify-between gap-2"><p aria-live="polite" className="text-sm text-ink-soft">{state === "ok" ? `${items.length} résultat${items.length > 1 ? "s" : ""}${chip && chip !== spec.chips?.[0] ? ` · ${chip}` : ""}` : ""}</p><DemoNote /></div>
+      <h2 className="sr-only">Résultats</h2>
       <div className="mt-4">
         {state === "loading" ? <SkeletonCards /> : state === "error" ? <ErrorState onRetry={() => setState("ok")} /> : items.length === 0
           ? <EmptyState icon="SearchX" title="Aucun résultat" description="Essayez un autre mot-clé ou retirez un filtre." action={<Button variant="secondary" onClick={() => setQ("")}>Effacer la recherche</Button>} />

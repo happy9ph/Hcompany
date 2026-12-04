@@ -20,7 +20,7 @@ export default function Dashboard({ spec }) {
       <StatGrid>{stats.map(([l, v, i, d]) => <Stat key={l} label={l} value={v} icon={i} delta={d} />)}</StatGrid>
       <div className="mt-6 grid gap-6 xl:grid-cols-[1fr_20rem]">
         <section aria-labelledby="dash-t"><div className="mb-3 flex items-center justify-between"><h2 id="dash-t" className="font-display text-2xl font-semibold">{spec.tableTitle ?? "Activité récente"}</h2><DemoBadge /></div><DataTable caption={spec.tableTitle ?? "Activité récente"} columns={cols} rows={rows} /></section>
-        <aside className="space-y-4"><Card><CardTitle>Raccourcis</CardTitle><ul className="space-y-1">{(spec.shortcuts ?? ["Gérer le catalogue", "Voir les avis", "Paramètres"]).map((s) => (<li key={s}><span aria-disabled="true" title="Non branché en Phase 1" className="flex items-center justify-between rounded-lg px-2 py-2.5 text-sm text-ink-soft"><span>{s}</span><Icon name="ChevronRight" size={15} /></span></li>))}</ul></Card></aside>
+        <aside aria-label="Raccourcis" className="space-y-4"><Card><CardTitle>Raccourcis</CardTitle><ul className="space-y-1">{(spec.shortcuts ?? ["Gérer le catalogue", "Voir les avis", "Paramètres"]).map((s) => (<li key={s}><span aria-disabled="true" title="Non branché en Phase 1" className="flex items-center justify-between rounded-lg px-2 py-2.5 text-sm text-ink-soft"><span>{s}</span><Icon name="ChevronRight" size={15} /></span></li>))}</ul></Card></aside>
       </div>
     </Container>
   );

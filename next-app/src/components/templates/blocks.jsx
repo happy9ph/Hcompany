@@ -26,5 +26,5 @@ export function DemoNote({ children = "Données fictives : aucun élément réel
   return <p className="flex items-center gap-2 text-xs text-ink-faint"><DemoBadge />{children}</p>;
 }
 export function Feature({ icon, title, children }) {
-  return (<div className="flex gap-3"><span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-svc-soft text-svc-ink"><Icon name={icon} size={18} /></span><div><h3 className="text-sm font-semibold">{title}</h3><p className="mt-0.5 text-sm text-ink-soft">{children}</p></div></div>);
+  return (<div className="flex gap-3"><span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-svc-soft text-svc-ink"><Icon name={icon} size={18} /></span><div><p className="text-sm font-semibold">{title}</p><p className="mt-0.5 text-sm text-ink-soft">{children}</p></div></div>);
 }

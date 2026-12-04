@@ -15,9 +15,9 @@ export default function Hub({ spec, svc }) {
     <>
       <section className="bg-svc text-on-svc">
         <Container className="py-12 sm:py-16">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] opacity-80">{s.label}</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.16em]">{s.label}</p>
           <h1 className="mt-3 max-w-2xl font-display text-4xl font-semibold leading-[1.1] sm:text-5xl">{spec.title}</h1>
-          <p className="mt-4 max-w-xl text-base opacity-90">{spec.desc}</p>
+          <p className="mt-4 max-w-xl text-base">{spec.desc}</p>
           {spec.search && (
             <div role="search" className="mt-8 flex max-w-2xl flex-col gap-2 rounded-2xl bg-surface p-2 text-ink shadow-lg sm:flex-row">
               <label className="sr-only" htmlFor="hub-q">{spec.search}</label>

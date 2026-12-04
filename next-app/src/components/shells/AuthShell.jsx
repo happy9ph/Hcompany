@@ -13,7 +13,7 @@ export default function AuthShell({ children }) {
           <p className="font-display text-4xl font-semibold leading-tight">Tout votre quotidien, au même endroit.</p>
           <ul className="mt-8 space-y-3 text-sm text-cream-fixed/80">{["Un seul compte pour tous les services", "Données protégées, paiements sécurisés", "Disponible sur mobile et ordinateur"].map((t) => <li key={t} className="flex items-center gap-3"><Icon name="CircleCheck" size={18} className="text-latte" />{t}</li>)}</ul>
         </div>
-        <p className="text-xs text-cream-fixed/50">© H-Company</p>
+        <p className="text-xs text-cream-fixed/70">© H-Company</p>
       </aside>
       <div className="flex min-h-screen flex-col">
         <div className="flex items-center justify-between p-4 sm:px-8">

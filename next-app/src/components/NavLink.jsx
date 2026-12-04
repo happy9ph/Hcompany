@@ -11,7 +11,7 @@ export default function NavLink({ href, children, exact = false, icon, variant =
   const V = {
     pill: cn("rounded-full px-3 py-1.5 text-sm", on ? "bg-svc-soft text-svc-ink font-medium" : "text-ink-soft hover:text-ink hover:bg-latte-soft"),
     side: cn("flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm", on ? "bg-svc-soft text-svc-ink font-medium" : "text-ink-soft hover:text-ink hover:bg-latte-soft"),
-    "dark-side": cn("flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm", on ? "bg-white/12 text-cream-fixed font-medium" : "text-cream-fixed/70 hover:text-cream-fixed hover:bg-white/8"),
+    "dark-side": cn("flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm", on ? "bg-white/12 text-cream-fixed font-medium" : "text-cream-fixed/80 hover:text-cream-fixed hover:bg-white/8"),
     tab: cn("flex flex-1 flex-col items-center gap-0.5 py-2 text-[11px]", on ? "text-svc-ink font-medium" : "text-ink-soft"),
   }[variant];
   return (<Link href={href} onClick={onClick} aria-current={on ? "page" : undefined} className={cn("tap transition-colors", V)}>{icon && <Icon name={icon} size={variant === "tab" ? 20 : 17} />}<span>{children}</span></Link>);
