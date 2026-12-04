@@ -44,7 +44,7 @@ const nextConfig = {
   // Par défaut Next.js ne met en mémoire que 10 Mo du corps d'une requête relayée et TRONQUE le reste
   // (constaté en M1 : upload multipart de 12 Mo -> « socket hang up »). On relève la limite ; la vraie limite
   // métier reste celle du backend (images 5 Mo par défaut). À revérifier sur la preview Vercel (routage différent).
-  experimental: { proxyClientMaxBodySize: "50mb" },
+  experimental: { proxyClientMaxBodySize: "50mb", globalNotFound: true }, // M3-P2-M1 (N-5) : 404 global avec plusieurs layouts racine
   async redirects() { return REDIRECTS; },
   async rewrites() { return buildRewrites(); },
   async headers() { return [{ source: "/:path*", headers: SECURITY_HEADERS }]; },
