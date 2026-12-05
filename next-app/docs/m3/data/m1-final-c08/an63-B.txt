@@ -1,0 +1,21 @@
+== Phase B : 450 points, 5 tours, erreurs 0
+
+M1 vs REFD (médiane des 5 instances) : 2/6 dépassements
+   c=20 /money/facture/EX-1         débit 92.9%  p95 115% 
+   c=20 /shopping/mes-commandes/EX-1 débit 88.9%  p95 103.2% ✗
+   c=20 /qr/EX-1                    débit 97.4%  p95 97.9% 
+   c=100 /money/facture/EX-1        débit 85.7%  p95 104.2% ✗
+   c=100 /shopping/mes-commandes/EX-1 débit 90%  p95 106.9% 
+   c=100 /qr/EX-1                   débit 91%  p95 104% 
+
+CORR vs REFD (médiane des 5 instances) : 1/6 dépassements
+   c=20 /money/facture/EX-1         débit 98.8%  p95 108.8% 
+   c=20 /shopping/mes-commandes/EX-1 débit 96.7%  p95 101.2% 
+   c=20 /qr/EX-1                    débit 97.3%  p95 94% 
+   c=100 /money/facture/EX-1        débit 89.5%  p95 104% ✗
+   c=100 /shopping/mes-commandes/EX-1 débit 93.6%  p95 100.6% 
+   c=100 /qr/EX-1                   débit 94.8%  p95 102.8% 
+
+== croisement 25 couples (instance variante × instance référence) : dépassements {"M1":[3,2,1,1,1,4,1,2,3,3,3,1,3,3,2,3,1,2,4,2,3,1,1,2,2],"CORR":[2,1,1,1,1,1,1,1,2,1,2,1,2,2,1,1,1,0,1,1,1,0,1,2,2]}
+dispersion entre instances (max-min/médiane du débit) : { moy: 14.3, max: 20.1 }
+ms CPU/req par instance : {"REFD":[3.501,3.557,3.66,3.505,3.573],"M1":[3.782,3.775,3.782,3.789,3.731],"CORR":[3.626,3.621,3.821,3.678,3.613]}

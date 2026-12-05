@@ -1,0 +1,33 @@
+== Phase A : 900 points, 5 tours, erreurs 0
+
+M1 vs REFS (médiane des 5 instances) : 4/12 dépassements
+   c=20 /infos                      débit 79.3%  p95 127% ✗
+   c=20 /h/learning                 débit 352.1%  p95 37.1% 
+   c=20 /formations                 débit 96.3%  p95 84.6% 
+   c=20 /formations/1               débit 341.1%  p95 34.8% 
+   c=20 /connexion                  débit 104%  p95 88.3% 
+   c=20 /compte                     débit 82.5%  p95 122.8% ✗
+   c=100 /infos                     débit 83.8%  p95 107.1% ✗
+   c=100 /h/learning                débit 241.6%  p95 35.1% 
+   c=100 /formations                débit 98.1%  p95 105.3% 
+   c=100 /formations/1              débit 232.5%  p95 36.6% 
+   c=100 /connexion                 débit 92.3%  p95 110.2% 
+   c=100 /compte                    débit 88.7%  p95 108.5% ✗
+
+CORR vs REFS (médiane des 5 instances) : 1/12 dépassements
+   c=20 /infos                      débit 88%  p95 120% ✗
+   c=20 /h/learning                 débit 322%  p95 37% 
+   c=20 /formations                 débit 120.9%  p95 75.8% 
+   c=20 /formations/1               débit 365.4%  p95 38.2% 
+   c=20 /connexion                  débit 128%  p95 82.3% 
+   c=20 /compte                     débit 95.6%  p95 108.3% 
+   c=100 /infos                     débit 100.7%  p95 98.1% 
+   c=100 /h/learning                débit 238.5%  p95 32.6% 
+   c=100 /formations                débit 109.3%  p95 97.7% 
+   c=100 /formations/1              débit 247.6%  p95 37% 
+   c=100 /connexion                 débit 108.4%  p95 94.2% 
+   c=100 /compte                    débit 106.5%  p95 91.6% 
+
+== croisement 25 couples (instance variante × instance référence) : dépassements {"M1":[4,2,2,3,2,3,3,4,5,4,3,5,3,6,4,4,2,4,6,4,4,3,4,5,4],"CORR":[0,1,1,0,0,2,1,1,3,3,1,1,1,2,1,2,2,1,1,1,2,2,1,1,2]}
+dispersion entre instances (max-min/médiane du débit) : { moy: 22.5, max: 32.5 }
+ms CPU/req par instance : {"REFS":[1.949,1.907,1.933,1.942,1.947],"M1":[1.188,1.255,1.226,1.259,1.215],"CORR":[1.107,1.154,1.113,1.143,1.123]}

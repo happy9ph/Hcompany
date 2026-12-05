@@ -1,0 +1,2298 @@
+{
+ "points": [
+  {
+   "phase": "A",
+   "variant": "M1",
+   "conc": 20,
+   "label": "/infos",
+   "C1": {
+    "tp": 80.1,
+    "p95": 114.4,
+    "bad": true
+   },
+   "C2": {
+    "tp": 81.7,
+    "p95": 127.6,
+    "bad": true
+   },
+   "C3": {
+    "tp": 79.3,
+    "p95": 127,
+    "bad": true
+   }
+  },
+  {
+   "phase": "A",
+   "variant": "M1",
+   "conc": 20,
+   "label": "/h/learning",
+   "C1": {
+    "tp": 318.6,
+    "p95": 32.5,
+    "bad": false
+   },
+   "C2": {
+    "tp": 342,
+    "p95": 37.8,
+    "bad": false
+   },
+   "C3": {
+    "tp": 352.1,
+    "p95": 37.1,
+    "bad": false
+   }
+  },
+  {
+   "phase": "A",
+   "variant": "M1",
+   "conc": 20,
+   "label": "/formations",
+   "C1": {
+    "tp": 111.4,
+    "p95": 83.9,
+    "bad": false
+   },
+   "C2": {
+    "tp": 104.7,
+    "p95": 87.7,
+    "bad": false
+   },
+   "C3": {
+    "tp": 96.3,
+    "p95": 84.6,
+    "bad": false
+   }
+  },
+  {
+   "phase": "A",
+   "variant": "M1",
+   "conc": 20,
+   "label": "/formations/1",
+   "C1": {
+    "tp": 295.7,
+    "p95": 37.3,
+    "bad": false
+   },
+   "C2": {
+    "tp": 345.4,
+    "p95": 37.7,
+    "bad": false
+   },
+   "C3": {
+    "tp": 341.1,
+    "p95": 34.8,
+    "bad": false
+   }
+  },
+  {
+   "phase": "A",
+   "variant": "M1",
+   "conc": 20,
+   "label": "/connexion",
+   "C1": {
+    "tp": 102.8,
+    "p95": 90.8,
+    "bad": false
+   },
+   "C2": {
+    "tp": 110.1,
+    "p95": 87.1,
+    "bad": false
+   },
+   "C3": {
+    "tp": 104,
+    "p95": 88.3,
+    "bad": false
+   }
+  },
+  {
+   "phase": "A",
+   "variant": "M1",
+   "conc": 20,
+   "label": "/compte",
+   "C1": {
+    "tp": 86.8,
+    "p95": 103.5,
+    "bad": true
+   },
+   "C2": {
+    "tp": 87.1,
+    "p95": 130.5,
+    "bad": true
+   },
+   "C3": {
+    "tp": 82.5,
+    "p95": 122.8,
+    "bad": true
+   }
+  },
+  {
+   "phase": "A",
+   "variant": "M1",
+   "conc": 100,
+   "label": "/infos",
+   "C1": {
+    "tp": 73.4,
+    "p95": 118.4,
+    "bad": true
+   },
+   "C2": {
+    "tp": 91,
+    "p95": 123.9,
+    "bad": false
+   },
+   "C3": {
+    "tp": 83.8,
+    "p95": 107.1,
+    "bad": true
+   }
+  },
+  {
+   "phase": "A",
+   "variant": "M1",
+   "conc": 100,
+   "label": "/h/learning",
+   "C1": {
+    "tp": 238.6,
+    "p95": 35.6,
+    "bad": false
+   },
+   "C2": {
+    "tp": 223.8,
+    "p95": 39.4,
+    "bad": false
+   },
+   "C3": {
+    "tp": 241.6,
+    "p95": 35.1,
+    "bad": false
+   }
+  },
+  {
+   "phase": "A",
+   "variant": "M1",
+   "conc": 100,
+   "label": "/formations",
+   "C1": {
+    "tp": 85.5,
+    "p95": 96.5,
+    "bad": true
+   },
+   "C2": {
+    "tp": 90.4,
+    "p95": 91.3,
+    "bad": false
+   },
+   "C3": {
+    "tp": 98.1,
+    "p95": 105.3,
+    "bad": false
+   }
+  },
+  {
+   "phase": "A",
+   "variant": "M1",
+   "conc": 100,
+   "label": "/formations/1",
+   "C1": {
+    "tp": 228.3,
+    "p95": 36.4,
+    "bad": false
+   },
+   "C2": {
+    "tp": 235.5,
+    "p95": 34.9,
+    "bad": false
+   },
+   "C3": {
+    "tp": 232.5,
+    "p95": 36.6,
+    "bad": false
+   }
+  },
+  {
+   "phase": "A",
+   "variant": "M1",
+   "conc": 100,
+   "label": "/connexion",
+   "C1": {
+    "tp": 90.8,
+    "p95": 95.8,
+    "bad": false
+   },
+   "C2": {
+    "tp": 101.4,
+    "p95": 88.9,
+    "bad": false
+   },
+   "C3": {
+    "tp": 92.3,
+    "p95": 110.2,
+    "bad": false
+   }
+  },
+  {
+   "phase": "A",
+   "variant": "M1",
+   "conc": 100,
+   "label": "/compte",
+   "C1": {
+    "tp": 75.8,
+    "p95": 107.5,
+    "bad": true
+   },
+   "C2": {
+    "tp": 77.6,
+    "p95": 104,
+    "bad": true
+   },
+   "C3": {
+    "tp": 88.7,
+    "p95": 108.5,
+    "bad": true
+   }
+  },
+  {
+   "phase": "A",
+   "variant": "CORR",
+   "conc": 20,
+   "label": "/infos",
+   "C1": {
+    "tp": 96.1,
+    "p95": 108.4,
+    "bad": false
+   },
+   "C2": {
+    "tp": 88,
+    "p95": 125.4,
+    "bad": true
+   },
+   "C3": {
+    "tp": 88,
+    "p95": 120,
+    "bad": true
+   }
+  },
+  {
+   "phase": "A",
+   "variant": "CORR",
+   "conc": 20,
+   "label": "/h/learning",
+   "C1": {
+    "tp": 355.9,
+    "p95": 33.9,
+    "bad": false
+   },
+   "C2": {
+    "tp": 360.2,
+    "p95": 37.2,
+    "bad": false
+   },
+   "C3": {
+    "tp": 322,
+    "p95": 37,
+    "bad": false
+   }
+  },
+  {
+   "phase": "A",
+   "variant": "CORR",
+   "conc": 20,
+   "label": "/formations",
+   "C1": {
+    "tp": 126.5,
+    "p95": 72,
+    "bad": false
+   },
+   "C2": {
+    "tp": 117.3,
+    "p95": 80.7,
+    "bad": false
+   },
+   "C3": {
+    "tp": 120.9,
+    "p95": 75.8,
+    "bad": false
+   }
+  },
+  {
+   "phase": "A",
+   "variant": "CORR",
+   "conc": 20,
+   "label": "/formations/1",
+   "C1": {
+    "tp": 348.1,
+    "p95": 37.6,
+    "bad": false
+   },
+   "C2": {
+    "tp": 364.9,
+    "p95": 34.6,
+    "bad": false
+   },
+   "C3": {
+    "tp": 365.4,
+    "p95": 38.2,
+    "bad": false
+   }
+  },
+  {
+   "phase": "A",
+   "variant": "CORR",
+   "conc": 20,
+   "label": "/connexion",
+   "C1": {
+    "tp": 102.2,
+    "p95": 81.8,
+    "bad": false
+   },
+   "C2": {
+    "tp": 117.5,
+    "p95": 82.2,
+    "bad": false
+   },
+   "C3": {
+    "tp": 128,
+    "p95": 82.3,
+    "bad": false
+   }
+  },
+  {
+   "phase": "A",
+   "variant": "CORR",
+   "conc": 20,
+   "label": "/compte",
+   "C1": {
+    "tp": 106.3,
+    "p95": 86.5,
+    "bad": false
+   },
+   "C2": {
+    "tp": 97.4,
+    "p95": 119.5,
+    "bad": false
+   },
+   "C3": {
+    "tp": 95.6,
+    "p95": 108.3,
+    "bad": false
+   }
+  },
+  {
+   "phase": "A",
+   "variant": "CORR",
+   "conc": 100,
+   "label": "/infos",
+   "C1": {
+    "tp": 92.2,
+    "p95": 111.8,
+    "bad": false
+   },
+   "C2": {
+    "tp": 101.5,
+    "p95": 109.3,
+    "bad": false
+   },
+   "C3": {
+    "tp": 100.7,
+    "p95": 98.1,
+    "bad": false
+   }
+  },
+  {
+   "phase": "A",
+   "variant": "CORR",
+   "conc": 100,
+   "label": "/h/learning",
+   "C1": {
+    "tp": 238.9,
+    "p95": 37,
+    "bad": false
+   },
+   "C2": {
+    "tp": 242.5,
+    "p95": 32.6,
+    "bad": false
+   },
+   "C3": {
+    "tp": 238.5,
+    "p95": 32.6,
+    "bad": false
+   }
+  },
+  {
+   "phase": "A",
+   "variant": "CORR",
+   "conc": 100,
+   "label": "/formations",
+   "C1": {
+    "tp": 103.9,
+    "p95": 79.3,
+    "bad": false
+   },
+   "C2": {
+    "tp": 106.8,
+    "p95": 86.5,
+    "bad": false
+   },
+   "C3": {
+    "tp": 109.3,
+    "p95": 97.7,
+    "bad": false
+   }
+  },
+  {
+   "phase": "A",
+   "variant": "CORR",
+   "conc": 100,
+   "label": "/formations/1",
+   "C1": {
+    "tp": 269.5,
+    "p95": 33.6,
+    "bad": false
+   },
+   "C2": {
+    "tp": 268.5,
+    "p95": 30.5,
+    "bad": false
+   },
+   "C3": {
+    "tp": 247.6,
+    "p95": 37,
+    "bad": false
+   }
+  },
+  {
+   "phase": "A",
+   "variant": "CORR",
+   "conc": 100,
+   "label": "/connexion",
+   "C1": {
+    "tp": 125.5,
+    "p95": 81.6,
+    "bad": false
+   },
+   "C2": {
+    "tp": 116,
+    "p95": 86.7,
+    "bad": false
+   },
+   "C3": {
+    "tp": 108.4,
+    "p95": 94.2,
+    "bad": false
+   }
+  },
+  {
+   "phase": "A",
+   "variant": "CORR",
+   "conc": 100,
+   "label": "/compte",
+   "C1": {
+    "tp": 101.1,
+    "p95": 103.4,
+    "bad": false
+   },
+   "C2": {
+    "tp": 92.6,
+    "p95": 100.5,
+    "bad": false
+   },
+   "C3": {
+    "tp": 106.5,
+    "p95": 91.6,
+    "bad": false
+   }
+  },
+  {
+   "phase": "B",
+   "variant": "M1",
+   "conc": 20,
+   "label": "/money/facture/EX-1",
+   "C1": {
+    "tp": 93.4,
+    "p95": 93.5,
+    "bad": false
+   },
+   "C2": {
+    "tp": 98.3,
+    "p95": 98,
+    "bad": false
+   },
+   "C3": {
+    "tp": 92.9,
+    "p95": 115,
+    "bad": false
+   }
+  },
+  {
+   "phase": "B",
+   "variant": "M1",
+   "conc": 20,
+   "label": "/shopping/mes-commandes/EX-1",
+   "C1": {
+    "tp": 93.9,
+    "p95": 103,
+    "bad": false
+   },
+   "C2": {
+    "tp": 106.4,
+    "p95": 96.6,
+    "bad": false
+   },
+   "C3": {
+    "tp": 88.9,
+    "p95": 103.2,
+    "bad": true
+   }
+  },
+  {
+   "phase": "B",
+   "variant": "M1",
+   "conc": 20,
+   "label": "/qr/EX-1",
+   "C1": {
+    "tp": 94.4,
+    "p95": 110.3,
+    "bad": false
+   },
+   "C2": {
+    "tp": 87.6,
+    "p95": 115.9,
+    "bad": true
+   },
+   "C3": {
+    "tp": 97.4,
+    "p95": 97.9,
+    "bad": false
+   }
+  },
+  {
+   "phase": "B",
+   "variant": "M1",
+   "conc": 100,
+   "label": "/money/facture/EX-1",
+   "C1": {
+    "tp": 88.4,
+    "p95": 106.6,
+    "bad": true
+   },
+   "C2": {
+    "tp": 89.7,
+    "p95": 111.5,
+    "bad": true
+   },
+   "C3": {
+    "tp": 85.7,
+    "p95": 104.2,
+    "bad": true
+   }
+  },
+  {
+   "phase": "B",
+   "variant": "M1",
+   "conc": 100,
+   "label": "/shopping/mes-commandes/EX-1",
+   "C1": {
+    "tp": 87.2,
+    "p95": 118.9,
+    "bad": true
+   },
+   "C2": {
+    "tp": 88.5,
+    "p95": 120.9,
+    "bad": true
+   },
+   "C3": {
+    "tp": 90,
+    "p95": 106.9,
+    "bad": false
+   }
+  },
+  {
+   "phase": "B",
+   "variant": "M1",
+   "conc": 100,
+   "label": "/qr/EX-1",
+   "C1": {
+    "tp": 94.2,
+    "p95": 110.2,
+    "bad": false
+   },
+   "C2": {
+    "tp": 97.8,
+    "p95": 104.9,
+    "bad": false
+   },
+   "C3": {
+    "tp": 91,
+    "p95": 104,
+    "bad": false
+   }
+  },
+  {
+   "phase": "B",
+   "variant": "CORR",
+   "conc": 20,
+   "label": "/money/facture/EX-1",
+   "C1": {
+    "tp": 92,
+    "p95": 106.3,
+    "bad": false
+   },
+   "C2": {
+    "tp": 107.2,
+    "p95": 97.4,
+    "bad": false
+   },
+   "C3": {
+    "tp": 98.8,
+    "p95": 108.8,
+    "bad": false
+   }
+  },
+  {
+   "phase": "B",
+   "variant": "CORR",
+   "conc": 20,
+   "label": "/shopping/mes-commandes/EX-1",
+   "C1": {
+    "tp": 97.5,
+    "p95": 100.2,
+    "bad": false
+   },
+   "C2": {
+    "tp": 106.1,
+    "p95": 101.4,
+    "bad": false
+   },
+   "C3": {
+    "tp": 96.7,
+    "p95": 101.2,
+    "bad": false
+   }
+  },
+  {
+   "phase": "B",
+   "variant": "CORR",
+   "conc": 20,
+   "label": "/qr/EX-1",
+   "C1": {
+    "tp": 101.3,
+    "p95": 99.1,
+    "bad": false
+   },
+   "C2": {
+    "tp": 85.4,
+    "p95": 108.5,
+    "bad": true
+   },
+   "C3": {
+    "tp": 97.3,
+    "p95": 94,
+    "bad": false
+   }
+  },
+  {
+   "phase": "B",
+   "variant": "CORR",
+   "conc": 100,
+   "label": "/money/facture/EX-1",
+   "C1": {
+    "tp": 90.6,
+    "p95": 105.3,
+    "bad": false
+   },
+   "C2": {
+    "tp": 83.1,
+    "p95": 106.9,
+    "bad": true
+   },
+   "C3": {
+    "tp": 89.5,
+    "p95": 104,
+    "bad": true
+   }
+  },
+  {
+   "phase": "B",
+   "variant": "CORR",
+   "conc": 100,
+   "label": "/shopping/mes-commandes/EX-1",
+   "C1": {
+    "tp": 95.9,
+    "p95": 105.7,
+    "bad": false
+   },
+   "C2": {
+    "tp": 90.7,
+    "p95": 114.3,
+    "bad": false
+   },
+   "C3": {
+    "tp": 93.6,
+    "p95": 100.6,
+    "bad": false
+   }
+  },
+  {
+   "phase": "B",
+   "variant": "CORR",
+   "conc": 100,
+   "label": "/qr/EX-1",
+   "C1": {
+    "tp": 94.1,
+    "p95": 113.6,
+    "bad": false
+   },
+   "C2": {
+    "tp": 98.3,
+    "p95": 107.5,
+    "bad": false
+   },
+   "C3": {
+    "tp": 94.8,
+    "p95": 102.8,
+    "bad": false
+   }
+  }
+ ],
+ "perInstance": {
+  "A:M1_a": {
+   "breaches": 2,
+   "rows": [
+    {
+     "c": 20,
+     "l": "/infos",
+     "tp": 97.1,
+     "p95": 118.8,
+     "bad": false
+    },
+    {
+     "c": 20,
+     "l": "/h/learning",
+     "tp": 352.1,
+     "p95": 36.8,
+     "bad": false
+    },
+    {
+     "c": 20,
+     "l": "/formations",
+     "tp": 101.8,
+     "p95": 84.6,
+     "bad": false
+    },
+    {
+     "c": 20,
+     "l": "/formations/1",
+     "tp": 317.6,
+     "p95": 39.9,
+     "bad": false
+    },
+    {
+     "c": 20,
+     "l": "/connexion",
+     "tp": 102.4,
+     "p95": 86.6,
+     "bad": false
+    },
+    {
+     "c": 20,
+     "l": "/compte",
+     "tp": 90.7,
+     "p95": 118.2,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/infos",
+     "tp": 85.4,
+     "p95": 107.1,
+     "bad": true
+    },
+    {
+     "c": 100,
+     "l": "/h/learning",
+     "tp": 251.8,
+     "p95": 33,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/formations",
+     "tp": 100.5,
+     "p95": 105.3,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/formations/1",
+     "tp": 274.7,
+     "p95": 31.4,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/connexion",
+     "tp": 78.9,
+     "p95": 131.2,
+     "bad": true
+    },
+    {
+     "c": 100,
+     "l": "/compte",
+     "tp": 94,
+     "p95": 106.7,
+     "bad": false
+    }
+   ]
+  },
+  "A:M1_b": {
+   "breaches": 4,
+   "rows": [
+    {
+     "c": 20,
+     "l": "/infos",
+     "tp": 79.3,
+     "p95": 138,
+     "bad": true
+    },
+    {
+     "c": 20,
+     "l": "/h/learning",
+     "tp": 391.4,
+     "p95": 39.4,
+     "bad": false
+    },
+    {
+     "c": 20,
+     "l": "/formations",
+     "tp": 96,
+     "p95": 77.7,
+     "bad": false
+    },
+    {
+     "c": 20,
+     "l": "/formations/1",
+     "tp": 355.5,
+     "p95": 34.8,
+     "bad": false
+    },
+    {
+     "c": 20,
+     "l": "/connexion",
+     "tp": 94,
+     "p95": 106.8,
+     "bad": false
+    },
+    {
+     "c": 20,
+     "l": "/compte",
+     "tp": 86.8,
+     "p95": 119.3,
+     "bad": true
+    },
+    {
+     "c": 100,
+     "l": "/infos",
+     "tp": 83.8,
+     "p95": 123.7,
+     "bad": true
+    },
+    {
+     "c": 100,
+     "l": "/h/learning",
+     "tp": 251.5,
+     "p95": 35.1,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/formations",
+     "tp": 98.1,
+     "p95": 101.6,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/formations/1",
+     "tp": 204.3,
+     "p95": 38.2,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/connexion",
+     "tp": 92.2,
+     "p95": 110.2,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/compte",
+     "tp": 89.9,
+     "p95": 106.4,
+     "bad": true
+    }
+   ]
+  },
+  "A:M1_c": {
+   "breaches": 5,
+   "rows": [
+    {
+     "c": 20,
+     "l": "/infos",
+     "tp": 76.2,
+     "p95": 127,
+     "bad": true
+    },
+    {
+     "c": 20,
+     "l": "/h/learning",
+     "tp": 353.1,
+     "p95": 34.9,
+     "bad": false
+    },
+    {
+     "c": 20,
+     "l": "/formations",
+     "tp": 85,
+     "p95": 87.9,
+     "bad": true
+    },
+    {
+     "c": 20,
+     "l": "/formations/1",
+     "tp": 320.6,
+     "p95": 34.3,
+     "bad": false
+    },
+    {
+     "c": 20,
+     "l": "/connexion",
+     "tp": 104,
+     "p95": 88,
+     "bad": false
+    },
+    {
+     "c": 20,
+     "l": "/compte",
+     "tp": 81.4,
+     "p95": 127.2,
+     "bad": true
+    },
+    {
+     "c": 100,
+     "l": "/infos",
+     "tp": 95.7,
+     "p95": 90.2,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/h/learning",
+     "tp": 241.6,
+     "p95": 35.2,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/formations",
+     "tp": 89.4,
+     "p95": 117.1,
+     "bad": true
+    },
+    {
+     "c": 100,
+     "l": "/formations/1",
+     "tp": 207.6,
+     "p95": 40.3,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/connexion",
+     "tp": 102.5,
+     "p95": 95.9,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/compte",
+     "tp": 88.7,
+     "p95": 108.5,
+     "bad": true
+    }
+   ]
+  },
+  "A:M1_d": {
+   "breaches": 4,
+   "rows": [
+    {
+     "c": 20,
+     "l": "/infos",
+     "tp": 86.7,
+     "p95": 119.3,
+     "bad": true
+    },
+    {
+     "c": 20,
+     "l": "/h/learning",
+     "tp": 331.3,
+     "p95": 37.1,
+     "bad": false
+    },
+    {
+     "c": 20,
+     "l": "/formations",
+     "tp": 96.3,
+     "p95": 87,
+     "bad": false
+    },
+    {
+     "c": 20,
+     "l": "/formations/1",
+     "tp": 341.1,
+     "p95": 38.4,
+     "bad": false
+    },
+    {
+     "c": 20,
+     "l": "/connexion",
+     "tp": 111.2,
+     "p95": 88.3,
+     "bad": false
+    },
+    {
+     "c": 20,
+     "l": "/compte",
+     "tp": 78.8,
+     "p95": 125.7,
+     "bad": true
+    },
+    {
+     "c": 100,
+     "l": "/infos",
+     "tp": 78.4,
+     "p95": 120.3,
+     "bad": true
+    },
+    {
+     "c": 100,
+     "l": "/h/learning",
+     "tp": 229.8,
+     "p95": 33.5,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/formations",
+     "tp": 97.8,
+     "p95": 112.1,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/formations/1",
+     "tp": 242.4,
+     "p95": 34.9,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/connexion",
+     "tp": 92.3,
+     "p95": 108,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/compte",
+     "tp": 86.5,
+     "p95": 126.8,
+     "bad": true
+    }
+   ]
+  },
+  "A:M1_e": {
+   "breaches": 4,
+   "rows": [
+    {
+     "c": 20,
+     "l": "/infos",
+     "tp": 78.6,
+     "p95": 130.2,
+     "bad": true
+    },
+    {
+     "c": 20,
+     "l": "/h/learning",
+     "tp": 316.9,
+     "p95": 43.7,
+     "bad": false
+    },
+    {
+     "c": 20,
+     "l": "/formations",
+     "tp": 113.4,
+     "p95": 75.1,
+     "bad": false
+    },
+    {
+     "c": 20,
+     "l": "/formations/1",
+     "tp": 410.4,
+     "p95": 34,
+     "bad": false
+    },
+    {
+     "c": 20,
+     "l": "/connexion",
+     "tp": 118.1,
+     "p95": 88.8,
+     "bad": false
+    },
+    {
+     "c": 20,
+     "l": "/compte",
+     "tp": 82.5,
+     "p95": 122.8,
+     "bad": true
+    },
+    {
+     "c": 100,
+     "l": "/infos",
+     "tp": 82,
+     "p95": 98.2,
+     "bad": true
+    },
+    {
+     "c": 100,
+     "l": "/h/learning",
+     "tp": 210.8,
+     "p95": 38.3,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/formations",
+     "tp": 113.8,
+     "p95": 101.4,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/formations/1",
+     "tp": 232.5,
+     "p95": 36.6,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/connexion",
+     "tp": 93.6,
+     "p95": 113.3,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/compte",
+     "tp": 76,
+     "p95": 124.8,
+     "bad": true
+    }
+   ]
+  },
+  "A:CORR_a": {
+   "breaches": 0,
+   "rows": [
+    {
+     "c": 20,
+     "l": "/infos",
+     "tp": 100.2,
+     "p95": 116.8,
+     "bad": false
+    },
+    {
+     "c": 20,
+     "l": "/h/learning",
+     "tp": 394.5,
+     "p95": 37,
+     "bad": false
+    },
+    {
+     "c": 20,
+     "l": "/formations",
+     "tp": 120.9,
+     "p95": 75.8,
+     "bad": false
+    },
+    {
+     "c": 20,
+     "l": "/formations/1",
+     "tp": 334.4,
+     "p95": 38.9,
+     "bad": false
+    },
+    {
+     "c": 20,
+     "l": "/connexion",
+     "tp": 107.5,
+     "p95": 97.4,
+     "bad": false
+    },
+    {
+     "c": 20,
+     "l": "/compte",
+     "tp": 94.6,
+     "p95": 108.3,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/infos",
+     "tp": 104.7,
+     "p95": 94.4,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/h/learning",
+     "tp": 226.9,
+     "p95": 41.8,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/formations",
+     "tp": 120.1,
+     "p95": 97.3,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/formations/1",
+     "tp": 267,
+     "p95": 33.6,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/connexion",
+     "tp": 132.1,
+     "p95": 80.4,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/compte",
+     "tp": 114.1,
+     "p95": 91.9,
+     "bad": false
+    }
+   ]
+  },
+  "A:CORR_b": {
+   "breaches": 2,
+   "rows": [
+    {
+     "c": 20,
+     "l": "/infos",
+     "tp": 88,
+     "p95": 101.6,
+     "bad": true
+    },
+    {
+     "c": 20,
+     "l": "/h/learning",
+     "tp": 322,
+     "p95": 36.9,
+     "bad": false
+    },
+    {
+     "c": 20,
+     "l": "/formations",
+     "tp": 121.5,
+     "p95": 75.4,
+     "bad": false
+    },
+    {
+     "c": 20,
+     "l": "/formations/1",
+     "tp": 394.2,
+     "p95": 35.2,
+     "bad": false
+    },
+    {
+     "c": 20,
+     "l": "/connexion",
+     "tp": 135.1,
+     "p95": 77.8,
+     "bad": false
+    },
+    {
+     "c": 20,
+     "l": "/compte",
+     "tp": 115.8,
+     "p95": 103.5,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/infos",
+     "tp": 74.2,
+     "p95": 114,
+     "bad": true
+    },
+    {
+     "c": 100,
+     "l": "/h/learning",
+     "tp": 238.5,
+     "p95": 32.6,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/formations",
+     "tp": 92.3,
+     "p95": 109.9,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/formations/1",
+     "tp": 247.6,
+     "p95": 41.2,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/connexion",
+     "tp": 108.2,
+     "p95": 86.8,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/compte",
+     "tp": 111.2,
+     "p95": 85.9,
+     "bad": false
+    }
+   ]
+  },
+  "A:CORR_c": {
+   "breaches": 0,
+   "rows": [
+    {
+     "c": 20,
+     "l": "/infos",
+     "tp": 100.3,
+     "p95": 120,
+     "bad": false
+    },
+    {
+     "c": 20,
+     "l": "/h/learning",
+     "tp": 376.7,
+     "p95": 32.2,
+     "bad": false
+    },
+    {
+     "c": 20,
+     "l": "/formations",
+     "tp": 113.3,
+     "p95": 84.5,
+     "bad": false
+    },
+    {
+     "c": 20,
+     "l": "/formations/1",
+     "tp": 357.1,
+     "p95": 38.2,
+     "bad": false
+    },
+    {
+     "c": 20,
+     "l": "/connexion",
+     "tp": 141.5,
+     "p95": 82.3,
+     "bad": false
+    },
+    {
+     "c": 20,
+     "l": "/compte",
+     "tp": 95.6,
+     "p95": 112.3,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/infos",
+     "tp": 95.9,
+     "p95": 97.3,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/h/learning",
+     "tp": 304.5,
+     "p95": 30.7,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/formations",
+     "tp": 101.8,
+     "p95": 104.4,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/formations/1",
+     "tp": 209.3,
+     "p95": 37,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/connexion",
+     "tp": 111.1,
+     "p95": 98.8,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/compte",
+     "tp": 106.5,
+     "p95": 91.6,
+     "bad": false
+    }
+   ]
+  },
+  "A:CORR_d": {
+   "breaches": 1,
+   "rows": [
+    {
+     "c": 20,
+     "l": "/infos",
+     "tp": 85.2,
+     "p95": 128,
+     "bad": true
+    },
+    {
+     "c": 20,
+     "l": "/h/learning",
+     "tp": 312.6,
+     "p95": 42.9,
+     "bad": false
+    },
+    {
+     "c": 20,
+     "l": "/formations",
+     "tp": 122.9,
+     "p95": 71,
+     "bad": false
+    },
+    {
+     "c": 20,
+     "l": "/formations/1",
+     "tp": 365.4,
+     "p95": 37.5,
+     "bad": false
+    },
+    {
+     "c": 20,
+     "l": "/connexion",
+     "tp": 123.4,
+     "p95": 87.1,
+     "bad": false
+    },
+    {
+     "c": 20,
+     "l": "/compte",
+     "tp": 94.7,
+     "p95": 103.6,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/infos",
+     "tp": 101.5,
+     "p95": 98.1,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/h/learning",
+     "tp": 229.9,
+     "p95": 53.2,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/formations",
+     "tp": 120.1,
+     "p95": 75.7,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/formations/1",
+     "tp": 224.5,
+     "p95": 39.6,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/connexion",
+     "tp": 108.4,
+     "p95": 94.2,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/compte",
+     "tp": 99.8,
+     "p95": 100.1,
+     "bad": false
+    }
+   ]
+  },
+  "A:CORR_e": {
+   "breaches": 2,
+   "rows": [
+    {
+     "c": 20,
+     "l": "/infos",
+     "tp": 86.7,
+     "p95": 143.1,
+     "bad": true
+    },
+    {
+     "c": 20,
+     "l": "/h/learning",
+     "tp": 301.9,
+     "p95": 44,
+     "bad": false
+    },
+    {
+     "c": 20,
+     "l": "/formations",
+     "tp": 109.5,
+     "p95": 84.4,
+     "bad": false
+    },
+    {
+     "c": 20,
+     "l": "/formations/1",
+     "tp": 379.1,
+     "p95": 40,
+     "bad": false
+    },
+    {
+     "c": 20,
+     "l": "/connexion",
+     "tp": 128,
+     "p95": 75,
+     "bad": false
+    },
+    {
+     "c": 20,
+     "l": "/compte",
+     "tp": 101.4,
+     "p95": 125.8,
+     "bad": true
+    },
+    {
+     "c": 100,
+     "l": "/infos",
+     "tp": 100.7,
+     "p95": 103.9,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/h/learning",
+     "tp": 269.2,
+     "p95": 31,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/formations",
+     "tp": 109.3,
+     "p95": 97.7,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/formations/1",
+     "tp": 280.2,
+     "p95": 30.5,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/connexion",
+     "tp": 106,
+     "p95": 96.4,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/compte",
+     "tp": 103.2,
+     "p95": 91.6,
+     "bad": false
+    }
+   ]
+  },
+  "B:M1_a": {
+   "breaches": 1,
+   "rows": [
+    {
+     "c": 20,
+     "l": "/money/facture/EX-1",
+     "tp": 92.9,
+     "p95": 115,
+     "bad": false
+    },
+    {
+     "c": 20,
+     "l": "/shopping/mes-commandes/EX-1",
+     "tp": 83.5,
+     "p95": 111.4,
+     "bad": true
+    },
+    {
+     "c": 20,
+     "l": "/qr/EX-1",
+     "tp": 97.4,
+     "p95": 97.9,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/money/facture/EX-1",
+     "tp": 91.2,
+     "p95": 96,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/shopping/mes-commandes/EX-1",
+     "tp": 90.6,
+     "p95": 96.5,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/qr/EX-1",
+     "tp": 91.4,
+     "p95": 104,
+     "bad": false
+    }
+   ]
+  },
+  "B:M1_b": {
+   "breaches": 3,
+   "rows": [
+    {
+     "c": 20,
+     "l": "/money/facture/EX-1",
+     "tp": 95,
+     "p95": 97.2,
+     "bad": false
+    },
+    {
+     "c": 20,
+     "l": "/shopping/mes-commandes/EX-1",
+     "tp": 88.9,
+     "p95": 96.4,
+     "bad": true
+    },
+    {
+     "c": 20,
+     "l": "/qr/EX-1",
+     "tp": 99.6,
+     "p95": 86.8,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/money/facture/EX-1",
+     "tp": 79.1,
+     "p95": 111.6,
+     "bad": true
+    },
+    {
+     "c": 100,
+     "l": "/shopping/mes-commandes/EX-1",
+     "tp": 87.8,
+     "p95": 111,
+     "bad": true
+    },
+    {
+     "c": 100,
+     "l": "/qr/EX-1",
+     "tp": 91,
+     "p95": 98.2,
+     "bad": false
+    }
+   ]
+  },
+  "B:M1_c": {
+   "breaches": 2,
+   "rows": [
+    {
+     "c": 20,
+     "l": "/money/facture/EX-1",
+     "tp": 99.9,
+     "p95": 97.3,
+     "bad": false
+    },
+    {
+     "c": 20,
+     "l": "/shopping/mes-commandes/EX-1",
+     "tp": 91.1,
+     "p95": 103.2,
+     "bad": false
+    },
+    {
+     "c": 20,
+     "l": "/qr/EX-1",
+     "tp": 94.1,
+     "p95": 110,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/money/facture/EX-1",
+     "tp": 85.7,
+     "p95": 104.2,
+     "bad": true
+    },
+    {
+     "c": 100,
+     "l": "/shopping/mes-commandes/EX-1",
+     "tp": 90,
+     "p95": 100.8,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/qr/EX-1",
+     "tp": 89.5,
+     "p95": 112.8,
+     "bad": true
+    }
+   ]
+  },
+  "B:M1_d": {
+   "breaches": 3,
+   "rows": [
+    {
+     "c": 20,
+     "l": "/money/facture/EX-1",
+     "tp": 89.2,
+     "p95": 116.9,
+     "bad": true
+    },
+    {
+     "c": 20,
+     "l": "/shopping/mes-commandes/EX-1",
+     "tp": 96.3,
+     "p95": 102.6,
+     "bad": false
+    },
+    {
+     "c": 20,
+     "l": "/qr/EX-1",
+     "tp": 90.9,
+     "p95": 102.3,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/money/facture/EX-1",
+     "tp": 84.9,
+     "p95": 108.5,
+     "bad": true
+    },
+    {
+     "c": 100,
+     "l": "/shopping/mes-commandes/EX-1",
+     "tp": 94.2,
+     "p95": 106.9,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/qr/EX-1",
+     "tp": 88.1,
+     "p95": 109.7,
+     "bad": true
+    }
+   ]
+  },
+  "B:M1_e": {
+   "breaches": 2,
+   "rows": [
+    {
+     "c": 20,
+     "l": "/money/facture/EX-1",
+     "tp": 91.3,
+     "p95": 122.8,
+     "bad": false
+    },
+    {
+     "c": 20,
+     "l": "/shopping/mes-commandes/EX-1",
+     "tp": 88.2,
+     "p95": 109.7,
+     "bad": true
+    },
+    {
+     "c": 20,
+     "l": "/qr/EX-1",
+     "tp": 100.5,
+     "p95": 95,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/money/facture/EX-1",
+     "tp": 92.1,
+     "p95": 85.3,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/shopping/mes-commandes/EX-1",
+     "tp": 81,
+     "p95": 116,
+     "bad": true
+    },
+    {
+     "c": 100,
+     "l": "/qr/EX-1",
+     "tp": 104.1,
+     "p95": 97.9,
+     "bad": false
+    }
+   ]
+  },
+  "B:CORR_a": {
+   "breaches": 1,
+   "rows": [
+    {
+     "c": 20,
+     "l": "/money/facture/EX-1",
+     "tp": 101.2,
+     "p95": 104.5,
+     "bad": false
+    },
+    {
+     "c": 20,
+     "l": "/shopping/mes-commandes/EX-1",
+     "tp": 102.3,
+     "p95": 92.3,
+     "bad": false
+    },
+    {
+     "c": 20,
+     "l": "/qr/EX-1",
+     "tp": 101.6,
+     "p95": 93.8,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/money/facture/EX-1",
+     "tp": 99.1,
+     "p95": 104.3,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/shopping/mes-commandes/EX-1",
+     "tp": 85.5,
+     "p95": 112.4,
+     "bad": true
+    },
+    {
+     "c": 100,
+     "l": "/qr/EX-1",
+     "tp": 93.9,
+     "p95": 115.2,
+     "bad": false
+    }
+   ]
+  },
+  "B:CORR_b": {
+   "breaches": 2,
+   "rows": [
+    {
+     "c": 20,
+     "l": "/money/facture/EX-1",
+     "tp": 107.2,
+     "p95": 95.2,
+     "bad": false
+    },
+    {
+     "c": 20,
+     "l": "/shopping/mes-commandes/EX-1",
+     "tp": 103.7,
+     "p95": 86.9,
+     "bad": false
+    },
+    {
+     "c": 20,
+     "l": "/qr/EX-1",
+     "tp": 87.5,
+     "p95": 110,
+     "bad": true
+    },
+    {
+     "c": 100,
+     "l": "/money/facture/EX-1",
+     "tp": 85.9,
+     "p95": 104,
+     "bad": true
+    },
+    {
+     "c": 100,
+     "l": "/shopping/mes-commandes/EX-1",
+     "tp": 91.7,
+     "p95": 109.5,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/qr/EX-1",
+     "tp": 101,
+     "p95": 96.1,
+     "bad": false
+    }
+   ]
+  },
+  "B:CORR_c": {
+   "breaches": 2,
+   "rows": [
+    {
+     "c": 20,
+     "l": "/money/facture/EX-1",
+     "tp": 95.2,
+     "p95": 112.1,
+     "bad": false
+    },
+    {
+     "c": 20,
+     "l": "/shopping/mes-commandes/EX-1",
+     "tp": 93.8,
+     "p95": 101.2,
+     "bad": false
+    },
+    {
+     "c": 20,
+     "l": "/qr/EX-1",
+     "tp": 97.3,
+     "p95": 94,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/money/facture/EX-1",
+     "tp": 86.3,
+     "p95": 103.9,
+     "bad": true
+    },
+    {
+     "c": 100,
+     "l": "/shopping/mes-commandes/EX-1",
+     "tp": 96,
+     "p95": 94.6,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/qr/EX-1",
+     "tp": 86.6,
+     "p95": 111.6,
+     "bad": true
+    }
+   ]
+  },
+  "B:CORR_d": {
+   "breaches": 1,
+   "rows": [
+    {
+     "c": 20,
+     "l": "/money/facture/EX-1",
+     "tp": 98.8,
+     "p95": 108.8,
+     "bad": false
+    },
+    {
+     "c": 20,
+     "l": "/shopping/mes-commandes/EX-1",
+     "tp": 88.2,
+     "p95": 106.7,
+     "bad": true
+    },
+    {
+     "c": 20,
+     "l": "/qr/EX-1",
+     "tp": 96.5,
+     "p95": 94.3,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/money/facture/EX-1",
+     "tp": 100.3,
+     "p95": 93.3,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/shopping/mes-commandes/EX-1",
+     "tp": 96.5,
+     "p95": 92.7,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/qr/EX-1",
+     "tp": 94.8,
+     "p95": 102.8,
+     "bad": false
+    }
+   ]
+  },
+  "B:CORR_e": {
+   "breaches": 2,
+   "rows": [
+    {
+     "c": 20,
+     "l": "/money/facture/EX-1",
+     "tp": 89.7,
+     "p95": 113.8,
+     "bad": true
+    },
+    {
+     "c": 20,
+     "l": "/shopping/mes-commandes/EX-1",
+     "tp": 96.7,
+     "p95": 102.1,
+     "bad": false
+    },
+    {
+     "c": 20,
+     "l": "/qr/EX-1",
+     "tp": 107,
+     "p95": 88.6,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/money/facture/EX-1",
+     "tp": 89.5,
+     "p95": 108.2,
+     "bad": true
+    },
+    {
+     "c": 100,
+     "l": "/shopping/mes-commandes/EX-1",
+     "tp": 93.6,
+     "p95": 100.6,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/qr/EX-1",
+     "tp": 104.2,
+     "p95": 97.7,
+     "bad": false
+    }
+   ]
+  }
+ },
+ "buildBreaches": {
+  "M1": [
+   3,
+   7,
+   7,
+   7,
+   6
+  ],
+  "CORR": [
+   1,
+   4,
+   2,
+   2,
+   4
+  ]
+ },
+ "cross": {
+  "A:M1": [
+   4,
+   2,
+   2,
+   3,
+   2,
+   3,
+   3,
+   4,
+   5,
+   4,
+   3,
+   5,
+   3,
+   6,
+   4,
+   4,
+   2,
+   4,
+   6,
+   4,
+   4,
+   3,
+   4,
+   5,
+   4
+  ],
+  "A:CORR": [
+   0,
+   1,
+   1,
+   0,
+   0,
+   2,
+   1,
+   1,
+   3,
+   3,
+   1,
+   1,
+   1,
+   2,
+   1,
+   2,
+   2,
+   1,
+   1,
+   1,
+   2,
+   2,
+   1,
+   1,
+   2
+  ],
+  "B:M1": [
+   3,
+   2,
+   1,
+   1,
+   1,
+   4,
+   1,
+   2,
+   3,
+   3,
+   3,
+   1,
+   3,
+   3,
+   2,
+   3,
+   1,
+   2,
+   4,
+   2,
+   3,
+   1,
+   1,
+   2,
+   2
+  ],
+  "B:CORR": [
+   2,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   2,
+   1,
+   2,
+   1,
+   2,
+   2,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1,
+   2,
+   2
+  ]
+ },
+ "C1C2": {
+  "M1": {
+   "C1": 7,
+   "C2": 6,
+   "C3": 6
+  },
+  "CORR": {
+   "C1": 0,
+   "C2": 3,
+   "C3": 2
+  }
+ },
+ "dispersion": {
+  "A:REFS": {
+   "tp_moy": 21,
+   "tp_max": 31.8,
+   "p95_moy": 22.5,
+   "p95_max": 35.1
+  },
+  "A:M1": {
+   "tp_moy": 23.4,
+   "tp_max": 30.3,
+   "p95_moy": 19.8,
+   "p95_max": 32.1
+  },
+  "A:CORR": {
+   "tp_moy": 23,
+   "tp_max": 32.5,
+   "p95_moy": 27.7,
+   "p95_max": 68.8
+  },
+  "B:REFD": {
+   "tp_moy": 12.3,
+   "tp_max": 18.6,
+   "p95_moy": 19.7,
+   "p95_max": 26.2
+  },
+  "B:M1": {
+   "tp_moy": 13.9,
+   "tp_max": 17.6,
+   "p95_moy": 19.7,
+   "p95_max": 25.2
+  },
+  "B:CORR": {
+   "tp_moy": 16.7,
+   "tp_max": 20.1,
+   "p95_moy": 18.6,
+   "p95_max": 22.7
+  }
+ }
+}

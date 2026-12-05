@@ -1,7 +1,7 @@
 # Rapport M1 — Fondations (M3-P2-M1)
 
 **Exécution selon** `M3_P2_M1_CADRAGE_FINAL_v5.md` — autorisation écrite du propriétaire (4 déc. 2026, 22:34 Lusaka).
-**Statut : M1 reste NON VALIDÉE jusqu'à décision explicite du propriétaire.** Architecture actuelle = celle de la mission corrective (§13, commit `7299c94`) : dossiers de langue statiques `fr/` et `en/`, contrôle des ids par le proxy, plus aucun rewrite. Performance : le résultat B-1 initial était NON VALIDÉ (9 dépassements sur 18, §6) ; après la mission corrective, C-08 donne **0/18** (campagne 1) puis **3/18** (répétition indépendante) : critère **non reproductible**, voir §13. Le verdict reste au propriétaire. Statut de clôture de la mission : `M1_CORRECTIVE_C08_REPEAT_COMPLETED — AWAITING_OWNER_VALIDATION`. Rien n'est mergé ni déployé ; la PR #35 reste Draft.
+**Statut : M1 reste NON VALIDÉE jusqu'à décision explicite du propriétaire.** Architecture actuelle = celle de la mission corrective (§13, commit `7299c94`) : dossiers de langue statiques `fr/` et `en/`, contrôle des ids par le proxy, plus aucun rewrite. Performance : le résultat B-1 initial était NON VALIDÉ (9 dépassements sur 18, §6) ; après la mission corrective, C-08 donne **0/18** (campagne 1), **3/18** (répétition) puis **2/18** (campagne finale renforcée, 5 instances) : critère **non satisfait de façon stable** (deux points récurrents sous le seuil de débit), voir §13.3. Le verdict reste au propriétaire. Statut de clôture de la mission : `M1_FINAL_C08_VALIDATION_COMPLETED — AWAITING_OWNER_DECISION` (ne signifie pas que M1 est validée). Rien n'est mergé ni déployé ; la PR #35 reste Draft.
 **Mise à jour B-1 (5 déc. 2026)** : le propriétaire a pris acte du résultat NON VALIDÉ, conservé intégralement les seuils C-08, autorisé une investigation technique en lecture seule et cette mise à jour documentaire. Aucune correction technique n'est appliquée ni autorisée.
 **Écarts E-a et E-b : décisions du propriétaire du 5 déc. 2026 (01:03)** — E-a : équivalence sémantique acceptée **pour M1 uniquement, sous conditions** (la garantie octet pour octet n'est **pas** déclarée satisfaite) ; E-b : les deux rewrites acceptés comme **exception de configuration propre à M1**, sous conditions. Voir §10 et §11.
 **Version corrigée** après la revue de conformité du 5 déc. 2026 (journal des corrections : §12).
@@ -461,3 +461,17 @@ Vitest 154/154 ; `verify-m1` 286 OK ; `verify-m1-casse` 25 OK (272 URL invalides
 
 ### 13.5 Recommandation
 Ne pas déclarer M1 validée sur C-08 : le critère n'est pas reproductible (0/18 puis 3/18), bien que la correction soit saine et améliore nettement la performance. Options pour le propriétaire (aucune appliquée) : accepter avec réserve documentée ; exiger une preuve plus robuste (≥ 5 instances par build, ou preview de l'hébergeur visé) ; autoriser une optimisation ciblée des routes P3/neutres et de `/infos`.
+
+### 13.3 Campagne finale renforcée (5 instances, 5 déc. 2026, soir)
+
+**Statut : `M1_FINAL_C08_VALIDATION_COMPLETED — AWAITING_OWNER_DECISION`. Ce statut ne signifie pas que M1 est validée ; M1 reste NON VALIDÉE jusqu'à décision explicite du propriétaire.**
+
+Rapport complet : `docs/m3/M3_P2_M1_C08_FINAL_RAPPORT.md` ; données : `docs/m3/data/m1-final-c08/`. Aucun code, aucun seuil modifié (sources identiques à `7299c94`).
+
+| | C1 (3 inst.) | C2 (3 inst.) | C3 (5 inst.) |
+|---|---|---|---|
+| Code corrigé : dépassements sur 18 | 0 | 3 | **2** |
+| M1 d'origine | 7 | 6 | 6 |
+
+Points récurrents du code corrigé : `/infos` à 20 connexions (débit 88,0 % en C2 et C3) et `/money/facture/EX-1` à 100 connexions (90,6 / 83,1 / 89,5 %). Le critère C-08 n'est donc pas satisfait au sens strict. Recommandation : options 1 (dérogation documentée), 2 (optimisation ciblée) ou 3 (mesure sur l'hébergeur visé), à décider par le propriétaire ; aucune n'est appliquée.
+
