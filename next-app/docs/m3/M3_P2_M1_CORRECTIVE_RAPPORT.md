@@ -152,3 +152,7 @@ CPU par requête (moyenne des tours, par instance) : REF-S 1,82/1,77/1,76 ms ; M
 - Serveurs expérimentaux : tous arrêtés (0 processus `next-server`).
 - Données brutes et scripts : `docs/m3/data/m1-corrective/` (campagnes A/B, analyses, empreintes, serveurs, journaux de vérification, scripts de build/lancement/analyse, liste d'URL historiques).
 - Prochaine étape : nouvelle autorisation écrite requise avant toute fusion, tout déploiement ou toute mission suivante.
+
+## Addendum (répétition indépendante, 5 déc. 2026)
+
+La répétition de C-08 recommandée au §7 a été faite (`M3_P2_M1_C08_REPEAT_RAPPORT.md`) : builds et instances neufs, même protocole, mêmes seuils. Résultat : **3 dépassements sur 18** pour le code corrigé (contre 0/18 ici), 6/18 pour M1 d'origine. Le verdict « 0 dépassement » du §7 ci-dessus n'a donc **pas été reproduit** ; il reste exact pour cette campagne, mais ne suffit pas à établir C-08. M1 reste NON VALIDÉE jusqu'à décision du propriétaire. Le contenu de ce rapport n'est pas réécrit.

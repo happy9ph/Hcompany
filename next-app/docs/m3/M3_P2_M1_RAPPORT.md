@@ -1,7 +1,7 @@
 # Rapport M1 — Fondations (M3-P2-M1)
 
 **Exécution selon** `M3_P2_M1_CADRAGE_FINAL_v5.md` — autorisation écrite du propriétaire (4 déc. 2026, 22:34 Lusaka).
-**Statut global : performance NON VALIDÉE — résultat B-1 : NON VALIDÉ (clôture du 5 déc. 2026, §6 « Clôture B-1 »). M1 n'est PAS validée globalement.** Les seuils C-08 sont inchangés et 9 des 18 points évalués les dépassent. Tout le reste des vérifications est vert. Rien n'est mergé ni déployé ; la PR #35 reste Draft.
+**Statut : M1 reste NON VALIDÉE jusqu'à décision explicite du propriétaire.** Architecture actuelle = celle de la mission corrective (§13, commit `7299c94`) : dossiers de langue statiques `fr/` et `en/`, contrôle des ids par le proxy, plus aucun rewrite. Performance : le résultat B-1 initial était NON VALIDÉ (9 dépassements sur 18, §6) ; après la mission corrective, C-08 donne **0/18** (campagne 1) puis **3/18** (répétition indépendante) : critère **non reproductible**, voir §13. Le verdict reste au propriétaire. Statut de clôture de la mission : `M1_CORRECTIVE_C08_REPEAT_COMPLETED — AWAITING_OWNER_VALIDATION`. Rien n'est mergé ni déployé ; la PR #35 reste Draft.
 **Mise à jour B-1 (5 déc. 2026)** : le propriétaire a pris acte du résultat NON VALIDÉ, conservé intégralement les seuils C-08, autorisé une investigation technique en lecture seule et cette mise à jour documentaire. Aucune correction technique n'est appliquée ni autorisée.
 **Écarts E-a et E-b : décisions du propriétaire du 5 déc. 2026 (01:03)** — E-a : équivalence sémantique acceptée **pour M1 uniquement, sous conditions** (la garantie octet pour octet n'est **pas** déclarée satisfaite) ; E-b : les deux rewrites acceptés comme **exception de configuration propre à M1**, sous conditions. Voir §10 et §11.
 **Version corrigée** après la revue de conformité du 5 déc. 2026 (journal des corrections : §12).
@@ -12,6 +12,20 @@
 - **Limite d'attestation (A7)** : « backend intact » ne porte que sur le diff de ce dépôt. Le dépôt `hcompany_backend` n'a fait l'objet d'aucune opération de cette mission, mais son état n'a pas été examiné ici.
 
 ---
+
+## 0. Architecture actuelle (après la mission corrective du 5 déc. 2026)
+
+| Élément | État actuel |
+|---|---|
+| Routes migrées | Un dossier statique par langue : `src/app/fr/…` et `src/app/en/…` (9 fichiers chacun : layout racine, `(home)` + `infos`, `(port)` + `formations`, `formations/[id]`, `connexion`, `compte`, `h/[slug]`). Les pilotes réexportent les pages `(legacy)`. Il n'existe plus de segment dynamique `[lang]`. URL publiques inchangées (`/fr/…`, `/en/…`). |
+| Langue | Constante du dossier (`const lang = "fr"` ou `"en"`) ; `<html lang>` en découle ; aucune lecture de cookie ni d'en-tête. Langue inconnue ou en casse différente (`/xx`, `/FR`) : aucun dossier, **404 natif** `no-store`, aucune entrée de cache. |
+| Proxy (`src/proxy.js`) | Redirige (307, `private, no-store`) les 6 routes pilotes sans préfixe ; **7ᵉ motif de matcher** : un id de formation invalide sous `/fr|/en` est réécrit vers `/__id-formation-invalide` (404 sans rendu ni cache). Motif et fonction `isInvalidFormationPath` dans `src/lib/migrated-routes.js`. |
+| `next.config.mjs` | Flag `globalNotFound` ; **plus aucun rewrite de formation** (seuls `/api/v1` et `/uploads` si `API_ORIGIN` est valide). |
+| Adaptateur de navigation | `src/port/router.jsx` lit la langue dans le chemin (`usePathname()`), pas dans un paramètre d'URL. |
+| ISR `formations/[id]` | `dynamicParams = true`, `revalidate = 3600`, `generateStaticParams` vide ; `isValidFormationId` + `notFound()` en seconde protection. |
+| Tests | `m1-foundations.test.js` et `lang.test.js` portés sur ce contrat ; `scripts/verify-m1-casse.mjs` (casse, ISR, disque). |
+
+Les sections §2 à §12 décrivent le travail de M1 tel que livré initialement : lorsqu'une description concerne `[lang]` ou les deux rewrites, elle est signalée **« (architecture initiale, remplacée au §13) »**. Les rapports et données historiques (`M3_P2_M1_RAPPORT_*`, `docs/m3/data/*`) ne sont pas réécrits.
 
 ## 1. Branche et commits (18 commits confirmés par le propriétaire + 1 commit de clôture documentaire + 1 commit de mise à jour documentaire B-1 = 20 ; du plus ancien au plus récent)
 
@@ -37,13 +51,15 @@
 | 244d904 | Clôture documentaire : remplacement des formulations « options pour votre décision » par une mention d'historique ; décompte mis à jour. Documentation seulement |
 | (commit de mise à jour B-1) | Intégration du rapport de clôture B-1 (NON VALIDÉ) et de l'investigation. Ce rapport seul modifié ; son hash figure dans la livraison (un fichier ne peut pas contenir le hash de son propre commit) |
 
+**Commits de la mission corrective (postérieurs aux 20 commits ci-dessus)** : `7299c94` (code : dossiers `fr/` et `en/`, proxy, suppression des rewrites, défaut de casse), `3ec99b8` (rapport correctif et données), puis le commit documentaire de la répétition C-08 (ce rapport, `M3_P2_M1_C08_REPEAT_RAPPORT.md`, données `docs/m3/data/m1-corrective-repeat/`). La table ci-dessus décrit les commits d'origine ; les lignes `31b3664` et `784549a` parlent de `[lang]` au titre de l'architecture initiale (§0).
+
 ## 2. Fichiers
 
 **Déplacés (108, `git mv`, contenu identique à 100 %)** : toutes les routes historiques → `src/app/(legacy)/…`. `src/app/api/` et `globals.css` restent en place. `layout.jsx` → `(legacy)/layout.jsx` (R098 : seul l'import `../globals.css` change).
 
-**Créés (code)** : `src/lib/migrated-routes.js` (registre) ; `src/proxy.js` ; `src/app/[lang]/layout.jsx`, `[lang]/(home)/layout.jsx` + `infos/page.jsx`, `[lang]/(port)/layout.jsx` + `formations/page.jsx`, `formations/[id]/page.jsx`, `connexion/page.jsx`, `compte/page.jsx`, `h/[slug]/page.jsx` ; `src/app/(neutral)/layout.jsx` ; `src/app/global-not-found.jsx`.
+**Créés (code)** : `src/lib/migrated-routes.js` (registre) ; `src/proxy.js` ; `src/app/fr/**` et `src/app/en/**` (9 fichiers chacun : layout racine ; `(home)` layout + `infos` ; `(port)` layout + `formations`, `formations/[id]`, `connexion`, `compte`, `h/[slug]` ; créés initialement sous `src/app/[lang]/`, renommés par la mission corrective) ; `src/app/(neutral)/layout.jsx` ; `src/app/global-not-found.jsx`.
 
-**Modifiés** : `next.config.mjs` (flag `globalNotFound` + 2 rewrites 404) ; `src/port/router.jsx` ; `src/port/context/LanguageContext.jsx` ; `src/port/components/sections/ExploreServices.jsx` ; `docs/m3/PORT_DIVERGENCES.md` ; `scripts/verify-routes.mjs` ; `scripts/verify-previews.mjs`.
+**Modifiés** : `next.config.mjs` (flag `globalNotFound` ; les 2 rewrites 404 initiaux ont été supprimés par la mission corrective) ; `src/port/router.jsx` ; `src/port/context/LanguageContext.jsx` ; `src/port/components/sections/ExploreServices.jsx` ; `docs/m3/PORT_DIVERGENCES.md` ; `scripts/verify-routes.mjs` ; `scripts/verify-previews.mjs`.
 
 **Tests** : `tests/m1-foundations.test.js`, `tests/m1-router.test.jsx` (nouveaux) ; `tests/lang.test.js`, `tests/guardrails.test.js`, `tests/previews.test.js`, `tests/routes.test.js` (modifiés).
 
@@ -91,9 +107,9 @@ La seule assertion plus étroite que l'originale est la dernière ligne (portée
 
 | | Résultat |
 |---|---|
-| N-6a — `dynamicParams` | `dynamicParams=false` **au niveau page** pour les pages SSG ; au niveau layout il se propage et écrase le `true` de `[id]` → inutilisable. `[id]` : `true`, `generateStaticParams` vide, validation `isValidFormationId` sinon `notFound()`. |
-| N-6b — ids/langues invalides | 404 réel, `Cache-Control` sans cache serveur : 2 rewrites `next.config` (id invalide ; langue inconnue). Aucune entrée de cache créée par URL invalide. |
-| N-6c — volume ISR | ≈ 30 995 octets / entrée (id × langue) ; **pire cas 199 998 entrées ≈ 6,2 Go** (ids 1–99999 × 2 langues) — risque documenté, borné par `FORMATION_MAX_ID` et le motif d'id. |
+| N-6a — `dynamicParams` | **Actuel** : les pages pilotes sont sous des dossiers statiques ; seul `h/[slug]` porte `dynamicParams = false` (avec `generateStaticParams` sur les 14 slugs) ; `[id]` : `true`, `generateStaticParams` vide, validation `isValidFormationId` sinon `notFound()`. *(Architecture initiale : `dynamicParams=false` page par page, impossible au niveau du layout `[lang]`.)* |
+| N-6b — ids/langues invalides | **Actuel** : id invalide sous `/fr|/en` → réécriture par le proxy vers une route inexistante ; langue inconnue ou en casse différente → aucun dossier, 404 natif. Dans les deux cas `Cache-Control: private, no-cache, no-store`, **aucune entrée de cache créée** (272 URL invalides, 0 fichier : `verify-m1-casse`). *(Architecture initiale : 2 rewrites `next.config` ; ils laissaient `/FR/formations/<id>` créer des entrées ISR, défaut corrigé au §13.)* |
+| N-6c — volume ISR | ≈ 29 Ko / entrée (id × langue, mesure `verify-m1` actuelle ; ≈ 31 Ko à l'origine) ; **pire cas 199 998 entrées ≈ 5,8 Go (actuel) / 6,2 Go (initial)** (ids 1–99999 × 2 langues) — risque documenté, borné par `FORMATION_MAX_ID` et le motif d'id. |
 | N-6d — `(neutral)` | Layout sans page **accepté par le build**, aucun repli nécessaire. |
 
 ## 5. SSG / ISR / cache (build neuf + démarrage à froid, `verify-m1` en premier)
@@ -255,8 +271,8 @@ Distinct des observations ci-dessus : l'écart de débit sous charge pourrait ve
 | # | Écart | Justification / effet |
 |---|---|---|
 | a | Intégrité des jetons vérifiée **sémantiquement**, pas octet par octet (v5 §6.3) — **ACCEPTÉ pour M1 uniquement, sous conditions** (décision du 5 déc.) | Voir §10 : octet pour octet démontré seulement dans la fonction du proxy ; **non démontré** de bout en bout (18/72 cas identiques sur HTTP réel). La garantie octet pour octet **n'est pas déclarée satisfaite**. |
-| b | `next.config.mjs` : 2 rewrites ajoutés en plus du flag `globalNotFound` — **ACCEPTÉ comme exception de configuration propre à M1, sous conditions** (décision du 5 déc.) | Voir §11 (rewrites exacts, justification, nécessité, tests, portée de la règle 2). |
-| c | `dynamicParams=false` posé **page par page**, pas au niveau layout | Au niveau layout il se propage et écrase le `true` de `[id]`. |
+| b | *(architecture initiale, remplacée au §13)* `next.config.mjs` : 2 rewrites ajoutés en plus du flag `globalNotFound` — **ACCEPTÉ comme exception de configuration propre à M1, sous conditions** (décision du 5 déc.) | Voir §11 (rewrites exacts, justification, nécessité, tests, portée de la règle 2). |
+| c | *(architecture initiale)* `dynamicParams=false` posé **page par page**, pas au niveau layout | Au niveau layout il se propage et écrase le `true` de `[id]`. |
 | d | `(neutral)` : layout sans page | Accepté par le build ; le repli prévu n'a pas été nécessaire. |
 | e | `global-not-found` stable pour les URL non appariées | Le défaut `notFound()` ISR en 200 est indépendant et traité par (b). |
 | f | `ExploreServices.jsx` : `<a href="/infos#rejoindre">` → `<Link>` | Nécessaire pour que le lien suive le préfixe de langue ; ligne ajoutée à `PORT_DIVERGENCES.md`. |
@@ -331,6 +347,8 @@ Les alternatives examinées avant cette décision sont conservées ci-après **u
 Décision enregistrée : équivalence sémantique pour M1 uniquement (alternative 2), avec les conditions 1 à 4 ci-dessus. L'alternative 3 n'est pas retenue.
 
 ## 11. E-b : les deux rewrites de `next.config.mjs` — **ACCEPTÉS COMME EXCEPTION DE CONFIGURATION PROPRE À M1, SOUS CONDITIONS**
+
+> **Section historique : ces deux rewrites ont été supprimés par la mission corrective (commit `7299c94`, §13).** Le contrôle des ids invalides est désormais fait par le proxy, et le défaut de casse décrit plus bas est corrigé. Le contenu ci-dessous est conservé comme historique de la décision E-b du 5 déc. 2026 et décrit l'architecture initiale ; la levée exceptionnelle de la condition 4 pour la mission corrective est consignée au §13.
 
 ### Décision du propriétaire (5 déc. 2026, 01:03)
 
@@ -416,3 +434,30 @@ Aucune modification du code applicatif, de la configuration, des seuils, ni des 
 **Clôture documentaire M1 (instruction du 5 déc. 2026, 01:08)** : formulations « options pour votre décision » remplacées par une mention d'historique (§10, §11) ; décisions E-a / E-b enregistrées ; hash du commit f1f8cb8 ajouté au §1 ; décompte : 18 commits confirmés + 1 commit de clôture documentaire = 19. Aucun code, aucune configuration, aucun seuil, aucune mesure ; les deux JSON bruts de performance sont inchangés.
 
 **Mise à jour B-1 (autorisation du 5 déc. 2026, « Suite M1 après B-1 »)** : ajout de « Clôture B-1 » (§6, résultat NON VALIDÉ) et de l'investigation technique ; en-tête, §1 (décompte : 20 commits), §9 mis à jour. **Conservés intacts** : décisions E-a et E-b (§10, §11), réserves documentaires, résultats historiques, statut Draft de la PR #35, les deux JSON bruts de performance. Aucun code, aucune configuration, aucun seuil modifié ; aucune correction technique appliquée.
+
+**Mise à jour documentaire de la mission corrective (5 déc. 2026, « Poursuite de M1 »)** : ajout de la section « 0. Architecture actuelle » et du §13 ; descriptions de `[lang]` et des deux rewrites marquées « architecture initiale » (§2, §4, §7) ou « section historique » (§11) ; rapports et données historiques inchangés ; aucun fichier de code modifié.
+
+## 13. Mission corrective et répétition indépendante de C-08 (5 déc. 2026)
+
+**Statut : `M1_CORRECTIVE_C08_REPEAT_COMPLETED — AWAITING_OWNER_VALIDATION`. M1 reste NON VALIDÉE jusqu'à décision explicite du propriétaire.**
+
+### 13.1 Ce qui a été fait (commit `7299c94`)
+Architecture Mstat_px de l'étude A1–A4 : `src/app/[lang]` remplacé par `src/app/fr` et `src/app/en` (langue constante par dossier) ; contrôle des ids de formation invalides déplacé dans le proxy (7ᵉ motif de matcher) ; les deux rewrites E-b supprimés ; adaptateur de navigation lisant la langue dans le chemin ; défaut de casse (`/FR/formations/<id>` : 404 mis en cache et entrées ISR) corrigé. Le détail, les fichiers, les tests et la campagne figurent dans `M3_P2_M1_CORRECTIVE_RAPPORT.md` ; la répétition dans `M3_P2_M1_C08_REPEAT_RAPPORT.md`. La condition E-b n°4 (aucune autre modification de `src/proxy.js` ni `next.config.mjs`) a été levée **pour cette mission seulement** ; elle s'applique de nouveau.
+
+### 13.2 Conditions E-b dans l'architecture actuelle
+1. Tests de non-collision : conservés et portés (`isInvalidFormationPath` n'intercepte aucune route du manifeste ; 825 URL comparées à M1 d'origine, 819 identiques, 6 écarts = variantes de casse corrigées). 2. Portée : seuls les ids hors format sous `/fr` et `/en` sont réécrits ; une langue inconnue n'a plus de règle (aucun dossier, 404 natif). 3. Les formes `/<segment>/formations/<x>` ont été vérifiées sur 38 segments historiques : identiques. 4. Voir ci-dessus.
+
+### 13.3 Résultats C-08 après correction (seuils inchangés : débit ≥ 90 %, p95 ≤ 125 % ; 3 instances par build, 5 tours, médiane des instances)
+
+| | Code corrigé | M1 d'origine (même campagne) |
+|---|---|---|
+| Campagne 1 (11:41–13:15 UTC) | **0 / 18** | 7 / 18 |
+| Répétition indépendante (13:27–15:14 UTC, builds neufs) | **3 / 18** : `/infos` à 20 (88,0 % / p95 125,4 %), `/money/facture` à 100 (83,1 %), `/qr` à 20 (85,4 %) | 6 / 18 |
+
+Dispersion entre instances jusqu'à 36 % ; CPU par requête des pages pilotes : −12,9 % (campagne 1) et −11,3 % (répétition) par rapport à M1 d'origine ; routes P3/neutres sans gain. Les 18 points détaillés, les empreintes (12 builds par campagne), les données brutes et les limites : `M3_P2_M1_C08_REPEAT_RAPPORT.md` ; `docs/m3/data/m1-corrective/` et `docs/m3/data/m1-corrective-repeat/`.
+
+### 13.4 Tests (build neuf, commit `3ec99b8`)
+Vitest 154/154 ; `verify-m1` 286 OK ; `verify-m1-casse` 25 OK (272 URL invalides, 0 fichier créé) ; `verify-routes` 1 959 OK ; navigateur 61 OK ; hydratation 570 chargements sans erreur ; langue 78 OK ; aperçus 56 OK ; routes privées 0 écart ; `verify-proxy` 34 OK. Non exécutés : ESLint (pas de configuration), hébergeur réel, navigateurs autres que Chromium.
+
+### 13.5 Recommandation
+Ne pas déclarer M1 validée sur C-08 : le critère n'est pas reproductible (0/18 puis 3/18), bien que la correction soit saine et améliore nettement la performance. Options pour le propriétaire (aucune appliquée) : accepter avec réserve documentée ; exiger une preuve plus robuste (≥ 5 instances par build, ou preview de l'hébergeur visé) ; autoriser une optimisation ciblée des routes P3/neutres et de `/infos`.
