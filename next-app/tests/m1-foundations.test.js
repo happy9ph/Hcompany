@@ -23,7 +23,7 @@ describe("registre des routes migrées (contrats)", () => {
   });
   it("le matcher littéral du proxy est strictement égal à celui du registre", () => {
     expect(config.matcher).toEqual(PROXY_MATCHER);
-    expect(PROXY_MATCHER).toHaveLength(7); // 6 routes pilotes + identifiants de formation invalides sous /fr|/en (ex-rewrite E-b n°1)
+    expect(PROXY_MATCHER).toHaveLength(8); // 6 routes pilotes + /interpretation (M2-A T1) + identifiants de formation invalides sous /fr|/en (ex-rewrite E-b n°1)
   });
   it("chaque route migrée existe dans le manifeste et sous src/app/fr ET src/app/en ; aucune page hors registre ; plus de segment [lang]", () => {
     const manifest = new Set(ROUTES.filter((r) => r.kind === "page").map((r) => r.vite));
@@ -130,7 +130,7 @@ describe("adaptateur : localizePath / stripLang", () => {
       const out = localizePath(p, lang);
       if (r.kind === "page" && pilots.has(r.vite)) { expect(out, r.vite).toBe(`/${lang}${p}`); if (lang === "fr") prefixed++; } else expect(out, r.vite).toBe(p);
     }
-    expect(prefixed).toBe(6);
+    expect(prefixed).toBe(7); // 6 pilotes M1 + /interpretation (M2-A T1)
   });
   it("les liens du code source ne contiennent aucun préfixe de langue codé en dur", () => {
     const hits = [];
@@ -182,7 +182,7 @@ describe("proxy de langue (unitaire)", () => {
     const res = PROXY_MATCHER.map(toRe);
     const hit = (p) => res.some((re) => re.test(p));
     for (const p of ["/", "/fr", "/en", "/app", "/oauth-callback", "/qr/EX-1", "/api/v1/x", "/uploads/a.png", "/_next/x", "/formations/bouquets", "/formations/inscription", "/formations/-1", "/formations/mon-bouquet", "/money", "/fr/infos", "/en/formations/1", "/en/formations/99999", "/fr/formations"]) expect(hit(p), p).toBe(false);
-    for (const p of ["/infos", "/h/learning", "/formations", "/formations/12", "/connexion", "/compte", "/fr/formations/abc", "/en/formations/0", "/fr/formations/100000"]) expect(hit(p), p).toBe(true);
+    for (const p of ["/infos", "/h/learning", "/formations", "/formations/12", "/connexion", "/compte", "/interpretation", "/fr/formations/abc", "/en/formations/0", "/fr/formations/100000"]) expect(hit(p), p).toBe(true);
   });
   it("le proxy ne lit ni session ni jeton (aucune décision d'accès)", () => {
     const s = read("src/proxy.js").replace(/\/\/.*$/gm, "");
@@ -195,7 +195,7 @@ describe("intégrité des jetons et paramètres (D-03) — jetons SYNTHÉTIQUES"
     "?token=a%2Bb%2F%3D&state=x&x=1&x=2", "?t=a+b&u=%20&u=%2B", "?code=AbC-1_2.3~4&redirect=%2Fapp%3Fa%3D1%26b%3D2", "?a=%E2%82%AC&b=%c3%a9&c=%25",
     "?empty=&=novalue&flag", "?x=1&&y=2", "?plan=equipe", "?t=" + "A".repeat(900),
   ];
-  for (const base of ["/connexion", "/compte", "/infos", "/formations", "/formations/5", "/h/learning"]) {
+  for (const base of ["/connexion", "/compte", "/infos", "/formations", "/formations/5", "/h/learning", "/interpretation"]) {
     it(`${base} : la requête de Location est identique octet pour octet`, () => {
       for (const q of raws) {
         const r = proxy(req(base + q, { "accept-language": "en" }));
@@ -208,5 +208,26 @@ describe("intégrité des jetons et paramètres (D-03) — jetons SYNTHÉTIQUES"
   }
   it("sans requête : aucun « ? » ajouté ; l'ancre n'est jamais envoyée au serveur (le navigateur la conserve)", () => {
     expect(proxy(req("/connexion", { "accept-language": "fr" })).headers.get("location")).toBe("http://localhost:3000/fr/connexion");
+  });
+});
+
+describe("M2-A / T1 — /interpretation (première route du lot transversal)", () => {
+  it("est migrée : redirigée en 307 sans cookie, préfixée par l'adaptateur, jamais ailleurs", () => {
+    expect(matchMigrated("/interpretation")?.pattern).toBe("/interpretation");
+    expect(matchMigrated("/interpretation/x")).toBeNull();
+    expect(localizePath("/interpretation", "fr")).toBe("/fr/interpretation");
+    expect(localizePath("/interpretation?a=1#b", "en")).toBe("/en/interpretation?a=1#b");
+    const r = proxy(req("/interpretation", { "accept-language": "en" }));
+    expect(r.status).toBe(307);
+    expect(r.headers.get("location")).toBe("http://localhost:3000/en/interpretation");
+    expect(r.headers.get("cache-control")).toBe("private, no-store");
+    expect(r.headers.get("set-cookie")).toBeNull();
+  });
+  it("les pages fr et en réexportent la page historique inchangée (contenu non modifié)", () => {
+    for (const lang of LANGS) expect(read(`src/app/${lang}/(port)/interpretation/page.jsx`).trim()).toBe('export { default, metadata } from "@/app/(legacy)/(port)/interpretation/page.jsx";');
+  });
+  it("les entrées M2-A du matcher n'attrapent ni sous-chemin ni variante : /interpretation/x, /interpretations", () => {
+    expect(PROXY_MATCHER).toContain("/interpretation");
+    expect(matchMigrated("/interpretations")).toBeNull();
   });
 });

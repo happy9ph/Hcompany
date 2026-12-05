@@ -19,7 +19,7 @@ export const FORMATION_REVALIDATE = 3600; // secondes (provisoire)
 export const isValidFormationId = (id) => typeof id === "string" && FORMATION_ID_PATTERN.test(id);
 export const isKnownHSlug = (slug) => typeof slug === "string" && H_SLUGS.includes(slug);
 
-// Les six routes pilotes. `pattern` : forme Next ; `valid(params)` : le paramètre est-il accepté ?
+// Les six routes pilotes (M1) puis les routes du lot M2-A déjà migrées (T1 : /interpretation). `pattern` : forme Next ; `valid(params)` : le paramètre est-il accepté ?
 export const MIGRATED_ROUTES = [
   { pattern: "/infos", render: "ssg", re: /^\/infos$/, valid: () => true },
   { pattern: "/h/:slug", render: "ssg", re: /^\/h\/([^/]+)$/, valid: (m) => isKnownHSlug(m[1]) },
@@ -27,6 +27,8 @@ export const MIGRATED_ROUTES = [
   { pattern: "/formations/:id", render: "isr", re: /^\/formations\/([^/]+)$/, valid: (m) => isValidFormationId(m[1]) },
   { pattern: "/connexion", render: "ssg", re: /^\/connexion$/, valid: () => true },
   { pattern: "/compte", render: "ssg", re: /^\/compte$/, valid: () => true },
+  // M2-A / T1 : première route du lot transversal (publique, sans jeton, statique).
+  { pattern: "/interpretation", render: "ssg", re: /^\/interpretation$/, valid: () => true },
 ];
 
 /**
@@ -56,7 +58,7 @@ export const isInvalidFormationPath = (pathname) => {
   const m = typeof pathname === "string" ? pathname.match(INVALID_FORMATION_ID_PATH) : null;
   return !!m && !isValidFormationId(m[2]);
 };
-export const PROXY_MATCHER = ["/infos", "/h/:slug", "/formations", "/formations/:id(\\d+)", "/connexion", "/compte", INVALID_FORMATION_ID_MATCHER];
+export const PROXY_MATCHER = ["/infos", "/h/:slug", "/formations", "/formations/:id(\\d+)", "/connexion", "/compte", "/interpretation", INVALID_FORMATION_ID_MATCHER]; // M2-A : « /interpretation » (T1) = 8e entrée
 
 // Exclusions obligatoires de toute redirection linguistique (défense en profondeur : contrôlées aussi dans la fonction du proxy).
 const EXCLUDED_PREFIXES = ["/api/", "/uploads/", "/_next/", "/oauth-callback", "/qr/"];
