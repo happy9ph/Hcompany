@@ -2,6 +2,7 @@
 // Usage : npm run build && npx next start -p 3200   puis   BASE=http://127.0.0.1:3200 node scripts/verify-routes.mjs
 // Lancer SANS API_ORIGIN : aucun relais vers un backend n'existe, donc aucune opération réelle n'est possible.
 import { ROUTES } from "../src/lib/routes-manifest.js";
+import { MIGRATED_ROUTES } from "../src/lib/migrated-routes.js";
 import fs from "node:fs";
 import path from "node:path";
 import { REDIRECTS } from "../next.config.mjs";
@@ -17,7 +18,8 @@ const fill = (p) => p.replace(/:(\w+)/g, "exemple");
 const get = (p, init = {}) => fetch(BASE + p, { redirect: "manual", ...init });
 // M3-P2-M1 : /infos, /formations, /connexion, /compte sont migrées (redirigées par le proxy vers /{lang}…). Pour elles,
 // on contrôle le 307 puis on lit la page préfixée : tous les contrôles suivants s'appliquent donc à la page réellement servie.
-const PILOT_FIXED = new Set(["/infos", "/formations", "/connexion", "/compte"]);
+// M2-A : dérivé du registre (routes migrées sans paramètre : 4 pilotes M1 + /interpretation, puis les routes des lots suivants) — plus de liste en dur.
+const PILOT_FIXED = new Set(MIGRATED_ROUTES.map((r) => r.pattern).filter((p) => !p.includes(":")));
 const getFollow = async (p, init = {}) => {
   if (!PILOT_FIXED.has(p)) return get(p, init);
   const first = await get(p, init); const loc = first.headers.get("location") || "";
