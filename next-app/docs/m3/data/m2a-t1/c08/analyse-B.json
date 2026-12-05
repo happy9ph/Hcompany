@@ -1,0 +1,197 @@
+{
+ "phase": "B",
+ "ref": "REFD",
+ "rounds": 5,
+ "points": 450,
+ "errors": 0,
+ "c08": {
+  "BASE": {
+   "breaches": 0,
+   "of": 6,
+   "rows": [
+    {
+     "c": 20,
+     "l": "/money/facture/EX-1",
+     "tp": 95.5,
+     "p95": 100.6,
+     "bad": false
+    },
+    {
+     "c": 20,
+     "l": "/shopping/mes-commandes/EX-1",
+     "tp": 96.3,
+     "p95": 104,
+     "bad": false
+    },
+    {
+     "c": 20,
+     "l": "/qr/EX-1",
+     "tp": 94.1,
+     "p95": 113.4,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/money/facture/EX-1",
+     "tp": 97.1,
+     "p95": 105.4,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/shopping/mes-commandes/EX-1",
+     "tp": 95.4,
+     "p95": 98.3,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/qr/EX-1",
+     "tp": 93.2,
+     "p95": 104.6,
+     "bad": false
+    }
+   ]
+  },
+  "T1": {
+   "breaches": 0,
+   "of": 6,
+   "rows": [
+    {
+     "c": 20,
+     "l": "/money/facture/EX-1",
+     "tp": 97.1,
+     "p95": 101.9,
+     "bad": false
+    },
+    {
+     "c": 20,
+     "l": "/shopping/mes-commandes/EX-1",
+     "tp": 97.5,
+     "p95": 104.8,
+     "bad": false
+    },
+    {
+     "c": 20,
+     "l": "/qr/EX-1",
+     "tp": 95.6,
+     "p95": 107,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/money/facture/EX-1",
+     "tp": 102.2,
+     "p95": 104.8,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/shopping/mes-commandes/EX-1",
+     "tp": 92.7,
+     "p95": 103.1,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/qr/EX-1",
+     "tp": 96,
+     "p95": 110.6,
+     "bad": false
+    }
+   ]
+  }
+ },
+ "t1_vs_base": [
+  {
+   "c": 20,
+   "l": "/money/facture/EX-1",
+   "tp": 101.7,
+   "p95": 101.3
+  },
+  {
+   "c": 20,
+   "l": "/shopping/mes-commandes/EX-1",
+   "tp": 101.2,
+   "p95": 100.8
+  },
+  {
+   "c": 20,
+   "l": "/qr/EX-1",
+   "tp": 101.5,
+   "p95": 94.3
+  },
+  {
+   "c": 100,
+   "l": "/money/facture/EX-1",
+   "tp": 105.2,
+   "p95": 99.5
+  },
+  {
+   "c": 100,
+   "l": "/shopping/mes-commandes/EX-1",
+   "tp": 97.2,
+   "p95": 104.9
+  },
+  {
+   "c": 100,
+   "l": "/qr/EX-1",
+   "tp": 103,
+   "p95": 105.8
+  }
+ ],
+ "nouvelle_route": [],
+ "dispersion": {
+  "REFD": {
+   "moy": 13.5,
+   "max": 21.3
+  },
+  "BASE": {
+   "moy": 13.1,
+   "max": 20
+  },
+  "T1": {
+   "moy": 16.8,
+   "max": 22.4
+  }
+ },
+ "cpu_ms_req": {
+  "REFD": [
+   3.617,
+   3.604,
+   3.611,
+   3.69,
+   3.715
+  ],
+  "BASE": [
+   3.793,
+   3.707,
+   3.806,
+   3.849,
+   3.863
+  ],
+  "T1": [
+   3.737,
+   3.777,
+   3.781,
+   3.81,
+   3.9
+  ]
+ },
+ "par_instance": {
+  "BASE": [
+   0,
+   0,
+   1,
+   1,
+   1
+  ],
+  "T1": [
+   1,
+   0,
+   1,
+   2,
+   2
+  ]
+ }
+}
