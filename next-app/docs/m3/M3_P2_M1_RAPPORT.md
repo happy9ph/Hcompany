@@ -1,7 +1,9 @@
 # Rapport M1 — Fondations (M3-P2-M1)
 
 **Exécution selon** `M3_P2_M1_CADRAGE_FINAL_v5.md` — autorisation écrite du propriétaire (4 déc. 2026, 22:34 Lusaka).
-**Statut : M1 reste NON VALIDÉE jusqu'à décision explicite du propriétaire.** Architecture actuelle = celle de la mission corrective (§13, commit `7299c94`) : dossiers de langue statiques `fr/` et `en/`, contrôle des ids par le proxy, plus aucun rewrite. Performance : le résultat B-1 initial était NON VALIDÉ (9 dépassements sur 18, §6) ; après la mission corrective, C-08 donne **0/18** (campagne 1), **3/18** (répétition) puis **2/18** (campagne finale renforcée, 5 instances) : critère **non satisfait de façon stable** (deux points récurrents sous le seuil de débit), voir §13.3. Le verdict reste au propriétaire. Statut de clôture de la mission : `M1_FINAL_C08_VALIDATION_COMPLETED — AWAITING_OWNER_DECISION` (ne signifie pas que M1 est validée). Rien n'est mergé ni déployé ; la PR #35 reste Draft.
+**Statut : ACCEPTED WITH PERFORMANCE RESERVATION — OWNER APPROVED (décision du propriétaire, 5 déc. 2026, voir §13.4). C-08 n'est PAS satisfait au sens strict ; la réserve ci-dessous doit rester visible et être prise en compte lors de toute validation de performance ultérieure.**
+
+> **Réserve de performance (C-08) — deux écarts récurrents documentés :** `/fr|en/infos` à 20 connexions : 88,0 % du débit de référence ; `/money/facture/EX-1` à 100 connexions : 89,5 % du débit de référence (seuil : ≥ 90 %). Seuils C-08 inchangés ; ces résultats ne constituent pas un passage complet de C-08. Architecture actuelle = celle de la mission corrective (§13, commit `7299c94`) : dossiers de langue statiques `fr/` et `en/`, contrôle des ids par le proxy, plus aucun rewrite. Performance : le résultat B-1 initial était NON VALIDÉ (9 dépassements sur 18, §6) ; après la mission corrective, C-08 donne **0/18** (campagne 1), **3/18** (répétition) puis **2/18** (campagne finale renforcée, 5 instances) : critère **non satisfait de façon stable** (deux points récurrents sous le seuil de débit), voir §13.3. Le verdict reste au propriétaire. Statut de clôture de la mission : `M1_FINAL_C08_VALIDATION_COMPLETED — AWAITING_OWNER_DECISION` (ne signifie pas que M1 est validée). Rien n'est mergé ni déployé ; la PR #35 reste Draft.
 **Mise à jour B-1 (5 déc. 2026)** : le propriétaire a pris acte du résultat NON VALIDÉ, conservé intégralement les seuils C-08, autorisé une investigation technique en lecture seule et cette mise à jour documentaire. Aucune correction technique n'est appliquée ni autorisée.
 **Écarts E-a et E-b : décisions du propriétaire du 5 déc. 2026 (01:03)** — E-a : équivalence sémantique acceptée **pour M1 uniquement, sous conditions** (la garantie octet pour octet n'est **pas** déclarée satisfaite) ; E-b : les deux rewrites acceptés comme **exception de configuration propre à M1**, sous conditions. Voir §10 et §11.
 **Version corrigée** après la revue de conformité du 5 déc. 2026 (journal des corrections : §12).
@@ -474,4 +476,13 @@ Rapport complet : `docs/m3/M3_P2_M1_C08_FINAL_RAPPORT.md` ; données : `docs/m3/
 | M1 d'origine | 7 | 6 | 6 |
 
 Points récurrents du code corrigé : `/infos` à 20 connexions (débit 88,0 % en C2 et C3) et `/money/facture/EX-1` à 100 connexions (90,6 / 83,1 / 89,5 %). Le critère C-08 n'est donc pas satisfait au sens strict. Recommandation : options 1 (dérogation documentée), 2 (optimisation ciblée) ou 3 (mesure sur l'hébergeur visé), à décider par le propriétaire ; aucune n'est appliquée.
+
+### 13.4 Décision du propriétaire (5 déc. 2026, 21:55 Lusaka)
+
+**Statut enregistré : ACCEPTED WITH PERFORMANCE RESERVATION — OWNER APPROVED.**
+
+- Le critère strict C-08 n'est pas considéré comme pleinement satisfait. Les seuils d'origine ne sont pas modifiés et les résultats ne doivent pas être présentés comme un passage complet de C-08.
+- Réserve à maintenir visible dans la documentation de clôture M1 et à prendre en compte lors des validations de performance suivantes : (1) `/fr|en/infos`, 20 connexions : 88,0 % du débit de référence ; (2) `/money/facture/EX-1`, 100 connexions : 89,5 % du débit de référence.
+- La décision autorise la **préparation** de M2 (analyse, plan, critères d'acceptation, risques), sur la branche Next.js actuelle, l'application Vite restant le repli figé. Elle n'autorise ni merge (PR #35 incluse), ni déploiement en production, ni remplacement du frontend de production, ni modification du backend, ni implémentation de M2 sans nouvelle autorisation écrite.
+- La PR #35 reste Draft, non mergée.
 

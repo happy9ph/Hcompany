@@ -239,3 +239,8 @@ Mon avis : l'option 1 si l'objectif est de ne pas retarder la suite du projet, p
 ## 9. Arrêt et état
 
 Serveurs expérimentaux : tous arrêtés. Aucun code modifié depuis `7299c94`. Commits, fichiers et état Git/PR : voir la livraison finale. **Statut : `M1_FINAL_C08_VALIDATION_COMPLETED — AWAITING_OWNER_DECISION`. M1 reste NON VALIDÉE.**
+
+## 10. Décision du propriétaire (postérieure au rapport, 5 déc. 2026, 21:55 Lusaka)
+
+M1 : **ACCEPTED WITH PERFORMANCE RESERVATION — OWNER APPROVED.** C-08 n'est pas considéré comme pleinement satisfait ; seuils inchangés ; la réserve (`/fr|en/infos` à 20 connexions : 88,0 % ; `/money/facture/EX-1` à 100 connexions : 89,5 %) reste documentée et sera prise en compte lors des validations de performance ultérieures. Le corps du rapport ci-dessus n'est pas modifié.
+
