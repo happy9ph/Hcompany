@@ -1,0 +1,67 @@
+(node:930) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/claude/hcompany/next-app/src/lib/migrated-routes.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/claude/hcompany/next-app/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+OK    /fr/infos : 0 erreur console/hydratation (3 chargements)
+OK    /fr/infos : aucune réponse ≥ 400
+OK    /fr/infos : <html lang> toujours "fr" (vu fr), navigateur en langue opposée
+OK    /fr/infos : aucun marqueur de l'autre langue à aucune image (anti-flash)
+OK    /fr/infos : texte attendu (Se connecter)
+OK    /fr/h/learning : 0 erreur console/hydratation (3 chargements)
+OK    /fr/h/learning : aucune réponse ≥ 400
+OK    /fr/h/learning : <html lang> toujours "fr" (vu fr), navigateur en langue opposée
+OK    /fr/h/learning : aucun marqueur de l'autre langue à aucune image (anti-flash)
+OK    /fr/formations : 0 erreur console/hydratation (3 chargements)
+OK    /fr/formations : aucune réponse ≥ 400
+OK    /fr/formations : <html lang> toujours "fr" (vu fr), navigateur en langue opposée
+OK    /fr/formations : aucun marqueur de l'autre langue à aucune image (anti-flash)
+OK    /fr/formations/1 : 0 erreur console/hydratation (3 chargements)
+OK    /fr/formations/1 : aucune réponse ≥ 400
+OK    /fr/formations/1 : <html lang> toujours "fr" (vu fr), navigateur en langue opposée
+OK    /fr/formations/1 : aucun marqueur de l'autre langue à aucune image (anti-flash)
+OK    /fr/connexion : 0 erreur console/hydratation (3 chargements)
+OK    /fr/connexion : aucune réponse ≥ 400
+OK    /fr/connexion : <html lang> toujours "fr" (vu fr), navigateur en langue opposée
+OK    /fr/connexion : aucun marqueur de l'autre langue à aucune image (anti-flash)
+OK    /fr/compte : 0 erreur console/hydratation (3 chargements)
+OK    /fr/compte : aucune réponse ≥ 400
+OK    /fr/compte : <html lang> toujours "fr" (vu fr), navigateur en langue opposée
+OK    /fr/compte : aucun marqueur de l'autre langue à aucune image (anti-flash)
+OK    /en/infos : 0 erreur console/hydratation (3 chargements)
+OK    /en/infos : aucune réponse ≥ 400
+OK    /en/infos : <html lang> toujours "en" (vu en), navigateur en langue opposée
+OK    /en/infos : aucun marqueur de l'autre langue à aucune image (anti-flash)
+OK    /en/infos : texte attendu (Sign in)
+OK    /en/h/learning : 0 erreur console/hydratation (3 chargements)
+OK    /en/h/learning : aucune réponse ≥ 400
+OK    /en/h/learning : <html lang> toujours "en" (vu en), navigateur en langue opposée
+OK    /en/h/learning : aucun marqueur de l'autre langue à aucune image (anti-flash)
+OK    /en/formations : 0 erreur console/hydratation (3 chargements)
+OK    /en/formations : aucune réponse ≥ 400
+OK    /en/formations : <html lang> toujours "en" (vu en), navigateur en langue opposée
+OK    /en/formations : aucun marqueur de l'autre langue à aucune image (anti-flash)
+OK    /en/formations/1 : 0 erreur console/hydratation (3 chargements)
+OK    /en/formations/1 : aucune réponse ≥ 400
+OK    /en/formations/1 : <html lang> toujours "en" (vu en), navigateur en langue opposée
+OK    /en/formations/1 : aucun marqueur de l'autre langue à aucune image (anti-flash)
+OK    /en/connexion : 0 erreur console/hydratation (3 chargements)
+OK    /en/connexion : aucune réponse ≥ 400
+OK    /en/connexion : <html lang> toujours "en" (vu en), navigateur en langue opposée
+OK    /en/connexion : aucun marqueur de l'autre langue à aucune image (anti-flash)
+OK    /en/compte : 0 erreur console/hydratation (3 chargements)
+OK    /en/compte : aucune réponse ≥ 400
+OK    /en/compte : <html lang> toujours "en" (vu en), navigateur en langue opposée
+OK    /en/compte : aucun marqueur de l'autre langue à aucune image (anti-flash)
+OK    /fr/infos : aucun lien vers une route migrée valide sans préfixe /fr/
+OK    /fr/infos : au moins un lien préfixé /fr/ vers une route migrée — /fr/connexion /fr/infos#rejoindre /fr/infos#about
+OK    navigation interne /fr/infos → lien « formations » → /fr/formations — http://127.0.0.1:3300/fr/formations
+OK    bascule de langue /fr/formations → /en/formations (consentement « essentiel seulement », sans cookie) — http://127.0.0.1:3300/en/formations
+OK    aucun cookie de langue créé (seul hc_consent présent) — hc_consent
+OK    page EN après bascule : <html lang=en>
+OK    historique (non migré) /restaurant : pas de redirection de langue — 200
+OK    historique (non migré) /oauth-callback : pas de redirection de langue — 200
+OK    historique (non migré) /qr/ABC123 : pas de redirection de langue — 200
+OK    historique (non migré) /app : pas de redirection de langue — 200
+OK    historique (non migré) /dashboard : pas de redirection de langue — 200
+
+61 OK, 0 en échec

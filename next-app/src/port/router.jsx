@@ -3,23 +3,29 @@
 import NextLink from "next/link";
 import { useRouter, usePathname, useSearchParams as useNextSearchParams, useParams as useNextParams } from "next/navigation";
 import { createContext, forwardRef, useCallback, useContext, useEffect, useMemo } from "react";
+import { localizePath, stripLang } from "@/lib/migrated-routes.js";
 
-const href = (to) => (typeof to === "string" ? to : `${to?.pathname ?? ""}${to?.search ?? ""}${to?.hash ?? ""}`);
+export { stripLang };
+const href0 = (to) => (typeof to === "string" ? to : `${to?.pathname ?? ""}${to?.search ?? ""}${to?.hash ?? ""}`);
+// M3-P2-M1 — adaptateur centralisé : sous /fr/… ou /en/… (paramètre d'URL `lang`), un lien vers une route MIGRÉE du registre
+// reçoit le préfixe de langue ; tout autre chemin (non migré, OAuth/QR, API, externe, ancre) reste tel quel. Hors préfixe : aucun changement.
+const useHref = () => { const lang = (usePathname().match(/^\/(fr|en)(?=\/|$)/) || [])[1]; return useCallback((to) => localizePath(href0(to), lang), [lang]); };
 export const Link = forwardRef(function Link({ to, replace, state, reloadDocument, ...rest }, ref) { // eslint-disable-line no-unused-vars
+  const href = useHref();
   return <NextLink ref={ref} href={href(to ?? "#")} replace={replace} {...rest} />;
 });
 export function NavLink({ to, className, children, end, ...rest }) {
-  const path = usePathname(); const h = href(to);
-  const on = end ? path === h : path === h || path.startsWith(h + "/");
+  const href = useHref(); const path = stripLang(usePathname()); const h0 = href0(to); const h = href(to);
+  const on = end ? path === h0 : path === h0 || path.startsWith(h0 + "/");
   const cls = typeof className === "function" ? className({ isActive: on }) : className;
   return <NextLink href={h} className={cls} aria-current={on ? "page" : undefined} {...rest}>{typeof children === "function" ? children({ isActive: on }) : children}</NextLink>;
 }
 export function useNavigate() {
-  const r = useRouter();
-  return useMemo(() => (to, opts = {}) => { if (typeof to === "number") return to < 0 ? r.back() : r.forward(); return opts.replace ? r.replace(href(to)) : r.push(href(to)); }, [r]);
+  const r = useRouter(); const href = useHref();
+  return useMemo(() => (to, opts = {}) => { if (typeof to === "number") return to < 0 ? r.back() : r.forward(); return opts.replace ? r.replace(href(to)) : r.push(href(to)); }, [r, href]);
 }
 export function useLocation() {
-  const pathname = usePathname(); const sp = useNextSearchParams();
+  const pathname = stripLang(usePathname()); const sp = useNextSearchParams();
   const hash = typeof window !== "undefined" ? window.location.hash : "";
   return useMemo(() => ({ pathname, search: sp.toString() ? `?${sp}` : "", hash, state: null, key: pathname + sp }), [pathname, sp, hash]);
 }
@@ -36,7 +42,7 @@ export function useSearchParams() {
   return [useMemo(() => new URLSearchParams(sp.toString()), [sp]), set];
 }
 export function Navigate({ to, replace }) {
-  const r = useRouter(); const h = href(to);
+  const r = useRouter(); const href = useHref(); const h = href(to);
   useEffect(() => { (replace ? r.replace : r.push)(h); }, [r, h, replace]);
   return null;
 }

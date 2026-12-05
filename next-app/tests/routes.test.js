@@ -7,7 +7,7 @@ import { SITE_NAV, APP_NAV, FOOTER_NAV, CONSOLE_NAV } from "../src/lib/nav.js";
 import { canAccess, homeFor } from "../src/lib/access.js";
 
 const root = process.cwd();
-const appDir = path.join(root, "src/app");
+const appDir = path.join(root, "src/app/(legacy)"); // M3-P2-M1 : les routes historiques vivent dans le groupe (legacy)
 const GROUPS = { site: "(site)", auth: "(auth)", console: "(console)", app: "app", home: "(home)", port: "(port)" };
 
 function pageFile(r) {

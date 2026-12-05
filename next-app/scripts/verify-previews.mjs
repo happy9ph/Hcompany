@@ -1,3 +1,4 @@
+import { matchMigrated } from "../src/lib/migrated-routes.js";
 // Étape 2 (M3 Phase 1) : les 4 aperçus de conception (D-07) affichent la mention « Aperçu de conception — données fictives »,
 // n'émettent aucune requête applicative, ne stockent rien et ne traitent aucun jeton.
 // Usage : BASE=http://127.0.0.1:3200 node scripts/verify-previews.mjs   (contre `next start`, sans API_ORIGIN)
@@ -23,7 +24,9 @@ for (const vp of [{ w: 1280, h: 800 }, { w: 390, h: 844 }]) {
       const isDoc = r.resourceType() === "document" && u.origin === ORIGIN && u.pathname === route.split("?")[0] && r.method() === "GET";
       // Préchargement / navigation de Next (en-tête `rsc`) vers une page du site : requête GET de page, sans donnée ni écriture.
       const isNextNav = r.method() === "GET" && u.origin === ORIGIN && !u.pathname.startsWith("/api") && r.headers()["rsc"] === "1";
-      if (!isDoc && !isNextNav && !(r.method() === "GET" && allowedAsset(u))) bad.push(`${r.method()} ${u.origin === ORIGIN ? u.pathname : u.origin}`);
+      // M3-P2-M1 : navigation ou préchargement de page (GET document/fetch) vers une route migrée préfixée (/fr|/en + registre) après redirection du proxy : requête de page, sans donnée ni écriture.
+      const isPilotDoc = ["document", "fetch"].includes(r.resourceType()) && r.method() === "GET" && u.origin === ORIGIN && /^\/(fr|en)\//.test(u.pathname) && !!matchMigrated(u.pathname.replace(/^\/(fr|en)/, ""));
+      if (!isDoc && !isNextNav && !isPilotDoc && !(r.method() === "GET" && allowedAsset(u))) bad.push(`${r.method()} ${u.origin === ORIGIN ? u.pathname : u.origin} [${r.resourceType()}]`);
     });
     const url = BASE + route + (route === "/oauth-callback" ? `#access_token=${FAKE}&refresh_token=${FAKE}&new_account=1` : route === "/nouveau-mot-de-passe" ? `?token=${FAKE}` : "");
     await page.goto(url, { waitUntil: "networkidle" });

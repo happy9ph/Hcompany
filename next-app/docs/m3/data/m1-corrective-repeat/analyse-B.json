@@ -1,0 +1,150 @@
+{
+ "phase": "B",
+ "ref": "REFD",
+ "rounds": 5,
+ "points": 270,
+ "errors": 0,
+ "c08": {
+  "M1": {
+   "breaches": 3,
+   "of": 6,
+   "rows": [
+    {
+     "c": 20,
+     "l": "/money/facture/EX-1",
+     "tp": 98.3,
+     "p95": 98,
+     "bad": false
+    },
+    {
+     "c": 20,
+     "l": "/shopping/mes-commandes/EX-1",
+     "tp": 106.4,
+     "p95": 96.6,
+     "bad": false
+    },
+    {
+     "c": 20,
+     "l": "/qr/EX-1",
+     "tp": 87.6,
+     "p95": 115.9,
+     "bad": true
+    },
+    {
+     "c": 100,
+     "l": "/money/facture/EX-1",
+     "tp": 89.7,
+     "p95": 111.5,
+     "bad": true
+    },
+    {
+     "c": 100,
+     "l": "/shopping/mes-commandes/EX-1",
+     "tp": 88.5,
+     "p95": 120.9,
+     "bad": true
+    },
+    {
+     "c": 100,
+     "l": "/qr/EX-1",
+     "tp": 97.8,
+     "p95": 104.9,
+     "bad": false
+    }
+   ]
+  },
+  "CORR": {
+   "breaches": 2,
+   "of": 6,
+   "rows": [
+    {
+     "c": 20,
+     "l": "/money/facture/EX-1",
+     "tp": 107.2,
+     "p95": 97.4,
+     "bad": false
+    },
+    {
+     "c": 20,
+     "l": "/shopping/mes-commandes/EX-1",
+     "tp": 106.1,
+     "p95": 101.4,
+     "bad": false
+    },
+    {
+     "c": 20,
+     "l": "/qr/EX-1",
+     "tp": 85.4,
+     "p95": 108.5,
+     "bad": true
+    },
+    {
+     "c": 100,
+     "l": "/money/facture/EX-1",
+     "tp": 83.1,
+     "p95": 106.9,
+     "bad": true
+    },
+    {
+     "c": 100,
+     "l": "/shopping/mes-commandes/EX-1",
+     "tp": 90.7,
+     "p95": 114.3,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/qr/EX-1",
+     "tp": 98.3,
+     "p95": 107.5,
+     "bad": false
+    }
+   ]
+  }
+ },
+ "cross": {
+  "M1": [
+   2,
+   2,
+   3,
+   1,
+   0,
+   3,
+   2,
+   2,
+   3
+  ],
+  "CORR": [
+   3,
+   2,
+   2,
+   3,
+   2,
+   4,
+   3,
+   1,
+   2
+  ]
+ },
+ "dispersion": {
+  "moy": 11,
+  "max": 24.1
+ },
+ "cpu_ms_req": {
+  "REFD": [
+   4.376,
+   4.245,
+   4.238
+  ],
+  "M1": [
+   4.463,
+   4.513,
+   4.504
+  ],
+  "CORR": [
+   4.45,
+   4.69,
+   4.464
+  ]
+ }
+}

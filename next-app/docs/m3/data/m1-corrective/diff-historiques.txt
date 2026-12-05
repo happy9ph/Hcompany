@@ -1,0 +1,19 @@
+ÉCART /FR/formations/1 
+   A: 404||s-maxage=3600, stale-while-revalidate=31532400|true 
+   B: 404||private, no-cache, no-store, max-age=0, must-revalidate|false
+ÉCART /FR/formations/12 
+   A: 404||s-maxage=3600, stale-while-revalidate=31532400|true 
+   B: 404||private, no-cache, no-store, max-age=0, must-revalidate|false
+ÉCART /Fr/formations/1 
+   A: 404||s-maxage=3600, stale-while-revalidate=31532400|true 
+   B: 404||private, no-cache, no-store, max-age=0, must-revalidate|false
+ÉCART /Fr/formations/12 
+   A: 404||s-maxage=3600, stale-while-revalidate=31532400|true 
+   B: 404||private, no-cache, no-store, max-age=0, must-revalidate|false
+ÉCART /EN/formations/1 
+   A: 404||s-maxage=3600, stale-while-revalidate=31532400|true 
+   B: 404||private, no-cache, no-store, max-age=0, must-revalidate|false
+ÉCART /EN/formations/12 
+   A: 404||s-maxage=3600, stale-while-revalidate=31532400|true 
+   B: 404||private, no-cache, no-store, max-age=0, must-revalidate|false
+URL testées 825, écarts 6 statuts A {"200":130,"307":5,"404":688,"500":2} statuts B {"200":130,"307":5,"404":688,"500":2}

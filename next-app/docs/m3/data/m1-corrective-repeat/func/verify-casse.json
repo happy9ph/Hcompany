@@ -1,0 +1,134 @@
+{
+ "ok": 25,
+ "ko": 0,
+ "urls": 272,
+ "before": 3195,
+ "after": 3195,
+ "rows": [
+  {
+   "n": "272 URL invalides : toutes en 404, no-store, sans s-maxage ni x-nextjs-cache",
+   "ok": true,
+   "d": ""
+  },
+  {
+   "n": "aucun fichier créé sous .next par ces requêtes (aucune entrée ISR, aucun cache)",
+   "ok": true,
+   "d": "3195 → 3195"
+  },
+  {
+   "n": "/fr/infos : 200",
+   "ok": true,
+   "d": "200"
+  },
+  {
+   "n": "/fr/formations : 200",
+   "ok": true,
+   "d": "200"
+  },
+  {
+   "n": "/fr/connexion : 200",
+   "ok": true,
+   "d": "200"
+  },
+  {
+   "n": "/fr/compte : 200",
+   "ok": true,
+   "d": "200"
+  },
+  {
+   "n": "/fr/h/learning : 200",
+   "ok": true,
+   "d": "200"
+  },
+  {
+   "n": "/fr/formations/1 : 200 ISR",
+   "ok": true,
+   "d": "200 s-maxage=3600, stale-while-revalidate=31532400"
+  },
+  {
+   "n": "/fr/formations/12 : 200 ISR",
+   "ok": true,
+   "d": "200 s-maxage=3600, stale-while-revalidate=31532400"
+  },
+  {
+   "n": "/fr/formations/99999 : 200 ISR",
+   "ok": true,
+   "d": "200 s-maxage=3600, stale-while-revalidate=31532400"
+  },
+  {
+   "n": "/fr/formations/12345 : 200 ISR",
+   "ok": true,
+   "d": "200 s-maxage=3600, stale-while-revalidate=31532400"
+  },
+  {
+   "n": "/en/infos : 200",
+   "ok": true,
+   "d": "200"
+  },
+  {
+   "n": "/en/formations : 200",
+   "ok": true,
+   "d": "200"
+  },
+  {
+   "n": "/en/connexion : 200",
+   "ok": true,
+   "d": "200"
+  },
+  {
+   "n": "/en/compte : 200",
+   "ok": true,
+   "d": "200"
+  },
+  {
+   "n": "/en/h/learning : 200",
+   "ok": true,
+   "d": "200"
+  },
+  {
+   "n": "/en/formations/1 : 200 ISR",
+   "ok": true,
+   "d": "200 s-maxage=3600, stale-while-revalidate=31532400"
+  },
+  {
+   "n": "/en/formations/12 : 200 ISR",
+   "ok": true,
+   "d": "200 s-maxage=3600, stale-while-revalidate=31532400"
+  },
+  {
+   "n": "/en/formations/99999 : 200 ISR",
+   "ok": true,
+   "d": "200 s-maxage=3600, stale-while-revalidate=31532400"
+  },
+  {
+   "n": "/en/formations/12345 : 200 ISR",
+   "ok": true,
+   "d": "200 s-maxage=3600, stale-while-revalidate=31532400"
+  },
+  {
+   "n": "/infos sans préfixe : 307 vers /fr ou /en",
+   "ok": true,
+   "d": "307 /fr/infos"
+  },
+  {
+   "n": "/formations/12 sans préfixe : 307",
+   "ok": true,
+   "d": "307"
+  },
+  {
+   "n": "/formations/bouquets : jamais redirigée ni réécrite",
+   "ok": true,
+   "d": "200"
+  },
+  {
+   "n": "/formations/inscription : jamais redirigée ni réécrite",
+   "ok": true,
+   "d": "200"
+  },
+  {
+   "n": "/formations/-1 : jamais redirigée ni réécrite",
+   "ok": true,
+   "d": "200"
+  }
+ ]
+}
