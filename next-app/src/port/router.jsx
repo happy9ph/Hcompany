@@ -9,7 +9,7 @@ export { stripLang };
 const href0 = (to) => (typeof to === "string" ? to : `${to?.pathname ?? ""}${to?.search ?? ""}${to?.hash ?? ""}`);
 // M3-P2-M1 — adaptateur centralisé : sous /fr/… ou /en/… (paramètre d'URL `lang`), un lien vers une route MIGRÉE du registre
 // reçoit le préfixe de langue ; tout autre chemin (non migré, OAuth/QR, API, externe, ancre) reste tel quel. Hors préfixe : aucun changement.
-const useHref = () => { const lang = useNextParams()?.lang; return useCallback((to) => localizePath(href0(to), lang), [lang]); };
+const useHref = () => { const lang = (usePathname().match(/^\/(fr|en)(?=\/|$)/) || [])[1]; return useCallback((to) => localizePath(href0(to), lang), [lang]); };
 export const Link = forwardRef(function Link({ to, replace, state, reloadDocument, ...rest }, ref) { // eslint-disable-line no-unused-vars
   const href = useHref();
   return <NextLink ref={ref} href={href(to ?? "#")} replace={replace} {...rest} />;

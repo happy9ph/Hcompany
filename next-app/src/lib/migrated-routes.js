@@ -1,5 +1,5 @@
 // M3 Phase 2 / M1 — REGISTRE des routes migrées sous /{lang}/… (source unique du proxy, de l'adaptateur de navigation et des tests).
-// Une route n'est migrée que si elle figure ici ET existe sous src/app/[lang]/. Aucune autre route n'est préfixée par la langue.
+// Une route n'est migrée que si elle figure ici ET existe sous src/app/fr/ et src/app/en/ (un dossier statique par langue). Aucune autre route n'est préfixée par la langue.
 // Paramètres PROVISOIRES (décision N-3, à réévaluer au raccordement du backend — aucune valeur ne vient du backend).
 export const LANGS = ["fr", "en"];
 
@@ -43,8 +43,20 @@ export function matchMigrated(pathname) {
 }
 
 // Matcher du proxy : liste STATIQUE (exigée par Next). Étroit à dessein (décision N-2) : seules les six routes pilotes ;
-// `:id(\\d+)` écarte /formations/bouquets, /formations/inscription, /formations/-1… qui n'atteignent donc jamais le proxy.
-export const PROXY_MATCHER = ["/infos", "/h/:slug", "/formations", "/formations/:id(\\d+)", "/connexion", "/compte"];
+// `:id(\\d+)` (six premières entrées) écarte /formations/bouquets, /formations/inscription, /formations/-1… qui n'atteignent donc jamais le proxy.
+// Septième entrée (M1 corrective, ex-rewrite E-b n°1) : sous /fr ou /en, un identifiant de formation hors format atteint le proxy, qui le
+// réécrit vers une route inexistante (vrai 404, aucun rendu, aucune entrée de cache). Le motif est SYNCHRONISÉ avec FORMATION_ID_PATTERN
+// (test de contrat). Les identifiants valides n'atteignent pas le proxy : aucun coût pour /fr/formations/12. Une langue inconnue
+// (/xx/formations/5) ou une langue en majuscules (/FR/…) ne correspond à aucun dossier : 404 natif de Next, sans rendu ni cache.
+export const INVALID_FORMATION_ID_MATCHER = "/:lang(fr|en)/formations/:id((?![1-9][0-9]{0,4}(?:/|$))[^/]+)";
+export const INVALID_FORMATION_ID_DESTINATION = "/__id-formation-invalide";
+const INVALID_FORMATION_ID_PATH = /^\/(fr|en)\/formations\/([^/]+)$/i; // insensible à la casse : le matcher de Next l'est
+/** /fr|en/formations/<id> avec un id hors format (quelle que soit la casse de la langue) → à réécrire vers un 404. */
+export const isInvalidFormationPath = (pathname) => {
+  const m = typeof pathname === "string" ? pathname.match(INVALID_FORMATION_ID_PATH) : null;
+  return !!m && !isValidFormationId(m[2]);
+};
+export const PROXY_MATCHER = ["/infos", "/h/:slug", "/formations", "/formations/:id(\\d+)", "/connexion", "/compte", INVALID_FORMATION_ID_MATCHER];
 
 // Exclusions obligatoires de toute redirection linguistique (défense en profondeur : contrôlées aussi dans la fonction du proxy).
 const EXCLUDED_PREFIXES = ["/api/", "/uploads/", "/_next/", "/oauth-callback", "/qr/"];

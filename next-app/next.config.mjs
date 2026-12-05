@@ -16,14 +16,6 @@ export const SECURITY_HEADERS = [
   { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" },
 ];
 
-// M3-P2-M1 (N-3, N-6b) : un identifiant de formation hors format (ni 1-99 999 sans zéro initial) sous /fr ou /en est envoyé vers une route inexistante :
-// vrai 404, aucun rendu, aucune entrée de cache. Motif synchronisé avec FORMATION_ID_PATTERN (src/lib/migrated-routes.js) par tests/config.test.js.
-export const INVALID_FORMATION_ID_REWRITES = [
-  { source: "/:lang(fr|en)/formations/:id((?![1-9][0-9]{0,4}(?:/|$))[^/]+)", destination: "/__id-formation-invalide" },
-  // Langue inconnue devant /formations/:id (/xx/formations/5) : même traitement (la page ISR admet tout id valide à la demande).
-  { source: "/:lang((?!(?:fr|en)(?:/|$))[^/]+)/formations/:id", destination: "/__id-formation-invalide" },
-];
-
 export function buildRewrites(origin = process.env.API_ORIGIN) {
   const o = String(origin || "").replace(/\/+$/, "");
   if (!/^https?:\/\/[a-z0-9.-]+(:\d+)?$/i.test(o)) return []; // non configuré : aucun relais (échec explicite côté appel)
@@ -54,7 +46,7 @@ const nextConfig = {
   // métier reste celle du backend (images 5 Mo par défaut). À revérifier sur la preview Vercel (routage différent).
   experimental: { proxyClientMaxBodySize: "50mb", globalNotFound: true }, // M3-P2-M1 (N-5) : 404 global avec plusieurs layouts racine
   async redirects() { return REDIRECTS; },
-  async rewrites() { return [...INVALID_FORMATION_ID_REWRITES, ...buildRewrites()]; },
+  async rewrites() { return [...buildRewrites()]; },
   async headers() { return [{ source: "/:path*", headers: SECURITY_HEADERS }]; },
 };
 export default nextConfig;

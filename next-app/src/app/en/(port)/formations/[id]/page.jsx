@@ -1,5 +1,5 @@
 // /formations/:id — P2 : ISR à la demande, 0 page pré-générée (v5 §5.4). Identifiant validé par le registre (N-3).
-// Les identifiants hors format n'atteignent JAMAIS cette page : une règle de next.config.mjs (INVALID_FORMATION_ID_REWRITES) les envoie en 404
+// Les identifiants hors format n'atteignent JAMAIS cette page : le proxy (src/proxy.js, motif INVALID_FORMATION_ID_MATCHER du registre) les envoie en 404
 // avant tout rendu, car un notFound() lancé ici est stocké en cache avec le statut 200 (constaté en M1, voir le rapport). Le contrôle ci-dessous
 // n'est qu'une seconde protection. Cache borné : revalidate provisoire (3600 s).
 import { notFound } from "next/navigation";

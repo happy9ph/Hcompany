@@ -1,13 +1,15 @@
 // M3 Phase 2 / M1 — redirection des URL pilotes SANS préfixe de langue vers /{lang}/… (décisions D-02, D-03, N-2).
 // Règle de langue : cookie hc_lang (seulement s'il existe déjà) > Accept-Language > fr (src/lib/lang.js). Aucun cookie n'est créé.
-// Le matcher est ÉTROIT : seules les six routes pilotes passent ici ; API, uploads, _next, OAuth, QR, fichiers statiques,
+// Le matcher est ÉTROIT : seules les six routes pilotes (sans préfixe) et les identifiants de formation invalides sous /fr|/en passent ici ; API, uploads, _next, OAuth, QR, fichiers statiques,
 // « / » et toutes les autres routes n'atteignent pas ce fichier. Le proxy ne lit ni session ni jeton et ne décide d'aucun accès.
 import { NextResponse } from "next/server";
 import { resolveLang } from "./lib/lang.js";
-import { isExcludedFromLangRedirect, matchMigrated } from "./lib/migrated-routes.js";
+import { INVALID_FORMATION_ID_DESTINATION, isExcludedFromLangRedirect, isInvalidFormationPath, matchMigrated } from "./lib/migrated-routes.js";
 
 export function proxy(request) {
   const { pathname, search } = request.nextUrl;
+  // Identifiant de formation invalide sous /fr|/en : 404 réel sans rendu ni cache (aucune entrée ISR, aucun s-maxage). Remplace les rewrites E-b.
+  if (isInvalidFormationPath(pathname)) return NextResponse.rewrite(new URL(INVALID_FORMATION_ID_DESTINATION, request.url));
   // Défense en profondeur : exclusions obligatoires, puis validation du paramètre par le registre (valeur invalide : servie telle quelle).
   if (isExcludedFromLangRedirect(pathname) || !matchMigrated(pathname)) return NextResponse.next();
   const lang = resolveLang({ cookie: request.cookies.get("hc_lang")?.value, acceptLanguage: request.headers.get("accept-language") });
@@ -22,4 +24,5 @@ export function proxy(request) {
 }
 
 // Littéral statique exigé par Next ; un test de contrat vérifie qu'il est strictement égal à PROXY_MATCHER (registre).
-export const config = { matcher: ["/infos", "/h/:slug", "/formations", "/formations/:id(\\d+)", "/connexion", "/compte"] };
+export const config = { matcher: ["/infos", "/h/:slug", "/formations", "/formations/:id(\\d+)", "/connexion", "/compte",
+  "/:lang(fr|en)/formations/:id((?![1-9][0-9]{0,4}(?:/|$))[^/]+)"] };

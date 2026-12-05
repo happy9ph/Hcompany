@@ -54,24 +54,25 @@ describe("resolveLang — ordre de priorité décidé par le propriétaire", () 
 
 describe("branchement dans l'application", () => {
   const read = (p) => fs.readFileSync(path.join(process.cwd(), p), "utf8");
-  it("les layouts racine posent la langue sur <html lang> : requête (historique) ou préfixe d'URL (/[lang])", () => {
+  it("les layouts racine posent la langue sur <html lang> : requête (historique) ou préfixe d'URL (dossiers /fr et /en)", () => {
     // M3-P2-M1 (réécrit, C-04) : routes historiques et neutres = langue de la requête (inchangé) ; routes migrées = paramètre d'URL.
     const s = read("src/app/(legacy)/layout.jsx");
     expect(s).toMatch(/getRequestLang\(\)/);
     expect(s).toMatch(/<html lang=\{lang\}/);
     expect(s).not.toMatch(/<html lang="fr"/);
-    const l = read("src/app/[lang]/layout.jsx");
-    expect(l).toMatch(/const \{ lang \} = await params/);
-    expect(l).toMatch(/<html lang=\{lang\}/);
-    expect(l).not.toMatch(/getRequestLang|next\/headers|cookies\(|headers\(/); // aucune lecture de cookie ni d'en-tête : pages prérendables
-    expect(l).toMatch(/LANGS\.includes\(lang\)\) notFound\(\)/); // langue inconnue : 404
+    for (const lang of ["fr", "en"]) {
+      const l = read(`src/app/${lang}/layout.jsx`);
+      expect(l).toMatch(new RegExp(`const lang = "${lang}"`)); // M1 corrective : constante du dossier (remplace await params)
+      expect(l).toMatch(/<html lang=\{lang\}/);
+      expect(l).not.toMatch(/getRequestLang|next\/headers|cookies\(|headers\(/); // aucune lecture de cookie ni d'en-tête : pages prérendables
+    }
   });
   it("les layouts du port transmettent la langue du serveur au fournisseur", () => {
-    // M3-P2-M1 (réécrit, C-04) : historique = langue de la requête (inchangé) ; /[lang] = langue du préfixe d'URL.
+    // M3-P2-M1 (réécrit, C-04) : historique = langue de la requête (inchangé) ; /fr et /en = langue du dossier (préfixe d'URL).
     for (const p of ["src/app/(legacy)/(home)/layout.jsx", "src/app/(legacy)/(port)/layout.jsx", "src/app/(legacy)/app/layout.jsx"]) expect(read(p), p).toMatch(/lang=\{await getRequestLang\(\)\}/);
-    for (const p of ["src/app/[lang]/(home)/layout.jsx", "src/app/[lang]/(port)/layout.jsx"]) {
+    for (const lang of ["fr", "en"]) for (const p of [`src/app/${lang}/(home)/layout.jsx`, `src/app/${lang}/(port)/layout.jsx`]) {
       const s = read(p);
-      expect(s, p).toMatch(/const \{ lang \} = await params/);
+      expect(s, p).toMatch(new RegExp(`const lang = "${lang}"`));
       expect(s, p).toMatch(/lang=\{lang\}/);
       expect(s, p).not.toMatch(/getRequestLang/);
     }
@@ -83,9 +84,9 @@ describe("branchement dans l'application", () => {
     expect(s).not.toMatch(/detectLang|getInitialLang/);
   });
   it("aucune création de cookie côté serveur (lecture seule)", () => {
-    // M3-P2-M1 (réécrit, C-04) : assertion d'origine conservée telle quelle, étendue au layout /[lang] ; le proxy (qui pose des en-têtes
+    // M3-P2-M1 (réécrit, C-04) : assertion d'origine conservée telle quelle, étendue aux layouts /fr et /en ; le proxy (qui pose des en-têtes
     // de cache avec headers.set) et le registre sont contrôlés sur la création de COOKIES uniquement.
-    for (const p of ["src/lib/lang.js", "src/lib/lang-server.js", "src/app/(legacy)/layout.jsx", "src/app/[lang]/layout.jsx"]) expect(read(p), p).not.toMatch(/cookies\(\)\.set|\.set\(|Set-Cookie|cookieStore\.set/);
+    for (const p of ["src/lib/lang.js", "src/lib/lang-server.js", "src/app/(legacy)/layout.jsx", "src/app/fr/layout.jsx", "src/app/en/layout.jsx"]) expect(read(p), p).not.toMatch(/cookies\(\)\.set|\.set\(|Set-Cookie|cookieStore\.set/);
     for (const p of ["src/proxy.js", "src/lib/migrated-routes.js"]) expect(read(p), p).not.toMatch(/cookies\(\)\.set|cookies\.set|Set-Cookie|cookieStore\.set/);
   });
 });
