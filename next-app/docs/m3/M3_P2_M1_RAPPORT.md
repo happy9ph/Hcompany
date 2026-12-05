@@ -1,7 +1,8 @@
 # Rapport M1 — Fondations (M3-P2-M1)
 
 **Exécution selon** `M3_P2_M1_CADRAGE_FINAL_v5.md` — autorisation écrite du propriétaire (4 déc. 2026, 22:34 Lusaka).
-**Statut global : performance NON VALIDÉE — validation suspendue selon B-1.** Tout le reste des vérifications est vert. Rien n'est mergé ni déployé.
+**Statut global : performance NON VALIDÉE — résultat B-1 : NON VALIDÉ (clôture du 5 déc. 2026, §6 « Clôture B-1 »). M1 n'est PAS validée globalement.** Les seuils C-08 sont inchangés et 9 des 18 points évalués les dépassent. Tout le reste des vérifications est vert. Rien n'est mergé ni déployé ; la PR #35 reste Draft.
+**Mise à jour B-1 (5 déc. 2026)** : le propriétaire a pris acte du résultat NON VALIDÉ, conservé intégralement les seuils C-08, autorisé une investigation technique en lecture seule et cette mise à jour documentaire. Aucune correction technique n'est appliquée ni autorisée.
 **Écarts E-a et E-b : décisions du propriétaire du 5 déc. 2026 (01:03)** — E-a : équivalence sémantique acceptée **pour M1 uniquement, sous conditions** (la garantie octet pour octet n'est **pas** déclarée satisfaite) ; E-b : les deux rewrites acceptés comme **exception de configuration propre à M1**, sous conditions. Voir §10 et §11.
 **Version corrigée** après la revue de conformité du 5 déc. 2026 (journal des corrections : §12).
 
@@ -12,7 +13,7 @@
 
 ---
 
-## 1. Branche et commits (18 commits confirmés par le propriétaire + 1 commit de clôture documentaire = 19 ; du plus ancien au plus récent)
+## 1. Branche et commits (18 commits confirmés par le propriétaire + 1 commit de clôture documentaire + 1 commit de mise à jour documentaire B-1 = 20 ; du plus ancien au plus récent)
 
 | Commit | Objet |
 |---|---|
@@ -33,7 +34,8 @@
 | e2726bc | Lien de la Draft PR dans le rapport |
 | 630ff87 | Rapport corrigé après revue (A1–A7), vérification `standalone`, éléments de décision E-a / E-b |
 | f1f8cb8 | Statuts E-a / E-b selon la décision du propriétaire, tableau §5.3, décompte des commits (18e commit) |
-| (commit de clôture documentaire) | Remplacement des formulations « options pour votre décision » par une mention d'historique ; décompte mis à jour. Documentation seulement ; son hash figure dans le rapport de clôture |
+| 244d904 | Clôture documentaire : remplacement des formulations « options pour votre décision » par une mention d'historique ; décompte mis à jour. Documentation seulement |
+| (commit de mise à jour B-1) | Intégration du rapport de clôture B-1 (NON VALIDÉ) et de l'investigation. Ce rapport seul modifié ; son hash figure dans la livraison (un fichier ne peut pas contenir le hash de son propre commit) |
 
 ## 2. Fichiers
 
@@ -190,11 +192,63 @@ Aucune donnée personnelle dans un cache partagé : les routes P3 et neutres son
 
 Le TTFB à requête unique est équivalent à REF-S ; le HTML M1 est ≈ 0,7–0,8 Ko plus lourd (cause non examinée).
 
-### Hypothèses — **non vérifiées** (aucune investigation menée, B-1)
+### Hypothèses de la période historique — **non vérifiées à l'époque** (l'investigation ultérieure figure dans « Clôture B-1 »)
 
 Distinct des observations ci-dessus : l'écart de débit sous charge pourrait venir (a) de l'arbre de layouts plus profond (`[lang]` → groupe → page), (b) du routage par préfixe, (c) du HTML plus lourd, ou (d) du seul bruit de mesure. **Aucune de ces hypothèses n'a été testée.** Une investigation éventuelle fera l'objet d'une décision distincte du propriétaire.
 
-**Conclusion : les seuils approuvés ne sont pas tenus sur 5 combinaisons reproductibles. La validation de performance reste suspendue. Aucun correctif appliqué, aucun seuil modifié.**
+**Conclusion (état des séries historiques, 4–5 déc.) : les seuils approuvés ne sont pas tenus sur 5 combinaisons reproductibles. Aucun correctif appliqué, aucun seuil modifié.** La suspension de la validation a été traitée par B-1 : voir « Clôture B-1 » ci-dessous (résultat **NON VALIDÉ**).
+
+### Clôture B-1 (5 déc. 2026) — résultat **NON VALIDÉ**
+
+**M1 n'est pas validée globalement sur la performance.** Seuils C-08 inchangés (débit ≥ 90 % de la référence ; p95 ≤ 125 %). Les résultats historiques ci-dessus sont conservés tels quels et **ne sont pas mélangés** avec les nouvelles mesures (méthode différente).
+
+**Nouvelle mesure comparative** (5 déc. 2026, 23:49Z → 00:34Z) : trois builds neufs construits depuis les commits `3a5bffc` (REF-S), `05ff2e0` (REF-D) et `244d904` (M1), empreintés (BUILD_ID, hash des sources, hash de `.next`, versions Node 22.23.5 / Next 16.4.6) avant et après la mesure ; serveurs `next start` épinglés sur le CPU 0, générateur de charge (client `http`, keep-alive) sur le CPU 1 (usage moyen 7,6 %, maximum 17,1 % ; steal ≈ 0,7 %) ; 5 tours, ordre des serveurs permuté, 3 000 requêtes à **toutes** les concurrences, médiane des tours ; 360 enregistrements, 1 requête en erreur sur 1 080 000. Une première passe a été invalidée (serveurs arrêtés par l'environnement pendant le tour 4) puis refaite entièrement ; ses fichiers sont conservés à part et non utilisés.
+
+| Conc. | Route | Débit M1 / réf. | p95 M1 / réf. | Verdict |
+|---|---|---|---|---|
+| 20 | `/infos` | 117,5 % | 46 % | ok |
+| 20 | `/h/learning` | 318 % | 25 % | ok |
+| 20 | `/formations` | **89,9 %** | 103 % | **dépassé (limite)** |
+| 20 | `/formations/1` | 323 % | 27 % | ok |
+| 20 | `/connexion` | **80,9 %** | 122 % | **dépassé** |
+| 20 | `/compte` | **77,7 %** | **130 %** | **dépassé** |
+| 20 | `/money/facture/EX-1` (P3, vs REF-D) | **86,5 %** | 120 % | **dépassé** |
+| 20 | `/shopping/mes-commandes/EX-1` (P3) | 91,3 % | 108 % | ok |
+| 20 | `/qr/EX-1` (neutre) | 91,3 % | 111 % | ok |
+| 100 | `/infos` | 141 % | 50 % | ok |
+| 100 | `/h/learning` | 332 % | 25 % | ok |
+| 100 | `/formations` | **79,9 %** | 107 % | **dépassé** |
+| 100 | `/formations/1` | 302 % | 36 % | ok |
+| 100 | `/connexion` | **75,9 %** | 117 % | **dépassé** |
+| 100 | `/compte` | **80,5 %** | 120 % | **dépassé** |
+| 100 | `/money/facture/EX-1` (P3) | **85,5 %** | 120 % | **dépassé** |
+| 100 | `/shopping/mes-commandes/EX-1` (P3) | 90,1 % | 122 % | ok |
+| 100 | `/qr/EX-1` (neutre) | **87,5 %** | 119 % | **dépassé** |
+
+**Bilan : 18 points évalués, 9 dépassés** (tous sur le débit ; le p95 ne dépasse 125 % qu'à `/compte` à 20 connexions). Pages pilotes `/h/learning`, `/formations/1` (ISR) : 302–332 % du débit de REF-S. `/infos` n'est plus en dépassement (il l'était dans l'historique) : la référence REF-S y est instable (771 req/s ici, 1 079 dans l'investigation).
+
+**Traçabilité.** Le build M1 de la période historique reste **non identifiable** (limite définitive, voir ci-dessus). Méthode obligatoire pour toute nouvelle mesure : build depuis un commit nommé (`git archive`), empreintes avant/après, vérification PID ↔ build ↔ port, script et commandes conservés avec leur SHA-256. Après la mesure, BUILD_ID et sources sont identiques pour les trois builds ; le hash de `.next` diffère pour REF-S et M1 à cause de pages écrites au premier rendu (constaté sur la liste des fichiers, sans comparaison octet à octet).
+
+**Écart 1 500 / 3 000 requêtes.** Plafond de 1 500 à 1 connexion dans l'historique, 3 000 dans la nouvelle mesure : aucun effet démontrable ; niveau sans seuil.
+
+**Investigation technique (lecture seule ; essais sur copies hors dépôt : M1 sans proxy, sans rewrites, sans les deux ; profil CPU ; contrôle sans compression).**
+
+| Statut | Énoncé |
+|---|---|
+| **Démontré** | Le serveur est saturé (≈ 99 % du CPU 0) : le débit est borné par le coût CPU par requête. |
+| **Démontré** | Pages pilotes statiques : M1 ≈ 1,05 ms de CPU par requête contre ≈ 0,82 ms pour REF-S (+28 %). |
+| **Démontré (3 tours, copies)** | Les 2 rewrites de `next.config.mjs` (E-b) coûtent ≈ 0,07 ms par requête (≈ un tiers de l'écart). Le proxy n'a pas d'effet mesurable sur ces routes. |
+| **Démontré** | Sans les deux, un écart ≈ +18 % de CPU par requête subsiste (la variante reste à 78–85 % de REF-S sur 7 des 8 points pilotes statiques) : les retirer ne suffirait pas. |
+| **Démontré** | Les pages `/fr/…` sont plus lourdes (HTML +7 %, flux RSC +11 %, **+19 % compressé**) ; la compression gzip, faite à chaque requête, est le plus gros poste CPU des deux serveurs, mais n'explique pas l'écart relatif (le rapport M1/REF-S ne s'améliore pas sans compression). |
+| **Démontré** | La mesure de REF-S est instable d'une passe à l'autre sur certains points (jusqu'à ≈ ±20 %). |
+| **Hypothèse** | La structure `[lang]` + 3 layouts racine (32 routes dynamiques contre 26) alourdit la résolution de route/le rendu mis en cache ; non isolé. |
+| **Hypothèse** | Le contenu de `[lang]/layout.jsx` et des providers explique la hausse de taille ; non isolé. |
+| **Hypothèse** | L'écart P3/neutres de B-1 est en partie du bruit (+4 % de CPU par requête ; 91–103 % du débit dans l'investigation) ; non confirmé. |
+| **Inconnu** | Comportement derrière l'hébergeur réel (compression par le CDN, autre moteur) : non mesurable sans déploiement. |
+
+**Recommandations (non appliquées ; aucune correction n'est autorisée sans décision distincte) :** (1) clarifier le critère/l'environnement de mesure avant correction ; (2) alléger le poids de rendu de `/{lang}/…` après comparaison sur copie avec REF-S ; (3) reconsidérer les 2 rewrites regex (E-b interdit toute autre modification de `next.config.mjs` sans autorisation) ; (4) fiabiliser la mesure (≥ 5 tours, intervalle de confiance, référence dans la même passe) ; (5) isoler sur copie l'effet de la structure `[lang]`. Aucune de ces actions ne garantit à elle seule le respect de C-08.
+
+**Données.** Les données brutes de B-1 et de l'investigation sont **hors dépôt** (dossier de travail de la session : mesure B-1, copies, profils CPU) ; elles ne sont pas committées par cette mise à jour (un seul fichier modifié). Les deux JSON bruts historiques du dépôt sont inchangés.
 
 ## 7. Écarts par rapport à v5
 
@@ -225,7 +279,7 @@ https://github.com/happy9ph/Hcompany/pull/35 — État : **Draft, ouverte**, bas
 
 ## 9. Recommandation
 
-**M1 acceptée avec réserve** (statut retenu par le propriétaire). Fonctionnellement conforme (tests, SSG/ISR, cache, 404, redirections, hydratation, routes privées, build `standalone`). La performance sous charge n'est pas validée (B-1 suspendue). E-a (pour M1 uniquement, sans déclarer l'octet pour octet satisfait) et E-b (exception de configuration propre à M1) sont acceptés sous conditions (§10, §11). **Aucune décision de merge ne peut être prise tant que B-1 reste suspendue.**
+**M1 acceptée avec réserve** (statut retenu par le propriétaire). **Performance : NON VALIDÉ (clôture B-1, 5 déc. 2026) ; M1 n'est pas validée globalement.** Fonctionnellement conforme (tests, SSG/ISR, cache, 404, redirections, hydratation, routes privées, build `standalone`). La performance sous charge n'est pas validée (B-1 clôturée : NON VALIDÉ, 9 points sur 18 dépassés). E-a (pour M1 uniquement, sans déclarer l'octet pour octet satisfait) et E-b (exception de configuration propre à M1) sont acceptés sous conditions (§10, §11). **Aucune décision de merge ne peut être prise tant que la performance reste NON VALIDÉE et sans nouvelle décision écrite du propriétaire.**
 
 ---
 
@@ -360,3 +414,5 @@ Aucune modification du code applicatif, de la configuration, des seuils, ni des 
 **Version finale (décision du 5 déc. 2026, 01:03)** : statuts E-a et E-b mis à jour selon la décision du propriétaire ; tableau §5.3 corrigé (une cellule contenait des barres verticales qui cassaient les colonnes ; la colonne `Vary` est reportée en note) ; décompte des commits confirmé (18). **Toutes les données brutes et tous les résultats existants sont conservés** ; aucun code, aucune configuration, aucun seuil, aucune mesure.
 
 **Clôture documentaire M1 (instruction du 5 déc. 2026, 01:08)** : formulations « options pour votre décision » remplacées par une mention d'historique (§10, §11) ; décisions E-a / E-b enregistrées ; hash du commit f1f8cb8 ajouté au §1 ; décompte : 18 commits confirmés + 1 commit de clôture documentaire = 19. Aucun code, aucune configuration, aucun seuil, aucune mesure ; les deux JSON bruts de performance sont inchangés.
+
+**Mise à jour B-1 (autorisation du 5 déc. 2026, « Suite M1 après B-1 »)** : ajout de « Clôture B-1 » (§6, résultat NON VALIDÉ) et de l'investigation technique ; en-tête, §1 (décompte : 20 commits), §9 mis à jour. **Conservés intacts** : décisions E-a et E-b (§10, §11), réserves documentaires, résultats historiques, statut Draft de la PR #35, les deux JSON bruts de performance. Aucun code, aucune configuration, aucun seuil modifié ; aucune correction technique appliquée.
