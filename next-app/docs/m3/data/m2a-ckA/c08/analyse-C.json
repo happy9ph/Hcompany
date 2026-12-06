@@ -1,0 +1,317 @@
+{
+ "phase": "C",
+ "ref": null,
+ "rounds": 5,
+ "points": 700,
+ "errors": 0,
+ "c08": {},
+ "t3_vs_base": [],
+ "nouvelles_routes": [
+  {
+   "c": 20,
+   "l": "/confidentialite",
+   "tp": 420.4,
+   "p95": 26.1,
+   "bad": false
+  },
+  {
+   "c": 20,
+   "l": "/conditions",
+   "tp": 442.4,
+   "p95": 30.6,
+   "bad": false
+  },
+  {
+   "c": 20,
+   "l": "/creer-un-compte",
+   "tp": 450,
+   "p95": 29.7,
+   "bad": false
+  },
+  {
+   "c": 20,
+   "l": "/bienvenue",
+   "tp": 466,
+   "p95": 27.6,
+   "bad": false
+  },
+  {
+   "c": 20,
+   "l": "/partenaires/u-study",
+   "tp": 480.3,
+   "p95": 26.9,
+   "bad": false
+  },
+  {
+   "c": 20,
+   "l": "/services/design",
+   "tp": 404.9,
+   "p95": 30.7,
+   "bad": false
+  },
+  {
+   "c": 20,
+   "l": "/partenaires/lukondo",
+   "tp": 420.7,
+   "p95": 28.3,
+   "bad": false
+  },
+  {
+   "c": 100,
+   "l": "/confidentialite",
+   "tp": 342.3,
+   "p95": 26.4,
+   "bad": false
+  },
+  {
+   "c": 100,
+   "l": "/conditions",
+   "tp": 355.9,
+   "p95": 27,
+   "bad": false
+  },
+  {
+   "c": 100,
+   "l": "/creer-un-compte",
+   "tp": 336.1,
+   "p95": 25.7,
+   "bad": false
+  },
+  {
+   "c": 100,
+   "l": "/bienvenue",
+   "tp": 332.1,
+   "p95": 25.7,
+   "bad": false
+  },
+  {
+   "c": 100,
+   "l": "/partenaires/u-study",
+   "tp": 333.7,
+   "p95": 25.5,
+   "bad": false
+  },
+  {
+   "c": 100,
+   "l": "/services/design",
+   "tp": 347.1,
+   "p95": 26.3,
+   "bad": false
+  },
+  {
+   "c": 100,
+   "l": "/partenaires/lukondo",
+   "tp": 317.1,
+   "p95": 24.9,
+   "bad": false
+  }
+ ],
+ "dispersion": {
+  "BASE": {
+   "moy": 5.9,
+   "max": 10.3
+  },
+  "T3": {
+   "moy": 17.9,
+   "max": 31.3
+  }
+ },
+ "valeurs": {
+  "BASE c=20 /confidentialite": [
+   245.1,
+   251.4,
+   235.3,
+   242.6,
+   241.1
+  ],
+  "BASE c=20 /conditions": [
+   240.6,
+   242.2,
+   242.8,
+   248.9,
+   232.8
+  ],
+  "BASE c=20 /creer-un-compte": [
+   245.4,
+   253.7,
+   254.5,
+   241.8,
+   246.4
+  ],
+  "BASE c=20 /bienvenue": [
+   254.9,
+   239.3,
+   247.5,
+   249.7,
+   257
+  ],
+  "BASE c=20 /partenaires/u-study": [
+   237.2,
+   239.4,
+   241.6,
+   235.7,
+   249.7
+  ],
+  "BASE c=20 /services/design": [
+   238.3,
+   245.3,
+   233.9,
+   237,
+   246.4
+  ],
+  "BASE c=20 /partenaires/lukondo": [
+   228.8,
+   238,
+   237.8,
+   231.5,
+   238.4
+  ],
+  "BASE c=100 /confidentialite": [
+   237.2,
+   227.4,
+   229.8,
+   241.3,
+   230.3
+  ],
+  "BASE c=100 /conditions": [
+   248.9,
+   257.3,
+   238.5,
+   241.2,
+   246.7
+  ],
+  "BASE c=100 /creer-un-compte": [
+   253.1,
+   249.4,
+   244.8,
+   246.6,
+   244.4
+  ],
+  "BASE c=100 /bienvenue": [
+   239.2,
+   248.9,
+   246.9,
+   254.1,
+   250.8
+  ],
+  "BASE c=100 /partenaires/u-study": [
+   250.8,
+   242.1,
+   234.4,
+   241.3,
+   242.8
+  ],
+  "BASE c=100 /services/design": [
+   231.5,
+   226.6,
+   227,
+   228.2,
+   232
+  ],
+  "BASE c=100 /partenaires/lukondo": [
+   239.3,
+   231.6,
+   227.9,
+   231.5,
+   215.5
+  ],
+  "T3 c=20 /confidentialite": [
+   992.4,
+   1257.7,
+   1311.6,
+   1006.7,
+   1019.8
+  ],
+  "T3 c=20 /conditions": [
+   1071.6,
+   1177.4,
+   1190.2,
+   1005.4,
+   1050.8
+  ],
+  "T3 c=20 /creer-un-compte": [
+   1069.5,
+   1230.6,
+   1260.5,
+   1045.1,
+   1108.7
+  ],
+  "T3 c=20 /bienvenue": [
+   1163.6,
+   1170.1,
+   1345.7,
+   1122.4,
+   1125.7
+  ],
+  "T3 c=20 /partenaires/u-study": [
+   994.2,
+   1262.8,
+   1220,
+   1100.5,
+   1149.8
+  ],
+  "T3 c=20 /services/design": [
+   914.8,
+   1132.1,
+   1150.2,
+   964.8,
+   959.1
+  ],
+  "T3 c=20 /partenaires/lukondo": [
+   975.7,
+   1122.1,
+   1147.1,
+   1000.4,
+   967.5
+  ],
+  "T3 c=100 /confidentialite": [
+   788.4,
+   763.4,
+   761.6,
+   829.9,
+   876.7
+  ],
+  "T3 c=100 /conditions": [
+   760.4,
+   878.1,
+   755.9,
+   946.2,
+   932.4
+  ],
+  "T3 c=100 /creer-un-compte": [
+   870.4,
+   757.2,
+   777.9,
+   880.8,
+   828.7
+  ],
+  "T3 c=100 /bienvenue": [
+   860.4,
+   806.1,
+   803.2,
+   830,
+   826.7
+  ],
+  "T3 c=100 /partenaires/u-study": [
+   787.8,
+   918.8,
+   759.1,
+   808,
+   846.2
+  ],
+  "T3 c=100 /services/design": [
+   826.8,
+   792,
+   810,
+   705.9,
+   710.5
+  ],
+  "T3 c=100 /partenaires/lukondo": [
+   738.1,
+   711.4,
+   734.2,
+   711.2,
+   748.9
+  ]
+ }
+}
