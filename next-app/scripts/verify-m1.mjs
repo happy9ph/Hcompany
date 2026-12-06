@@ -72,7 +72,7 @@ for (const l of ["fr", "en"]) for (const id of ["1", "2", "99999"]) {
   check(`ISR ${p} : Cache-Control borné s-maxage=3600, aucun Set-Cookie`, /s-maxage=3600\b/.test(cc2) && r1.headers.getSetCookie().length === 0 && r2.headers.getSetCookie().length === 0, cc2);
 }
 // --- E. 404 temporaires et valeurs invalides (liste §8.1) ---
-for (const p of ["/fr", "/en", "/fr/app", "/en/app", "/fr/restaurant", "/en/money", "/fr/oauth-callback", "/fr/qr/EX-1", "/xx/infos", "/de/formations", "/fr/h/inconnu", "/en/h/demo", "/fr/formations/0", "/fr/formations/-1", "/en/formations/-3", "/fr/formations/100000", "/fr/formations/00001", "/fr/formations/bouquets", "/fr/formations/abc"]) {
+for (const p of ["/fr", "/en", "/fr/app/money", "/en/app/factures", "/fr/restaurant", "/en/money", "/fr/oauth-callback", "/fr/qr/EX-1", "/xx/infos", "/de/formations", "/fr/h/inconnu", "/en/h/demo", "/fr/formations/0", "/fr/formations/-1", "/en/formations/-3", "/fr/formations/100000", "/fr/formations/00001", "/fr/formations/bouquets", "/fr/formations/abc"]) {
   const r = await get(p); const html = await r.text(); check(`404 temporaire ${p}`, r.status === 404, String(r.status));
   check(`404 ${p} : page 404 affichée, noindex`, /404/.test(html) && /noindex/.test(html), "");
 }
@@ -80,7 +80,7 @@ for (const p of ["/fr", "/en", "/fr/app", "/en/app", "/fr/restaurant", "/en/mone
 { const r = await get("/", { "accept-language": "en" }); const h = await r.text();
   check("« / » : 200, aucune redirection, page technique temporaire", r.status === 200 && !r.headers.get("location") && /TEMPORAIRE|temporaire|M1|Next/i.test(h), `${r.status}`);
   check("« / » : <html lang> suit Accept-Language (mécanisme historique inchangé)", lang(h) === "en", String(lang(h)));
-  const a = await get("/app"); check("/app : 200 sans redirection (non migré)", a.status === 200 && !a.headers.get("location"), String(a.status)); }
+  const a = await get("/app/money"); check("/app/money : 200 sans redirection (non migré ; /app seule est migrée en M2-A T5)", a.status === 200 && !a.headers.get("location"), String(a.status)); }
 // --- G. N-6a : portée de dynamicParams ---
 { const a = await get("/fr/formations/3"); check("N-6a : /fr/formations/3 (id valide non pré-généré) = 200 → dynamicParams=false de /h/[slug] ne se propage pas", a.status === 200, String(a.status));
   const b = await get("/fr/h/learning"), c = await get("/fr/h/inconnu"); check("N-6a : /h/learning 200 et /h/inconnu 404", b.status === 200 && c.status === 404, `${b.status}/${c.status}`);

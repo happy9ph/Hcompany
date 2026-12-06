@@ -48,7 +48,7 @@ for (const l of ["fr", "en"]) for (const u of URLS) {
   await r.ctx.close();
 }
 // 3) Flux historique (non migré) inchangés (aucune redirection de langue)
-for (const u of ["/restaurant", "/oauth-callback", "/qr/ABC123", "/app", "/dashboard"]) {
+for (const u of ["/restaurant", "/oauth-callback", "/qr/ABC123", "/app/money", "/money"] /* M2-A T5 : /app et /dashboard sont désormais migrées ; échantillons non migrés équivalents */) {
   const res = await fetch(BASE + u, { redirect: "manual" }); check(`historique (non migré) ${u} : pas de redirection de langue`, res.status === 200, String(res.status));
 }
 await browser.close(); console.log(`\n${ok} OK, ${ko} en échec`); process.exit(ko ? 1 : 0);
