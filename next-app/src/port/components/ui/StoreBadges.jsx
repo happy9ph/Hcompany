@@ -1,4 +1,5 @@
 "use client";
+import { Link } from "@/port/router.jsx";
 /**
  * Badges "Disponible sur l'App Store" / "Disponible sur Google Play" —
  * mènent vers la page du partenaire (aucune vraie fiche de store n'existe
@@ -34,9 +35,9 @@ export default function StoreBadges({ to, size = "default" }) {
   return (
     <div className="flex items-center gap-2.5">
       {BADGES.map(({ key, Icon, small, big }) => (
-        <a
+        <Link
           key={key}
-          href={to}
+          to={to}
           className={`flex items-center gap-2 rounded-xl bg-ink-fixed text-cream-fixed hover:bg-black transition-colors ${
             isSmall ? "px-3 py-1.5" : "px-4 py-2"
           }`}
@@ -46,7 +47,7 @@ export default function StoreBadges({ to, size = "default" }) {
             <span className={`block ${isSmall ? "text-[0.55rem]" : "text-[0.6rem]"} text-cream-fixed/70`}>{small}</span>
             <span className={`block font-medium ${isSmall ? "text-xs" : "text-sm"}`}>{big}</span>
           </span>
-        </a>
+        </Link>
       ))}
     </div>
   );

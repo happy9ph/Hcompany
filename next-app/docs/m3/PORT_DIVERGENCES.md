@@ -19,6 +19,7 @@ Environ 250 fichiers ne diffèrent que par : la directive `"use client";` en tê
 | `components/art/ServicePhoto.jsx` | Modifié | Affiche l'illustration de marque tant qu'aucune photo n'est enregistrée dans `data/photos.js` (supprime les requêtes 404) | D-05 |
 | `components/sections/Learning.jsx` | Modifié | `aria-label` ajouté au lien de couverture de cours (défaut `link-name`) | D-03 ; A11Y-08 |
 | `components/sections/ExploreServices.jsx` | Modifié | Le lien « Devenir partenaire » (`<a href="/infos#rejoindre">`) passe par `Link` : sous un préfixe `/fr` ou `/en`, un lien HTML simple vers une route migrée forçait une redirection du proxy et pouvait changer de langue (cookie absent) | M3-P2-M1 ; adaptateur centralisé |
+| `components/ui/StoreBadges.jsx` | Modifié | Les badges (`<a href={to}>`, par exemple vers `/partenaires/u-study` depuis `/infos`) passent par `Link` : sous un préfixe `/fr` ou `/en`, un lien HTML simple vers une route migrée forçait une redirection du proxy et pouvait changer de langue. Même correction que `ExploreServices.jsx` ; `to="#"` reste inchangé | M3-P2-M2-A (T2) ; adaptateur centralisé |
 
 ## Fichiers ajoutés (écrits à la main, absents de Vite)
 | Fichier (relatif à `src/port/`) | Rôle |
