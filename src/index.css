@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* Le socle Next.js (next-app/) a sa propre configuration Tailwind : exclu de l'analyse des sources du frontend Vite. */
+@source not "../next-app";
 
 @theme {
   --color-ink: #1E1A17;
