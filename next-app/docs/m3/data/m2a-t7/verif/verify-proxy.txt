@@ -1,0 +1,36 @@
+OK   login : 200
+OK   login : 2 Set-Cookie conservés — ["refresh_token=MOCK-REFRESH","second=1"]
+OK   login : attributs du cookie refresh intacts — refresh_token=MOCK-REFRESH; HttpOnly; Secure; SameSite=None; Path=/api/v1/auth; Max-Age=2592000
+OK   login : corps JSON (access_token + refresh_token)
+OK   refresh par cookie seul (rechargement de page)
+OK   refresh sans cookie ni corps -> 401 conservé
+OK   refresh par le corps (jeton en mémoire d'onglet)
+OK   logout : cookie supprimé (Max-Age=0, même Path)
+OK   query string répétée/encodée intacte — ?a=1&a=2&q=caf%C3%A9
+OK   Authorization et X-Admin-Confirm transmis
+OK   méthode PUT
+OK   méthode PATCH
+OK   méthode DELETE
+OK   statut 400 conservé
+OK   statut 401 conservé
+OK   statut 403 conservé
+OK   statut 404 conservé
+OK   statut 422 conservé
+OK   statut 428 conservé
+OK   statut 429 conservé
+OK   statut 500 conservé
+OK   statut 502 conservé
+OK   statut 503 conservé
+OK   multipart 0.05 Mo transmis — statut 200, reçu 52700 o, 4 ms
+OK   multipart 1 Mo transmis — statut 200, reçu 1048847 o, 8 ms
+OK   multipart 5 Mo transmis — statut 200, reçu 5243151 o, 40 ms
+OK   multipart 12 Mo transmis — statut 200, reçu 12583183 o, 74 ms
+OK   multipart 30 Mo transmis — statut 200, reçu 31457551 o, 198 ms
+OK   corps brut 12 Mo : octets et SHA-256 identiques
+OK   /uploads relayé
+OK   /api/geo : pays lu dans l'en-tête Vercel
+OK   /api/geo : sans en-tête -> null
+OK   en-têtes de sécurité identiques à vercel.json
+OK   x-powered-by absent
+
+34 OK, 0 ECHEC

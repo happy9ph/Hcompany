@@ -1,0 +1,8 @@
+(node:666) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/claude/hcompany/next-app/src/lib/migrated-routes.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/claude/hcompany/next-app/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Requêtes ré-écrites par Next avant le proxy (sémantiquement identiques) : 4
+N-6c : ~29073 octets par entrée (id, langue) ; pire cas 199 998 entrées ≈ 5.81 Go
+
+286 OK, 0 en échec

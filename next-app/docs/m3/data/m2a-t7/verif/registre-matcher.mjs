@@ -1,0 +1,11 @@
+import fs from "node:fs";
+import { MIGRATED_ROUTES, PROXY_MATCHER } from "/home/claude/hcompany/next-app/src/lib/migrated-routes.js";
+const src = fs.readFileSync("/home/claude/hcompany/next-app/src/proxy.js", "utf8");
+const lit = JSON.parse("[" + src.match(/matcher:\s*\[([\s\S]*?)\]\s*\};/)[1] + "]");
+const eq = JSON.stringify(lit) === JSON.stringify(PROXY_MATCHER);
+console.log(`matcher littéral (proxy.js) : ${lit.length} motifs ; PROXY_MATCHER : ${PROXY_MATCHER.length} ; identiques : ${eq}`);
+console.log(`registre : ${MIGRATED_ROUTES.length} routes`); for (const r of MIGRATED_ROUTES) console.log("  ", r.pattern, r.render || "");
+const banned = ["/demande-partenariat", "/connexion-qr", "/scanner", "/verifier", "/mot-de-passe-oublie", "/nouveau-mot-de-passe", "/", "/fr", "/en"];
+const hit = PROXY_MATCHER.filter((m) => banned.includes(m) || banned.some((b) => b !== "/" && m.startsWith(b + "/")));
+console.log(`motifs interdits (D-02/D-03) présents dans le matcher : ${hit.length ? hit.join(", ") : "aucun"}`);
+console.log(eq && !hit.length ? "COHÉRENT" : "INCOHÉRENT");

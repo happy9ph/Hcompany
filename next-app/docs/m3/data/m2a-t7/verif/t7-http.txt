@@ -1,0 +1,63 @@
+OK   exclue /demande-partenariat?t=a%2Fb : aucune redirection de langue — {"s":200,"loc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate","sc":null,"lang":"en"}
+OK   exclue /connexion-qr?code=X : aucune redirection de langue — {"s":200,"loc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate","sc":null,"lang":"en"}
+OK   exclue /scanner : aucune redirection de langue — {"s":200,"loc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate","sc":null,"lang":"en"}
+OK   exclue /verifier?token=a+b : aucune redirection de langue — {"s":200,"loc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate","sc":null,"lang":"en"}
+OK   exclue /mot-de-passe-oublie : aucune redirection de langue — {"s":200,"loc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate","sc":null,"lang":"en"}
+OK   exclue /nouveau-mot-de-passe?token=x : aucune redirection de langue — {"s":200,"loc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate","sc":null,"lang":"en"}
+OK   exclue / : aucune redirection de langue — {"s":200,"loc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate","sc":null,"lang":"en"}
+OK   exclue /partenaires/h-learning : aucune redirection de langue — {"s":200,"loc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate","sc":null,"lang":"en"}
+OK   exclue /app/money : aucune redirection de langue — {"s":200,"loc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate","sc":null,"lang":"en"}
+OK   exclue /app/factures : aucune redirection de langue — {"s":200,"loc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate","sc":null,"lang":"en"}
+OK   exclue /money : aucune redirection de langue — {"s":200,"loc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate","sc":null,"lang":"en"}
+OK   exclue /services/inconnu : aucune redirection de langue — {"s":200,"loc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate","sc":null,"lang":"en"}
+OK   exclue /partenaires/inconnu : aucune redirection de langue — {"s":200,"loc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate","sc":null,"lang":"en"}
+OK   exclue /oauth-callback : aucune redirection de langue — {"s":200,"loc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate","sc":null,"lang":"en"}
+OK   exclue /qr/ABC123 : aucune redirection de langue — {"s":200,"loc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate","sc":null,"lang":"en"}
+OK   D-02 /fr inchangée (pas de 307 ajouté par M2-A) — {"s":404,"loc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate","sc":null}
+OK   D-02 /en inchangée (pas de 307 ajouté par M2-A) — {"s":404,"loc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate","sc":null}
+OK   404 /fr/demande-partenariat — {"s":404,"loc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate","sc":null}
+OK   404 /en/verifier — {"s":404,"loc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate","sc":null}
+OK   404 /fr/scanner — {"s":404,"loc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate","sc":null}
+OK   404 /fr/app/money — {"s":404,"loc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate","sc":null}
+OK   404 /en/app/factures — {"s":404,"loc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate","sc":null}
+OK   404 /fr/services/inconnu — {"s":404,"loc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate","sc":null}
+OK   404 /en/partenaires/h-learning — {"s":404,"loc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate","sc":null}
+OK   404 /fr/dashboard/x — {"s":404,"loc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate","sc":null}
+OK   404 /en/app/x — {"s":404,"loc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate","sc":null}
+OK   404 /FR/conditions — {"s":404,"loc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate","sc":null}
+OK   404 /En/app — {"s":404,"loc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate","sc":null}
+OK   404 /xx/bienvenue — {"s":404,"loc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate","sc":null}
+OK   404 /fr/services — {"s":404,"loc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate","sc":null}
+OK   404 /en/admin/y — {"s":404,"loc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate","sc":null}
+OK   layout /fr/interpretation : 200, <html lang="fr">, sans cookie — {"s":200,"loc":null,"cc":"s-maxage=31536000","sc":null,"lang":"fr"}
+OK   layout /en/interpretation : 200, <html lang="en">, sans cookie — {"s":200,"loc":null,"cc":"s-maxage=31536000","sc":null,"lang":"en"}
+OK   layout /fr/confidentialite : 200, <html lang="fr">, sans cookie — {"s":200,"loc":null,"cc":"s-maxage=31536000","sc":null,"lang":"fr"}
+OK   layout /en/confidentialite : 200, <html lang="en">, sans cookie — {"s":200,"loc":null,"cc":"s-maxage=31536000","sc":null,"lang":"en"}
+OK   layout /fr/conditions : 200, <html lang="fr">, sans cookie — {"s":200,"loc":null,"cc":"s-maxage=31536000","sc":null,"lang":"fr"}
+OK   layout /en/conditions : 200, <html lang="en">, sans cookie — {"s":200,"loc":null,"cc":"s-maxage=31536000","sc":null,"lang":"en"}
+OK   layout /fr/creer-un-compte : 200, <html lang="fr">, sans cookie — {"s":200,"loc":null,"cc":"s-maxage=31536000","sc":null,"lang":"fr"}
+OK   layout /en/creer-un-compte : 200, <html lang="en">, sans cookie — {"s":200,"loc":null,"cc":"s-maxage=31536000","sc":null,"lang":"en"}
+OK   layout /fr/bienvenue : 200, <html lang="fr">, sans cookie — {"s":200,"loc":null,"cc":"s-maxage=31536000","sc":null,"lang":"fr"}
+OK   layout /en/bienvenue : 200, <html lang="en">, sans cookie — {"s":200,"loc":null,"cc":"s-maxage=31536000","sc":null,"lang":"en"}
+OK   layout /fr/partenaires/u-study : 200, <html lang="fr">, sans cookie — {"s":200,"loc":null,"cc":"s-maxage=31536000","sc":null,"lang":"fr"}
+OK   layout /en/partenaires/u-study : 200, <html lang="en">, sans cookie — {"s":200,"loc":null,"cc":"s-maxage=31536000","sc":null,"lang":"en"}
+OK   layout /fr/services/design : 200, <html lang="fr">, sans cookie — {"s":200,"loc":null,"cc":"s-maxage=31536000","sc":null,"lang":"fr"}
+OK   layout /en/services/design : 200, <html lang="en">, sans cookie — {"s":200,"loc":null,"cc":"s-maxage=31536000","sc":null,"lang":"en"}
+OK   layout /fr/partenaires/lukondo : 200, <html lang="fr">, sans cookie — {"s":200,"loc":null,"cc":"s-maxage=31536000","sc":null,"lang":"fr"}
+OK   layout /en/partenaires/lukondo : 200, <html lang="en">, sans cookie — {"s":200,"loc":null,"cc":"s-maxage=31536000","sc":null,"lang":"en"}
+OK   layout /fr/app : 200, <html lang="fr">, sans cookie — {"s":200,"loc":null,"cc":"s-maxage=31536000","sc":null,"lang":"fr"}
+OK   layout /en/app : 200, <html lang="en">, sans cookie — {"s":200,"loc":null,"cc":"s-maxage=31536000","sc":null,"lang":"en"}
+OK   layout /fr/dashboard : 200, <html lang="fr">, sans cookie — {"s":200,"loc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate","sc":null,"lang":"fr"}
+OK   layout /en/dashboard : 200, <html lang="en">, sans cookie — {"s":200,"loc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate","sc":null,"lang":"en"}
+OK   layout /fr/settings : 200, <html lang="fr">, sans cookie — {"s":200,"loc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate","sc":null,"lang":"fr"}
+OK   layout /en/settings : 200, <html lang="en">, sans cookie — {"s":200,"loc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate","sc":null,"lang":"en"}
+OK   layout /fr/admin : 200, <html lang="fr">, sans cookie — {"s":200,"loc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate","sc":null,"lang":"fr"}
+OK   layout /en/admin : 200, <html lang="en">, sans cookie — {"s":200,"loc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate","sc":null,"lang":"en"}
+OK   layout /fr/agent : 200, <html lang="fr">, sans cookie — {"s":200,"loc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate","sc":null,"lang":"fr"}
+OK   layout /en/agent : 200, <html lang="en">, sans cookie — {"s":200,"loc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate","sc":null,"lang":"en"}
+OK   307 /conditions (AL=en cookie=-) → /en/conditions, no-store, sans cookie — {"s":307,"loc":"/en/conditions","cc":"private, no-store","sc":null}
+OK   307 /conditions (AL=fr cookie=-) → /fr/conditions, no-store, sans cookie — {"s":307,"loc":"/fr/conditions","cc":"private, no-store","sc":null}
+OK   307 /conditions (AL=de cookie=-) → /fr/conditions, no-store, sans cookie — {"s":307,"loc":"/fr/conditions","cc":"private, no-store","sc":null}
+OK   307 /conditions (AL=fr cookie=hc_lang=en) → /en/conditions, no-store, sans cookie — {"s":307,"loc":"/en/conditions","cc":"private, no-store","sc":null}
+
+61 OK, 0 en échec

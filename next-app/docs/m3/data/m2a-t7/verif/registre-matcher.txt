@@ -1,0 +1,23 @@
+matcher littéral (proxy.js) : 20 motifs ; PROXY_MATCHER : 20 ; identiques : true
+registre : 19 routes
+   /infos ssg
+   /h/:slug ssg
+   /formations ssg
+   /formations/:id isr
+   /connexion ssg
+   /compte ssg
+   /interpretation ssg
+   /confidentialite ssg
+   /conditions ssg
+   /creer-un-compte ssg
+   /bienvenue ssg
+   /partenaires/u-study ssg
+   /services/:slug ssg
+   /partenaires/:slug ssg
+   /app ssg
+   /dashboard dynamic
+   /settings dynamic
+   /admin dynamic
+   /agent dynamic
+motifs interdits (D-02/D-03) présents dans le matcher : aucun
+COHÉRENT

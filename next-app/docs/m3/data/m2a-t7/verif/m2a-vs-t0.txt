@@ -1,0 +1,14 @@
+/confidentialite         avant nu 200 fr 404 | T7 nu 307 /fr/confidentialite fr 200 en 200 s-maxage=31536000
+/conditions              avant nu 200 fr 404 | T7 nu 307 /fr/conditions fr 200 en 200 s-maxage=31536000
+/creer-un-compte         avant nu 200 fr 404 | T7 nu 307 /fr/creer-un-compte fr 200 en 200 s-maxage=31536000
+/interpretation          avant nu 200 fr 404 | T7 nu 307 /fr/interpretation fr 200 en 200 s-maxage=31536000
+/bienvenue               avant nu 200 fr 404 | T7 nu 307 /fr/bienvenue fr 200 en 200 s-maxage=31536000
+/partenaires/u-study     avant nu 200 fr 404 | T7 nu 307 /fr/partenaires/u-study fr 200 en 200 s-maxage=31536000
+/partenaires/lukondo     avant nu 200 fr 404 | T7 nu 307 /fr/partenaires/lukondo fr 200 en 200 s-maxage=31536000
+/partenaires/confismila  avant nu 200 fr 404 | T7 nu 307 /fr/partenaires/confismila fr 200 en 200 s-maxage=31536000
+/services/cybersecurite  avant nu 200 fr 404 | T7 nu 307 /fr/services/cybersecurite fr 200 en 200 s-maxage=31536000
+/app                     avant nu 200 fr 404 | T7 nu 307 /fr/app fr 200 en 200 s-maxage=31536000
+/dashboard               avant nu 200 fr 404 | T7 nu 307 /fr/dashboard fr 200 en 200 private, no-cache, no-
+/settings                avant nu 200 fr 404 | T7 nu 307 /fr/settings fr 200 en 200 private, no-cache, no-
+/admin                   avant nu 200 fr 404 | T7 nu 307 /fr/admin fr 200 en 200 private, no-cache, no-
+/agent                   avant nu 200 fr 404 | T7 nu 307 /fr/agent fr 200 en 200 private, no-cache, no-
