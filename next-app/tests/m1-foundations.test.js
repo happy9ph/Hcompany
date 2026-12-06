@@ -305,3 +305,26 @@ describe("M2-A / T3 — routes dynamiques à liste fermée", () => {
     for (const lang of LANGS) { expect(fs.existsSync(path.join(root, `src/app/${lang}/(port)/partenaires/h-learning`))).toBe(false); }
   });
 });
+
+describe("M2-A / T4 — layouts par langue des coques (site), (console), app", () => {
+  it("chaque coque existe sous fr et en ; aucun layout de langue ne lit cookie ni en-tête (langue = constante du dossier)", () => {
+    for (const lang of LANGS) {
+      for (const f of ["(site)/layout.jsx", "(console)/layout.jsx", "app/layout.jsx", "(port)/layout.jsx", "(home)/layout.jsx", "layout.jsx"]) {
+        const s = read(`src/app/${lang}/${f}`).replace(/\/\/.*$/gm, "");
+        expect(s, `${lang}/${f}`).not.toMatch(/getRequestLang|cookies\(|headers\(/);
+      }
+      expect(read(`src/app/${lang}/app/layout.jsx`)).toContain(`const lang = "${lang}"; return <PortProviders clientOnly lang={lang}>`);
+    }
+  });
+  it("la coque app reprend exactement l'arbre du layout historique (AppShell + Outlet), seule la source de la langue change", () => {
+    const legacy = read("src/app/(legacy)/app/layout.jsx");
+    expect(legacy).toContain("<OutletProvider outlet={children}><AppShell /></OutletProvider>");
+    for (const lang of LANGS) expect(read(`src/app/${lang}/app/layout.jsx`)).toContain("<Suspense fallback={null}><OutletProvider outlet={children}><AppShell /></OutletProvider></Suspense>");
+  });
+  it("(site) et (console) réexportent le layout historique sans modification (langue du contenu inchangée : gabarits non traduits)", () => {
+    for (const lang of LANGS) for (const g of ["(site)", "(console)"]) {
+      expect(read(`src/app/${lang}/${g}/layout.jsx`), `${lang}/${g}`).toContain(`export { default } from "@/app/(legacy)/${g}/layout.jsx";`);
+      expect(read(`src/app/(legacy)/${g}/layout.jsx`)).toMatch(/<div lang="fr" className="contents">/);
+    }
+  });
+});
