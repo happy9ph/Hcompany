@@ -18,10 +18,10 @@ beforeEach(() => { nav.push.mockClear(); nav.replace.mockClear(); nav.back.mockC
 describe("adaptateur de navigation — sous /en", () => {
   beforeEach(() => { nav.params = { lang: "en" }; nav.pathname = "/en/formations"; });
   it("préfixe les routes migrées et laisse les autres intactes", () => {
-    render(<><Link to="/infos">a</Link><Link to="/formations/1?x=1#y">b</Link><Link to="/formations/-1">c</Link><Link to="/formations/bouquets">d</Link><Link to="/oauth-callback">e</Link><Link to="/app">f</Link><Link to={{ pathname: "/compte", search: "?t=1", hash: "#h" }}>g</Link></>);
+    render(<><Link to="/infos">a</Link><Link to="/formations/1?x=1#y">b</Link><Link to="/formations/-1">c</Link><Link to="/formations/bouquets">d</Link><Link to="/oauth-callback">e</Link><Link to="/app/money">f</Link><Link to="/app">i</Link><Link to={{ pathname: "/compte", search: "?t=1", hash: "#h" }}>g</Link></>);
     const h = (t) => screen.getByText(t).getAttribute("href");
     expect(h("a")).toBe("/en/infos"); expect(h("b")).toBe("/en/formations/1?x=1#y"); expect(h("c")).toBe("/formations/-1");
-    expect(h("d")).toBe("/formations/bouquets"); expect(h("e")).toBe("/oauth-callback"); expect(h("f")).toBe("/app"); expect(h("g")).toBe("/en/compte?t=1#h");
+    expect(h("d")).toBe("/formations/bouquets"); expect(h("e")).toBe("/oauth-callback"); expect(h("f")).toBe("/app/money"); expect(h("i")).toBe("/en/app"); /* M2-A T5 : /app (accueil seul) migrée, /app/* non */ expect(h("g")).toBe("/en/compte?t=1#h");
   });
   it("NavLink : l'état actif raisonne sans préfixe", () => {
     render(<><NavLink to="/formations">a</NavLink><NavLink to="/infos">b</NavLink><NavLink to="/formations" end>c</NavLink></>);

@@ -27,4 +27,5 @@ export function proxy(request) {
 export const config = { matcher: ["/infos", "/h/:slug", "/formations", "/formations/:id(\\d+)", "/connexion", "/compte", "/interpretation",
   "/confidentialite", "/conditions", "/creer-un-compte", "/bienvenue", "/partenaires/u-study",
   "/services/:slug(cybersecurite|developpement|design|infrastructure|maintenance)", "/partenaires/:slug(lukondo|confismila)",
+  "/app", "/dashboard", "/settings", "/admin", "/agent",
   "/:lang(fr|en)/formations/:id((?![1-9][0-9]{0,4}(?:/|$))[^/]+)"] };
