@@ -1,0 +1,302 @@
+{
+ "phase": "B",
+ "ref": "REFD",
+ "rounds": 5,
+ "points": 450,
+ "errors": 0,
+ "c08": {
+  "BASE": {
+   "breaches": 0,
+   "of": 6,
+   "rows": [
+    {
+     "c": 20,
+     "l": "/money/facture/EX-1",
+     "tp": 94.3,
+     "p95": 102.3,
+     "bad": false
+    },
+    {
+     "c": 20,
+     "l": "/shopping/mes-commandes/EX-1",
+     "tp": 93.1,
+     "p95": 108,
+     "bad": false
+    },
+    {
+     "c": 20,
+     "l": "/qr/EX-1",
+     "tp": 100.5,
+     "p95": 100.4,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/money/facture/EX-1",
+     "tp": 95.7,
+     "p95": 106.4,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/shopping/mes-commandes/EX-1",
+     "tp": 98.6,
+     "p95": 98.2,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/qr/EX-1",
+     "tp": 93.3,
+     "p95": 109.3,
+     "bad": false
+    }
+   ]
+  },
+  "T6": {
+   "breaches": 0,
+   "of": 6,
+   "rows": [
+    {
+     "c": 20,
+     "l": "/money/facture/EX-1",
+     "tp": 93.9,
+     "p95": 107,
+     "bad": false
+    },
+    {
+     "c": 20,
+     "l": "/shopping/mes-commandes/EX-1",
+     "tp": 91.8,
+     "p95": 113.6,
+     "bad": false
+    },
+    {
+     "c": 20,
+     "l": "/qr/EX-1",
+     "tp": 97.6,
+     "p95": 98.3,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/money/facture/EX-1",
+     "tp": 96.3,
+     "p95": 111.4,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/shopping/mes-commandes/EX-1",
+     "tp": 96.2,
+     "p95": 105,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/qr/EX-1",
+     "tp": 90.8,
+     "p95": 109.4,
+     "bad": false
+    }
+   ]
+  }
+ },
+ "t3_vs_base": [
+  {
+   "c": 20,
+   "l": "/money/facture/EX-1",
+   "tp": 99.6,
+   "p95": 104.5
+  },
+  {
+   "c": 20,
+   "l": "/shopping/mes-commandes/EX-1",
+   "tp": 98.6,
+   "p95": 105.2
+  },
+  {
+   "c": 20,
+   "l": "/qr/EX-1",
+   "tp": 97.1,
+   "p95": 97.9
+  },
+  {
+   "c": 100,
+   "l": "/money/facture/EX-1",
+   "tp": 100.6,
+   "p95": 104.7
+  },
+  {
+   "c": 100,
+   "l": "/shopping/mes-commandes/EX-1",
+   "tp": 97.6,
+   "p95": 107
+  },
+  {
+   "c": 100,
+   "l": "/qr/EX-1",
+   "tp": 97.3,
+   "p95": 100.1
+  }
+ ],
+ "nouvelles_routes": [],
+ "dispersion": {
+  "REFD": {
+   "moy": 8.9,
+   "max": 14
+  },
+  "BASE": {
+   "moy": 9.2,
+   "max": 17.8
+  },
+  "T6": {
+   "moy": 6.9,
+   "max": 10.9
+  }
+ },
+ "valeurs": {
+  "REFD c=20 /money/facture/EX-1": [
+   227.8,
+   245.8,
+   229.6,
+   244.1,
+   240.2
+  ],
+  "REFD c=20 /shopping/mes-commandes/EX-1": [
+   229.4,
+   244.5,
+   234.6,
+   262.8,
+   239.2
+  ],
+  "REFD c=20 /qr/EX-1": [
+   253.2,
+   221.8,
+   235.3,
+   224.4,
+   233.7
+  ],
+  "REFD c=100 /money/facture/EX-1": [
+   238.7,
+   239.6,
+   230.6,
+   222.9,
+   230.3
+  ],
+  "REFD c=100 /shopping/mes-commandes/EX-1": [
+   221.9,
+   224.7,
+   224.8,
+   217.9,
+   230.9
+  ],
+  "REFD c=100 /qr/EX-1": [
+   244.9,
+   232.9,
+   242.9,
+   231.2,
+   243.9
+  ],
+  "BASE c=20 /money/facture/EX-1": [
+   219,
+   214.4,
+   233.2,
+   234.3,
+   226.5
+  ],
+  "BASE c=20 /shopping/mes-commandes/EX-1": [
+   219.1,
+   222.7,
+   227.6,
+   220.6,
+   224.5
+  ],
+  "BASE c=20 /qr/EX-1": [
+   234.9,
+   231.4,
+   224.9,
+   239.6,
+   240.6
+  ],
+  "BASE c=100 /money/facture/EX-1": [
+   222.7,
+   216.6,
+   224.1,
+   220.6,
+   219.8
+  ],
+  "BASE c=100 /shopping/mes-commandes/EX-1": [
+   221.5,
+   233.1,
+   240.1,
+   200.7,
+   209
+  ],
+  "BASE c=100 /qr/EX-1": [
+   240.1,
+   226.7,
+   219.4,
+   206.7,
+   235.7
+  ],
+  "T6 c=20 /money/facture/EX-1": [
+   218.4,
+   219.4,
+   226.5,
+   231.5,
+   225.5
+  ],
+  "T6 c=20 /shopping/mes-commandes/EX-1": [
+   213.9,
+   219.6,
+   221.6,
+   220.6,
+   219.3
+  ],
+  "T6 c=20 /qr/EX-1": [
+   226.5,
+   219.5,
+   237.7,
+   228.2,
+   233
+  ],
+  "T6 c=100 /money/facture/EX-1": [
+   224.7,
+   220,
+   213.8,
+   237.9,
+   222
+  ],
+  "T6 c=100 /shopping/mes-commandes/EX-1": [
+   218,
+   207.2,
+   204.9,
+   216.1,
+   226
+  ],
+  "T6 c=100 /qr/EX-1": [
+   220.6,
+   220,
+   226.5,
+   220.5,
+   227.7
+  ]
+ },
+ "par_instance": {
+  "BASE": [
+   0,
+   1,
+   0,
+   2,
+   0
+  ],
+  "T6": [
+   1,
+   0,
+   0,
+   0,
+   0
+  ]
+ }
+}
