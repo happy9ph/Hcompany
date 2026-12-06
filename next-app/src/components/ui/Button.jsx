@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/LocalLink.jsx"; // M2-A T6 : liens localisés sous /fr|/en (routes migrées seulement)
 import { cn } from "@/lib/cn.js";
 import Icon from "./Icon.jsx";
 

@@ -1,5 +1,5 @@
 import DemoForm from "@/components/ui/DemoForm.jsx";
-import Link from "next/link";
+import Link from "@/components/LocalLink.jsx"; // M2-A T6 : liens localisés sous /fr|/en (routes migrées seulement)
 import Button from "@/components/ui/Button.jsx";
 import { Field, TextInput, Check } from "@/components/ui/Field.jsx";
 import { Alert } from "@/components/ui/States.jsx";

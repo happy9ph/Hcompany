@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/LocalLink.jsx"; // M2-A T6 : liens localisés sous /fr|/en (routes migrées seulement)
 import { cn } from "@/lib/cn.js";
 export default function Card({ href, as: As, className, children, padded = true, ...rest }) {
   const base = cn("rounded-2xl border border-line bg-surface", padded && "p-5", href && "block transition hover:border-svc hover:shadow-md focus-visible:outline-offset-2", className);

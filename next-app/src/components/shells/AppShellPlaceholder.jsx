@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/LocalLink.jsx"; // M2-A T6 : liens localisés sous /fr|/en (routes migrées seulement)
 import NavLink from "@/components/NavLink.jsx";
 import Logo from "@/components/brand/Logo.jsx";
 import ThemeToggle from "@/components/layout/ThemeToggle.jsx";

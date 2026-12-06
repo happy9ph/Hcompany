@@ -1,12 +1,13 @@
 "use client";
-import Link from "next/link";
+import Link from "@/components/LocalLink.jsx"; // M2-A T6 : liens localisés sous /fr|/en (routes migrées seulement)
 import { usePathname } from "next/navigation";
+import { stripLang } from "@/lib/migrated-routes.js";
 import { cn } from "@/lib/cn.js";
 import Icon from "@/components/ui/Icon.jsx";
 
 // variant : "pill" (barre haute), "side" (barre latérale), "tab" (barre basse mobile), "dark-side" (console).
 export default function NavLink({ href, children, exact = false, icon, variant = "pill", onClick }) {
-  const path = usePathname();
+  const path = stripLang(usePathname()); // M2-A T6 : état actif calculé sans le préfixe de langue
   const on = exact ? path === href : path === href || path.startsWith(href + "/");
   const V = {
     pill: cn("rounded-full px-3 py-1.5 text-sm", on ? "bg-svc-soft text-svc-ink font-medium" : "text-ink-soft hover:text-ink hover:bg-latte-soft"),

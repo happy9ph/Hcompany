@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import Link from "next/link";
+import Link from "@/components/LocalLink.jsx"; // M2-A T6 : liens localisés sous /fr|/en (routes migrées seulement)
 import Icon from "@/components/ui/Icon.jsx";
 
 // Tiroir de navigation mobile : fermeture par Échap, clic sur le voile, changement de page ; focus rendu au bouton.
