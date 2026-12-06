@@ -23,7 +23,7 @@ describe("registre des routes migrées (contrats)", () => {
   });
   it("le matcher littéral du proxy est strictement égal à celui du registre", () => {
     expect(config.matcher).toEqual(PROXY_MATCHER);
-    expect(PROXY_MATCHER).toHaveLength(8); // 6 routes pilotes + /interpretation (M2-A T1) + identifiants de formation invalides sous /fr|/en (ex-rewrite E-b n°1)
+    expect(PROXY_MATCHER).toHaveLength(13); // 6 routes pilotes + /interpretation (M2-A T1) + 5 pages publiques (M2-A T2) + identifiants de formation invalides sous /fr|/en (ex-rewrite E-b n°1)
   });
   it("chaque route migrée existe dans le manifeste et sous src/app/fr ET src/app/en ; aucune page hors registre ; plus de segment [lang]", () => {
     const manifest = new Set(ROUTES.filter((r) => r.kind === "page").map((r) => r.vite));
@@ -130,7 +130,7 @@ describe("adaptateur : localizePath / stripLang", () => {
       const out = localizePath(p, lang);
       if (r.kind === "page" && pilots.has(r.vite)) { expect(out, r.vite).toBe(`/${lang}${p}`); if (lang === "fr") prefixed++; } else expect(out, r.vite).toBe(p);
     }
-    expect(prefixed).toBe(7); // 6 pilotes M1 + /interpretation (M2-A T1)
+    expect(prefixed).toBe(12); // 6 pilotes M1 + /interpretation (M2-A T1) + 5 pages publiques (M2-A T2)
   });
   it("les liens du code source ne contiennent aucun préfixe de langue codé en dur", () => {
     const hits = [];
@@ -182,7 +182,7 @@ describe("proxy de langue (unitaire)", () => {
     const res = PROXY_MATCHER.map(toRe);
     const hit = (p) => res.some((re) => re.test(p));
     for (const p of ["/", "/fr", "/en", "/app", "/oauth-callback", "/qr/EX-1", "/api/v1/x", "/uploads/a.png", "/_next/x", "/formations/bouquets", "/formations/inscription", "/formations/-1", "/formations/mon-bouquet", "/money", "/fr/infos", "/en/formations/1", "/en/formations/99999", "/fr/formations"]) expect(hit(p), p).toBe(false);
-    for (const p of ["/infos", "/h/learning", "/formations", "/formations/12", "/connexion", "/compte", "/interpretation", "/fr/formations/abc", "/en/formations/0", "/fr/formations/100000"]) expect(hit(p), p).toBe(true);
+    for (const p of ["/infos", "/h/learning", "/formations", "/formations/12", "/connexion", "/compte", "/interpretation", "/confidentialite", "/conditions", "/creer-un-compte", "/bienvenue", "/partenaires/u-study", "/fr/formations/abc", "/en/formations/0", "/fr/formations/100000"]) expect(hit(p), p).toBe(true);
   });
   it("le proxy ne lit ni session ni jeton (aucune décision d'accès)", () => {
     const s = read("src/proxy.js").replace(/\/\/.*$/gm, "");
@@ -195,7 +195,7 @@ describe("intégrité des jetons et paramètres (D-03) — jetons SYNTHÉTIQUES"
     "?token=a%2Bb%2F%3D&state=x&x=1&x=2", "?t=a+b&u=%20&u=%2B", "?code=AbC-1_2.3~4&redirect=%2Fapp%3Fa%3D1%26b%3D2", "?a=%E2%82%AC&b=%c3%a9&c=%25",
     "?empty=&=novalue&flag", "?x=1&&y=2", "?plan=equipe", "?t=" + "A".repeat(900),
   ];
-  for (const base of ["/connexion", "/compte", "/infos", "/formations", "/formations/5", "/h/learning", "/interpretation"]) {
+  for (const base of ["/connexion", "/compte", "/infos", "/formations", "/formations/5", "/h/learning", "/interpretation", "/confidentialite", "/conditions", "/creer-un-compte", "/bienvenue", "/partenaires/u-study"]) {
     it(`${base} : la requête de Location est identique octet pour octet`, () => {
       for (const q of raws) {
         const r = proxy(req(base + q, { "accept-language": "en" }));
@@ -229,5 +229,34 @@ describe("M2-A / T1 — /interpretation (première route du lot transversal)", (
   it("les entrées M2-A du matcher n'attrapent ni sous-chemin ni variante : /interpretation/x, /interpretations", () => {
     expect(PROXY_MATCHER).toContain("/interpretation");
     expect(matchMigrated("/interpretations")).toBeNull();
+  });
+});
+
+describe("M2-A / T2 — pages publiques statiques", () => {
+  const T2 = ["/confidentialite", "/conditions", "/creer-un-compte", "/bienvenue", "/partenaires/u-study"];
+  it("sont migrées : 307 sans cookie vers /{lang}, préfixées par l'adaptateur", () => {
+    for (const p of T2) {
+      expect(matchMigrated(p)?.pattern, p).toBe(p);
+      expect(localizePath(p, "fr"), p).toBe(`/fr${p}`);
+      expect(localizePath(`${p}?a=1#b`, "en"), p).toBe(`/en${p}?a=1#b`);
+      const r = proxy(req(p, { "accept-language": "en" }));
+      expect(r.status, p).toBe(307);
+      expect(r.headers.get("location"), p).toBe(`http://localhost:3000/en${p}`);
+      expect(r.headers.get("cache-control"), p).toBe("private, no-store");
+      expect(r.headers.get("set-cookie"), p).toBeNull();
+    }
+  });
+  it("les pages fr et en réexportent la page historique inchangée (textes légaux compris : aucune copie, aucune édition)", () => {
+    for (const lang of LANGS) for (const p of T2) {
+      expect(fs.existsSync(path.join(root, `src/app/(legacy)/(port)${p}/page.jsx`)), p).toBe(true);
+      expect(read(`src/app/${lang}/(port)${p}/page.jsx`).trim(), `${lang}${p}`).toBe(`export { default, metadata } from "@/app/(legacy)/(port)${p}/page.jsx";`);
+    }
+  });
+  it("aucun sous-chemin ni variante n'est migré ; /partenaires/h-learning reste hors M2-A", () => {
+    for (const p of ["/confidentialite/x", "/conditionsx", "/creer-un-compte/", "/bienvenues", "/partenaires/u-study/x", "/partenaires/h-learning", "/partenaires"]) {
+      expect(matchMigrated(p), p).toBeNull();
+      expect(localizePath(p, "en"), p).toBe(p);
+    }
+    expect(proxy(req("/partenaires/h-learning", { "accept-language": "en" })).headers.get("location")).toBeNull();
   });
 });

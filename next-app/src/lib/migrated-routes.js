@@ -29,6 +29,12 @@ export const MIGRATED_ROUTES = [
   { pattern: "/compte", render: "ssg", re: /^\/compte$/, valid: () => true },
   // M2-A / T1 : première route du lot transversal (publique, sans jeton, statique).
   { pattern: "/interpretation", render: "ssg", re: /^\/interpretation$/, valid: () => true },
+  // M2-A / T2 : pages publiques statiques (contenu réexporté sans modification ; textes légaux en français sous /en, limite D-11 documentée).
+  { pattern: "/confidentialite", render: "ssg", re: /^\/confidentialite$/, valid: () => true },
+  { pattern: "/conditions", render: "ssg", re: /^\/conditions$/, valid: () => true },
+  { pattern: "/creer-un-compte", render: "ssg", re: /^\/creer-un-compte$/, valid: () => true },
+  { pattern: "/bienvenue", render: "ssg", re: /^\/bienvenue$/, valid: () => true },
+  { pattern: "/partenaires/u-study", render: "ssg", re: /^\/partenaires\/u-study$/, valid: () => true },
 ];
 
 /**
@@ -58,7 +64,8 @@ export const isInvalidFormationPath = (pathname) => {
   const m = typeof pathname === "string" ? pathname.match(INVALID_FORMATION_ID_PATH) : null;
   return !!m && !isValidFormationId(m[2]);
 };
-export const PROXY_MATCHER = ["/infos", "/h/:slug", "/formations", "/formations/:id(\\d+)", "/connexion", "/compte", "/interpretation", INVALID_FORMATION_ID_MATCHER]; // M2-A : « /interpretation » (T1) = 8e entrée
+export const PROXY_MATCHER = ["/infos", "/h/:slug", "/formations", "/formations/:id(\\d+)", "/connexion", "/compte", "/interpretation",
+  "/confidentialite", "/conditions", "/creer-un-compte", "/bienvenue", "/partenaires/u-study", INVALID_FORMATION_ID_MATCHER]; // M2-A : « /interpretation » (T1) ; T2 : 5 pages publiques statiques
 
 // Exclusions obligatoires de toute redirection linguistique (défense en profondeur : contrôlées aussi dans la fonction du proxy).
 const EXCLUDED_PREFIXES = ["/api/", "/uploads/", "/_next/", "/oauth-callback", "/qr/"];
