@@ -3,10 +3,10 @@
 // (aucune IA, aucun appel réseau).
 export const CHATBOT = {
   fr: {
-    greeting: "Bonjour 👋 Je m'appelle Avila. Posez-moi vos questions sur H-Company : services, tarifs, réservation, colis, compte, partenaires… ou choisissez un sujet dans le menu ☰.",
+    greeting: "Bonjour, je m'appelle Avila. Posez-moi vos questions sur H-Company : services, tarifs, réservation, colis, compte, partenaires… ou choisissez un sujet dans le menu.",
     fallback: "Je n'arrive pas à répondre pour le moment. Le plus simple est de nous écrire via le formulaire « Rejoindre le réseau », on vous répond vite.",
     error: "Petit souci de connexion de mon côté. Voici ce que je peux vous dire :",
-    rateLimited: "Vous m'avez envoyé beaucoup de messages d'un coup 😅 Réessayez dans quelques minutes.",
+    rateLimited: "Vous m'avez envoyé beaucoup de messages d'un coup. Réessayez dans quelques minutes.",
     goToForm: "Aller au formulaire",
     restart: "Nouvelle conversation",
     typing: "Avila écrit…",
@@ -31,10 +31,10 @@ export const CHATBOT = {
     ctaKeys: ["contact", "join"],
   },
   en: {
-    greeting: "Hi 👋 I'm Avila. Ask me about H-Company: services, pricing, booking, parcels, your account, partners… or pick a topic from the ☰ menu.",
+    greeting: "Hello, I'm Avila. Ask me about H-Company: services, pricing, booking, parcels, your account, partners… or pick a topic from the menu.",
     fallback: "I can't answer right now. The quickest way is to write to us via the \"Join the network\" form, we reply fast.",
     error: "I'm having a small connection issue. Here's what I can tell you:",
-    rateLimited: "That's a lot of messages at once 😅 Please try again in a few minutes.",
+    rateLimited: "That's a lot of messages at once. Please try again in a few minutes.",
     goToForm: "Go to the form",
     restart: "New conversation",
     typing: "Avila is typing…",
