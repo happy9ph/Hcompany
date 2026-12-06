@@ -6,10 +6,12 @@ import { NextRequest } from "next/server";
 import { proxy, config } from "../src/proxy.js";
 import { ROUTES } from "../src/lib/routes-manifest.js";
 import {
-  LANGS, H_SLUGS, MIGRATED_ROUTES, PROXY_MATCHER, INVALID_FORMATION_ID_MATCHER, INVALID_FORMATION_ID_DESTINATION, isInvalidFormationPath, FORMATION_ID_PATTERN, FORMATION_REVALIDATE,
+  LANGS, H_SLUGS, SERVICE_SLUGS, PARTNER_SLUGS, SERVICE_MATCHER, PARTNER_MATCHER, MIGRATED_ROUTES, PROXY_MATCHER, INVALID_FORMATION_ID_MATCHER, INVALID_FORMATION_ID_DESTINATION, isInvalidFormationPath, FORMATION_ID_PATTERN, FORMATION_REVALIDATE,
   isValidFormationId, matchMigrated, localizePath, stripLang, isExcludedFromLangRedirect,
 } from "../src/lib/migrated-routes.js";
 import { KEY_BY_SLUG } from "../src/port/data/hServicePages.js";
+import { SERVICES_META } from "../src/port/data/services.js";
+import { PARTNER_META } from "../src/port/data/partners.js";
 import nextConfig from "../next.config.mjs";
 
 const root = process.cwd();
@@ -23,7 +25,7 @@ describe("registre des routes migrées (contrats)", () => {
   });
   it("le matcher littéral du proxy est strictement égal à celui du registre", () => {
     expect(config.matcher).toEqual(PROXY_MATCHER);
-    expect(PROXY_MATCHER).toHaveLength(13); // 6 routes pilotes + /interpretation (M2-A T1) + 5 pages publiques (M2-A T2) + identifiants de formation invalides sous /fr|/en (ex-rewrite E-b n°1)
+    expect(PROXY_MATCHER).toHaveLength(15); // 6 routes pilotes + /interpretation (M2-A T1) + 5 pages publiques (M2-A T2) + 2 listes fermées (M2-A T3) + identifiants de formation invalides sous /fr|/en (ex-rewrite E-b n°1)
   });
   it("chaque route migrée existe dans le manifeste et sous src/app/fr ET src/app/en ; aucune page hors registre ; plus de segment [lang]", () => {
     const manifest = new Set(ROUTES.filter((r) => r.kind === "page").map((r) => r.vite));
@@ -120,7 +122,9 @@ describe("adaptateur : localizePath / stripLang", () => {
     expect(stripLang("/fr/formations/1")).toBe("/formations/1"); expect(stripLang("/en")).toBe("/"); expect(stripLang("/formations")).toBe("/formations"); expect(stripLang("/french")).toBe("/french");
   });
   it("contrat sur TOUTES les routes du manifeste : migrée valide → préfixée ; toute autre → inchangée", () => {
-    const sample = (v) => v.replace(/:slug$/, "learning").replace(/:id$/, "1").replace(/:\w+/g, "x1");
+    // valeur VALIDE de l'exemple par route à liste fermée (M2-A T3 : /services et /partenaires ont leur propre liste ; /h garde « learning »)
+    const SAMPLE_SLUG = { "/services/:slug": SERVICE_SLUGS[0], "/partenaires/:slug": PARTNER_SLUGS[0] };
+    const sample = (v) => v.replace(/:slug$/, SAMPLE_SLUG[v] ?? "learning").replace(/:id$/, "1").replace(/:\w+/g, "x1");
     const all = ROUTES.filter((r) => r.kind === "page" || r.kind === "temporary"); // 94 pages + « / » temporaire = les 95 routes
     expect(all.length).toBe(95);
     const pilots = new Set(MIGRATED_ROUTES.map((r) => r.pattern));
@@ -130,7 +134,7 @@ describe("adaptateur : localizePath / stripLang", () => {
       const out = localizePath(p, lang);
       if (r.kind === "page" && pilots.has(r.vite)) { expect(out, r.vite).toBe(`/${lang}${p}`); if (lang === "fr") prefixed++; } else expect(out, r.vite).toBe(p);
     }
-    expect(prefixed).toBe(12); // 6 pilotes M1 + /interpretation (M2-A T1) + 5 pages publiques (M2-A T2)
+    expect(prefixed).toBe(14); // 6 pilotes M1 + /interpretation (M2-A T1) + 5 pages publiques (M2-A T2) + 2 listes fermées (M2-A T3)
   });
   it("les liens du code source ne contiennent aucun préfixe de langue codé en dur", () => {
     const hits = [];
@@ -181,8 +185,8 @@ describe("proxy de langue (unitaire)", () => {
     };
     const res = PROXY_MATCHER.map(toRe);
     const hit = (p) => res.some((re) => re.test(p));
-    for (const p of ["/", "/fr", "/en", "/app", "/oauth-callback", "/qr/EX-1", "/api/v1/x", "/uploads/a.png", "/_next/x", "/formations/bouquets", "/formations/inscription", "/formations/-1", "/formations/mon-bouquet", "/money", "/fr/infos", "/en/formations/1", "/en/formations/99999", "/fr/formations"]) expect(hit(p), p).toBe(false);
-    for (const p of ["/infos", "/h/learning", "/formations", "/formations/12", "/connexion", "/compte", "/interpretation", "/confidentialite", "/conditions", "/creer-un-compte", "/bienvenue", "/partenaires/u-study", "/fr/formations/abc", "/en/formations/0", "/fr/formations/100000"]) expect(hit(p), p).toBe(true);
+    for (const p of ["/", "/fr", "/en", "/app", "/oauth-callback", "/qr/EX-1", "/api/v1/x", "/uploads/a.png", "/_next/x", "/formations/bouquets", "/formations/inscription", "/formations/-1", "/formations/mon-bouquet", "/money", "/services/inconnu", "/services/design/x", "/partenaires/h-learning", "/partenaires/inconnu", "/fr/services/design", "/fr/infos", "/en/formations/1", "/en/formations/99999", "/fr/formations"]) expect(hit(p), p).toBe(false);
+    for (const p of ["/infos", "/h/learning", "/formations", "/formations/12", "/connexion", "/compte", "/interpretation", "/confidentialite", "/conditions", "/creer-un-compte", "/bienvenue", "/partenaires/u-study", "/services/design", "/partenaires/lukondo", "/fr/formations/abc", "/en/formations/0", "/fr/formations/100000"]) expect(hit(p), p).toBe(true);
   });
   it("le proxy ne lit ni session ni jeton (aucune décision d'accès)", () => {
     const s = read("src/proxy.js").replace(/\/\/.*$/gm, "");
@@ -195,7 +199,7 @@ describe("intégrité des jetons et paramètres (D-03) — jetons SYNTHÉTIQUES"
     "?token=a%2Bb%2F%3D&state=x&x=1&x=2", "?t=a+b&u=%20&u=%2B", "?code=AbC-1_2.3~4&redirect=%2Fapp%3Fa%3D1%26b%3D2", "?a=%E2%82%AC&b=%c3%a9&c=%25",
     "?empty=&=novalue&flag", "?x=1&&y=2", "?plan=equipe", "?t=" + "A".repeat(900),
   ];
-  for (const base of ["/connexion", "/compte", "/infos", "/formations", "/formations/5", "/h/learning", "/interpretation", "/confidentialite", "/conditions", "/creer-un-compte", "/bienvenue", "/partenaires/u-study"]) {
+  for (const base of ["/connexion", "/compte", "/infos", "/formations", "/formations/5", "/h/learning", "/interpretation", "/confidentialite", "/conditions", "/creer-un-compte", "/bienvenue", "/partenaires/u-study", "/services/maintenance", "/partenaires/confismila"]) {
     it(`${base} : la requête de Location est identique octet pour octet`, () => {
       for (const q of raws) {
         const r = proxy(req(base + q, { "accept-language": "en" }));
@@ -258,5 +262,46 @@ describe("M2-A / T2 — pages publiques statiques", () => {
       expect(localizePath(p, "en"), p).toBe(p);
     }
     expect(proxy(req("/partenaires/h-learning", { "accept-language": "en" })).headers.get("location")).toBeNull();
+  });
+});
+
+describe("M2-A / T3 — routes dynamiques à liste fermée", () => {
+  it("les listes fermées égalent exactement les données (services : 5 ; partenaires : tous sauf les routes statiques h-learning et u-study)", () => {
+    expect([...SERVICE_SLUGS].sort()).toEqual(SERVICES_META.map((s) => s.slug).sort());
+    expect(SERVICE_SLUGS).toHaveLength(5);
+    expect([...PARTNER_SLUGS].sort()).toEqual(PARTNER_META.map((p) => p.slug).filter((x) => x !== "h-learning" && x !== "u-study").sort());
+    expect(PARTNER_SLUGS).not.toContain("h-learning"); expect(PARTNER_SLUGS).not.toContain("u-study");
+  });
+  it("les motifs du matcher sont synchronisés avec les listes", () => {
+    expect(SERVICE_MATCHER).toBe(`/services/:slug(${SERVICE_SLUGS.join("|")})`);
+    expect(PARTNER_MATCHER).toBe(`/partenaires/:slug(${PARTNER_SLUGS.join("|")})`);
+  });
+  it("slug connu : 307 vers /{lang} sans cookie ; préfixé par l'adaptateur", () => {
+    for (const p of [...SERVICE_SLUGS.map((x) => `/services/${x}`), ...PARTNER_SLUGS.map((x) => `/partenaires/${x}`)]) {
+      expect(localizePath(p, "en"), p).toBe(`/en${p}`);
+      const r = proxy(req(p, { "accept-language": "fr" }));
+      expect(r.status, p).toBe(307); expect(r.headers.get("location"), p).toBe(`http://localhost:3000/fr${p}`);
+      expect(r.headers.get("set-cookie"), p).toBeNull(); expect(r.headers.get("cache-control"), p).toBe("private, no-store");
+    }
+  });
+  it("slug inconnu, casse différente, sous-chemin : non migré, non redirigé (route historique inchangée)", () => {
+    for (const p of ["/services/inconnu", "/services/Design", "/services/design/x", "/services/", "/partenaires/inconnu", "/partenaires/Lukondo", "/partenaires/h-learning", "/partenaires/lukondo/x", "/services/%64esign"]) {
+      expect(matchMigrated(p), p).toBeNull(); expect(localizePath(p, "en"), p).toBe(p);
+      const r = proxy(req(p, { "accept-language": "en" }));
+      expect(r.headers.get("location"), p).toBeNull();
+    }
+  });
+  it("pages fr/en : SSG borné (dynamicParams = false, generateStaticParams sur la liste), réexport de la page historique", () => {
+    for (const lang of LANGS) for (const [d, list] of [["services", "SERVICE_SLUGS"], ["partenaires", "PARTNER_SLUGS"]]) {
+      const f = read(`src/app/${lang}/(port)/${d}/[slug]/page.jsx`);
+      expect(f).toMatch(/export const dynamicParams = false;/);
+      expect(f).toContain(`return ${list}.map((slug) => ({ slug }));`);
+      expect(f).toContain(`export { default, metadata } from "@/app/(legacy)/(port)/${d}/[slug]/page.jsx";`);
+    }
+  });
+  it("non-collision /partenaires : u-study (statique) prioritaire, h-learning jamais migré", () => {
+    expect(matchMigrated("/partenaires/u-study")?.pattern).toBe("/partenaires/u-study");
+    expect(matchMigrated("/partenaires/h-learning")).toBeNull();
+    for (const lang of LANGS) { expect(fs.existsSync(path.join(root, `src/app/${lang}/(port)/partenaires/h-learning`))).toBe(false); }
   });
 });

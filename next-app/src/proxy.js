@@ -26,4 +26,5 @@ export function proxy(request) {
 // Littéral statique exigé par Next ; un test de contrat vérifie qu'il est strictement égal à PROXY_MATCHER (registre).
 export const config = { matcher: ["/infos", "/h/:slug", "/formations", "/formations/:id(\\d+)", "/connexion", "/compte", "/interpretation",
   "/confidentialite", "/conditions", "/creer-un-compte", "/bienvenue", "/partenaires/u-study",
+  "/services/:slug(cybersecurite|developpement|design|infrastructure|maintenance)", "/partenaires/:slug(lukondo|confismila)",
   "/:lang(fr|en)/formations/:id((?![1-9][0-9]{0,4}(?:/|$))[^/]+)"] };

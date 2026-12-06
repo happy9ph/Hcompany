@@ -16,6 +16,15 @@ export const FORMATION_ID_PATTERN = /^[1-9][0-9]{0,4}$/;
 export const FORMATION_MAX_ID = 99999;
 export const FORMATION_REVALIDATE = 3600; // secondes (provisoire)
 
+// M2-A / T3 — listes FERMÉES (provisoires, à refixer au raccordement du backend). Un test de contrat vérifie l'égalité avec les données.
+// /services/:slug : les 5 slugs de SERVICES_META (src/port/data/services.js).
+export const SERVICE_SLUGS = ["cybersecurite", "developpement", "design", "infrastructure", "maintenance"];
+// /partenaires/:slug : les slugs de PARTNER_META SAUF h-learning et u-study, qui sont des routes statiques distinctes
+// (u-study : migrée en T2 ; h-learning : hors M2-A, servie sans préfixe). Aucune collision possible avec le segment dynamique.
+export const PARTNER_SLUGS = ["lukondo", "confismila"];
+export const isKnownServiceSlug = (slug) => typeof slug === "string" && SERVICE_SLUGS.includes(slug);
+export const isKnownPartnerSlug = (slug) => typeof slug === "string" && PARTNER_SLUGS.includes(slug);
+
 export const isValidFormationId = (id) => typeof id === "string" && FORMATION_ID_PATTERN.test(id);
 export const isKnownHSlug = (slug) => typeof slug === "string" && H_SLUGS.includes(slug);
 
@@ -35,6 +44,10 @@ export const MIGRATED_ROUTES = [
   { pattern: "/creer-un-compte", render: "ssg", re: /^\/creer-un-compte$/, valid: () => true },
   { pattern: "/bienvenue", render: "ssg", re: /^\/bienvenue$/, valid: () => true },
   { pattern: "/partenaires/u-study", render: "ssg", re: /^\/partenaires\/u-study$/, valid: () => true },
+  // M2-A / T3 : routes dynamiques à liste fermée (SSG, dynamicParams = false : toute autre valeur → 404 sans rendu ni cache sous /fr|/en,
+  // et URL nue servie telle quelle par la route historique, comme /h/:slug).
+  { pattern: "/services/:slug", render: "ssg", re: /^\/services\/([^/]+)$/, valid: (m) => isKnownServiceSlug(m[1]) },
+  { pattern: "/partenaires/:slug", render: "ssg", re: /^\/partenaires\/([^/]+)$/, valid: (m) => isKnownPartnerSlug(m[1]) },
 ];
 
 /**
@@ -64,8 +77,13 @@ export const isInvalidFormationPath = (pathname) => {
   const m = typeof pathname === "string" ? pathname.match(INVALID_FORMATION_ID_PATH) : null;
   return !!m && !isValidFormationId(m[2]);
 };
+// M2-A / T3 : motifs restreints aux valeurs de la liste fermée (synchronisés par test de contrat) : une valeur inconnue, et /partenaires/h-learning,
+// n'atteignent jamais le proxy.
+export const SERVICE_MATCHER = "/services/:slug(cybersecurite|developpement|design|infrastructure|maintenance)";
+export const PARTNER_MATCHER = "/partenaires/:slug(lukondo|confismila)";
 export const PROXY_MATCHER = ["/infos", "/h/:slug", "/formations", "/formations/:id(\\d+)", "/connexion", "/compte", "/interpretation",
-  "/confidentialite", "/conditions", "/creer-un-compte", "/bienvenue", "/partenaires/u-study", INVALID_FORMATION_ID_MATCHER]; // M2-A : « /interpretation » (T1) ; T2 : 5 pages publiques statiques
+  "/confidentialite", "/conditions", "/creer-un-compte", "/bienvenue", "/partenaires/u-study",
+  SERVICE_MATCHER, PARTNER_MATCHER, INVALID_FORMATION_ID_MATCHER]; // M2-A : « /interpretation » (T1) ; T2 : 5 pages publiques statiques ; T3 : 2 listes fermées
 
 // Exclusions obligatoires de toute redirection linguistique (défense en profondeur : contrôlées aussi dans la fonction du proxy).
 const EXCLUDED_PREFIXES = ["/api/", "/uploads/", "/_next/", "/oauth-callback", "/qr/"];
