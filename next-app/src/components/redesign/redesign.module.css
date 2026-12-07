@@ -1,0 +1,59 @@
+/* Styles partagés par les pages refondues (décembre 2026) : /h/transport-bus, /h/logement, /h/learning, /h/translate,
+   /partenaires/:slug et /services/:slug. Module CSS : classes renommées à la compilation, rien ne fuit vers les autres pages. */
+
+/* Révélation au défilement en CSS pur (même principe que /infos v2) : aucun JavaScript, rien de masqué si non géré. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: rd-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}
+@keyframes rd-rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Ancres : place pour la barre de navigation fixe. */
+.anchor { scroll-margin-top: 5.5rem; }
+
+/* Rangées défilantes horizontales (mobile) sans barre visible. */
+.rail {
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x mandatory;
+}
+.rail::-webkit-scrollbar { display: none; }
+.rail > * { scroll-snap-align: start; }
+
+/* Accordéon FAQ natif (<details>). */
+.faq summary { list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq .sign { transition: transform 0.25s ease; }
+.faq[open] .sign { transform: rotate(45deg); }
+
+/* Voile de lisibilité sur les visuels (texte clair par-dessus). */
+.shade { background: linear-gradient(180deg, rgba(10, 8, 6, 0.25) 0%, transparent 30%, rgba(10, 8, 6, 0.55) 58%, rgba(10, 8, 6, 0.92) 85%); }
+
+/* Corridor (H-Transport) : ligne pointillée qui relie les villes. */
+.corridorLine {
+  background-image: linear-gradient(90deg, currentColor 50%, transparent 0);
+  background-size: 14px 2px;
+  background-repeat: repeat-x;
+  background-position: center;
+}
+
+/* Langues (H-Translate) : léger balancement de la phrase d'accueil, désactivé si l'utilisateur préfère moins d'animations. */
+@media (prefers-reduced-motion: no-preference) {
+  .sway { animation: rd-sway 6s ease-in-out infinite alternate; }
+}
+@keyframes rd-sway {
+  from { transform: translateX(0); }
+  to { transform: translateX(10px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq .sign { transition: none; }
+}
