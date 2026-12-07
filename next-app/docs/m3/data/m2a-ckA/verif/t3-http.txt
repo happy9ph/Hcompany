@@ -1,0 +1,21 @@
+/services/inconnu                200 cc="private, no-cache, no-store, max-age=0, must-revalidate" 
+/partenaires/h-learning          200 cc="private, no-cache, no-store, max-age=0, must-revalidate" 
+/partenaires/inconnu             200 cc="private, no-cache, no-store, max-age=0, must-revalidate" 
+/services/design/x               404 cc="private, no-cache, no-store, max-age=0, must-revalidate" 
+/fr/services/inconnu             404 cc="private, no-cache, no-store, max-age=0, must-revalidate" 
+/en/services/Design              404 cc="private, no-cache, no-store, max-age=0, must-revalidate" 
+/fr/partenaires/h-learning       404 cc="private, no-cache, no-store, max-age=0, must-revalidate" 
+/fr/partenaires/inconnu          404 cc="private, no-cache, no-store, max-age=0, must-revalidate" 
+/en/partenaires/lukondo/x        404 cc="private, no-cache, no-store, max-age=0, must-revalidate" 
+/FR/conditions                   404 cc="private, no-cache, no-store, max-age=0, must-revalidate" 
+/Fr/services/design              404 cc="private, no-cache, no-store, max-age=0, must-revalidate" 
+/xx/bienvenue                    404 cc="private, no-cache, no-store, max-age=0, must-revalidate" 
+/fr/conditions/x                 404 cc="private, no-cache, no-store, max-age=0, must-revalidate" 
+/EN/partenaires/lukondo          404 cc="private, no-cache, no-store, max-age=0, must-revalidate" 
+/fr/services                     404 cc="private, no-cache, no-store, max-age=0, must-revalidate" 
+/en/partenaires                  404 cc="private, no-cache, no-store, max-age=0, must-revalidate" 
+/fr/services/design              200 xnc=HIT cc="s-maxage=31536000" 
+/en/partenaires/lukondo          200 xnc=HIT cc="s-maxage=31536000" 
+/services/design                 307 cc="private, no-store" loc=/fr/services/design 
+/partenaires/confismila?x=1      307 cc="private, no-store" loc=/fr/partenaires/confismila?x=1 
+fichiers .next avant=3598 après 1000 slugs invalides=3598

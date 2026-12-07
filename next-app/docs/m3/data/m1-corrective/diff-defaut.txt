@@ -1,0 +1,22 @@
+ÉCART /FR/formations/1 
+   A: 404||s-maxage=3600, stale-while-revalidate=31532400|true 
+   B: 404||private, no-cache, no-store, max-age=0, must-revalidate|false
+ÉCART /FR/formations/2 
+   A: 404||s-maxage=3600, stale-while-revalidate=31532400|true 
+   B: 404||private, no-cache, no-store, max-age=0, must-revalidate|false
+ÉCART /FR/formations/9 
+   A: 404||s-maxage=3600, stale-while-revalidate=31532400|true 
+   B: 404||private, no-cache, no-store, max-age=0, must-revalidate|false
+ÉCART /FR/formations/99 
+   A: 404||s-maxage=3600, stale-while-revalidate=31532400|true 
+   B: 404||private, no-cache, no-store, max-age=0, must-revalidate|false
+ÉCART /FR/formations/999 
+   A: 404||s-maxage=3600, stale-while-revalidate=31532400|true 
+   B: 404||private, no-cache, no-store, max-age=0, must-revalidate|false
+ÉCART /FR/formations/9999 
+   A: 404||s-maxage=3600, stale-while-revalidate=31532400|true 
+   B: 404||private, no-cache, no-store, max-age=0, must-revalidate|false
+ÉCART /FR/formations/99999 
+   A: 404||s-maxage=3600, stale-while-revalidate=31532400|true 
+   B: 404||private, no-cache, no-store, max-age=0, must-revalidate|false
+URL testées 395, écarts 7 statuts A {"200":184,"307":7,"308":10,"404":194} statuts B {"200":184,"307":7,"308":10,"404":194}

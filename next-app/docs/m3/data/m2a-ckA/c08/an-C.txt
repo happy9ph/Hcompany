@@ -1,0 +1,19 @@
+== Phase C : 700 points, 5 tours, erreurs 0
+
+Routes M2-A : T3 (/fr, statique) contre BASE (même route sans préfixe = état avant M2-A)
+   c=20 /confidentialite              débit 420.4%  p95 26.1% 
+   c=20 /conditions                   débit 442.4%  p95 30.6% 
+   c=20 /creer-un-compte              débit 450%  p95 29.7% 
+   c=20 /bienvenue                    débit 466%  p95 27.6% 
+   c=20 /partenaires/u-study          débit 480.3%  p95 26.9% 
+   c=20 /services/design              débit 404.9%  p95 30.7% 
+   c=20 /partenaires/lukondo          débit 420.7%  p95 28.3% 
+   c=100 /confidentialite             débit 342.3%  p95 26.4% 
+   c=100 /conditions                  débit 355.9%  p95 27% 
+   c=100 /creer-un-compte             débit 336.1%  p95 25.7% 
+   c=100 /bienvenue                   débit 332.1%  p95 25.7% 
+   c=100 /partenaires/u-study         débit 333.7%  p95 25.5% 
+   c=100 /services/design             débit 347.1%  p95 26.3% 
+   c=100 /partenaires/lukondo         débit 317.1%  p95 24.9% 
+
+dispersion entre instances (max−min/médiane du débit) : {"BASE":{"moy":5.9,"max":10.3},"T3":{"moy":17.9,"max":31.3}}

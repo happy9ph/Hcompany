@@ -1,0 +1,50 @@
+== Phase A : 1050 points, 5 tours, erreurs 0
+
+BASE vs REFS (médiane des 5 instances) : 2/12 dépassements
+   c=20 /infos                        débit 77%  p95 155.5%  ✗
+   c=20 /h/learning                   débit 313.8%  p95 37.2% 
+   c=20 /formations                   débit 120.8%  p95 82% 
+   c=20 /formations/1                 débit 337.8%  p95 33.5% 
+   c=20 /connexion                    débit 122.2%  p95 80.2% 
+   c=20 /compte                       débit 93.5%  p95 111.1% 
+   c=100 /infos                       débit 79.1%  p95 134.1%  ✗
+   c=100 /h/learning                  débit 227%  p95 38.6% 
+   c=100 /formations                  débit 106.1%  p95 84.5% 
+   c=100 /formations/1                débit 253.9%  p95 36.3% 
+   c=100 /connexion                   débit 107.5%  p95 82.5% 
+   c=100 /compte                      débit 97.2%  p95 108.2% 
+
+T3 vs REFS (médiane des 5 instances) : 1/12 dépassements
+   c=20 /infos                        débit 96.3%  p95 122.8% 
+   c=20 /h/learning                   débit 350.5%  p95 36.2% 
+   c=20 /formations                   débit 127.7%  p95 79.1% 
+   c=20 /formations/1                 débit 329.9%  p95 37.4% 
+   c=20 /connexion                    débit 123.5%  p95 79.3% 
+   c=20 /compte                       débit 95.2%  p95 120.6% 
+   c=100 /infos                       débit 97.8%  p95 112.7% 
+   c=100 /h/learning                  débit 253.8%  p95 32.6% 
+   c=100 /formations                  débit 109.2%  p95 79.1% 
+   c=100 /formations/1                débit 243.3%  p95 37.7% 
+   c=100 /connexion                   débit 117.1%  p95 77.2% 
+   c=100 /compte                      débit 87.8%  p95 103.9%  ✗
+
+T3 contre BASE (coût cumulé des entrées M2-A du matcher ; >100 % de débit = T3 plus rapide) :
+   c=20 /infos                        débit 125.1%  p95 79%
+   c=20 /h/learning                   débit 111.7%  p95 97.4%
+   c=20 /formations                   débit 105.7%  p95 96.5%
+   c=20 /formations/1                 débit 97.6%  p95 111.8%
+   c=20 /connexion                    débit 101%  p95 98.9%
+   c=20 /compte                       débit 101.8%  p95 108.6%
+   c=100 /infos                       débit 123.6%  p95 84%
+   c=100 /h/learning                  débit 111.8%  p95 84.5%
+   c=100 /formations                  débit 103%  p95 93.6%
+   c=100 /formations/1                débit 95.8%  p95 103.7%
+   c=100 /connexion                   débit 109%  p95 93.6%
+   c=100 /compte                      débit 90.3%  p95 96.1%
+
+Routes M2-A : T3 (/fr, statique) contre BASE (même route sans préfixe = état avant M2-A)
+   c=20 /interpretation               débit 375.7%  p95 34.5% 
+   c=100 /interpretation              débit 275.6%  p95 32.5% 
+
+dispersion entre instances (max−min/médiane du débit) : {"REFS":{"moy":14.5,"max":30.5},"BASE":{"moy":14.2,"max":35.3},"T3":{"moy":20.2,"max":35}}
+dépassements par instance : {"BASE":[2,2,2,2,3],"T3":[1,2,1,0,3]}

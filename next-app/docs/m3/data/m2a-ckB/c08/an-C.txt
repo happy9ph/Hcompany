@@ -1,0 +1,15 @@
+== Phase C : 500 points, 5 tours, erreurs 0
+
+Routes M2-A : T6 (/fr, statique) contre BASE (même route sans préfixe = état avant M2-A)
+   c=20 /app                          débit 299.3%  p95 40.5% 
+   c=20 /dashboard                    débit 107%  p95 91.1% 
+   c=20 /settings                     débit 103.4%  p95 98.2% 
+   c=20 /admin                        débit 105.8%  p95 88.3% 
+   c=20 /agent                        débit 106.7%  p95 98.9% 
+   c=100 /app                         débit 271%  p95 37.4% 
+   c=100 /dashboard                   débit 105.6%  p95 85.9% 
+   c=100 /settings                    débit 98.7%  p95 97.5% 
+   c=100 /admin                       débit 110.6%  p95 96.1% 
+   c=100 /agent                       débit 107.7%  p95 101.1% 
+
+dispersion entre instances (max−min/médiane du débit) : {"BASE":{"moy":13.9,"max":22.3},"T6":{"moy":9.3,"max":19.7}}

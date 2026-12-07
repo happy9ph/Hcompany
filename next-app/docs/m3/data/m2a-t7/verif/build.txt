@@ -1,0 +1,60 @@
+├ ƒ /nouveau-mot-de-passe
+├ ƒ /oauth-callback
+├ ƒ /paiement/[offerId]
+├ ƒ /partenaires/[slug]
+├ ƒ /partenaires/h-learning
+├ ƒ /partenaires/u-study
+├ ƒ /qr/[code]
+├ ƒ /restaurant
+├ ƒ /restaurant/commandes
+├ ƒ /restaurant/commandes/[code]
+├ ƒ /restaurant/mes-reservations
+├ ƒ /restaurant/panier
+├ ƒ /restaurant/plats
+├ ƒ /restaurant/pro
+├ ƒ /restaurant/pro/avis
+├ ƒ /restaurant/pro/commandes
+├ ƒ /restaurant/r/[slug]
+├ ƒ /restaurant/recherche
+├ ƒ /scanner
+├ ƒ /services/[slug]
+├ ƒ /settings
+├ ƒ /shopping
+├ ƒ /shopping/accueil
+├ ƒ /shopping/agence
+├ ƒ /shopping/boutique/[slug]
+├ ƒ /shopping/commande
+├ ƒ /shopping/favoris
+├ ƒ /shopping/mes-commandes
+├ ƒ /shopping/mes-commandes/[code]
+├ ƒ /shopping/panier
+├ ƒ /shopping/produit/[id]
+├ ƒ /shopping/produits
+├ ƒ /shopping/suivi
+├ ƒ /shopping/vendeur
+├ ƒ /shopping/vendeur/produit/[id]
+├ ƒ /shopping/vendre
+├ ƒ /tourisme
+├ ƒ /tourisme/mes-reservations
+├ ƒ /tourisme/pro
+├ ƒ /tourisme/recherche
+├ ƒ /tourisme/t/[slug]
+├ ƒ /transport
+├ ƒ /transport/agence
+├ ƒ /transport/colis
+├ ƒ /transport/colis/[id]
+├ ƒ /transport/mes-billets
+├ ƒ /transport/mes-billets/[code]
+├ ƒ /transport/mes-colis
+├ ƒ /transport/recherche
+├ ƒ /transport/reserver/[id]
+├ ƒ /transport/trajet/[id]
+└ ƒ /verifier
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ƒ  (Dynamic)  server-rendered on demand
+

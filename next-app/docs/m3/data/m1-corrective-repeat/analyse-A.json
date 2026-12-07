@@ -1,0 +1,234 @@
+{
+ "phase": "A",
+ "ref": "REFS",
+ "rounds": 5,
+ "points": 540,
+ "errors": 0,
+ "c08": {
+  "M1": {
+   "breaches": 3,
+   "of": 12,
+   "rows": [
+    {
+     "c": 20,
+     "l": "/infos",
+     "tp": 81.7,
+     "p95": 127.6,
+     "bad": true
+    },
+    {
+     "c": 20,
+     "l": "/h/learning",
+     "tp": 342,
+     "p95": 37.8,
+     "bad": false
+    },
+    {
+     "c": 20,
+     "l": "/formations",
+     "tp": 104.7,
+     "p95": 87.7,
+     "bad": false
+    },
+    {
+     "c": 20,
+     "l": "/formations/1",
+     "tp": 345.4,
+     "p95": 37.7,
+     "bad": false
+    },
+    {
+     "c": 20,
+     "l": "/connexion",
+     "tp": 110.1,
+     "p95": 87.1,
+     "bad": false
+    },
+    {
+     "c": 20,
+     "l": "/compte",
+     "tp": 87.1,
+     "p95": 130.5,
+     "bad": true
+    },
+    {
+     "c": 100,
+     "l": "/infos",
+     "tp": 91,
+     "p95": 123.9,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/h/learning",
+     "tp": 223.8,
+     "p95": 39.4,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/formations",
+     "tp": 90.4,
+     "p95": 91.3,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/formations/1",
+     "tp": 235.5,
+     "p95": 34.9,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/connexion",
+     "tp": 101.4,
+     "p95": 88.9,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/compte",
+     "tp": 77.6,
+     "p95": 104,
+     "bad": true
+    }
+   ]
+  },
+  "CORR": {
+   "breaches": 1,
+   "of": 12,
+   "rows": [
+    {
+     "c": 20,
+     "l": "/infos",
+     "tp": 88,
+     "p95": 125.4,
+     "bad": true
+    },
+    {
+     "c": 20,
+     "l": "/h/learning",
+     "tp": 360.2,
+     "p95": 37.2,
+     "bad": false
+    },
+    {
+     "c": 20,
+     "l": "/formations",
+     "tp": 117.3,
+     "p95": 80.7,
+     "bad": false
+    },
+    {
+     "c": 20,
+     "l": "/formations/1",
+     "tp": 364.9,
+     "p95": 34.6,
+     "bad": false
+    },
+    {
+     "c": 20,
+     "l": "/connexion",
+     "tp": 117.5,
+     "p95": 82.2,
+     "bad": false
+    },
+    {
+     "c": 20,
+     "l": "/compte",
+     "tp": 97.4,
+     "p95": 119.5,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/infos",
+     "tp": 101.5,
+     "p95": 109.3,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/h/learning",
+     "tp": 242.5,
+     "p95": 32.6,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/formations",
+     "tp": 106.8,
+     "p95": 86.5,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/formations/1",
+     "tp": 268.5,
+     "p95": 30.5,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/connexion",
+     "tp": 116,
+     "p95": 86.7,
+     "bad": false
+    },
+    {
+     "c": 100,
+     "l": "/compte",
+     "tp": 92.6,
+     "p95": 100.5,
+     "bad": false
+    }
+   ]
+  }
+ },
+ "cross": {
+  "M1": [
+   3,
+   5,
+   4,
+   5,
+   5,
+   5,
+   4,
+   4,
+   4
+  ],
+  "CORR": [
+   2,
+   1,
+   2,
+   3,
+   3,
+   3,
+   3,
+   1,
+   2
+  ]
+ },
+ "dispersion": {
+  "moy": 12.6,
+  "max": 35.6
+ },
+ "cpu_ms_req": {
+  "REFS": [
+   2.185,
+   2.127,
+   2.147
+  ],
+  "M1": [
+   1.395,
+   1.406,
+   1.358
+  ],
+  "CORR": [
+   1.193,
+   1.236,
+   1.26
+  ]
+ }
+}

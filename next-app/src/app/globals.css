@@ -1,0 +1,255 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #1E1A17;
+  --color-ink-soft: #726A60;
+  /* Assombri par rapport à #A79E92 d'origine — l'ancienne valeur ne
+     passait pas le seuil de contraste WCAG AA (2.5:1 environ au lieu du
+     4.5:1 requis pour du texte normal), confirmé par un audit axe-core. */
+  --color-ink-faint: #7A705F;
+  --color-cream: #FAF7F2;
+  --color-line: #E7E0D6;
+  /* Assombri par rapport à #87807A d'origine, même raison (3.9:1 avant,
+     sous le seuil requis). */
+  --color-stone: #6E675F;
+
+  --color-coffee: #6F4A34;
+  --color-coffee-light: #B08968;
+  --color-coffee-dark: #4A3226;
+  --color-on-coffee: #FAF7F2; /* identique à cream en clair */
+
+  /* Surface des cartes/blocs blancs posés sur le fond — séparé de "cream"
+     (qui est le fond de PAGE) pour pouvoir assombrir les cartes sans
+     changer le fond en thème sombre. */
+  --color-surface: #FFFFFF;
+
+  /* Valeurs FIXES, qui ne changent JAMAIS avec le thème clair/sombre —
+     pour les panneaux volontairement toujours sombres (bandeau héros
+     partenaire, panneau visuel du Hero, cadre vidéo Marketplace...). Ces
+     panneaux sont un choix de mise en page (contraste dramatique
+     intentionnel), pas une question de thème : ils doivent rester sombres
+     même quand le reste du site est en mode clair, et ne pas devenir
+     clairs quand le reste du site passe en mode sombre. */
+  --color-ink-fixed: #1E1A17;
+  --color-cream-fixed: #FAF7F2;
+
+  /* Deux familles seulement, auto-hébergées (@fontsource) : Fraunces (titres,
+     chiffres clés, citations) et Inter (interface, texte courant). « Inter Fallback » limite le décalage
+     de mise en page pendant le chargement de la police web. */
+  --font-display: "Fraunces Variable", "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter Variable", "Inter", "Inter Fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+  --max-width-content: 73.75rem; /* 1180px */
+    /* Chocolat & café au lait */
+  --color-chocolate: #3B271C;
+  --color-latte: #C49A6C;
+  --color-latte-light: #E4D2BC;
+  --color-latte-soft: #F3EBE0;
+}
+
+/* Thème sombre — mêmes teintes café/crème de la marque, inversées pour
+   rester lisibles sur fond sombre. Activé en ajoutant la classe .dark sur
+   <html> (voir ThemeContext.jsx) — comme les composants utilisent déjà
+   les classes Tailwind générées à partir de ces variables (bg-cream,
+   text-ink, border-line...), rien d'autre à changer dans les composants :
+   les mêmes classes changent de valeur automatiquement. */
+.dark {
+  /* Mode sombre « pro » : graphite chaud quasi neutre (plus de brun boueux),
+     trois niveaux d'élévation nets (fond < surface < survol), bordures fines,
+     texte crème désaturé et un seul accent ambre sobre. Contrastes vérifiés
+     WCAG AA : texte principal > 14:1, secondaire > 8:1, discret > 5:1. */
+  --color-ink: #ECE8E2;
+  --color-ink-soft: #BAB4AB;
+  --color-ink-faint: #908A81;
+  --color-cream: #121110;      /* fond de page */
+  --color-line: #2D2A27;       /* bordures et séparateurs */
+  --color-stone: #A9A39A;
+
+  --color-coffee: #D6A56C;     /* accent : liens, icônes actives, chiffres clés */
+  --color-coffee-light: #E6C294;
+  --color-coffee-dark: #CE9A5E; /* texte d'un élément actif posé sur latte-soft */
+
+  --color-surface: #1A1918;    /* cartes et panneaux */
+  --color-chocolate: #0B0A09;  /* panneaux profonds */
+
+  --color-on-coffee: #17130F;
+
+  --color-latte: #D6A56C;
+  --color-latte-light: #2C2824; /* remplissages doux, pastilles */
+  --color-latte-soft: #232120;  /* survol, élément actif */
+}
+
+.dark body {
+  /* Halo très discret en haut de page : donne de la profondeur sans teinter le fond. */
+  background-image: radial-gradient(ellipse 70% 40% at 50% -10%, rgba(214, 165, 108, 0.05), transparent);
+  background-repeat: no-repeat;
+}
+
+/* Barre latérale de /app : un cran plus sombre que le contenu, séparée par une bordure fine. */
+.dark [data-app-sidebar] { background-color: #0E0D0C; }
+.dark [data-app-topbar] { background-color: rgba(18, 17, 16, 0.88); backdrop-filter: blur(10px); }
+
+.dark ::selection { background: rgba(214, 165, 108, 0.32); color: #fff; }
+.dark { scrollbar-color: #3A3631 transparent; }
+.dark ::-webkit-scrollbar { width: 10px; height: 10px; }
+.dark ::-webkit-scrollbar-thumb { background: #3A3631; border-radius: 8px; border: 2px solid #121110; }
+.dark :focus-visible { outline: 2px solid var(--color-coffee); outline-offset: 2px; }
+
+/* Cartes Leaflet (bus, colis, logements) : fond et tuiles assombris pour ne pas
+   créer un bloc blanc aveuglant ; popups et contrôles restent lisibles. */
+.dark { --map-bg: #1A1918; }
+.dark .leaflet-container { background: #1A1918; }
+.dark .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(0.82) contrast(0.92) saturate(0.7); }
+.dark .leaflet-bar a { background-color: #232120; color: #ECE8E2; border-color: #2D2A27; }
+.dark .leaflet-bar a:hover { background-color: #2C2824; }
+.dark .leaflet-container .leaflet-control-attribution { background: rgba(18, 17, 16, 0.78); color: #908A81; }
+.dark .leaflet-container .leaflet-control-attribution a { color: #D6A56C; }
+
+html {
+  scroll-behavior: smooth;
+  /* Filet de sécurité mobile : aucun élément ne doit élargir la page. `clip`
+     (et non `hidden`) ne crée pas de conteneur de défilement, donc les
+     en-têtes `sticky` continuent de fonctionner. */
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+/* Un enfant de grille a `min-width: auto` : un contenu large (mot long, liste
+   de chiffres) élargit sa colonne au-delà de l'écran. On l'autorise à rétrécir. */
+[class*="grid-cols-"] > * {
+  min-width: 0;
+}
+
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial");
+  size-adjust: 107.06%;
+  ascent-override: 90.49%;
+  descent-override: 22.56%;
+  line-gap-override: 0%;
+}
+
+body {
+  overflow-x: clip;
+  max-width: 100%;
+  font-family: var(--font-sans);
+  font-optical-sizing: auto;
+  text-rendering: optimizeLegibility;
+  -webkit-text-size-adjust: 100%;
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+::selection {
+  background-color: var(--color-coffee);
+  color: var(--color-cream);
+}
+
+.snap-track {
+  scroll-snap-type: x mandatory;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.snap-track::-webkit-scrollbar {
+  display: none;
+}
+
+.snap-item {
+  scroll-snap-align: start;
+}
+
+@keyframes word-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.6em);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.word-reveal span {
+  display: inline-block;
+  animation: word-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-coffee);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .word-reveal span {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Barre de chargement de page (fine, non bloquante). */
+@keyframes route-bar { 0% { transform: translateX(-100%); } 100% { transform: translateX(400%); } }
+.route-bar { animation: route-bar 1s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .route-bar { animation: none; width: 100%; } }
+
+/* Typographie commune (couche « base » : les classes utilitaires gardent la main). */
+@layer base {
+  h1, h2, h3 { text-wrap: balance; }
+  p, li { text-wrap: pretty; }
+  h1.font-display, h2.font-display { letter-spacing: -0.015em; }
+  .font-display { font-optical-sizing: auto; }
+  /* Montants, dates, codes : chiffres de même largeur, sans saut de mise en page. */
+  .font-mono { font-family: var(--font-mono); }
+  table, [data-tabular] { font-variant-numeric: tabular-nums; }
+}
+
+/* ---------------------------------------------------------------------------
+   M3 · Identité par service. Chaque service pose ses variables sur un
+   conteneur [data-service="…"] ; les composants n'utilisent que bg-svc,
+   text-svc-ink, bg-svc-soft, text-on-svc : un seul composant, huit identités.
+   Couleurs relevées dans l'app Vite (hero H-Food jaune, H-Stays vert profond,
+   H-Money bleu ardoise, H-Learning brun, etc.). Contrastes texte/fond ≥ 4,5:1.
+   --------------------------------------------------------------------------- */
+@theme inline {
+  --color-svc: var(--svc);
+  --color-svc-soft: var(--svc-soft);
+  --color-svc-ink: var(--svc-ink);
+  --color-on-svc: var(--on-svc);
+  --color-svc-accent: var(--svc-accent);
+}
+:root, [data-service="brand"] { --svc:#6F4A34; --svc-soft:#F3EBE0; --svc-ink:#4A3226; --on-svc:#FAF7F2; --svc-accent:#C49A6C; }
+[data-service="food"]      { --svc:#F2C230; --svc-soft:#FFF6D8; --svc-ink:#6B4A00; --on-svc:#2A1A10; --svc-accent:#2A1A10; }
+[data-service="stays"]     { --svc:#2F5D46; --svc-soft:#E6F1E9; --svc-ink:#16261E; --on-svc:#FFFFFF; --svc-accent:#A8D5B5; }
+[data-service="learning"]  { --svc:#2E1D12; --svc-soft:#F5F0E4; --svc-ink:#2E1D12; --on-svc:#F5F0E4; --svc-accent:#C49A6C; }
+[data-service="money"]     { --svc:#32465E; --svc-soft:#E8EDF3; --svc-ink:#32465E; --on-svc:#FFFFFF; --svc-accent:#E8735A; }
+[data-service="shopping"]  { --svc:#8A5A2B; --svc-soft:#F6EADB; --svc-ink:#5E3B18; --on-svc:#FFFFFF; --svc-accent:#C49A6C; }
+[data-service="transport"] { --svc:#1F1A15; --svc-soft:#F4EEE2; --svc-ink:#7A5712; --on-svc:#FAF7F2; --svc-accent:#C89A3D; }
+[data-service="tourism"]   { --svc:#1F6F78; --svc-soft:#E3F1F2; --svc-ink:#14484E; --on-svc:#FFFFFF; --svc-accent:#F7B267; }
+.dark [data-service="brand"], .dark:root { --svc:#D6A56C; --svc-soft:#232120; --svc-ink:#E6C294; --on-svc:#17130F; --svc-accent:#D6A56C; }
+.dark [data-service="food"]      { --svc:#F2C230; --svc-soft:#2A2310; --svc-ink:#F5D56A; --on-svc:#2A1A10; --svc-accent:#F2C230; }
+.dark [data-service="stays"]     { --svc:#7FB896; --svc-soft:#18241E; --svc-ink:#A8D5B5; --on-svc:#0F1A14; --svc-accent:#A8D5B5; }
+.dark [data-service="learning"]  { --svc:#D6A56C; --svc-soft:#25201B; --svc-ink:#E4D2BC; --on-svc:#17130F; --svc-accent:#D6A56C; }
+.dark [data-service="money"]     { --svc:#8FA9C8; --svc-soft:#182029; --svc-ink:#B5C8DE; --on-svc:#0E1620; --svc-accent:#E8735A; }
+.dark [data-service="shopping"]  { --svc:#D6A56C; --svc-soft:#27211B; --svc-ink:#E6C294; --on-svc:#17130F; --svc-accent:#D6A56C; }
+.dark [data-service="transport"] { --svc:#C89A3D; --svc-soft:#25211A; --svc-ink:#E3BC6A; --on-svc:#14110E; --svc-accent:#C89A3D; }
+.dark [data-service="tourism"]   { --svc:#6BB8C0; --svc-soft:#15262A; --svc-ink:#9BD3D9; --on-svc:#0C1A1C; --svc-accent:#F7B267; }
+
+/* Chargement : lueur discrète (désactivée si l'utilisateur réduit les animations). */
+@keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+.skeleton { background: linear-gradient(90deg, var(--color-latte-soft) 25%, var(--color-latte-light) 50%, var(--color-latte-soft) 75%); background-size: 200% 100%; animation: shimmer 1.6s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } }
+
+/* Cibles tactiles confortables sur écran tactile (≥ 44 px) sans alourdir le bureau. */
+@media (pointer: coarse) { .tap { min-height: 44px; } }
+
+/* Leaflet : lien d'attribution distinguable du texte (WCAG 1.4.1) */
+.leaflet-container .leaflet-control-attribution a { text-decoration: underline !important; }

@@ -1,0 +1,42 @@
+# Preuve E-a — Location du 307 : requête envoyée telle quelle vs requête reçue (5 déc. 2026)
+# Serveur : build standalone de la branche (commit e2726bc), http://127.0.0.1:3100. Script hors dépôt (documentaire), reproduit ci-dessous.
+# Jetons SYNTHÉTIQUES uniquement. 6 routes pilotes sans préfixe x 12 formes de requête = 72 cas. Résultat identique sur 2 passes.
+
+## Résultat
+cas : 72 | identiques octet pour octet : 18 | identiques en paires nom/valeur décodées : 72
+ENVOYÉ  ?t=a+b&u=%20&u=%2B
+ REÇU    ?t=a+b&u=+&u=%2B
+ENVOYÉ  ?code=AbC-1_2.3~4&redirect=%2Fapp%3Fa%3D1%26b%3D2
+ REÇU    ?code=AbC-1_2.3%7E4&redirect=%2Fapp%3Fa%3D1%26b%3D2
+ENVOYÉ  ?a=%E2%82%AC&b=%c3%a9&c=%25
+ REÇU    ?a=%E2%82%AC&b=%C3%A9&c=%25
+ENVOYÉ  ?empty=&=novalue&flag
+ REÇU    ?empty=&=novalue&flag=
+ENVOYÉ  ?x=1&&y=2
+ REÇU    ?x=1&y=2
+ENVOYÉ  ?a=%2b&b=%2f&c=%3d
+ REÇU    ?a=%2B&b=%2F&c=%3D
+ENVOYÉ  ?q=%7e%7E~
+ REÇU    ?q=%7E%7E%7E
+ENVOYÉ  ?k=a%20b+c
+ REÇU    ?k=a+b+c
+ENVOYÉ  ?z=%00%0a
+ REÇU    ?z=%00%0A
+
+## Script (rawloc.mjs)
+// Preuve E-a : requête brute envoyée telle quelle (http.request, chemin non normalisé) -> Location reçue ; comparaison octet par octet et sémantique.
+import http from "node:http";
+const [host, port] = (process.env.BASE || "http://127.0.0.1:3100").replace("http://", "").split(":");
+const raws = ["?token=a%2Bb%2F%3D&state=x&x=1&x=2", "?t=a+b&u=%20&u=%2B", "?code=AbC-1_2.3~4&redirect=%2Fapp%3Fa%3D1%26b%3D2", "?a=%E2%82%AC&b=%c3%a9&c=%25",
+  "?empty=&=novalue&flag", "?x=1&&y=2", "?plan=equipe", "?t=" + "A".repeat(900), "?a=%2b&b=%2f&c=%3d", "?q=%7e%7E~", "?k=a%20b+c", "?z=%00%0a"];
+const bases = ["/connexion", "/compte", "/infos", "/formations", "/formations/5", "/h/learning"];
+const get = (path) => new Promise((res, rej) => { const r = http.request({ host, port, path, method: "GET", headers: { "accept-language": "en" } }, (x) => { x.resume(); res(x.headers.location || ""); }); r.on("error", rej); r.end(); });
+const pairs = (q) => JSON.stringify([...new URLSearchParams(q).entries()]);
+let total = 0, byteId = 0, semId = 0; const diffs = new Map();
+for (const b of bases) for (const q of raws) {
+  const loc = await get(b + q); const got = loc.includes("?") ? loc.slice(loc.indexOf("?")) : ""; total++;
+  if (got === q) byteId++; else diffs.set(q.slice(0, 60), (diffs.get(q.slice(0, 60)) || new Set()).add(got.slice(0, 60)));
+  if (pairs(got.slice(1)) === pairs(q.slice(1))) semId++;
+}
+console.log(`cas : ${total} | identiques octet pour octet : ${byteId} | identiques en paires nom/valeur décodées : ${semId}`);
+for (const [q, g] of diffs) console.log(`ENVOYÉ  ${q}\n REÇU    ${[...g].join(" | ")}`);

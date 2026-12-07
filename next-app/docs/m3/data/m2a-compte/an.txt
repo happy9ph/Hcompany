@@ -1,0 +1,21 @@
+== Investigation /compte : 600 points, 10 tours, erreurs 0
+
+/connexion à 20 connexions (débit médian req/s ; % de BASE ; p95 % de BASE ; valeurs par instance ; p de permutation contre BASE ; moitiés 1-5 / 6-10 en % de BASE)
+   BASE  1053.45    100% p95 100%    1029 1003 1096 1053 1131  100% / 100% cpu 0.939 ms/req
+   T1    1009.1500000000001   95.8% p95 100.5%  1109 1000 1033 916 1009  p=0.381  99.7% / 96.9% cpu 0.964 ms/req
+   T3     1059.2  100.5% p95 93.5%   989 1030 1203 1153 1059  p=1      104.8% / 107.7% cpu 0.92 ms/req
+
+/connexion à 100 connexions (débit médian req/s ; % de BASE ; p95 % de BASE ; valeurs par instance ; p de permutation contre BASE ; moitiés 1-5 / 6-10 en % de BASE)
+   BASE  806.6500000000001    100% p95 100%    827 807 813 805 745       100% / 100% cpu 1.245 ms/req
+   T1     769.25   95.4% p95 98.9%   825 780 736 769 742      p=0.381  90.1% / 105.7% cpu 1.315 ms/req
+   T3     806.75    100% p95 101.2%  809 828 721 807 735      p=1      98.9% / 108.3% cpu 1.25 ms/req
+
+/compte à 20 connexions (débit médian req/s ; % de BASE ; p95 % de BASE ; valeurs par instance ; p de permutation contre BASE ; moitiés 1-5 / 6-10 en % de BASE)
+   BASE   1095.9    100% p95 100%    1076 1096 954 1108 1255   100% / 100% cpu 0.903 ms/req
+   T1    1040.65     95% p95 99.2%   1046 972 998 1085 1041   p=0.238  95.8% / 90.9% cpu 0.956 ms/req
+   T3    1041.85   95.1% p95 88.2%   1012 1019 1158 1248 1042 p=0.571  95.2% / 98.5% cpu 0.909 ms/req
+
+/compte à 100 connexions (débit médian req/s ; % de BASE ; p95 % de BASE ; valeurs par instance ; p de permutation contre BASE ; moitiés 1-5 / 6-10 en % de BASE)
+   BASE    757.9    100% p95 100%    723 762 758 756 791       100% / 100% cpu 1.306 ms/req
+   T1      771.4  101.8% p95 100.8%  810 748 790 771 748      p=0.571  100.9% / 103.3% cpu 1.273 ms/req
+   T3     760.65  100.4% p95 98.2%   725 761 860 825 745      p=1      101.4% / 100.8% cpu 1.29 ms/req

@@ -1,0 +1,8 @@
+HEAD local = origin/m2-a-transversal = 7c67709bf7abd98359738718b7b2af6f96c101aa
+arbre de travail : 0 fichier(s) modifié(s) hors relevés T7
+base 969f7ab ancêtre de HEAD : oui ; 14 commits depuis la base, tous sur m2-a-transversal
+fichiers modifiés hors next-app depuis 969f7ab (Vite src/, api/, racine) : 0
+origin/main = fe5247c (1er déc. 2026) ; aucun commit M2-A dans main
+PR #35 : ouverte, non mergée, tête 969f7ab (inchangée)
+deployments GitHub (API) : 0
+tests : +220 / -11 lignes depuis la base ; aucun .skip/.only/.todo
