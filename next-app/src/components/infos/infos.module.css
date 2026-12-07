@@ -1,0 +1,43 @@
+/* Styles propres à /infos. Module CSS : chaque classe est renommée à la compilation, rien ne fuit vers les autres pages. */
+
+/* Révélation au défilement, en CSS pur (animations liées au défilement) : aucun JavaScript, aucun contenu masqué
+   si le navigateur ne les gère pas (Safari, Firefox) ou si l'utilisateur préfère moins d'animations. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: infos-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}
+
+@keyframes infos-rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Sommaire horizontal : défile sans barre visible sur mobile. */
+.toc {
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.toc::-webkit-scrollbar { display: none; }
+
+/* Ancres : laisse la place à la barre de navigation fixe. */
+.anchor { scroll-margin-top: 5.5rem; }
+
+/* Accordéon FAQ natif (<details>) : le signe + pivote à l'ouverture. */
+.faq summary { list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq .sign { transition: transform 0.25s ease; }
+.faq[open] .sign { transform: rotate(45deg); }
+@media (prefers-reduced-motion: reduce) {
+  .faq .sign { transition: none; }
+}
+
+/* Grain discret sur les panneaux sombres (pas de dégradé décoratif). */
+.grain {
+  background-image: radial-gradient(rgba(250, 247, 242, 0.05) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
