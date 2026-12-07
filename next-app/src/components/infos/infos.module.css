@@ -36,8 +36,6 @@
   .faq .sign { transition: none; }
 }
 
-/* Grain discret sur les panneaux sombres (pas de dégradé décoratif). */
-.grain {
-  background-image: radial-gradient(rgba(250, 247, 242, 0.05) 1px, transparent 1px);
-  background-size: 22px 22px;
-}
+
+/* Voile de lisibilité sur les tuiles illustrées (texte clair par-dessus). */
+.tileShade { background: linear-gradient(180deg, rgba(10, 8, 6, 0.3) 0%, transparent 28%, rgba(10, 8, 6, 0.55) 55%, rgba(10, 8, 6, 0.94) 82%); }
