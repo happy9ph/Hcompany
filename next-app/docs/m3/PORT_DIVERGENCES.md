@@ -24,7 +24,7 @@ Environ 250 fichiers ne diffèrent que par : la directive `"use client";` en tê
 ## Fichiers ajoutés (écrits à la main, absents de Vite)
 | Fichier (relatif à `src/port/`) | Rôle |
 |---|---|
-| `router.jsx` | Adaptateur de `react-router-dom` : `Link`, `NavLink`, `useNavigate`, `useLocation`, `useParams`, `useSearchParams`, `Navigate`, `Outlet`, `matchPath` au-dessus du routeur Next. M3-P2-M1 : sous un préfixe `/fr` ou `/en`, les liens vers une route migrée du registre (`src/lib/migrated-routes.js`) sont préfixés ; l'état actif et `useLocation` raisonnent sans préfixe |
+| `router.jsx` | Adaptateur de `react-router-dom` : `Link`, `NavLink`, `useNavigate`, `useLocation`, `useParams`, `useSearchParams`, `Navigate`, `Outlet`, `matchPath` au-dessus du routeur Next. M3-P2-M1 : sous un préfixe `/fr` ou `/en`, les liens vers une route migrée du registre (`src/lib/migrated-routes.js`) sont préfixés ; l'état actif et `useLocation` raisonnent sans préfixe. M3-P2-M2-B2 : l'état de navigation (`state` de `Link`, `Navigate`, `navigate()`) est conservé dans `history.state.usr` comme dans React Router, et `useLocation().state` le restitue (logique dans `src/lib/nav-state.js`) ; sans `state`, navigation inchangée |
 | `PortProviders.jsx` | Fournisseurs (reçoit `lang` du serveur) et éléments globaux de `App.jsx` (langue, région, toasts, utilisateur factice, panier, titres, remontée en haut, cookies, assistant, promo, bannière) |
 | `ClientOnly.jsx` | Rendu client uniquement après montage (D-01, option A) |
 | `PortBanner.jsx` | Bannière « Aperçu hors ligne · données fictives » |

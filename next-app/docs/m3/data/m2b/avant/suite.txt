@@ -1,0 +1,11 @@
+verify-m1 exit=0
+verify-routes exit=1
+verify-m1-casse exit=1
+verify-lang exit=0
+verify-previews exit=0
+verify-m1-browser exit=0
+verify-m2a-nav exit=0
+verify-hydration exit=0
+private exit=0
+verify-m2a exit=0
+DONE

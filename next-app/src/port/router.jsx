@@ -2,17 +2,28 @@
 // Adaptateur minimal React Router → Next.js pour les composants Vite portés (même API, aucun routeur Vite).
 import NextLink from "next/link";
 import { useRouter, usePathname, useSearchParams as useNextSearchParams, useParams as useNextParams } from "next/navigation";
-import { createContext, forwardRef, useCallback, useContext, useEffect, useMemo } from "react";
+import { createContext, forwardRef, useCallback, useContext, useEffect, useMemo, useSyncExternalStore } from "react";
 import { localizePath, stripLang } from "@/lib/migrated-routes.js";
+import { navigateWithState, readNavState, resetNavState, subscribeNavState, syncNavState } from "@/lib/nav-state.js";
 
 export { stripLang };
 const href0 = (to) => (typeof to === "string" ? to : `${to?.pathname ?? ""}${to?.search ?? ""}${to?.hash ?? ""}`);
 // M3-P2-M1 — adaptateur centralisé : sous /fr/… ou /en/… (paramètre d'URL `lang`), un lien vers une route MIGRÉE du registre
 // reçoit le préfixe de langue ; tout autre chemin (non migré, OAuth/QR, API, externe, ancre) reste tel quel. Hors préfixe : aucun changement.
 const useHref = () => { const lang = (usePathname().match(/^\/(fr|en)(?=\/|$)/) || [])[1]; return useCallback((to) => localizePath(href0(to), lang), [lang]); };
-export const Link = forwardRef(function Link({ to, replace, state, reloadDocument, ...rest }, ref) { // eslint-disable-line no-unused-vars
-  const href = useHref();
-  return <NextLink ref={ref} href={href(to ?? "#")} replace={replace} {...rest} />;
+// M2-B2 : `state` est conservé dans history.state (src/lib/nav-state.js). Le href rendu est inchangé ; sans `state`, le clic
+// suit exactement le chemin d'avant (navigation par next/link). Clic modifié (nouvel onglet…) ou cible externe : rien n'est intercepté.
+export const Link = forwardRef(function Link({ to, replace, state, reloadDocument, onClick, target, ...rest }, ref) { // eslint-disable-line no-unused-vars
+  const href = useHref(); const r = useRouter(); const h = href(to ?? "#");
+  const click = (e) => {
+    onClick?.(e);
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || (target && target !== "_self")) return;
+    if (state === undefined) { resetNavState(); return; }
+    if (!h.startsWith("/") || h.startsWith("//")) return;
+    e.preventDefault();
+    navigateWithState({ router: r, href: h, state, replace });
+  };
+  return <NextLink ref={ref} href={h} replace={replace} target={target} onClick={click} {...rest} />;
 });
 export function NavLink({ to, className, children, end, ...rest }) {
   const href = useHref(); const path = stripLang(usePathname()); const h0 = href0(to); const h = href(to);
@@ -22,12 +33,15 @@ export function NavLink({ to, className, children, end, ...rest }) {
 }
 export function useNavigate() {
   const r = useRouter(); const href = useHref();
-  return useMemo(() => (to, opts = {}) => { if (typeof to === "number") return to < 0 ? r.back() : r.forward(); return opts.replace ? r.replace(href(to)) : r.push(href(to)); }, [r, href]);
+  return useMemo(() => (to, opts = {}) => { if (typeof to === "number") return to < 0 ? r.back() : r.forward(); navigateWithState({ router: r, href: href(to), state: opts.state, replace: opts.replace }); }, [r, href]);
 }
 export function useLocation() {
   const pathname = stripLang(usePathname()); const sp = useNextSearchParams();
   const hash = typeof window !== "undefined" ? window.location.hash : "";
-  return useMemo(() => ({ pathname, search: sp.toString() ? `?${sp}` : "", hash, state: null, key: pathname + sp }), [pathname, sp, hash]);
+  // M2-B2 : état de l'entrée d'historique courante (null au rendu serveur et sans état) ; écrit dans l'entrée d'arrivée après chaque navigation.
+  const state = useSyncExternalStore(subscribeNavState, readNavState, () => null);
+  useEffect(() => { syncNavState(); }, [pathname, sp]);
+  return useMemo(() => ({ pathname, search: sp.toString() ? `?${sp}` : "", hash, state, key: pathname + sp }), [pathname, sp, hash, state]);
 }
 export const useNavigationType = () => "PUSH";
 export const useParams = useNextParams;
@@ -41,9 +55,9 @@ export function useSearchParams() {
   }, [r, path]);
   return [useMemo(() => new URLSearchParams(sp.toString()), [sp]), set];
 }
-export function Navigate({ to, replace }) {
+export function Navigate({ to, replace, state }) {
   const r = useRouter(); const href = useHref(); const h = href(to);
-  useEffect(() => { (replace ? r.replace : r.push)(h); }, [r, h, replace]);
+  useEffect(() => { navigateWithState({ router: r, href: h, state, replace }); }, [r, h, replace]); // eslint-disable-line react-hooks/exhaustive-deps
   return null;
 }
 const OutletCtx = createContext(null);

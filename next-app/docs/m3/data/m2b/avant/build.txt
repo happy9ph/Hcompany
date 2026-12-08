@@ -1,0 +1,190 @@
+▲ Next.js 16.4.6 (Turbopack)
+✓ Running next.config.mjs took 36ms
+Attention: Next.js now collects completely anonymous telemetry regarding usage.
+This information is used to shape Next.js' roadmap and prioritize features.
+You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+https://nextjs.org/telemetry
+
+- Experiments (use with caution):
+  ✓ globalNotFound
+  · proxyClientMaxBodySize: "50mb"
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 13.9s
+  Running TypeScript ...
+  Finished TypeScript in 22ms ...
+  Collecting page data using 3 workers ...
+  Generating static pages using 3 workers (0/137) ...
+  Generating static pages using 3 workers (34/137) 
+  Generating static pages using 3 workers (68/137) 
+  Generating static pages using 3 workers (102/137) 
+✓ Generating static pages using 3 workers (137/137) in 1302ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ƒ /
+├ ƒ /_not-found
+├ ƒ /admin
+├ ƒ /agent
+├ ƒ /api/geo
+├ ƒ /app
+├ ƒ /app/colis
+├ ƒ /app/factures
+├ ƒ /app/logement
+├ ƒ /app/money
+├ ƒ /app/transport
+├ ƒ /bienvenue
+├ ƒ /compte
+├ ƒ /conditions
+├ ƒ /confidentialite
+├ ƒ /connexion
+├ ƒ /connexion-qr
+├ ƒ /creer-un-compte
+├ ƒ /dashboard
+├ ƒ /demande-partenariat
+├ ƒ /en/admin
+├ ƒ /en/agent
+├ ○ /en/app
+├ ○ /en/bienvenue
+├ ○ /en/compte
+├ ○ /en/conditions
+├ ○ /en/confidentialite
+├ ○ /en/connexion
+├ ○ /en/creer-un-compte
+├ ƒ /en/dashboard
+├ ○ /en/formations
+├ ● /en/formations/[id]
+├   /en/h/[slug]
+│ ├ ● /en/h/transport-bus
+│ ├ ● /en/h/transport-colis
+│ ├ ● /en/h/logement
+│ └ ● [+11 more paths]
+├ ○ /en/infos
+├ ○ /en/interpretation
+├   /en/partenaires/[slug]
+│ ├ ● /en/partenaires/lukondo
+│ └ ● /en/partenaires/confismila
+├ ○ /en/partenaires/u-study
+├   /en/services/[slug]
+│ ├ ● /en/services/cybersecurite
+│ ├ ● /en/services/developpement
+│ ├ ● /en/services/design
+│ └ ● [+2 more paths]
+├ ƒ /en/settings
+├ ƒ /formations
+├ ƒ /formations/[id]
+├ ƒ /formations/[id]/regarder/[lessonId]
+├ ƒ /formations/bouquets
+├ ƒ /formations/bouquets/[code]/paiement
+├ ƒ /formations/inscription
+├ ƒ /formations/mon-bouquet
+├ ƒ /fr/admin
+├ ƒ /fr/agent
+├ ○ /fr/app
+├ ○ /fr/bienvenue
+├ ○ /fr/compte
+├ ○ /fr/conditions
+├ ○ /fr/confidentialite
+├ ○ /fr/connexion
+├ ○ /fr/creer-un-compte
+├ ƒ /fr/dashboard
+├ ○ /fr/formations
+├ ● /fr/formations/[id]
+├   /fr/h/[slug]
+│ ├ ● /fr/h/transport-bus
+│ ├ ● /fr/h/transport-colis
+│ ├ ● /fr/h/logement
+│ └ ● [+11 more paths]
+├ ○ /fr/infos
+├ ○ /fr/interpretation
+├   /fr/partenaires/[slug]
+│ ├ ● /fr/partenaires/lukondo
+│ └ ● /fr/partenaires/confismila
+├ ○ /fr/partenaires/u-study
+├   /fr/services/[slug]
+│ ├ ● /fr/services/cybersecurite
+│ ├ ● /fr/services/developpement
+│ ├ ● /fr/services/design
+│ └ ● [+2 more paths]
+├ ƒ /fr/settings
+├ ƒ /h/[slug]
+├ ƒ /infos
+├ ƒ /interpretation
+├ ƒ /logement
+├ ƒ /logement/favoris
+├ ƒ /logement/hote
+├ ƒ /logement/hote-profil/[id]
+├ ƒ /logement/hote/logement/[id]
+├ ƒ /logement/mes-sejours
+├ ƒ /logement/mes-sejours/[code]
+├ ƒ /logement/recherche
+├ ƒ /logement/reserver/[slug]
+├ ƒ /logement/s/[slug]
+├ ƒ /m1-check
+├ ƒ /m2-check
+├ ƒ /m2-check/crash
+├ ƒ /money
+├ ƒ /money/agent
+├ ƒ /money/demande/[code]
+├ ƒ /money/facture/[code]
+├ ƒ /mot-de-passe-oublie
+├ ƒ /nouveau-mot-de-passe
+├ ƒ /oauth-callback
+├ ƒ /paiement/[offerId]
+├ ƒ /partenaires/[slug]
+├ ƒ /partenaires/h-learning
+├ ƒ /partenaires/u-study
+├ ƒ /qr/[code]
+├ ƒ /restaurant
+├ ƒ /restaurant/commandes
+├ ƒ /restaurant/commandes/[code]
+├ ƒ /restaurant/mes-reservations
+├ ƒ /restaurant/panier
+├ ƒ /restaurant/plats
+├ ƒ /restaurant/pro
+├ ƒ /restaurant/pro/avis
+├ ƒ /restaurant/pro/commandes
+├ ƒ /restaurant/r/[slug]
+├ ƒ /restaurant/recherche
+├ ƒ /scanner
+├ ƒ /services/[slug]
+├ ƒ /settings
+├ ƒ /shopping
+├ ƒ /shopping/accueil
+├ ƒ /shopping/agence
+├ ƒ /shopping/boutique/[slug]
+├ ƒ /shopping/commande
+├ ƒ /shopping/favoris
+├ ƒ /shopping/mes-commandes
+├ ƒ /shopping/mes-commandes/[code]
+├ ƒ /shopping/panier
+├ ƒ /shopping/produit/[id]
+├ ƒ /shopping/produits
+├ ƒ /shopping/suivi
+├ ƒ /shopping/vendeur
+├ ƒ /shopping/vendeur/produit/[id]
+├ ƒ /shopping/vendre
+├ ƒ /tourisme
+├ ƒ /tourisme/mes-reservations
+├ ƒ /tourisme/pro
+├ ƒ /tourisme/recherche
+├ ƒ /tourisme/t/[slug]
+├ ƒ /transport
+├ ƒ /transport/agence
+├ ƒ /transport/colis
+├ ƒ /transport/colis/[id]
+├ ƒ /transport/mes-billets
+├ ƒ /transport/mes-billets/[code]
+├ ƒ /transport/mes-colis
+├ ƒ /transport/recherche
+├ ƒ /transport/reserver/[id]
+├ ƒ /transport/trajet/[id]
+└ ƒ /verifier
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ƒ  (Dynamic)  server-rendered on demand
+
