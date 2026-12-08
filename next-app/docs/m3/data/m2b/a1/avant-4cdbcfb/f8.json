@@ -1,0 +1,169 @@
+{
+  "base": "http://127.0.0.1:3501",
+  "date": "2026-12-08T12:48:10.841Z",
+  "ok": 5,
+  "echecs": 6,
+  "results": [
+    {
+      "name": "F8a ForgotPassword → /verifier (navigation douce) : e-mail affiché dès le premier rendu, aucun renvoi vers /connexion",
+      "ok": false,
+      "detail": "{\"appel\":\"ok\",\"path\":\"/fr/connexion\",\"usr\":null,\"redirections\":[\"/connexion\",\"/fr/connexion\"]}"
+    },
+    {
+      "name": "F8a rechargement de /verifier : état conservé",
+      "ok": false,
+      "detail": "{\"path\":\"/fr/connexion\",\"usr\":null}"
+    },
+    {
+      "name": "F8a retour : /mot-de-passe-oublie sans état, « suivant » conservé",
+      "ok": false,
+      "detail": "{\"path\":\"/verifier\",\"usr\":{\"email\":\"flux8@example.test\",\"purpose\":\"reset_password\"},\"fwd\":true}"
+    },
+    {
+      "name": "F8a avance : /verifier avec son état",
+      "ok": false,
+      "detail": "{\"path\":\"/fr/connexion?_rsc=o8hiFydxhx_DiJHi\",\"usr\":null}"
+    },
+    {
+      "name": "F8a clés internes de Next conservées avec l'état",
+      "ok": false,
+      "detail": ""
+    },
+    {
+      "name": "F8b /fr/compte → /fr/connexion (remplacement) : redirectTo=/compte sur l'entrée, sans 307",
+      "ok": true,
+      "detail": "{\"path\":\"/fr/connexion\",\"usr\":{\"redirectTo\":\"/compte\"},\"redirections\":[]}"
+    },
+    {
+      "name": "F8b rechargement de /fr/connexion : état conservé",
+      "ok": true,
+      "detail": "{\"path\":\"/fr/connexion\",\"usr\":{\"redirectTo\":\"/compte\"}}"
+    },
+    {
+      "name": "F8b puis /verifier : redirectTo=/compte transmis",
+      "ok": true,
+      "detail": "{\"path\":\"/verifier\",\"usr\":{\"email\":\"flux8b@example.test\",\"purpose\":\"login\",\"redirectTo\":\"/compte\"}}"
+    },
+    {
+      "name": "F8b retour : /fr/connexion avec son état",
+      "ok": true,
+      "detail": "{\"path\":\"/fr/connexion\",\"usr\":{\"redirectTo\":\"/compte\"}}"
+    },
+    {
+      "name": "F8c /fr/creer-un-compte → /fr/connexion (navigation douce) : mode partenaire lu au premier rendu",
+      "ok": false,
+      "detail": "{\"appel\":\"ok\",\"path\":\"/fr/connexion\",\"usr\":{\"mode\":\"partner\",\"redirectTo\":\"/dashboard\"}}"
+    },
+    {
+      "name": "F8c puis navigation sans état : aucun état (pas de lecture de l'ancien)",
+      "ok": true,
+      "detail": "{\"appel\":\"ok\",\"path\":\"/fr/creer-un-compte\",\"usr\":null}"
+    }
+  ],
+  "behaviour": {
+    "flows": {
+      "F8a": [
+        {
+          "path": "/fr/connexion",
+          "usr": null,
+          "idx": 2,
+          "fwd": false,
+          "ls": [],
+          "ss": []
+        },
+        {
+          "path": "/fr/connexion",
+          "usr": null,
+          "idx": 2,
+          "fwd": false,
+          "ls": [],
+          "ss": []
+        },
+        {
+          "path": "/verifier",
+          "usr": {
+            "email": "flux8@example.test",
+            "purpose": "reset_password"
+          },
+          "idx": 1,
+          "fwd": true,
+          "ls": [],
+          "ss": []
+        },
+        {
+          "path": "/fr/connexion?_rsc=o8hiFydxhx_DiJHi",
+          "usr": null,
+          "idx": 2,
+          "fwd": false,
+          "ls": [],
+          "ss": []
+        }
+      ],
+      "F8b": [
+        {
+          "path": "/fr/connexion",
+          "usr": {
+            "redirectTo": "/compte"
+          },
+          "idx": 0,
+          "fwd": false,
+          "ls": [],
+          "ss": []
+        },
+        {
+          "path": "/fr/connexion",
+          "usr": {
+            "redirectTo": "/compte"
+          },
+          "idx": 0,
+          "fwd": false,
+          "ls": [],
+          "ss": []
+        },
+        {
+          "path": "/verifier",
+          "usr": {
+            "email": "flux8b@example.test",
+            "purpose": "login",
+            "redirectTo": "/compte"
+          },
+          "idx": 1,
+          "fwd": false,
+          "ls": [],
+          "ss": []
+        },
+        {
+          "path": "/fr/connexion",
+          "usr": {
+            "redirectTo": "/compte"
+          },
+          "idx": 0,
+          "fwd": true,
+          "ls": [],
+          "ss": []
+        }
+      ],
+      "F8c": [
+        {
+          "path": "/fr/connexion",
+          "usr": {
+            "mode": "partner",
+            "redirectTo": "/dashboard"
+          },
+          "idx": 1,
+          "fwd": false,
+          "ls": [],
+          "ss": []
+        },
+        {
+          "path": "/fr/creer-un-compte",
+          "usr": null,
+          "idx": 2,
+          "fwd": false,
+          "ls": [],
+          "ss": []
+        }
+      ]
+    }
+  }
+}

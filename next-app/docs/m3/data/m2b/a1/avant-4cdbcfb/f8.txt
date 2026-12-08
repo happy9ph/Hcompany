@@ -1,0 +1,13 @@
+ÉCHEC F8a ForgotPassword → /verifier (navigation douce) : e-mail affiché dès le premier rendu, aucun renvoi vers /connexion — {"appel":"ok","path":"/fr/connexion","usr":null,"redirections":["/connexion","/fr/connexion"]}
+ÉCHEC F8a rechargement de /verifier : état conservé — {"path":"/fr/connexion","usr":null}
+ÉCHEC F8a retour : /mot-de-passe-oublie sans état, « suivant » conservé — {"path":"/verifier","usr":{"email":"flux8@example.test","purpose":"reset_password"},"fwd":true}
+ÉCHEC F8a avance : /verifier avec son état — {"path":"/fr/connexion?_rsc=o8hiFydxhx_DiJHi","usr":null}
+ÉCHEC F8a clés internes de Next conservées avec l'état
+OK   F8b /fr/compte → /fr/connexion (remplacement) : redirectTo=/compte sur l'entrée, sans 307 — {"path":"/fr/connexion","usr":{"redirectTo":"/compte"},"redirections":[]}
+OK   F8b rechargement de /fr/connexion : état conservé — {"path":"/fr/connexion","usr":{"redirectTo":"/compte"}}
+OK   F8b puis /verifier : redirectTo=/compte transmis — {"path":"/verifier","usr":{"email":"flux8b@example.test","purpose":"login","redirectTo":"/compte"}}
+OK   F8b retour : /fr/connexion avec son état — {"path":"/fr/connexion","usr":{"redirectTo":"/compte"}}
+ÉCHEC F8c /fr/creer-un-compte → /fr/connexion (navigation douce) : mode partenaire lu au premier rendu — {"appel":"ok","path":"/fr/connexion","usr":{"mode":"partner","redirectTo":"/dashboard"}}
+OK   F8c puis navigation sans état : aucun état (pas de lecture de l'ancien) — {"appel":"ok","path":"/fr/creer-un-compte","usr":null}
+
+5 OK, 6 échec(s)

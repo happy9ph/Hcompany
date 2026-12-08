@@ -4,8 +4,11 @@
 //
 // Deux cas, selon la mise en page racine de départ et d'arrivée :
 //  - même racine (navigation douce de Next) : router.push/replace inchangé, puis l'état est écrit dans l'entrée créée
-//    (history.replaceState en conservant les clés de Next) dès que la nouvelle URL est en place ; il est lisible dès le
-//    premier rendu de la page d'arrivée (état en attente).
+//    (history.replaceState en conservant les clés de Next) dès que la nouvelle URL est en place. Next ne met l'URL du
+//    navigateur à jour qu'APRÈS le rendu de la page d'arrivée (useInsertionEffect de son HistoryUpdater) : pendant ce premier
+//    rendu, window.location et history.state sont encore ceux de la page de départ. L'arrivée est donc reconnue avec le chemin
+//    que Next est en train de rendre (usePathname/useSearchParams, passés à resolveNavState) : l'état en attente est servi dès
+//    le premier rendu (correction A-1), et l'état de l'entrée précédente n'est jamais servi à la nouvelle page (A-2).
 //  - racines différentes (/fr|/en ↔ routes sans préfixe) : Next fait de toute façon un chargement complet de document
 //    (location.assign). On crée l'entrée nous-mêmes avec son état (pushState/replaceState marqué __NA, donc non intercepté
 //    par Next) puis on recharge : le navigateur conserve history.state au rechargement. Résultat visible identique (une
@@ -45,11 +48,15 @@ if (typeof window !== "undefined" && !window.__hcNavStatePop) {
   }, true);
 }
 
-let pending = null; // { state, path, from } : état à attacher à l'entrée créée par une navigation douce en cours
+let pending = null; // { state, path, from } : état à attacher à l'entrée créée par une navigation douce en cours (from, path : formes normalisées)
 let memo = null; // { loc, state } : dernier état attaché (repli si Next réécrit history.state sans lui sur la même entrée)
 const listeners = new Set();
 const emit = () => { for (const l of listeners) l(); };
 const locOf = (w) => w.location.pathname + w.location.search;
+const safeDecode = (x) => { try { return decodeURIComponent(x); } catch { return x; } };
+// Forme comparable d'un emplacement : chemin décodé + requête sérialisée par URLSearchParams (comme useSearchParams de Next).
+export const normLoc = (pathname, search) => `${safeDecode(pathname || "/")}?${new URLSearchParams(search || "").toString()}`;
+const winLoc = (w) => normLoc(w.location.pathname, w.location.search);
 
 
 const cookieValue = (cookieStr, name) => {
@@ -96,7 +103,7 @@ export function navigateWithState({ router, href, state, replace = false }) {
     w.location.reload();
     return "hard";
   }
-  pending = { state, path: stripLang(pathOf(target)), from: locOf(w) };
+  pending = { state, path: safeDecode(stripLang(pathOf(target))), from: winLoc(w) };
   memo = null;
   replace ? router.replace(target) : router.push(target);
   return "soft";
@@ -106,23 +113,35 @@ export function navigateWithState({ router, href, state, replace = false }) {
 export function syncNavState() {
   const w = env(); if (!w) return;
   if (memo && memo.loc !== locOf(w)) memo = null;
-  if (!pending || locOf(w) === pending.from) return; // navigation pas encore arrivée
+  if (!pending || winLoc(w) === pending.from) return; // navigation pas encore arrivée
   const p = pending; pending = null;
-  if (stripLang(w.location.pathname) !== p.path) return; // arrivée ailleurs (redirection) : état abandonné
+  if (safeDecode(stripLang(w.location.pathname)) !== p.path) return; // arrivée ailleurs (redirection) : état abandonné
   memo = { loc: locOf(w), state: p.state };
   try { w.history.replaceState({ ...(w.history.state || {}), [STATE_KEY]: p.state }, ""); } catch { /* état gardé en mémoire seulement */ }
   emit();
 }
 
-/** État de l'entrée d'historique courante (null s'il n'y en a pas). Référence stable tant que l'entrée ne change pas. */
+/** État de l'entrée d'historique ACTIVE du navigateur (null s'il n'y en a pas). Référence stable tant que l'entrée ne change pas. */
 export function readNavState() {
   const w = env(); if (!w) return null;
   const s = w.history.state;
   if (s && typeof s === "object" && STATE_KEY in s) return s[STATE_KEY] ?? null;
-  const loc = locOf(w);
-  if (memo && memo.loc === loc) return memo.state;
-  if (pending && loc !== pending.from && stripLang(w.location.pathname) === pending.path) return pending.state;
+  if (memo && memo.loc === locOf(w)) return memo.state;
   return null;
+}
+
+/**
+ * État à servir à la page que Next est en train de rendre (renderPath/renderSearch : usePathname() et useSearchParams()).
+ * - navigation douce avec état en cours, page d'arrivée en rendu : l'état en attente, dès le premier rendu (A-1) ;
+ * - Next rend déjà une autre URL que celle du navigateur (URL pas encore écrite) : null, jamais l'état de l'entrée précédente (A-2) ;
+ * - sinon : l'état de l'entrée active (entryState = readNavState()).
+ */
+export function resolveNavState(renderPath, renderSearch, entryState) {
+  const w = env(); if (!w || typeof renderPath !== "string") return null;
+  const render = normLoc(renderPath, renderSearch);
+  if (pending && render !== pending.from && safeDecode(stripLang(renderPath)) === pending.path) return pending.state;
+  if (render !== winLoc(w)) return null;
+  return entryState;
 }
 
 export function subscribeNavState(cb) {

@@ -4,7 +4,7 @@ import NextLink from "next/link";
 import { useRouter, usePathname, useSearchParams as useNextSearchParams, useParams as useNextParams } from "next/navigation";
 import { createContext, forwardRef, useCallback, useContext, useEffect, useMemo, useSyncExternalStore } from "react";
 import { localizePath, stripLang } from "@/lib/migrated-routes.js";
-import { navigateWithState, readNavState, resetNavState, subscribeNavState, syncNavState } from "@/lib/nav-state.js";
+import { navigateWithState, readNavState, resetNavState, resolveNavState, subscribeNavState, syncNavState } from "@/lib/nav-state.js";
 
 export { stripLang };
 const href0 = (to) => (typeof to === "string" ? to : `${to?.pathname ?? ""}${to?.search ?? ""}${to?.hash ?? ""}`);
@@ -36,10 +36,12 @@ export function useNavigate() {
   return useMemo(() => (to, opts = {}) => { if (typeof to === "number") return to < 0 ? r.back() : r.forward(); navigateWithState({ router: r, href: href(to), state: opts.state, replace: opts.replace }); }, [r, href]);
 }
 export function useLocation() {
-  const pathname = stripLang(usePathname()); const sp = useNextSearchParams();
+  const rawPath = usePathname(); const pathname = stripLang(rawPath); const sp = useNextSearchParams();
   const hash = typeof window !== "undefined" ? window.location.hash : "";
-  // M2-B2 : état de l'entrée d'historique courante (null au rendu serveur et sans état) ; écrit dans l'entrée d'arrivée après chaque navigation.
-  const state = useSyncExternalStore(subscribeNavState, readNavState, () => null);
+  // M2-B2 : état de navigation (null au rendu serveur et sans état), résolu pour l'URL que Next rend (disponible dès le premier
+  // rendu de la page d'arrivée, A-1) ; écrit dans l'entrée d'arrivée après chaque navigation.
+  const entry = useSyncExternalStore(subscribeNavState, readNavState, () => null);
+  const state = resolveNavState(rawPath, sp.toString(), entry);
   useEffect(() => { syncNavState(); }, [pathname, sp]);
   return useMemo(() => ({ pathname, search: sp.toString() ? `?${sp}` : "", hash, state, key: pathname + sp }), [pathname, sp, hash, state]);
 }

@@ -6,6 +6,8 @@ Autorisation du propriétaire du 7 décembre 2026 (23:37 UTC) : décisions D-B1 
 
 **STATUT : M2-B1 ET M2-B2 TERMINÉS. Tous les contrôles passent. Aucun écart de non-régression entre les builds « avant » et « après ».**
 
+**Mise à jour du 8 décembre 2026 (correction A-1 / A-2)** : après la revue indépendante finale (anomalie A-1), correction autorisée par le propriétaire le 8 décembre et appliquée sur la même branche. Voir le §7. Les §3.1, §3.2 et §5 ont été corrigés en conséquence.
+
 Audit préalable (non commité) : `HCOMPANY_M2B_AUDIT_PREPARATION.md`, dans les fichiers du projet.
 
 ---
@@ -14,7 +16,7 @@ Audit préalable (non commité) : `HCOMPANY_M2B_AUDIT_PREPARATION.md`, dans les 
 
 | Fichier | Nature | Lot |
 |---|---|---|
-| `src/lib/nav-state.js` | **ajouté**. Logique de l'état de navigation (lecture et écriture dans `history.state.usr`) | B2 |
+| `src/lib/nav-state.js` | **ajouté**. Logique de l'état de navigation (lecture et écriture dans `history.state.usr`) ; `resolveNavState` ajouté par la correction A-1 (§7) | B2 |
 | `src/port/router.jsx` | modifié. `Link`, `useNavigate`, `Navigate` transmettent `state`, et `useLocation().state` le restitue (+21 / −9 lignes) | B2 |
 | `docs/m3/PORT_DIVERGENCES.md` | modifié. Ligne `router.jsx` complétée (le garde-fou `port-divergences` l'exige) | B2 |
 | `tests/m2b-routes.test.js` | ajouté. 22 tests de contrat (routes, matcher, proxy, adaptateur, structure, jetons) | B1 |
@@ -61,7 +63,7 @@ Relevé détaillé : `data/m2b/apres/verify-m2b.json` (clé `behaviour`).
 ### 3.1 Fonctionnement
 - **Convention de Vite (React Router)** : l'état de chaque entrée d'historique est rangé dans `history.state.usr`. Il survit au rechargement, au retour et à l'avance, et ne passe jamais par l'URL.
 - **Sans `state`** (cas le plus fréquent) : chemin strictement identique à avant (`router.push` / `replace`, ou navigation par `next/link`). Le `href` rendu des liens n'est jamais modifié.
-- **Avec `state`, même mise en page racine** (navigation douce de Next) : `router.push` inchangé. L'état est lisible dès le premier rendu de la page d'arrivée, puis écrit dans l'entrée créée, avec les clés internes de Next conservées.
+- **Avec `state`, même mise en page racine** (navigation douce de Next) : `router.push` inchangé. Next rend la page d'arrivée **avant** d'écrire la nouvelle URL dans le navigateur (`useInsertionEffect` de son `HistoryUpdater`). L'arrivée est donc reconnue grâce au chemin que Next est en train de rendre (`usePathname` et `useSearchParams`), et non grâce à `window.location`. L'état est servi dès le premier rendu de la page d'arrivée, puis écrit dans l'entrée créée, avec les clés internes de Next conservées. Pendant ce même premier rendu, l'état de l'entrée de départ n'est jamais servi. *Version initiale (`4cdbcfb`) : l'affirmation « lisible dès le premier rendu » était inexacte (anomalie A-1, corrigée au §7).*
 - **Avec `state`, entre `/fr|/en` et les routes sans préfixe** : constat technique, Next fait déjà dans ce cas un **chargement complet** du document (`location.assign`), ce qui perd tout état. L'adaptateur crée l'entrée avec son état (`pushState` ou `replaceState` marqué `__NA`, que Next laisse passer), puis recharge la page. Le résultat visible est le même (une entrée, un chargement complet de la même URL), avec l'état en plus.
   - Une redirection serveur (307 du proxy) ferait perdre l'état. Pour une navigation **avec état** depuis une page sans préfixe, une route migrée est donc visée directement sous `/{langue}`. La langue est celle que choisirait le proxy : cookie `hc_lang`, sinon langue servie au chargement, elle-même calculée côté serveur à partir de `Accept-Language`. Vérifié avec cookie `en` et avec un navigateur en anglais (F4).
   - Retour et avance entre ces entrées : un écouteur `popstate`, installé avant celui de Next, recharge l'entrée atteinte. Sinon, Next aurait poussé une nouvelle entrée, ce qui perd l'état et l'historique « suivant ». Vérifié (F1 : retour, puis avance, puis retour, état conservé).
@@ -77,14 +79,17 @@ Relevé détaillé : `data/m2b/apres/verify-m2b.json` (clé `behaviour`).
 | F1 | Aucune donnée d'état dans l'URL ni dans le stockage | OK | OK |
 | F2 | `/scanner`, « Se connecter », `/fr/connexion` avec `redirectTo=/scanner`, sans 307 ; puis `/verifier` le reçoit | échec (deux 307, état perdu) | OK |
 | F3 | Même parcours depuis `/qr/ABCDEFGH12` (`redirectTo=/qr/ABCDEFGH12`) | échec | OK |
-| F4 | Cookie `hc_lang=en` : `/scanner` vers `/en/connexion`, état transmis, aucun 307. Navigateur en anglais sans cookie : idem | échec | OK |
+| F4 | Cookie `hc_lang=en` : `/scanner` vers `/en/connexion`, état transmis, aucun 307. Navigateur en anglais sans cookie : idem, **absence de 307 désormais vérifiée aussi dans ce second cas** (A-7) | échec | OK |
 | F5 | Lien **sans** état (« Changer d'e-mail ») : `/fr/connexion` sans état | OK | OK |
 | F6 | Accès direct à `/verifier` sans état : renvoi vers `/connexion` (inchangé, comme Vite) | OK | OK |
-| F7 | `/mot-de-passe-oublie` : envoi refusé par le bouchon, aucune navigation (hors périmètre) | OK | OK |
+| F7 | `/mot-de-passe-oublie` : envoi refusé par le bouchon, aucune navigation, **aucun état écrit** (vérifié depuis A-7). F7 n'exerce pas l'état : la transmission de l'état de `ForgotPassword` vers `/verifier` est couverte par **F8a** | OK | OK |
+| F8a | `ForgotPassword` vers `/verifier` (navigation **douce**, appel exact fait par la page après un envoi réussi, rejoué en appelant le `navigate()` de la page) : e-mail affiché dès le premier rendu, sans renvoi vers `/connexion` ; rechargement, retour (avec « suivant » conservé) et avance ; clés de Next conservées | **échec** (renvoi vers `/fr/connexion`, 3 sur 3, comme la revue) | OK |
+| F8b | `/fr/compte` (non connecté) vers `<Navigate replace state>` puis `/fr/connexion` (navigation douce) : `redirectTo=/compte` sur l'entrée, sans 307 ; rechargement ; transmis à `/verifier` ; retour | OK | OK |
+| F8c | `/fr/creer-un-compte` vers `/fr/connexion` avec `{ mode: "partner" }` (navigation douce) : `SignIn` lit `mode` dans `useState`, donc **au premier rendu seulement**, et l'espace partenaire s'affiche ; puis navigation sans état : aucun état | **échec** (mode « code » affiché, état présent sur l'entrée mais lu trop tard) | OK |
 
-Totaux du script : **avant** 294 contrôles HTTP et navigateur OK, et parcours 4 OK / 10 échecs (l'état de navigation est perdu) ; **après** **308 OK, 0 échec**.
+Totaux du script : **avant** (`main`) 294 contrôles HTTP et navigateur OK, et parcours 4 OK / 10 échecs (l'état de navigation est perdu) ; **version initiale `4cdbcfb`** 308 OK (F1 à F7), et F8 5 OK / 6 échecs ; **après correction** **319 OK, 0 échec** (F1 à F8).
 
-### 3.3 Tests unitaires (`m2b-nav-state.test.jsx`, 22 tests)
+### 3.3 Tests unitaires (`m2b-nav-state.test.jsx`, 25 tests depuis la correction A-1)
 Fonctions pures (`rootOf`, `stateTarget`, `proxyLang`). Navigation sans état strictement inchangée. Navigation douce (état lisible puis écrit, abandonné en cas d'arrivée ailleurs). Navigation entre racines (une seule entrée ajoutée, rechargement, langue du proxy, `replace`, état non sérialisable avec repli sur une navigation sans état). Absence de toute donnée d'état dans l'URL. `Link` (href inchangé ; clic sans état, clic modifié ou nouvel onglet non interceptés), `useNavigate`, `Navigate`, `useLocation`. Pages portées : `VerifyOtp` (avec et sans état), `SignIn` (transmet et relaie `redirectTo`), `QrScan` (`/scanner` et `/qr/:code`), `PartnerApply` (retour vers l'URL avec le jeton, selon la formule de Vite ; l'entrée d'origine et son jeton ne sont pas modifiés).
 
 ### 3.4 Pages concernées par le rétablissement de l'état (37 émetteurs dans le port)
@@ -130,8 +135,55 @@ L'état était jusqu'ici perdu partout dans Next. Le rétablir aligne ces pages 
 | L-5 | Si la destination finale est elle-même redirigée par le serveur (par exemple `/`, puis `/app`), l'état est perdu, comme avant. Seul cas concerné dans le périmètre : `PartnerApply`, après envoi réussi (`navigate("/", { state: { justApplied } })`), inaccessible sans API | Faible | Documenté |
 | L-6 | Les six routes restent non fonctionnelles : API et sessions non branchées, `/nouveau-mot-de-passe` toujours en aperçu de la Phase 1 | Bloquant pour l'usage réel | Missions Auth Next et B4, à autoriser |
 | L-7 | `NavLink` et le setter de `useSearchParams` ne transmettent pas `state` (aucun appelant dans le port) | Très faible | Documenté |
+| L-8 (A-3) | Navigation **avec état vers l'URL courante** : Next ne crée pas d'entrée, donc l'état n'est jamais appliqué, et l'état en attente reste en mémoire jusqu'à la navigation suivante. React Router remplacerait l'état de l'entrée courante. Aucun appelant identifié dans le port | Faible | Documenté, non corrigé (hors autorisation) |
+| L-9 (A-4) | `nav-state.js` installe, au chargement du module (toutes les pages portées), un écouteur `popstate` global **en capture**, avec un drapeau `window.__hcNavStatePop`. Lors d'un retour ou d'une avance vers une entrée d'une autre mise en page racine créée par l'adaptateur, il appelle `stopImmediatePropagation()`, puis recharge la page à la place de Next. Comportement de l'historique après `pushState` puis rechargement vérifié **sous Chromium seulement** (Firefox et WebKit non vérifiés) | Faible | Relancer `verify-m2b` sous Firefox et WebKit avant toute mise en production |
+| L-10 (A-5, A-6) | `state={null}` (menu « Nouveau » d'`AppShell`) suit le chemin « avec état », pour un résultat visible identique. `useNavigate()` ne renvoie plus la valeur de `router.push`, et `Navigate` exclut volontairement `state` de ses dépendances. Aucun appelant n'en dépend | Très faible | Documenté |
 
 ---
+
+## 7. Correction A-1 / A-2 (8 décembre 2026)
+
+Autorisation du propriétaire du 8 décembre 2026, après la revue indépendante finale (`HCOMPANY_PR40_REVUE_FINALE.md`). Code limité à `src/lib/nav-state.js` et `src/port/router.jsx`. Même branche, même PR #40, toujours en brouillon.
+
+### 7.1 Défaut reproduit avant correction (build de `4cdbcfb`)
+`verify-m2b`, partie F8 : **5 OK, 6 échecs** (`data/m2b/a1/avant-4cdbcfb/f8.txt`).
+- **F8a**, `ForgotPassword` vers `/verifier` : la page arrive sur `/verifier` sans l'e-mail, puis renvoie vers `/connexion` et `/fr/connexion`. C'est la reproduction de la revue (A-1). L'état est pourtant présent sur l'entrée `/verifier`, ce que montre un retour arrière.
+- **F8c** : `/fr/connexion` affiche le mode « code » au lieu de l'espace partenaire. L'état arrive après le premier rendu, alors que `SignIn` le lit dans `useState`.
+- **F8b** (`/fr/compte` vers `/fr/connexion`) passait déjà : `SignIn` relit `redirectTo` à chaque rendu.
+
+### 7.2 Correction technique
+- **Cause** : Next rend la page d'arrivée **avant** d'écrire la nouvelle URL (`useInsertionEffect` de `HistoryUpdater`, `app-router.js`). L'adaptateur reconnaissait l'arrivée avec `window.location`, qui vaut encore l'URL de départ pendant ce premier rendu.
+- **Correction** : l'arrivée est reconnue avec le chemin que Next est en train de rendre (`usePathname` et `useSearchParams`, déjà lus par `useLocation`). La nouvelle fonction `resolveNavState(renderPath, renderSearch, entryState)` dans `nav-state.js` fonctionne ainsi :
+  - si une navigation douce avec état est en cours et que la page rendue est la destination, elle renvoie l'**état en attente**, dès le premier rendu (A-1) ;
+  - si Next rend une URL différente de celle du navigateur (URL pas encore écrite), elle renvoie `null`, et **jamais** l'état de l'entrée de départ (A-2, corrigé par la même modification) ;
+  - sinon, elle renvoie l'état de l'entrée active (`history.state.usr`, ou le repli en mémoire).
+- Comparaison sur une forme normalisée (chemin décodé, et requête sérialisée par `URLSearchParams` comme le fait `useSearchParams`), pour que les requêtes non canoniques (`?flag`, `%7e`) ne faussent pas la détection.
+- `readNavState` ne lit plus que l'entrée active. L'écriture dans `history.state` (`syncNavState`, après le commit de Next) et le chemin entre racines (`pushState` puis rechargement) sont **inchangés**. Les clés internes de Next restent préservées (F8a, contrôle dédié).
+- `router.jsx` : `useLocation` passe le chemin rendu à `resolveNavState` (4 lignes).
+
+### 7.3 Tests
+- **Unitaires** (`m2b-nav-state.test.jsx`, 25 tests). La simulation suit désormais l'ordre réel de Next : rendu avec le nouveau chemin, URL et entrée inchangées, **puis** commit. Nouveaux tests : premier rendu en navigation douce (A-1), absence d'ancien état pendant le rendu d'une navigation sans état (A-2), requêtes non canoniques, et composant lisant l'état dans `useState` au premier rendu. **Ces 4 tests échouent sur le code de `4cdbcfb`** (vérifié), ce qui confirme qu'ils détectent le défaut.
+- **Navigateur** : nouveau parcours **F8**, avec F8a `ForgotPassword` vers `/verifier`, F8b `/fr/compte` vers `/fr/connexion` et F8c premier rendu dans la racine `/fr`, chacun avec rechargement, retour et avance quand c'est pertinent. Les appels qui exigent l'API (`ForgotPassword` après un envoi réussi) sont rejoués à l'identique : le script appelle le `navigate()` de la page elle-même, retrouvé dans l'arbre React, sans aucun code applicatif modifié. Complété aussi : F4 (absence de 307 dans le second cas) et F7 (aucun état écrit) (A-7).
+
+### 7.4 Résultats avant / après la correction
+
+| Contrôle | `main` (`ca4bfd8`) | `4cdbcfb` (avant correction) | Après correction |
+|---|---|---|---|
+| vitest | 194/194 | 238/238 | **241/241** (15 fichiers) |
+| `next build` | réussi | réussi | **réussi**, liste des routes identique à `main` |
+| `verify-m2b` F1 à F7 | parcours 4/14 | 308/308 | 308/308 (avec F4 et F7 renforcés) |
+| `verify-m2b` F8 | — | **5 OK / 6 échecs** | **11/11** |
+| `verify-m2b` total | — | — | **319/319** |
+| routes à jeton : HTTP brut (91 + 21) et URL octet pour octet en navigateur (91 + 91) | OK | OK | **OK, inchangé** |
+| `verify-private-routes` (47 routes) | 0 écart | 0 écart | **0 écart, 0 différence champ par champ avec `main`** |
+| `verify-m1` / `-m1-casse` / `-lang` / `-previews` / `-m1-browser` | 286 / 25 / 78 / 56 / 61 OK | identique | **identique** |
+| `verify-m2a-nav` / `-hydration` / `-m2a` | 0 échec / 0 erreur / 0 erreur | identique | **identique** |
+| `verify-routes` | 2 048 OK, 1 échec (marqueur `/infos`, antérieur) | identique | **identique** |
+
+Relevés : `data/m2b/a1/`. Comportement sans état : inchangé (F5, F7, F8c deuxième partie, tests « sans état »). Matcher, registre, proxy, pages, Vite et backend : non modifiés.
+
+### 7.5 Limites restantes
+L-1 à L-10 (§5). L-1 (rechargement entre racines, qui interrompt l'envoi du code lancé par `/connexion`) reste **bloquant pour l'Auth Next**. La revue recommande l'option (b) : lancer l'envoi depuis `/verifier`. A-3 (état vers l'URL courante) est documenté sans correction (L-8).
 
 ## 6. Prochaine étape
 
