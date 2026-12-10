@@ -4,9 +4,10 @@
 // services réels) et des repères flottants, bandeau partenaires, puis sections aérées et panneaux sombres arrondis.
 // Isolation : ce composant et infos.module.css ne servent qu'à cette page. Il réutilise SANS LES MODIFIER l'en-tête,
 // le pied de page, les données, les traductions et quelques composants du port (src/port). Aucune donnée nouvelle.
-import { Suspense, useEffect, useState } from "react";
-import { ArrowRight, ArrowUpRight, Check, LayoutDashboard, LayoutGrid, MapPin, Mail, Compass, GraduationCap, Search, Smartphone, Plus, Play } from "lucide-react";
-import NavBar from "@/port/components/layout/NavBar.jsx";
+import { Suspense, useEffect, useRef, useState } from "react";
+import { ArrowRight, ArrowUpRight, Check, LayoutDashboard, Mail, Compass, GraduationCap, Smartphone, Plus, Play } from "lucide-react";
+import InfosNav from "./InfosNav.jsx";
+import InfosHero from "./InfosHero.jsx";
 import Footer from "@/port/components/layout/Footer.jsx";
 import { Link } from "@/port/router.jsx";
 import { useLanguage } from "@/port/context/LanguageContext.jsx";
@@ -35,7 +36,7 @@ const pad = (n) => String(n).padStart(2, "0");
 
 /** Sur-titre de section : sobre, une seule couleur d'accent. */
 function Kicker({ children, dark = false, className = "" }) {
-  return <p className={`text-base sm:text-lg font-semibold ${dark ? "text-(--sl-accent-dark)" : "text-coffee"} ${className}`}>{children}</p>;
+  return <p className={className}><span className={`inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-sm font-semibold ${dark ? "bg-cream-fixed/10 text-(--sl-accent-dark) ring-1 ring-cream-fixed/15" : "bg-latte-soft text-coffee-dark"}`}><span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-current" />{children}</span></p>;
 }
 
 export default function InfosPage() {
@@ -50,6 +51,35 @@ export default function InfosPage() {
   // du port. Le reste est rendu juste après l'hydratation, sans écran d'attente.
   const [ready, setReady] = useState(false);
   useEffect(() => setReady(true), []);
+
+  // Apparition au défilement : un élément .show reçoit l'attribut data-in dès que son haut passe sous 92 % de
+  // l'écran (ou s'il est déjà au-dessus : saut d'ancre, défilement rapide). Attribut plutôt que classe, car React
+  // réécrit className à chaque rendu. Vérification groupée par image (requestAnimationFrame).
+  const root = useRef(null);
+  useEffect(() => {
+    if (!ready || !root.current) return undefined;
+    let frame = 0;
+    const check = () => {
+      frame = 0;
+      const limit = window.innerHeight * 0.92;
+      root.current?.querySelectorAll(`.${s.show}:not([data-in])`).forEach((el) => {
+        if (el.getBoundingClientRect().top < limit) el.dataset.in = "";
+      });
+    };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(check); };
+    schedule();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    // Éléments montés plus tard (catalogue chargé, panneaux) : nouvelle vérification.
+    const mo = new MutationObserver(schedule);
+    mo.observe(root.current, { childList: true, subtree: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      mo.disconnect();
+    };
+  }, [ready]);
 
   // Arrivée par /infos#ancre : on défile une fois le contenu monté.
   useEffect(() => {
@@ -87,122 +117,23 @@ export default function InfosPage() {
   ];
 
   return (
-    <div id="top" className={`${effective === "dark" ? s.slateDark : s.slate} min-h-screen bg-cream text-ink`}>
-      <NavBar />
+    <div id="top" ref={root} className={`${effective === "dark" ? s.slateDark : s.slate} min-h-screen bg-cream text-ink`}>
+      <InfosNav links={c.nav} cta={c.heroSecondary} menuLabel={c.toc} closeLabel={c.close} />
       <main>
-        {/* ── Ouverture : titre, deux boutons, puis une scène produit (téléphone + cartes flottantes) ── */}
-        <section className="relative overflow-hidden bg-surface px-5 sm:px-6 pt-28 sm:pt-36">
-          <div className={`${s.rise} mx-auto max-w-4xl text-center`}>
-            <p className="inline-flex items-center gap-2 rounded-full bg-latte-soft px-4 py-1.5 text-sm font-medium text-coffee-dark">
-              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-coffee" />{t("hero.badge")}
-            </p>
-            <h1 className="mt-7 font-display text-ink" style={{ fontSize: "clamp(2.6rem, 1.3rem + 4.8vw, 5.75rem)", lineHeight: 1.02, letterSpacing: "-0.022em", fontWeight: 430 }}>
-              {t("hero.titleStart")} <em className="italic text-coffee">{t("hero.titleEm")}</em>
-            </h1>
-            <p className="mx-auto mt-6 max-w-2xl text-lg sm:text-xl leading-relaxed text-ink-soft">{t("hero.lead")}</p>
-            <div className="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3">
-              <Link to="#explorer" className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-ink px-7 py-3.5 text-base font-medium text-cream shadow-[0_10px_30px_-12px_rgba(17,27,39,0.6)] transition-colors hover:bg-coffee-dark">
-                {c.heroPrimary}<ArrowRight size={17} aria-hidden="true" />
-              </Link>
-              <Link to="#rejoindre" className="inline-flex w-full sm:w-auto items-center justify-center rounded-full border border-ink/15 bg-surface px-7 py-3.5 text-base font-medium text-ink transition-colors hover:border-ink/40">
-                {c.heroSecondary}
-              </Link>
-            </div>
-          </div>
-
-          {/* Scène : arcs concentriques, téléphone au centre, repères flottants (chiffres déjà publiés sur la page). */}
-          <div className="relative mx-auto mt-14 sm:mt-16 h-[30rem] sm:h-[35rem] max-w-6xl">
-            <span aria-hidden="true" className={`${s.ring} absolute bottom-0 left-1/2 h-[21rem] w-[42rem] -translate-x-1/2 sm:h-[32rem] sm:w-[64rem]`} />
-            <span aria-hidden="true" className={`${s.ring} absolute bottom-0 left-1/2 h-[15rem] w-[30rem] -translate-x-1/2 sm:h-[23rem] sm:w-[46rem]`} />
-            <span aria-hidden="true" className={`${s.arc} absolute bottom-0 left-1/2 h-[18rem] w-[36rem] -translate-x-1/2 sm:h-[27rem] sm:w-[54rem]`} />
-
-            {/* Téléphone : aperçu de l'application (services réels du catalogue). */}
-            <div aria-hidden="true" className="absolute bottom-0 left-1/2 z-10 h-[27rem] w-[14.5rem] -translate-x-1/2 overflow-hidden rounded-t-[2.6rem] border-[9px] border-b-0 border-ink-fixed bg-ink-fixed shadow-[0_40px_80px_-30px_rgba(17,27,39,0.55)] sm:h-[32rem] sm:w-[17.5rem]">
-              <div className="flex h-full flex-col rounded-t-[2rem] bg-cream px-3.5 pt-2.5">
-                <span className="mx-auto h-5 w-20 rounded-full bg-ink-fixed" />
-                <div className="mt-3 flex items-center justify-between">
-                  <span className="font-display text-lg text-ink">H-Company</span>
-                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-coffee font-display text-xs text-on-coffee">H</span>
-                </div>
-                <span className="mt-3 flex items-center gap-2 rounded-full bg-surface px-3 py-2 text-[0.7rem] text-ink-faint ring-1 ring-line"><Search size={12} />{c.phone.search}</span>
-                <div className="relative mt-3 h-24 sm:h-28 shrink-0 overflow-hidden rounded-2xl bg-latte-soft">
-                  <img src="/images/hero.jpg" alt="" width={1672} height={941} decoding="async" className="absolute inset-0 h-full w-full object-cover" />
-                  <span className={`${s.tileShade} absolute inset-0`} />
-                  <span className="absolute bottom-2.5 left-3 right-3 text-[0.7rem] font-semibold leading-tight text-cream-fixed">{t("hero.badge")}</span>
-                </div>
-                <p className="mt-3 text-[0.7rem] font-semibold text-ink">{c.phone.all}</p>
-                <ul className="mt-2 grid grid-cols-3 gap-2">
-                  {list.slice(0, 6).map((item) => (
-                    <li key={item.key} className="min-w-0">
-                      <span className="relative block aspect-square overflow-hidden rounded-xl bg-latte-light">{ready && <ServicePhoto name={item.key} className="absolute inset-0 h-full w-full" />}</span>
-                      <span className="mt-1 block truncate text-center text-[0.6rem] text-ink-soft">{labelsFor(item).label}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-
-            {/* Repères flottants */}
-            <figure aria-hidden="true" className={`${s.floatSlow} absolute left-[3%] top-[2%] hidden w-44 overflow-hidden rounded-2xl bg-surface p-1.5 shadow-[0_24px_50px_-24px_rgba(17,27,39,0.45)] ring-1 ring-line md:block lg:left-[8%]`}>
-              <img src="/images/interpretation.jpg" alt="" width={792} height={881} decoding="async" className="h-32 w-full rounded-xl object-cover object-[center_25%]" />
-              <figcaption className="flex justify-between px-1.5 pb-1 pt-2 text-[0.65rem] font-semibold tracking-wide text-ink-soft">{LANGS.map((lg) => <span key={lg}>{lg}</span>)}</figcaption>
-            </figure>
-            <div className={`${s.float} absolute bottom-[22%] left-0 z-20 w-36 rounded-2xl bg-latte-light p-3.5 shadow-[0_24px_50px_-24px_rgba(17,27,39,0.45)] sm:w-52 sm:p-5 md:left-[2%] lg:left-[6%]`}>
-              <p className="flex items-center gap-1.5 text-[0.65rem] sm:text-xs font-semibold text-coffee-dark"><LayoutGrid size={13} aria-hidden="true" />H-Company</p>
-              <p className="mt-1.5 font-display text-4xl sm:text-5xl leading-none text-ink tabular-nums">{facts[0].n}</p>
-              <p className="mt-1 text-[0.7rem] sm:text-xs leading-snug text-ink-soft">{facts[0].label}</p>
-            </div>
-            <div className={`${s.floatSlow} absolute right-0 top-[4%] z-20 w-36 rounded-2xl bg-coffee p-3.5 text-on-coffee shadow-[0_24px_50px_-24px_rgba(17,27,39,0.55)] sm:w-52 sm:p-5 md:right-[3%] lg:right-[8%]`}>
-              <p className="flex items-center gap-1.5 text-[0.65rem] sm:text-xs font-semibold opacity-80"><MapPin size={13} aria-hidden="true" />{c.phone.route}</p>
-              <p className="mt-1.5 font-display text-4xl sm:text-5xl leading-none tabular-nums">{facts[2].n}</p>
-              <p className="mt-1 text-[0.7rem] sm:text-xs leading-snug opacity-80">{facts[2].label}</p>
-            </div>
-            <div className={`${s.float} absolute bottom-[8%] right-[2%] hidden w-56 rounded-2xl bg-surface p-4 shadow-[0_24px_50px_-24px_rgba(17,27,39,0.45)] ring-1 ring-line md:block lg:right-[10%]`}>
-              <div className="flex -space-x-2">
-                {partners.map((p) => <span key={p.slug} className="flex h-9 w-9 items-center justify-center rounded-full bg-coffee font-display italic text-sm text-on-coffee ring-2 ring-surface">{p.initial}</span>)}
-              </div>
-              <p className="mt-3 flex items-baseline gap-2"><span className="font-display text-3xl leading-none text-ink tabular-nums">{facts[1].n}</span><span className="text-xs leading-snug text-ink-soft">{facts[1].label}</span></p>
-            </div>
-            <span aria-hidden="true" className={`${s.floatSlow} absolute left-[15%] top-[39%] hidden items-center gap-1.5 rounded-full bg-surface px-3 py-1.5 text-xs font-semibold text-ink shadow-[0_16px_30px_-18px_rgba(17,27,39,0.5)] ring-1 ring-line lg:inline-flex`}>
-              <Check size={13} className="text-coffee" />{pad(LANGS.length)} {c.facts.languages}
-            </span>
-          </div>
-        </section>
-
-        {/* Bandeau partenaires (membres réels du réseau). */}
-        <section aria-label={t("hero.alreadyIn")} className="relative z-10 border-t border-line bg-surface px-5 sm:px-6 py-9">
-          <div className="mx-auto flex max-w-content flex-col items-center gap-5 lg:flex-row lg:justify-center lg:gap-16">
-            <p className="text-sm text-ink-faint">{t("hero.alreadyIn")}</p>
-            <ul className="flex flex-wrap items-center justify-center gap-x-10 gap-y-3 sm:gap-x-14">
-              {partners.map((p, i) => (
-                <li key={p.slug}>
-                  <Link to={`/partenaires/${p.slug}`} className={`text-ink/55 transition-colors hover:text-ink ${["font-display text-2xl font-semibold uppercase tracking-[0.08em]", "font-display italic text-2xl", "text-xl font-bold tracking-tight", "text-xl font-semibold tracking-[0.18em] uppercase"][i % 4]}`}>{p.name}</Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
+        <InfosHero t={t} c={c} list={list} labelsFor={labelsFor} partners={partners} facts={facts} langs={LANGS} ready={ready} />
 
         {ready && (
           <>
-            {/* ── Sommaire ───────────────────────────────────────────────── */}
-            <nav aria-label={c.toc} className={`${s.toc} bg-surface overflow-x-auto px-5 pb-12 sm:px-6`}>
-              <ol className="mx-auto flex w-max gap-2">
-                {c.nav.map(([id, label]) => (
-                  <li key={id}><a href={`#${id}`} className="inline-flex rounded-full bg-cream px-4 py-2 text-sm text-ink-soft ring-1 ring-line transition-colors hover:bg-latte-soft hover:text-ink">{label}</a></li>
-                ))}
-              </ol>
-            </nav>
             {/* ── 01 Manifeste ───────────────────────────────────────────── */}
             <section id="about" className={`${s.anchor} bg-cream px-5 sm:px-6 py-28 sm:py-40`}>
               <div className="mx-auto max-w-content">
-                <Kicker className={`${s.reveal} text-center`}>{t("about.eyebrow")}</Kicker>
-                <h2 className={`${s.reveal} mx-auto mt-6 max-w-5xl text-center font-display text-ink`} style={{ fontSize: "clamp(2.4rem, 1.3rem + 4.6vw, 5.6rem)", lineHeight: 1.04, letterSpacing: "-0.015em" }}>
+                <Kicker className={`${s.show} text-center`}>{t("about.eyebrow")}</Kicker>
+                <h2 className={`${s.show} mx-auto mt-6 max-w-5xl text-center font-display text-ink`} style={{ fontSize: "clamp(2.4rem, 1.3rem + 4.6vw, 5.6rem)", lineHeight: 1.04, letterSpacing: "-0.015em" }}>
                   {t("about.heading")}
                 </h2>
                 <ol className="mt-16 sm:mt-24 grid gap-5 md:grid-cols-3">
                   {stages.map((st, i) => (
-                    <li key={st.tag} className={`${s.reveal} rounded-3xl bg-surface p-8 sm:p-10 ring-1 ring-line shadow-[0_30px_60px_-40px_rgba(17,27,39,0.35)]`}>
+                    <li key={st.tag} style={{ "--d": `${i * 90}ms` }} className={`${s.show} ${s.lift} rounded-3xl bg-surface p-8 sm:p-10 ring-1 ring-line shadow-[0_30px_60px_-40px_rgba(17,27,39,0.35)]`}>
                       <p className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-latte-soft font-display text-2xl text-coffee" aria-hidden="true">{pad(i + 1)}</p>
                       <h3 className="mt-5 text-xl font-semibold text-ink first-letter:uppercase">{st.tag}</h3>
                       <p className="mt-3 text-[1.05rem] leading-relaxed text-ink-soft">{st.text}</p>
@@ -215,7 +146,7 @@ export default function InfosPage() {
             {/* ── 02 Services : mosaïque illustrée ───────────────────────── */}
             <section id="explorer" className={`${s.anchor} bg-surface px-5 sm:px-6 py-28 sm:py-40`}>
               <div id="services" className="mx-auto max-w-content">
-                <div className={`${s.reveal} mx-auto max-w-3xl text-center`}>
+                <div className={`${s.show} mx-auto max-w-3xl text-center`}>
                   <Kicker>{c.servicesKicker}</Kicker>
                   <h2 className="mt-5 font-display text-[2.6rem] sm:text-6xl lg:text-7xl leading-[1.02] tracking-[-0.015em] text-ink">{t("exploreServices.heading")}</h2>
                   <p className="mx-auto mt-6 max-w-2xl text-lg sm:text-xl leading-relaxed text-ink-soft">{t("exploreServices.lead")}</p>
@@ -246,7 +177,7 @@ export default function InfosPage() {
                     );
                     const cls = "group relative block h-full w-full overflow-hidden rounded-2xl sm:rounded-3xl bg-ink-fixed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coffee";
                     return (
-                      <li key={item.key} className={`${s.reveal} ${big ? "col-span-2 row-span-2" : ""}`}>
+                      <li key={item.key} style={{ "--d": `${(i % 4) * 70}ms` }} className={`${s.show} ${big ? "col-span-2 row-span-2" : ""}`}>
                         {hasPage ? <Link to={servicePath(item.key)} className={cls} aria-label={label}>{body}</Link>
                           : <button type="button" onClick={() => setPanel({ key: item.key, name: label, description, soon: item.disabled })} className={cls}>{body}</button>}
                       </li>
@@ -254,7 +185,7 @@ export default function InfosPage() {
                   })}
                 </ul>
 
-                <div className={`${s.reveal} mt-4 grid gap-6 rounded-3xl bg-cream p-7 sm:p-10 lg:grid-cols-[1fr_auto] lg:items-center`}>
+                <div className={`${s.show} mt-4 grid gap-6 rounded-3xl bg-cream p-7 sm:p-10 lg:grid-cols-[1fr_auto] lg:items-center`}>
                   <div>
                     <p className="font-display text-2xl sm:text-3xl leading-tight text-ink">{c.partnerTitle}</p>
                     <p className="mt-2 max-w-2xl text-sm sm:text-base leading-relaxed text-ink-soft">{c.partnerBody}</p>
@@ -268,19 +199,20 @@ export default function InfosPage() {
 
             {/* ── 03 Parcours : fond sombre + démo ───────────────────────── */}
             <section id="marketplace" className={`${s.anchor} bg-surface px-3 sm:px-5`}>
-              <div className={`${s.glowPanel} mx-auto max-w-[96rem] rounded-[2rem] sm:rounded-[3rem] px-5 sm:px-10 py-24 sm:py-36 text-cream-fixed`}>
+              <div className={`${s.glowPanel} relative isolate mx-auto max-w-[96rem] overflow-hidden rounded-[2rem] sm:rounded-[3rem] px-5 sm:px-10 py-24 sm:py-36 text-cream-fixed`}>
+                <span aria-hidden="true" className={`${s.drift} pointer-events-none absolute inset-x-0 -top-40 -z-10 mx-auto h-[30rem] w-[50rem] max-w-none rounded-full bg-[radial-gradient(closest-side,rgba(140,170,210,0.35),transparent)]`} />
               <div className="mx-auto max-w-content">
-                <div className={`${s.reveal} mx-auto max-w-3xl text-center`}>
+                <div className={`${s.show} mx-auto max-w-3xl text-center`}>
                   <Kicker dark>{t("marketplace.eyebrow")}</Kicker>
                   <h2 className="mt-5 font-display text-[2.6rem] sm:text-6xl lg:text-7xl leading-[1.02] tracking-[-0.015em]">{t("marketplace.heading")}</h2>
                   <p className="mx-auto mt-6 max-w-2xl text-lg sm:text-xl leading-relaxed text-cream-fixed/70">{t("marketplace.lead")}</p>
                 </div>
-                <div className={`${s.reveal} mx-auto mt-16 sm:mt-20 max-w-5xl`}>
+                <div className={`${s.show} mx-auto mt-16 sm:mt-20 max-w-5xl`}>
                   <DemoPlayer />
                 </div>
                 <ol className="mt-16 sm:mt-20 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
                   {steps.map((st, i) => (
-                    <li key={st.title} className={`${s.reveal} border-t border-cream-fixed/15 pt-6`}>
+                    <li key={st.title} style={{ "--d": `${i * 90}ms` }} className={`${s.show} rounded-3xl bg-cream-fixed/[0.05] p-6 ring-1 ring-cream-fixed/10 backdrop-blur`}>
                       <span className="font-display italic text-5xl leading-none" style={{ color: GOLD }}>{i + 1}</span>
                       <h3 className="mt-5 font-display text-xl">{st.title}</h3>
                       <p className="mt-2 text-sm leading-relaxed text-cream-fixed/65">{st.text}</p>
@@ -294,12 +226,12 @@ export default function InfosPage() {
             {/* ── 04 Métiers ─────────────────────────────────────────────── */}
             <section id="metiers" className={`${s.anchor} bg-surface px-5 sm:px-6 py-28 sm:py-40`}>
               <div className="mx-auto max-w-content">
-                <div className={`${s.reveal} text-center`}>
+                <div className={`${s.show} text-center`}>
                   <Kicker>{c.metiersKicker}</Kicker>
                   <h2 className="mt-5 font-display text-[2.6rem] sm:text-6xl lg:text-7xl leading-[1.02] tracking-[-0.015em] text-ink">{c.metiersHeading}</h2>
                 </div>
                 <div className="mt-16 sm:mt-20 grid gap-5 lg:grid-cols-2">
-                  <article id="interpretation" className={`${s.anchor} ${s.reveal} relative isolate flex min-h-[38rem] flex-col justify-end overflow-hidden rounded-3xl bg-ink-fixed p-7 sm:p-10 text-cream-fixed`}>
+                  <article id="interpretation" className={`${s.anchor} ${s.show} relative isolate flex min-h-[38rem] flex-col justify-end overflow-hidden rounded-3xl bg-ink-fixed p-7 sm:p-10 text-cream-fixed`}>
                     <img src="/images/interpretation.jpg" alt="" width={792} height={881} loading="lazy" decoding="async" className="absolute inset-0 -z-20 h-full w-full object-cover object-[center_25%]" />
                     <span aria-hidden="true" className={`${s.tileShade} absolute inset-0 -z-10`} />
                     <ul className="mb-auto flex gap-1.5" aria-label="FR, EN, SW, BEM">
@@ -317,7 +249,7 @@ export default function InfosPage() {
                     </div>
                   </article>
 
-                  <article id="learning" className={`${s.anchor} ${s.reveal} flex flex-col rounded-3xl bg-cream p-7 sm:p-10`}>
+                  <article id="learning" className={`${s.anchor} ${s.show} flex flex-col rounded-3xl bg-cream p-7 sm:p-10`}>
                     <p className="text-sm font-semibold text-coffee">{t("learning.label")}</p>
                     <h3 className="mt-3 font-display italic text-4xl sm:text-5xl leading-[1.02] text-ink">{t("learning.heading")}</h3>
                     <p className="mt-4 leading-relaxed text-ink-soft">{t("learning.lead")}</p>
@@ -346,7 +278,7 @@ export default function InfosPage() {
 
             {/* ── 05 Partenaires ─────────────────────────────────────────── */}
             <section id="partenaires" className={`${s.anchor} bg-cream px-5 sm:px-6 py-28 sm:py-40`}>
-              <div className={`${s.reveal} mx-auto max-w-3xl text-center`}>
+              <div className={`${s.show} mx-auto max-w-3xl text-center`}>
                 <Kicker>{`${t("partners.label")} · ${partners.length} ${t("partners.activeMembers")}`}</Kicker>
                 <h2 className="mt-5 font-display text-[2.6rem] sm:text-6xl lg:text-7xl leading-[1.02] tracking-[-0.015em] text-ink">{t("partners.heading")}</h2>
                 <p className="mx-auto mt-6 max-w-2xl text-lg sm:text-xl leading-relaxed text-ink-soft">{t("partners.lead")}</p>
@@ -354,8 +286,8 @@ export default function InfosPage() {
               <div className="mx-auto max-w-content">
                 <ul className="mt-16 sm:mt-20 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
                   {partners.map((p, i) => (
-                    <li key={p.slug} className={s.reveal}>
-                      <Link to={`/partenaires/${p.slug}`} className="group flex h-full flex-col overflow-hidden rounded-3xl bg-surface transition-transform duration-300 hover:-translate-y-1">
+                    <li key={p.slug} style={{ "--d": `${i * 90}ms` }} className={s.show}>
+                      <Link to={`/partenaires/${p.slug}`} className={`${s.lift} group flex h-full flex-col overflow-hidden rounded-3xl bg-surface ring-1 ring-line`}>
                         <span className="relative flex h-40 items-end p-6" style={{ background: SLATE_GRADIENTS[i % SLATE_GRADIENTS.length] }}>
                           <span className="font-display italic text-6xl leading-none text-cream-fixed/90">{p.initial}</span>
                           <ArrowUpRight size={18} aria-hidden="true" className="absolute right-5 top-5 text-cream-fixed/70 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -376,7 +308,7 @@ export default function InfosPage() {
             {/* ── 06 Questions ───────────────────────────────────────────── */}
             <section id="faq" className={`${s.anchor} bg-surface px-5 sm:px-6 py-28 sm:py-40`}>
               <div className="mx-auto max-w-3xl">
-                <div className={`${s.reveal} text-center`}>
+                <div className={`${s.show} text-center`}>
                   <Kicker>{t("faq.eyebrow")}</Kicker>
                   <h2 className="mt-5 font-display text-[2.6rem] sm:text-6xl lg:text-7xl leading-[1.02] tracking-[-0.015em] text-ink">{t("faq.heading")}</h2>
                 </div>
@@ -396,7 +328,8 @@ export default function InfosPage() {
 
             {/* ── 07 Rejoindre : appel final ─────────────────────────────── */}
             <section id="rejoindre" className={`${s.anchor} bg-surface px-3 sm:px-5 pb-3 sm:pb-5`}>
-              <div className={`${s.glowPanel} mx-auto max-w-[96rem] rounded-[2rem] sm:rounded-[3rem] px-5 sm:px-10 py-24 sm:py-36 text-cream-fixed`}>
+              <div className={`${s.glowPanel} relative isolate mx-auto max-w-[96rem] overflow-hidden rounded-[2rem] sm:rounded-[3rem] px-5 sm:px-10 py-24 sm:py-36 text-cream-fixed`}>
+                <span aria-hidden="true" className={`${s.drift} pointer-events-none absolute inset-x-0 -top-40 -z-10 mx-auto h-[30rem] w-[50rem] max-w-none rounded-full bg-[radial-gradient(closest-side,rgba(140,170,210,0.35),transparent)]`} />
                 <div className="mx-auto max-w-content">
                   <div className="mx-auto max-w-4xl text-center">
                     <Kicker dark>{c.join.kicker}</Kicker>
@@ -413,7 +346,7 @@ export default function InfosPage() {
                   </div>
                   <ol className="mt-20 sm:mt-24 grid gap-10 md:grid-cols-3 md:gap-8">
                     {c.join.steps.map(([title, text], i) => (
-                      <li key={title} className={`${s.reveal} border-t border-cream-fixed/15 pt-6`}>
+                      <li key={title} style={{ "--d": `${i * 90}ms` }} className={`${s.show} rounded-3xl bg-cream-fixed/[0.05] p-6 ring-1 ring-cream-fixed/10`}>
                         <span className="font-display italic text-5xl leading-none" style={{ color: GOLD }}>{i + 1}</span>
                         <h3 className="mt-5 text-lg font-semibold">{title}</h3>
                         <p className="mt-2 text-sm leading-relaxed text-cream-fixed/65">{text}</p>

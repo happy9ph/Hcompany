@@ -9,6 +9,7 @@
 export const INFOS_COPY = {
   fr: {
     toc: "Sommaire de la page",
+    close: "Fermer le menu",
     nav: [
       ["about", "Vision"],
       ["explorer", "Services"],
@@ -63,6 +64,7 @@ export const INFOS_COPY = {
   },
   en: {
     toc: "On this page",
+    close: "Close menu",
     nav: [
       ["about", "Vision"],
       ["explorer", "Services"],
