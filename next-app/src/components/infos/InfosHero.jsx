@@ -121,7 +121,7 @@ export default function InfosHero({ t, c, list, labelsFor, partners, facts, lang
         </div>
 
         <div className={`${s.pop} absolute bottom-[20%] left-0 z-20 sm:left-[1%] lg:left-[6%]`} style={{ "--d": "1000ms" }}>
-          <div className={`${s.depth} ${s.float} w-[8.5rem] rounded-2xl bg-latte-light/90 p-3.5 ring-1 ring-surface/60 backdrop-blur-xl sm:w-52 sm:p-5 ${SHADOW}`} style={{ "--k": "22px" }}>
+          <div className={`${s.depth} ${s.float} w-[8.5rem] rounded-2xl bg-latte-light p-3.5 ring-1 ring-surface/60 sm:bg-latte-light/90 backdrop-blur-xl sm:w-52 sm:p-5 ${SHADOW}`} style={{ "--k": "22px" }}>
             <p className="flex items-center gap-1.5 text-[0.65rem] font-semibold text-coffee-dark sm:text-xs"><LayoutGrid size={13} aria-hidden="true" />H-Company</p>
             <p className="mt-1.5 font-display text-4xl leading-none tabular-nums text-ink sm:text-5xl">{facts[0].n}</p>
             <p className="mt-1 text-[0.68rem] leading-snug text-ink-soft sm:text-xs">{facts[0].label}</p>
