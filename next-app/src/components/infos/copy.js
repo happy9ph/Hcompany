@@ -9,6 +9,7 @@
 export const INFOS_COPY = {
   fr: {
     toc: "Sommaire de la page",
+    close: "Fermer le menu",
     nav: [
       ["about", "Vision"],
       ["explorer", "Services"],
@@ -20,6 +21,7 @@ export const INFOS_COPY = {
     ],
     heroPrimary: "Explorer nos services",
     heroSecondary: "Devenir partenaire",
+    phone: { search: "Rechercher un service", all: "Tous les services", route: "RDC ⇄ Zambie" },
     facts: {
       services: "services sur une même plateforme",
       partners: "partenaires actifs dans le réseau",
@@ -30,6 +32,7 @@ export const INFOS_COPY = {
     visionKicker: "Notre histoire en trois temps",
     servicesKicker: "L'écosystème",
     open: "Découvrir",
+    partnersAlt: "Équipe travaillant ensemble, illustrant le réseau de partenaires",
     soon: "Bientôt disponible",
     available: "Disponible",
     partnerTitle: "Un seul partenariat, tous les modules.",
@@ -62,6 +65,7 @@ export const INFOS_COPY = {
   },
   en: {
     toc: "On this page",
+    close: "Close menu",
     nav: [
       ["about", "Vision"],
       ["explorer", "Services"],
@@ -73,6 +77,7 @@ export const INFOS_COPY = {
     ],
     heroPrimary: "Explore our services",
     heroSecondary: "Become a partner",
+    phone: { search: "Search for a service", all: "All services", route: "DRC ⇄ Zambia" },
     facts: {
       services: "services on a single platform",
       partners: "active partners in the network",
@@ -83,6 +88,7 @@ export const INFOS_COPY = {
     visionKicker: "Our story in three steps",
     servicesKicker: "The ecosystem",
     open: "Discover",
+    partnersAlt: "Team working together, illustrating the partner network",
     soon: "Coming soon",
     available: "Available",
     partnerTitle: "One partnership, every module.",

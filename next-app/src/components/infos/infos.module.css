@@ -36,8 +36,165 @@
   .faq .sign { transition: none; }
 }
 
-/* Grain discret sur les panneaux sombres (pas de dégradé décoratif). */
-.grain {
-  background-image: radial-gradient(rgba(250, 247, 242, 0.05) 1px, transparent 1px);
-  background-size: 22px 22px;
+
+/* Voile de lisibilité sur les tuiles illustrées (texte clair par-dessus). */
+.tileShade { background: linear-gradient(180deg, rgba(10, 8, 6, 0.3) 0%, transparent 28%, rgba(10, 8, 6, 0.55) 55%, rgba(10, 8, 6, 0.94) 82%); }
+
+/* ── v3 : palette « bleu ardoise » propre à cette page ─────────────────────
+   Les utilitaires Tailwind (bg-cream, text-ink, text-coffee...) lisent des variables CSS.
+   On les redéfinit sur le conteneur de la page seulement : l'en-tête et le pied de page
+   prennent la même teinte ici, sans rien changer ailleurs sur le site. */
+.slate {
+  --color-ink: #15202D;
+  --color-ink-soft: #4B5A6B;
+  --color-ink-faint: #5F6E80;
+  --color-cream: #F3F6F9;
+  --color-line: #DCE3EB;
+  --color-stone: #5F6E80;
+  --color-coffee: #3B5A7D;
+  --color-coffee-light: #8AA4C1;
+  --color-coffee-dark: #2A4462;
+  --color-on-coffee: #FFFFFF;
+  --color-surface: #FFFFFF;
+  --color-ink-fixed: #111B27;
+  --color-cream-fixed: #F3F6F9;
+  --color-chocolate: #0D1520;
+  --color-latte: #7891AE;
+  --color-latte-light: #D3DEEA;
+  --color-latte-soft: #E6EDF5;
+  --sl-glow: #CFDDEC;
+  --sl-accent-dark: #A9C3E0;
 }
+/* Même palette en thème sombre (choisi par le visiteur). */
+.slateDark {
+  --color-ink: #E6ECF3;
+  --color-ink-soft: #A9B6C4;
+  --color-ink-faint: #8794A4;
+  --color-cream: #0D131A;
+  --color-line: #233040;
+  --color-stone: #A9B6C4;
+  --color-coffee: #93B3D8;
+  --color-coffee-light: #B7CDE6;
+  --color-coffee-dark: #A3C0E2;
+  --color-on-coffee: #0D131A;
+  --color-surface: #141C26;
+  --color-ink-fixed: #0A1119;
+  --color-cream-fixed: #F3F6F9;
+  --color-chocolate: #070C12;
+  --color-latte: #93B3D8;
+  --color-latte-light: #213044;
+  --color-latte-soft: #1A2533;
+  --sl-glow: #1C2C40;
+  --sl-accent-dark: #A9C3E0;
+}
+
+/* Scène du hero : demi-cercles concentriques et halo derrière le téléphone. */
+.arc {
+  background:
+    radial-gradient(closest-side at 50% 100%, var(--sl-glow) 0%, transparent 100%);
+  border-radius: 9999px 9999px 0 0;
+}
+.ring {
+  border: 1px solid var(--color-line);
+  border-bottom: 0;
+  border-radius: 9999px 9999px 0 0;
+}
+
+/* Cartes flottantes : lent mouvement vertical, coupé si l'utilisateur réduit les animations. */
+@media (prefers-reduced-motion: no-preference) {
+  .float { animation: infos-float 7s ease-in-out infinite; }
+  .floatSlow { animation: infos-float 9s ease-in-out infinite reverse; }
+  .rise { animation: infos-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+}
+@keyframes infos-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -10px; }
+}
+@keyframes infos-in {
+  from { opacity: 0; translate: 0 24px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+/* Panneau sombre arrondi : halo bleu ardoise en haut. */
+.glowPanel {
+  background:
+    radial-gradient(60% 55% at 50% 0%, rgba(120, 150, 190, 0.28), transparent 70%),
+    var(--color-ink-fixed);
+}
+
+/* ── v4 ─────────────────────────────────────────────────────────────────── */
+
+/* Fond du hero : quadrillage fin qui s'efface vers les bords, et halo bleu en haut. */
+.heroBg {
+  background-image:
+    linear-gradient(to right, var(--color-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 30%, transparent 75%);
+  opacity: 0.55;
+}
+.heroGlow {
+  background: radial-gradient(50% 50% at 50% 0%, var(--sl-glow), transparent 70%);
+}
+
+/* Entrées du hero (CSS pur : visibles avant même l'hydratation, coupées si animations réduites). */
+@media (prefers-reduced-motion: no-preference) {
+  .word { display: inline-block; animation: infos-word 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(var(--i) * 45ms + 120ms); }
+  .fadeUp { animation: infos-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: var(--d, 0ms); }
+  .phoneIn { animation: infos-phone 1.2s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: 450ms; }
+  .pop { animation: infos-pop 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) both; animation-delay: var(--d, 900ms); }
+  .pulse::after { content: ""; position: absolute; inset: -4px; border-radius: 9999px; background: currentColor; opacity: 0.35; animation: infos-pulse 2.2s ease-out infinite; }
+  .screenScroll { animation: infos-screen 28s linear infinite; }
+  .marquee { animation: infos-marquee 32s linear infinite; }
+  .marqueeWrap:hover .marquee { animation-play-state: paused; }
+}
+@keyframes infos-word { from { opacity: 0; filter: blur(10px); translate: 0 0.35em; } to { opacity: 1; filter: blur(0); translate: 0 0; } }
+@keyframes infos-phone { from { opacity: 0; translate: 0 80px; } to { opacity: 1; translate: 0 0; } }
+@keyframes infos-pop { from { opacity: 0; scale: 0.85; } to { opacity: 1; scale: 1; } }
+@keyframes infos-pulse { from { scale: 1; opacity: 0.4; } to { scale: 2.6; opacity: 0; } }
+@keyframes infos-screen { from { translate: 0 0; } to { translate: 0 -50%; } }
+@keyframes infos-marquee { from { translate: 0 0; } to { translate: -50% 0; } }
+
+/* Profondeur (parallaxe au pointeur) : les valeurs --px/--py sont posées sur la scène par le composant. */
+.depth { transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); transform: translate3d(calc(var(--px, 0) * var(--k, 10px)), calc(var(--py, 0) * var(--k, 10px)), 0); }
+
+/* Bords fondus du bandeau défilant. */
+.fadeEdges {
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+
+/* Écran du téléphone : bas fondu. */
+.screenFade {
+  mask-image: linear-gradient(180deg, #000 70%, transparent);
+  -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent);
+}
+
+/* Apparition au défilement (IntersectionObserver), avec décalage --d. Le contenu est rendu côté client. */
+@media (prefers-reduced-motion: no-preference) {
+  .show {
+    opacity: 0;
+    translate: 0 32px;
+    filter: blur(6px);
+    transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), translate 0.9s cubic-bezier(0.22, 1, 0.36, 1), filter 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--d, 0ms);
+  }
+  .show[data-in] { opacity: 1; translate: 0 0; filter: blur(0); }
+}
+
+/* Carte : soulèvement au survol. */
+.lift { transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s; }
+.lift:hover { transform: translateY(-6px); box-shadow: 0 30px 60px -30px rgba(17, 27, 39, 0.45); }
+
+/* Halo animé du panneau final. */
+@media (prefers-reduced-motion: no-preference) {
+  .drift { animation: infos-drift 14s ease-in-out infinite alternate; }
+}
+@keyframes infos-drift { from { translate: -12% 0; } to { translate: 12% 0; } }
+
+/* Accordéon : ouverture/fermeture animée là où le navigateur le permet (amélioration progressive). */
+.slate, .slateDark { interpolate-size: allow-keywords; }
+.faq::details-content { block-size: 0; overflow: clip; transition: block-size 0.4s cubic-bezier(0.22, 1, 0.36, 1), content-visibility 0.4s allow-discrete; }
+.faq[open]::details-content { block-size: auto; }
+@media (prefers-reduced-motion: reduce) { .faq::details-content { transition: none; } }
