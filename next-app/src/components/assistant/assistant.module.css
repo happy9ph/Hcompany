@@ -1,0 +1,64 @@
+/* Assistante Avila : palette bleu ardoise de /infos (v4), appliquée uniquement au lanceur et au panneau.
+   Les variables --color-* sont redéfinies sur la racine du widget, donc les classes Tailwind (bg-surface,
+   text-ink…) et le module SupportChat du port prennent ces couleurs sans être modifiés. */
+.root {
+  --color-ink: #15202D;
+  --color-ink-soft: #4B5A6B;
+  --color-ink-faint: #6A788A;
+  --color-cream: #F4F7FA;
+  --color-line: #E1E7EE;
+  --color-stone: #5F6E80;
+  --color-coffee: #3B5A7D;
+  --color-coffee-light: #8AA4C1;
+  --color-coffee-dark: #2A4462;
+  --color-on-coffee: #FFFFFF;
+  --color-surface: #FFFFFF;
+  --color-ink-fixed: #111B27;
+  --color-cream-fixed: #F3F6F9;
+  --color-latte: #7891AE;
+  --color-latte-light: #D3DEEA;
+  --color-latte-soft: #EDF2F7;
+  --av-hero: linear-gradient(160deg, #0F1C2B 0%, #1E3350 55%, #3B5A7D 100%);
+  --av-mark: linear-gradient(145deg, #5A7EA6 0%, #2A4462 100%);
+  --av-shadow: 0 1px 2px rgba(15, 28, 43, 0.06), 0 12px 28px -6px rgba(15, 28, 43, 0.16), 0 40px 80px -20px rgba(15, 28, 43, 0.28);
+  font-family: var(--font-sans);
+}
+:global(.dark) .root {
+  --color-ink: #E6ECF3;
+  --color-ink-soft: #A9B6C4;
+  --color-ink-faint: #8794A4;
+  --color-cream: #0D131A;
+  --color-line: #243142;
+  --color-stone: #A9B6C4;
+  --color-coffee: #93B3D8;
+  --color-coffee-light: #B7CDE6;
+  --color-coffee-dark: #A3C0E2;
+  --color-on-coffee: #0D131A;
+  --color-surface: #141C26;
+  --color-ink-fixed: #0A1119;
+  --color-latte: #93B3D8;
+  --color-latte-light: #213044;
+  --color-latte-soft: #1A2533;
+  --av-hero: linear-gradient(160deg, #0A121B 0%, #15253A 60%, #23405F 100%);
+  --av-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 24px 60px -12px rgba(0, 0, 0, 0.7);
+}
+
+.panel { box-shadow: var(--av-shadow); }
+.hero { background: var(--av-hero); color: #fff; position: relative; overflow: hidden; }
+/* Halo doux et grille fine dans l'en-tête, comme l'ouverture de /infos. */
+.hero::before {
+  content: ""; position: absolute; inset: -40% -20% auto auto; width: 320px; height: 320px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(138, 164, 193, 0.45), transparent); pointer-events: none;
+}
+.hero::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.07;
+  background-image: linear-gradient(to right, #fff 1px, transparent 1px), linear-gradient(to bottom, #fff 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: linear-gradient(to bottom, #000, transparent 85%);
+}
+.mark { background: var(--av-mark); color: #fff; }
+.launcher { background: var(--av-hero); color: #fff; box-shadow: 0 10px 30px -8px rgba(15, 28, 43, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12); }
+.pulse { animation: av-pulse 2.4s ease-out infinite; }
+@keyframes av-pulse { 0% { box-shadow: 0 0 0 0 rgba(63, 184, 114, 0.55); } 70%, 100% { box-shadow: 0 0 0 6px rgba(63, 184, 114, 0); } }
+.scroll { scrollbar-width: thin; scrollbar-color: var(--color-line) transparent; }
+@media (prefers-reduced-motion: reduce) { .pulse { animation: none; } }
