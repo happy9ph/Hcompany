@@ -5,15 +5,14 @@
 // Isolation : ce composant et infos.module.css ne servent qu'à cette page. Il réutilise SANS LES MODIFIER l'en-tête,
 // le pied de page, les données, les traductions et quelques composants du port (src/port). Aucune donnée nouvelle.
 import { Suspense, useEffect, useRef, useState } from "react";
-import { ArrowRight, ArrowUpRight, Check, LayoutDashboard, Mail, Compass, GraduationCap, Smartphone, Plus, Play } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Bus, Check, LayoutDashboard, LayoutGrid, Mail, Compass, GraduationCap, Home, Languages, Mountain, Package, ShoppingBag, Smartphone, Plus, Play, UtensilsCrossed, Wallet } from "lucide-react";
 import InfosNav from "./InfosNav.jsx";
 import InfosHero from "./InfosHero.jsx";
 import Footer from "@/port/components/layout/Footer.jsx";
 import { Link } from "@/port/router.jsx";
 import { useLanguage } from "@/port/context/LanguageContext.jsx";
 import { useTheme } from "@/port/context/ThemeContext.jsx";
-import ServicePhoto from "@/port/components/art/ServicePhoto.jsx";
-import { H_SERVICE_THEME } from "@/port/components/art/ServiceArt.jsx";
+import Carousel from "@/port/components/sections/Carousel.jsx";
 import ServiceRequestPanel from "@/port/components/services/ServiceRequestPanel.jsx";
 import DemoPlayer from "@/port/components/sections/DemoPlayer.jsx";
 import ContactModal from "@/port/components/sections/ContactModal.jsx";
@@ -26,12 +25,13 @@ import s from "./infos.module.css";
 const LANGS = ["FR", "EN", "SW", "BEM"]; // langues déjà affichées par la section interprétation existante
 const GOLD = "var(--sl-accent-dark)"; // accent bleu ardoise clair, lisible sur les panneaux sombres
 // Dégradés des cartes partenaires, déclinés dans la palette bleu ardoise de la page.
-const SLATE_GRADIENTS = [
-  "linear-gradient(135deg, #2A4462, #111B27)",
-  "linear-gradient(135deg, #4F7096, #22374F)",
-  "linear-gradient(135deg, #3B5A7D, #1A2A3D)",
-  "linear-gradient(135deg, #6886A8, #2A4462)",
-];
+// Icônes des services (pictogrammes sobres à la place des illustrations).
+const SERVICE_ICONS = {
+  h_transport_bus: Bus, h_transport_colis: Package, h_logement: Home, h_restaurant: UtensilsCrossed,
+  h_tourisme: Mountain, h_learning: GraduationCap, h_money: Wallet, h_translate: Languages, h_shopping: ShoppingBag,
+};
+// Variables lues par le carrousel du port (points et boutons), dans la palette bleu ardoise.
+const PARTNER_VARS = { "--hc-gold": "var(--color-coffee)", "--hc-ink": "var(--color-ink)", "--hc-line": "var(--color-line)", "--hc-line-strong": "var(--color-line)", "--hc-clay": "var(--color-coffee)", "--hc-mist": "var(--color-ink-soft)" };
 const pad = (n) => String(n).padStart(2, "0");
 
 /** Sur-titre de section : sobre, une seule couleur d'accent. */
@@ -149,7 +149,7 @@ export default function InfosPage() {
               </div>
             </section>
 
-            {/* ── 02 Services : mosaïque illustrée ───────────────────────── */}
+            {/* ── 02 Services : cartes sobres avec icône ─────────────────── */}
             <section id="explorer" className={`${s.anchor} bg-surface px-5 sm:px-6 py-28 sm:py-40`}>
               <div id="services" className="mx-auto max-w-content">
                 <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
@@ -163,82 +163,75 @@ export default function InfosPage() {
                   </div>
                 </div>
 
-                <ul className="mt-16 sm:mt-20 grid grid-cols-2 lg:grid-cols-4 auto-rows-[13.5rem] sm:auto-rows-[15rem] gap-3 sm:gap-4">
+                <ul className="mt-14 sm:mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                   {list.map((item, i) => {
                     const { label, description } = labelsFor(item);
                     const hasPage = Boolean(SERVICE_PAGES[item.key]);
-                    const big = i === 0;
-                    const accent = H_SERVICE_THEME[item.key]?.accent || GOLD;
+                    const Icon = SERVICE_ICONS[item.key] || LayoutGrid;
                     const body = (
                       <>
-                        <ServicePhoto name={item.key} className="absolute inset-0 h-full w-full transition-transform duration-700 ease-out group-hover:scale-105" />
-                        <span aria-hidden="true" className={`${s.tileShade} absolute inset-0`} />
-                        <span className="absolute left-4 right-4 top-4 flex items-center justify-between">
-                          <span />
-                          {item.disabled && <span className="whitespace-nowrap rounded-full bg-ink-fixed/60 px-2 py-0.5 sm:px-2.5 sm:py-1 text-[0.55rem] sm:text-[0.6rem] font-semibold uppercase tracking-wide sm:tracking-wider text-cream-fixed backdrop-blur">{c.soon}</span>}
-                        </span>
-                        <span className="absolute inset-x-0 bottom-0 p-4 sm:p-5 text-left text-cream-fixed">
-                          <span className={`block font-display leading-tight ${big ? "text-3xl sm:text-4xl" : "text-xl sm:text-2xl"}`}>{label}</span>
-                          {big && <span className="mt-1.5 block max-w-md text-sm leading-snug text-cream-fixed/80">{description}</span>}
-                          <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider" style={{ color: accent }}>
-                            {c.open}<ArrowUpRight size={14} aria-hidden="true" className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                        <span className="flex items-start justify-between gap-3">
+                          <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-latte-soft text-coffee transition-colors duration-300 group-hover:bg-ink group-hover:text-cream">
+                            <Icon size={22} strokeWidth={1.75} aria-hidden="true" />
                           </span>
+                          {item.disabled
+                            ? <span className="whitespace-nowrap rounded-full bg-cream px-3 py-1 text-xs font-medium text-ink-faint ring-1 ring-line">{c.soon}</span>
+                            : <ArrowUpRight size={20} aria-hidden="true" className="text-ink-faint transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ink" />}
+                        </span>
+                        <span className="mt-5 sm:mt-8 block text-lg sm:text-xl font-semibold tracking-tight text-ink">{label}</span>
+                        <span className="mt-2 block text-[0.95rem] leading-relaxed text-ink-soft">{description}</span>
+                        <span className="mt-4 sm:mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-coffee">
+                          {c.open}<ArrowRight size={15} aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1" />
                         </span>
                       </>
                     );
-                    const cls = "group relative block h-full w-full overflow-hidden rounded-2xl sm:rounded-3xl bg-ink-fixed shadow-[0_20px_40px_-30px_rgba(17,27,39,0.6)] transition-[transform,box-shadow] duration-500 ease-out hover:-translate-y-1 hover:shadow-[0_34px_60px_-30px_rgba(17,27,39,0.7)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coffee";
+                    const cls = "group flex h-full w-full flex-col rounded-3xl bg-surface p-5 sm:p-7 text-left ring-1 ring-line transition-all duration-300 ease-out hover:-translate-y-1 hover:ring-coffee/30 hover:shadow-[0_30px_60px_-36px_rgba(17,27,39,0.45)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coffee";
                     return (
-                      <li key={item.key} style={{ "--d": `${(i % 4) * 70}ms` }} className={`${s.show} ${big ? "col-span-2 row-span-2" : ""}`}>
-                        {hasPage ? <Link to={servicePath(item.key)} className={cls} aria-label={label}>{body}</Link>
+                      <li key={item.key} style={{ "--d": `${(i % 3) * 80}ms` }} className={s.show}>
+                        {hasPage ? <Link to={servicePath(item.key)} className={cls}>{body}</Link>
                           : <button type="button" onClick={() => setPanel({ key: item.key, name: label, description, soon: item.disabled })} className={cls}>{body}</button>}
                       </li>
                     );
                   })}
                 </ul>
 
-                <div className={`${s.show} mt-4 grid gap-6 rounded-3xl bg-cream p-7 sm:p-10 lg:grid-cols-[1fr_auto] lg:items-center`}>
+                <div className={`${s.show} mt-4 grid gap-6 rounded-3xl bg-ink p-7 text-cream sm:p-10 lg:grid-cols-[1fr_auto] lg:items-center`}>
                   <div>
-                    <p className="font-display text-2xl sm:text-3xl leading-tight text-ink">{c.partnerTitle}</p>
-                    <p className="mt-2 max-w-2xl text-sm sm:text-base leading-relaxed text-ink-soft">{c.partnerBody}</p>
+                    <p className="font-display text-2xl sm:text-3xl leading-tight">{c.partnerTitle}</p>
+                    <p className="mt-2 max-w-2xl text-sm sm:text-base leading-relaxed opacity-70">{c.partnerBody}</p>
                   </div>
-                  <Link to="#rejoindre" className="inline-flex items-center justify-center gap-2 rounded-full bg-ink px-7 py-4 text-sm font-semibold text-cream transition-colors hover:bg-coffee-dark">
+                  <Link to="#rejoindre" className="inline-flex items-center justify-center gap-2 rounded-full bg-cream px-7 py-4 text-sm font-semibold text-ink transition-opacity hover:opacity-90">
                     {c.partnerCta}<ArrowRight size={16} aria-hidden="true" />
                   </Link>
                 </div>
               </div>
             </section>
 
-            {/* ── 03 Parcours : fond sombre + démo ───────────────────────── */}
-            <section id="marketplace" className={`${s.anchor} bg-surface px-3 sm:px-5`}>
-              <div className={`${s.glowPanel} relative isolate mx-auto max-w-[96rem] overflow-hidden rounded-[2rem] sm:rounded-[3rem] px-5 sm:px-10 py-24 sm:py-36 text-cream-fixed`}>
-                <span aria-hidden="true" className={`${s.drift} pointer-events-none absolute inset-x-0 -top-40 -z-10 mx-auto h-[30rem] w-[50rem] max-w-none rounded-full bg-[radial-gradient(closest-side,rgba(140,170,210,0.35),transparent)]`} />
-              <div className="mx-auto max-w-content">
-                <div className={`${s.show} mx-auto max-w-3xl text-center`}>
-                  <Kicker dark>{t("marketplace.eyebrow")}</Kicker>
-                  <h2 className="mt-5 font-display text-[2.6rem] sm:text-6xl lg:text-7xl leading-[1.02] tracking-[-0.015em]">{t("marketplace.heading")}</h2>
-                  <p className="mx-auto mt-6 max-w-2xl text-lg sm:text-xl leading-relaxed text-cream-fixed/70">{t("marketplace.lead")}</p>
+            {/* ── 03 Parcours : texte et étapes à gauche, démo réelle à droite, sur fond clair ── */}
+            <section id="marketplace" className={`${s.anchor} bg-cream px-5 sm:px-6 py-28 sm:py-40`}>
+              <div className="mx-auto grid max-w-content gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-16">
+                <div>
+                  <Kicker className={s.show}>{t("marketplace.eyebrow")}</Kicker>
+                  <h2 className={`${s.show} mt-5 font-display text-[2.6rem] sm:text-6xl leading-[1.02] tracking-[-0.02em] text-ink`} style={{ "--d": "80ms" }}>{t("marketplace.heading")}</h2>
+                  <p className={`${s.show} mt-6 text-lg leading-relaxed text-ink-soft`} style={{ "--d": "140ms" }}>{t("marketplace.lead")}</p>
+                  <ol className="mt-10 border-t border-line">
+                    {steps.map((st, i) => (
+                      <li key={st.title} style={{ "--d": `${180 + i * 80}ms` }} className={`${s.show} flex gap-5 border-b border-line py-5`}>
+                        <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-surface text-sm font-semibold text-coffee ring-1 ring-line">{i + 1}</span>
+                        <span>
+                          <span className="block font-semibold text-ink">{st.title}</span>
+                          <span className="mt-1 block text-sm leading-relaxed text-ink-soft">{st.text}</span>
+                        </span>
+                      </li>
+                    ))}
+                  </ol>
                 </div>
-                <div className={`${s.show} relative mx-auto mt-16 sm:mt-20 max-w-5xl`}>
-                  <span aria-hidden="true" className="absolute -inset-x-10 -bottom-10 top-10 -z-10 rounded-[3rem] bg-[radial-gradient(closest-side,rgba(140,170,210,0.28),transparent)] blur-2xl" />
-                  <div className="rounded-[1.75rem] bg-cream-fixed/[0.06] p-2 ring-1 ring-cream-fixed/15 sm:p-3">
-                    <div className="flex items-center gap-1.5 px-3 pb-2.5 pt-1" aria-hidden="true">
-                      <span className="h-2.5 w-2.5 rounded-full bg-cream-fixed/25" /><span className="h-2.5 w-2.5 rounded-full bg-cream-fixed/25" /><span className="h-2.5 w-2.5 rounded-full bg-cream-fixed/25" />
-                      <span className="ml-3 hidden rounded-full bg-cream-fixed/10 px-3 py-1 text-xs text-cream-fixed/60 sm:inline">Rafiki · H-Company</span>
-                    </div>
+                <div className={`${s.show} relative`} style={{ "--d": "120ms" }}>
+                  <span aria-hidden="true" className="absolute -inset-6 -z-10 rounded-[3rem] bg-[radial-gradient(closest-side,var(--sl-glow),transparent)]" />
+                  <div className="rounded-[2rem] bg-surface p-2.5 shadow-[0_50px_100px_-50px_rgba(17,27,39,0.55)] ring-1 ring-line sm:p-3.5">
                     <DemoPlayer />
                   </div>
                 </div>
-                <ol className="relative mt-20 sm:mt-24 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-                  <span aria-hidden="true" className="absolute left-6 right-6 top-6 hidden h-px bg-gradient-to-r from-(--sl-accent-dark)/60 via-cream-fixed/20 to-transparent lg:block" />
-                  {steps.map((st, i) => (
-                    <li key={st.title} style={{ "--d": `${i * 110}ms` }} className={`${s.show} relative`}>
-                      <span className="relative flex h-12 w-12 items-center justify-center rounded-full bg-ink-fixed font-display text-xl ring-1 ring-cream-fixed/20 shadow-[0_0_0_6px_var(--color-ink-fixed)]" style={{ color: GOLD }}>{i + 1}</span>
-                      <h3 className="mt-6 font-display text-xl">{st.title}</h3>
-                      <p className="mt-2 text-sm leading-relaxed text-cream-fixed/65">{st.text}</p>
-                    </li>
-                  ))}
-                </ol>
-              </div>
               </div>
             </section>
 
@@ -295,34 +288,51 @@ export default function InfosPage() {
               </div>
             </section>
 
-            {/* ── 05 Partenaires ─────────────────────────────────────────── */}
-            <section id="partenaires" className={`${s.anchor} bg-cream px-5 sm:px-6 py-28 sm:py-40`}>
-              <div className={`${s.show} mx-auto max-w-3xl text-center`}>
-                <Kicker>{`${t("partners.label")} · ${partners.length} ${t("partners.activeMembers")}`}</Kicker>
-                <h2 className="mt-5 font-display text-[2.6rem] sm:text-6xl lg:text-7xl leading-[1.02] tracking-[-0.015em] text-ink">{t("partners.heading")}</h2>
-                <p className="mx-auto mt-6 max-w-2xl text-lg sm:text-xl leading-relaxed text-ink-soft">{t("partners.lead")}</p>
+            {/* ── 05 Partenaires : mise en page d'origine du site (bandeau photo, liste, carrousel), en bleu ardoise ── */}
+            <section id="partenaires" className={`${s.anchor} bg-surface pb-28 sm:pb-36`} style={PARTNER_VARS}>
+              <div className="relative h-[300px] w-full overflow-hidden">
+                <img src="/images/partners.jpg" alt={c.partnersAlt} width={1600} height={600} loading="lazy" decoding="async" className="h-full w-full object-cover [filter:grayscale(0.6)_contrast(1.05)_brightness(0.85)]" />
+                <span aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(115deg,rgba(17,27,39,0.9)_10%,rgba(42,68,98,0.45)_65%)]" />
+                <div className={`${s.show} absolute inset-0 mx-auto flex max-w-content flex-col justify-end px-5 pb-10 sm:px-6`}>
+                  <p className="text-sm font-semibold text-(--sl-accent-dark)">{t("partners.label")} : {partners.length} {t("partners.activeMembers")}</p>
+                  <h2 className="mt-3 max-w-[18ch] font-display italic text-cream-fixed" style={{ fontSize: "clamp(2rem, 1.5rem + 2vw, 3rem)", lineHeight: 1.15 }}>{t("partners.heading")}</h2>
+                </div>
               </div>
-              <div className="mx-auto max-w-content">
-                <ul className="mt-16 sm:mt-20 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="mx-auto mt-16 max-w-content px-5 sm:px-6">
+                <p className={`${s.show} max-w-xl leading-relaxed text-ink-soft`}>{t("partners.lead")}</p>
+                <ul className="mt-12">
                   {partners.map((p, i) => (
-                    <li key={p.slug} style={{ "--d": `${i * 90}ms` }} className={s.show}>
-                      <Link to={`/partenaires/${p.slug}`} className={`${s.lift} group flex h-full flex-col overflow-hidden rounded-3xl bg-surface ring-1 ring-line`}>
-                        <span className="relative flex h-44 items-end overflow-hidden p-6" style={{ background: SLATE_GRADIENTS[i % SLATE_GRADIENTS.length] }}>
-                          <span aria-hidden="true" className="absolute -bottom-16 -right-10 h-44 w-44 rounded-full border border-cream-fixed/15 transition-transform duration-700 group-hover:scale-110" />
-                          <span aria-hidden="true" className="absolute -bottom-8 -right-2 h-28 w-28 rounded-full border border-cream-fixed/20 transition-transform duration-700 group-hover:scale-125" />
-                          <span className="font-display italic text-6xl leading-none text-cream-fixed/90">{p.initial}</span>
-                          <ArrowUpRight size={18} aria-hidden="true" className="absolute right-5 top-5 text-cream-fixed/70 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    <li key={p.slug} style={{ "--d": `${i * 80}ms` }} className={s.show}>
+                      <Link to={`/partenaires/${p.slug}`} className="group flex items-center gap-4 rounded-2xl border-t border-line px-4 py-5 transition-colors hover:bg-latte-soft/60 sm:gap-6">
+                        <span className="w-6 text-xs font-semibold text-coffee">{pad(i + 1)}</span>
+                        <span className="flex min-w-0 flex-1 flex-col gap-0.5 sm:flex-row sm:items-center sm:gap-6">
+                          <span className="font-display text-lg italic text-ink sm:min-w-[10rem]">{p.name}</span>
+                          <span className="text-sm text-ink-soft">{p.role}</span>
                         </span>
-                        <span className="flex flex-1 flex-col p-6">
-                          <span className="font-display italic text-2xl text-ink">{p.name}</span>
-                          <span className="mt-1 text-sm font-medium text-coffee">{p.role}</span>
-                          <span className="mt-3 text-sm leading-relaxed text-ink-soft">{p.text}</span>
-                          <span className="mt-auto pt-5 text-sm font-semibold text-ink group-hover:text-coffee-dark">{c.more}</span>
-                        </span>
+                        <ArrowUpRight size={16} aria-hidden="true" className="text-ink-faint transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-coffee" />
                       </Link>
                     </li>
                   ))}
                 </ul>
+                <div className="mt-16">
+                  <Carousel>
+                    {partners.map((p) => (
+                      <Link key={p.slug} to={`/partenaires/${p.slug}`} className="flex w-[280px] flex-col rounded-2xl bg-cream p-8 transition-transform duration-300 hover:-translate-y-1.5 sm:w-[320px]">
+                        <span aria-hidden="true" className="mb-5 flex h-12 w-12 items-center justify-center rounded-full ring-[1.5px] ring-coffee"><span className="font-display text-xl italic text-ink">{p.initial}</span></span>
+                        <span className="font-display text-[1.35rem] italic text-ink">{p.name}</span>
+                        <span className="mt-3 flex-1 text-[0.92rem] leading-relaxed text-ink-soft">{p.text}</span>
+                        <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-coffee">{t("services.learnMore")}<ArrowUpRight size={13} aria-hidden="true" /></span>
+                      </Link>
+                    ))}
+                    <article className="flex w-[280px] flex-col justify-between rounded-2xl border border-dashed border-line p-8 sm:w-[320px]">
+                      <div>
+                        <h3 className="font-display text-[1.35rem] italic text-ink">{t("partners.yourCompany")}</h3>
+                        <p className="mt-3 text-[0.92rem] leading-relaxed text-ink-soft">{t("partners.joinText")}</p>
+                      </div>
+                      <a href="#rejoindre" className="group mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-coffee">{t("partners.becomePartner")}<ArrowRight size={14} aria-hidden="true" className="transition-transform group-hover:translate-x-1" /></a>
+                    </article>
+                  </Carousel>
+                </div>
               </div>
             </section>
 
@@ -355,56 +365,54 @@ export default function InfosPage() {
               </div>
             </section>
 
-            {/* ── 07 Rejoindre : appel final ─────────────────────────────── */}
-            <section id="rejoindre" className={`${s.anchor} bg-surface px-3 sm:px-5 pb-3 sm:pb-5`}>
-              <div className={`${s.glowPanel} relative isolate mx-auto max-w-[96rem] overflow-hidden rounded-[2rem] sm:rounded-[3rem] px-5 sm:px-10 py-24 sm:py-36 text-cream-fixed`}>
-                <span aria-hidden="true" className={`${s.drift} pointer-events-none absolute inset-x-0 -top-40 -z-10 mx-auto h-[30rem] w-[50rem] max-w-none rounded-full bg-[radial-gradient(closest-side,rgba(140,170,210,0.35),transparent)]`} />
-                <div className="mx-auto max-w-content">
-                  <div className="mx-auto max-w-4xl text-center">
-                    <Kicker dark>{c.join.kicker}</Kicker>
-                    <h2 className="mt-5 font-display leading-[1.0] tracking-[-0.02em]" style={{ fontSize: "clamp(2.8rem, 1.3rem + 5.6vw, 6.75rem)" }}>{c.join.heading}</h2>
-                    <p className="mx-auto mt-7 max-w-2xl text-lg sm:text-xl leading-relaxed text-cream-fixed/75">{c.join.lead}</p>
-                    <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8">
-                      <button type="button" onClick={() => setContactOpen(true)} className="inline-flex items-center justify-center gap-2 rounded-full bg-cream-fixed px-8 py-4 text-base font-medium text-ink-fixed transition-opacity hover:opacity-90">
-                        <Mail size={17} aria-hidden="true" />{c.join.write}
-                      </button>
-                      <Link to="/connexion" className="group inline-flex items-center gap-1.5 text-base font-medium hover:underline underline-offset-4" style={{ color: GOLD }}>
-                        {c.join.dashboard}<ArrowRight size={17} aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" />
-                      </Link>
-                    </div>
+            {/* ── 07 Rejoindre : appel final sobre, sur fond clair ───────── */}
+            <section id="rejoindre" className={`${s.anchor} border-t border-line bg-surface px-5 sm:px-6 py-28 sm:py-40`}>
+              <div className="mx-auto max-w-content">
+                <div className="mx-auto max-w-3xl text-center">
+                  <Kicker className={s.show}>{c.join.kicker}</Kicker>
+                  <h2 className={`${s.show} mt-6 font-display text-ink`} style={{ "--d": "80ms", fontSize: "clamp(2.6rem, 1.4rem + 4.6vw, 5.5rem)", lineHeight: 1.02, letterSpacing: "-0.025em" }}>{c.join.heading}</h2>
+                  <p className={`${s.show} mx-auto mt-7 max-w-2xl text-lg sm:text-xl leading-relaxed text-ink-soft`} style={{ "--d": "140ms" }}>{c.join.lead}</p>
+                  <div className={`${s.show} mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row`} style={{ "--d": "200ms" }}>
+                    <button type="button" onClick={() => setContactOpen(true)} className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-ink px-8 py-4 text-base font-medium text-cream transition-colors hover:bg-coffee-dark sm:w-auto">
+                      <Mail size={17} aria-hidden="true" />{c.join.write}
+                    </button>
+                    <Link to="/connexion" className="group inline-flex w-full items-center justify-center gap-1.5 rounded-full px-6 py-4 text-base font-medium text-coffee hover:underline underline-offset-4 sm:w-auto">
+                      {c.join.dashboard}<ArrowRight size={17} aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" />
+                    </Link>
                   </div>
-                  <ol className="mt-20 sm:mt-24 grid gap-10 md:grid-cols-3 md:gap-8">
-                    {c.join.steps.map(([title, text], i) => (
-                      <li key={title} style={{ "--d": `${i * 90}ms` }} className={`${s.show} rounded-3xl bg-cream-fixed/[0.05] p-6 ring-1 ring-cream-fixed/10`}>
-                        <span className="font-display italic text-5xl leading-none" style={{ color: GOLD }}>{i + 1}</span>
-                        <h3 className="mt-5 text-lg font-semibold">{title}</h3>
-                        <p className="mt-2 text-sm leading-relaxed text-cream-fixed/65">{text}</p>
-                      </li>
-                    ))}
-                  </ol>
-                  <p className="mx-auto mt-16 max-w-2xl text-center text-sm sm:text-base leading-relaxed text-cream-fixed/70">
-                    <strong className="font-semibold text-cream-fixed">{c.join.projectTitle}</strong> {c.join.projectText}
-                  </p>
+                </div>
 
-                  <div id="contact" className={`${s.anchor} mt-16 border-t border-cream-fixed/15 pt-8`}>
-                    <p className="text-sm font-semibold text-cream-fixed/60">{t("connectWithUs.heading")}</p>
-                    <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                      {shortcuts.map(({ key, to, modal, Icon }) => {
-                        const inner = (
-                          <>
-                            <Icon size={18} aria-hidden="true" className="shrink-0" style={{ color: GOLD }} />
-                            <span className="min-w-0 flex-1">
-                              <span className="block text-sm font-semibold text-cream-fixed">{t(`connectWithUs.${key}.label`)}</span>
-                              <span className="block text-xs leading-snug text-cream-fixed/60">{t(`connectWithUs.${key}.description`)}</span>
-                            </span>
-                            <ArrowRight size={15} aria-hidden="true" className="shrink-0 text-cream-fixed/50 transition-transform group-hover:translate-x-0.5" />
-                          </>
-                        );
-                        const cls = "group flex w-full items-center gap-4 rounded-2xl bg-cream-fixed/[0.06] p-4 text-left transition-colors hover:bg-cream-fixed/[0.12]";
-                        return <li key={key}>{modal ? <button type="button" onClick={() => setContactOpen(true)} className={cls}>{inner}</button> : <Link to={to} className={cls}>{inner}</Link>}</li>;
-                      })}
-                    </ul>
-                  </div>
+                <ol className="mt-20 grid gap-px overflow-hidden rounded-3xl bg-line ring-1 ring-line sm:mt-24 md:grid-cols-3">
+                  {c.join.steps.map(([title, text], i) => (
+                    <li key={title} style={{ "--d": `${i * 90}ms` }} className={`${s.show} bg-surface p-8 sm:p-10`}>
+                      <span className="text-sm font-semibold tabular-nums text-coffee">{pad(i + 1)}</span>
+                      <h3 className="mt-4 text-lg font-semibold text-ink">{title}</h3>
+                      <p className="mt-2 text-sm leading-relaxed text-ink-soft">{text}</p>
+                    </li>
+                  ))}
+                </ol>
+                <p className="mx-auto mt-10 max-w-2xl text-center text-sm sm:text-base leading-relaxed text-ink-soft">
+                  <strong className="font-semibold text-ink">{c.join.projectTitle}</strong> {c.join.projectText}
+                </p>
+
+                <div id="contact" className={`${s.anchor} mt-20`}>
+                  <p className="text-sm font-semibold text-ink-faint">{t("connectWithUs.heading")}</p>
+                  <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                    {shortcuts.map(({ key, to, modal, Icon }) => {
+                      const inner = (
+                        <>
+                          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-latte-soft text-coffee"><Icon size={18} aria-hidden="true" /></span>
+                          <span className="min-w-0 flex-1">
+                            <span className="block text-sm font-semibold text-ink">{t(`connectWithUs.${key}.label`)}</span>
+                            <span className="block text-xs leading-snug text-ink-soft">{t(`connectWithUs.${key}.description`)}</span>
+                          </span>
+                          <ArrowRight size={15} aria-hidden="true" className="shrink-0 text-ink-faint transition-transform group-hover:translate-x-0.5" />
+                        </>
+                      );
+                      const cls = "group flex w-full items-center gap-4 rounded-2xl bg-cream p-4 text-left ring-1 ring-line transition-all hover:bg-surface hover:shadow-[0_20px_40px_-30px_rgba(17,27,39,0.45)]";
+                      return <li key={key}>{modal ? <button type="button" onClick={() => setContactOpen(true)} className={cls}>{inner}</button> : <Link to={to} className={cls}>{inner}</Link>}</li>;
+                    })}
+                  </ul>
                 </div>
               </div>
             </section>
