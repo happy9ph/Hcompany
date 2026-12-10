@@ -20,6 +20,7 @@ export const INFOS_COPY = {
     ],
     heroPrimary: "Explorer nos services",
     heroSecondary: "Devenir partenaire",
+    phone: { search: "Rechercher un service", all: "Tous les services", route: "RDC ⇄ Zambie" },
     facts: {
       services: "services sur une même plateforme",
       partners: "partenaires actifs dans le réseau",
@@ -73,6 +74,7 @@ export const INFOS_COPY = {
     ],
     heroPrimary: "Explore our services",
     heroSecondary: "Become a partner",
+    phone: { search: "Search for a service", all: "All services", route: "DRC ⇄ Zambia" },
     facts: {
       services: "services on a single platform",
       partners: "active partners in the network",

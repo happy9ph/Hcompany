@@ -1,15 +1,16 @@
 "use client";
-// Page /infos, version 2 (décembre 2026) — propre à /fr/infos, /en/infos et /infos (route historique).
-// Direction : immersive et visuelle. Ouverture plein cadre sur photo, manifeste en très grande typographie,
-// mosaïque illustrée des services, parcours sur fond sombre avec la démo, partenaires en cartes couleur, appel final.
+// Page /infos, version 3 (décembre 2026) — propre à /fr/infos, /en/infos et /infos (route historique).
+// Direction : page produit claire en bleu ardoise. Titre serif, deux boutons, scène avec un téléphone (aperçu des
+// services réels) et des repères flottants, bandeau partenaires, puis sections aérées et panneaux sombres arrondis.
 // Isolation : ce composant et infos.module.css ne servent qu'à cette page. Il réutilise SANS LES MODIFIER l'en-tête,
 // le pied de page, les données, les traductions et quelques composants du port (src/port). Aucune donnée nouvelle.
 import { Suspense, useEffect, useState } from "react";
-import { ArrowRight, ArrowUpRight, Check, LayoutDashboard, Mail, Compass, GraduationCap, Smartphone, Plus, Play } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, LayoutDashboard, LayoutGrid, MapPin, Mail, Compass, GraduationCap, Search, Smartphone, Plus, Play } from "lucide-react";
 import NavBar from "@/port/components/layout/NavBar.jsx";
 import Footer from "@/port/components/layout/Footer.jsx";
 import { Link } from "@/port/router.jsx";
 import { useLanguage } from "@/port/context/LanguageContext.jsx";
+import { useTheme } from "@/port/context/ThemeContext.jsx";
 import ServicePhoto from "@/port/components/art/ServicePhoto.jsx";
 import { H_SERVICE_THEME } from "@/port/components/art/ServiceArt.jsx";
 import ServiceRequestPanel from "@/port/components/services/ServiceRequestPanel.jsx";
@@ -22,16 +23,24 @@ import { INFOS_COPY } from "./copy.js";
 import s from "./infos.module.css";
 
 const LANGS = ["FR", "EN", "SW", "BEM"]; // langues déjà affichées par la section interprétation existante
-const GOLD = "#E4B968"; // accent doré déjà utilisé par le site sur fond sombre
+const GOLD = "var(--sl-accent-dark)"; // accent bleu ardoise clair, lisible sur les panneaux sombres
+// Dégradés des cartes partenaires, déclinés dans la palette bleu ardoise de la page.
+const SLATE_GRADIENTS = [
+  "linear-gradient(135deg, #2A4462, #111B27)",
+  "linear-gradient(135deg, #4F7096, #22374F)",
+  "linear-gradient(135deg, #3B5A7D, #1A2A3D)",
+  "linear-gradient(135deg, #6886A8, #2A4462)",
+];
 const pad = (n) => String(n).padStart(2, "0");
 
 /** Sur-titre de section : sobre, une seule couleur d'accent. */
 function Kicker({ children, dark = false, className = "" }) {
-  return <p className={`text-base sm:text-lg font-semibold ${dark ? "text-[#E4B968]" : "text-coffee"} ${className}`}>{children}</p>;
+  return <p className={`text-base sm:text-lg font-semibold ${dark ? "text-(--sl-accent-dark)" : "text-coffee"} ${className}`}>{children}</p>;
 }
 
 export default function InfosPage() {
   const { lang, t } = useLanguage();
+  const { effective } = useTheme();
   const c = INFOS_COPY[lang] || INFOS_COPY.fr;
   const { list } = resolveServices(useServiceCatalog());
   const partners = PARTNER_META.map((m) => ({ ...m, ...getPartnerContent(t, m) }));
@@ -78,67 +87,123 @@ export default function InfosPage() {
   ];
 
   return (
-    <div id="top" className="min-h-screen bg-cream text-ink">
+    <div id="top" className={`${effective === "dark" ? s.slateDark : s.slate} min-h-screen bg-cream text-ink`}>
       <NavBar />
       <main>
-        {/* ── Ouverture : titre géant centré, puis grande photo ─────────── */}
-        <section className="bg-surface px-5 sm:px-6 pt-32 sm:pt-40 text-center">
-          <p className="text-sm sm:text-base font-semibold text-coffee">{t("hero.badge")}</p>
-          <h1 className="mx-auto mt-5 max-w-5xl font-display text-ink" style={{ fontSize: "clamp(2.9rem, 1.2rem + 6.4vw, 7.25rem)", lineHeight: 1.0, letterSpacing: "-0.02em", fontWeight: 420 }}>
-            {t("hero.titleStart")} <em className="italic text-coffee">{t("hero.titleEm")}</em>
-          </h1>
-          <p className="mx-auto mt-8 max-w-2xl text-lg sm:text-[1.35rem] leading-relaxed text-ink-soft">{t("hero.lead")}</p>
-          <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8">
-            <Link to="#explorer" className="inline-flex items-center justify-center gap-2 rounded-full bg-ink px-8 py-4 text-base font-medium text-cream transition-colors hover:bg-coffee-dark">
-              {c.heroPrimary}
-            </Link>
-            <Link to="#rejoindre" className="group inline-flex items-center gap-1.5 text-base font-medium text-coffee hover:underline underline-offset-4">
-              {c.heroSecondary}<ArrowRight size={17} aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" />
-            </Link>
+        {/* ── Ouverture : titre, deux boutons, puis une scène produit (téléphone + cartes flottantes) ── */}
+        <section className="relative overflow-hidden bg-surface px-5 sm:px-6 pt-28 sm:pt-36">
+          <div className={`${s.rise} mx-auto max-w-4xl text-center`}>
+            <p className="inline-flex items-center gap-2 rounded-full bg-latte-soft px-4 py-1.5 text-sm font-medium text-coffee-dark">
+              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-coffee" />{t("hero.badge")}
+            </p>
+            <h1 className="mt-7 font-display text-ink" style={{ fontSize: "clamp(2.6rem, 1.3rem + 4.8vw, 5.75rem)", lineHeight: 1.02, letterSpacing: "-0.022em", fontWeight: 430 }}>
+              {t("hero.titleStart")} <em className="italic text-coffee">{t("hero.titleEm")}</em>
+            </h1>
+            <p className="mx-auto mt-6 max-w-2xl text-lg sm:text-xl leading-relaxed text-ink-soft">{t("hero.lead")}</p>
+            <div className="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3">
+              <Link to="#explorer" className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-ink px-7 py-3.5 text-base font-medium text-cream shadow-[0_10px_30px_-12px_rgba(17,27,39,0.6)] transition-colors hover:bg-coffee-dark">
+                {c.heroPrimary}<ArrowRight size={17} aria-hidden="true" />
+              </Link>
+              <Link to="#rejoindre" className="inline-flex w-full sm:w-auto items-center justify-center rounded-full border border-ink/15 bg-surface px-7 py-3.5 text-base font-medium text-ink transition-colors hover:border-ink/40">
+                {c.heroSecondary}
+              </Link>
+            </div>
           </div>
-          <figure className="mx-auto mt-16 sm:mt-20 max-w-[96rem] overflow-hidden rounded-[1.5rem] sm:rounded-[2.25rem] bg-latte-soft">
-            <img src="/images/hero.jpg" alt={c.photoAlt} width={1672} height={941} fetchPriority="high" decoding="async"
-              className="block w-full aspect-[4/3] sm:aspect-[16/9] lg:aspect-[2.2/1] object-cover object-[30%_center] sm:object-center" />
-          </figure>
+
+          {/* Scène : arcs concentriques, téléphone au centre, repères flottants (chiffres déjà publiés sur la page). */}
+          <div className="relative mx-auto mt-14 sm:mt-16 h-[30rem] sm:h-[35rem] max-w-6xl">
+            <span aria-hidden="true" className={`${s.ring} absolute bottom-0 left-1/2 h-[21rem] w-[42rem] -translate-x-1/2 sm:h-[32rem] sm:w-[64rem]`} />
+            <span aria-hidden="true" className={`${s.ring} absolute bottom-0 left-1/2 h-[15rem] w-[30rem] -translate-x-1/2 sm:h-[23rem] sm:w-[46rem]`} />
+            <span aria-hidden="true" className={`${s.arc} absolute bottom-0 left-1/2 h-[18rem] w-[36rem] -translate-x-1/2 sm:h-[27rem] sm:w-[54rem]`} />
+
+            {/* Téléphone : aperçu de l'application (services réels du catalogue). */}
+            <div aria-hidden="true" className="absolute bottom-0 left-1/2 z-10 h-[27rem] w-[14.5rem] -translate-x-1/2 overflow-hidden rounded-t-[2.6rem] border-[9px] border-b-0 border-ink-fixed bg-ink-fixed shadow-[0_40px_80px_-30px_rgba(17,27,39,0.55)] sm:h-[32rem] sm:w-[17.5rem]">
+              <div className="flex h-full flex-col rounded-t-[2rem] bg-cream px-3.5 pt-2.5">
+                <span className="mx-auto h-5 w-20 rounded-full bg-ink-fixed" />
+                <div className="mt-3 flex items-center justify-between">
+                  <span className="font-display text-lg text-ink">H-Company</span>
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-coffee font-display text-xs text-on-coffee">H</span>
+                </div>
+                <span className="mt-3 flex items-center gap-2 rounded-full bg-surface px-3 py-2 text-[0.7rem] text-ink-faint ring-1 ring-line"><Search size={12} />{c.phone.search}</span>
+                <div className="relative mt-3 h-24 sm:h-28 shrink-0 overflow-hidden rounded-2xl bg-latte-soft">
+                  <img src="/images/hero.jpg" alt="" width={1672} height={941} decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+                  <span className={`${s.tileShade} absolute inset-0`} />
+                  <span className="absolute bottom-2.5 left-3 right-3 text-[0.7rem] font-semibold leading-tight text-cream-fixed">{t("hero.badge")}</span>
+                </div>
+                <p className="mt-3 text-[0.7rem] font-semibold text-ink">{c.phone.all}</p>
+                <ul className="mt-2 grid grid-cols-3 gap-2">
+                  {list.slice(0, 6).map((item) => (
+                    <li key={item.key} className="min-w-0">
+                      <span className="relative block aspect-square overflow-hidden rounded-xl bg-latte-light">{ready && <ServicePhoto name={item.key} className="absolute inset-0 h-full w-full" />}</span>
+                      <span className="mt-1 block truncate text-center text-[0.6rem] text-ink-soft">{labelsFor(item).label}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            {/* Repères flottants */}
+            <figure aria-hidden="true" className={`${s.floatSlow} absolute left-[3%] top-[2%] hidden w-44 overflow-hidden rounded-2xl bg-surface p-1.5 shadow-[0_24px_50px_-24px_rgba(17,27,39,0.45)] ring-1 ring-line md:block lg:left-[8%]`}>
+              <img src="/images/interpretation.jpg" alt="" width={792} height={881} decoding="async" className="h-32 w-full rounded-xl object-cover object-[center_25%]" />
+              <figcaption className="flex justify-between px-1.5 pb-1 pt-2 text-[0.65rem] font-semibold tracking-wide text-ink-soft">{LANGS.map((lg) => <span key={lg}>{lg}</span>)}</figcaption>
+            </figure>
+            <div className={`${s.float} absolute bottom-[22%] left-0 z-20 w-36 rounded-2xl bg-latte-light p-3.5 shadow-[0_24px_50px_-24px_rgba(17,27,39,0.45)] sm:w-52 sm:p-5 md:left-[2%] lg:left-[6%]`}>
+              <p className="flex items-center gap-1.5 text-[0.65rem] sm:text-xs font-semibold text-coffee-dark"><LayoutGrid size={13} aria-hidden="true" />H-Company</p>
+              <p className="mt-1.5 font-display text-4xl sm:text-5xl leading-none text-ink tabular-nums">{facts[0].n}</p>
+              <p className="mt-1 text-[0.7rem] sm:text-xs leading-snug text-ink-soft">{facts[0].label}</p>
+            </div>
+            <div className={`${s.floatSlow} absolute right-0 top-[4%] z-20 w-36 rounded-2xl bg-coffee p-3.5 text-on-coffee shadow-[0_24px_50px_-24px_rgba(17,27,39,0.55)] sm:w-52 sm:p-5 md:right-[3%] lg:right-[8%]`}>
+              <p className="flex items-center gap-1.5 text-[0.65rem] sm:text-xs font-semibold opacity-80"><MapPin size={13} aria-hidden="true" />{c.phone.route}</p>
+              <p className="mt-1.5 font-display text-4xl sm:text-5xl leading-none tabular-nums">{facts[2].n}</p>
+              <p className="mt-1 text-[0.7rem] sm:text-xs leading-snug opacity-80">{facts[2].label}</p>
+            </div>
+            <div className={`${s.float} absolute bottom-[8%] right-[2%] hidden w-56 rounded-2xl bg-surface p-4 shadow-[0_24px_50px_-24px_rgba(17,27,39,0.45)] ring-1 ring-line md:block lg:right-[10%]`}>
+              <div className="flex -space-x-2">
+                {partners.map((p) => <span key={p.slug} className="flex h-9 w-9 items-center justify-center rounded-full bg-coffee font-display italic text-sm text-on-coffee ring-2 ring-surface">{p.initial}</span>)}
+              </div>
+              <p className="mt-3 flex items-baseline gap-2"><span className="font-display text-3xl leading-none text-ink tabular-nums">{facts[1].n}</span><span className="text-xs leading-snug text-ink-soft">{facts[1].label}</span></p>
+            </div>
+            <span aria-hidden="true" className={`${s.floatSlow} absolute left-[15%] top-[39%] hidden items-center gap-1.5 rounded-full bg-surface px-3 py-1.5 text-xs font-semibold text-ink shadow-[0_16px_30px_-18px_rgba(17,27,39,0.5)] ring-1 ring-line lg:inline-flex`}>
+              <Check size={13} className="text-coffee" />{pad(LANGS.length)} {c.facts.languages}
+            </span>
+          </div>
+        </section>
+
+        {/* Bandeau partenaires (membres réels du réseau). */}
+        <section aria-label={t("hero.alreadyIn")} className="relative z-10 border-t border-line bg-surface px-5 sm:px-6 py-9">
+          <div className="mx-auto flex max-w-content flex-col items-center gap-5 lg:flex-row lg:justify-center lg:gap-16">
+            <p className="text-sm text-ink-faint">{t("hero.alreadyIn")}</p>
+            <ul className="flex flex-wrap items-center justify-center gap-x-10 gap-y-3 sm:gap-x-14">
+              {partners.map((p, i) => (
+                <li key={p.slug}>
+                  <Link to={`/partenaires/${p.slug}`} className={`text-ink/55 transition-colors hover:text-ink ${["font-display text-2xl font-semibold uppercase tracking-[0.08em]", "font-display italic text-2xl", "text-xl font-bold tracking-tight", "text-xl font-semibold tracking-[0.18em] uppercase"][i % 4]}`}>{p.name}</Link>
+                </li>
+              ))}
+            </ul>
+          </div>
         </section>
 
         {ready && (
           <>
-            {/* ── Repères + sommaire ─────────────────────────────────────── */}
-            <section aria-label={c.toc} className="bg-surface px-5 sm:px-6 pt-16 sm:pt-24 pb-10">
-              <dl className="mx-auto grid max-w-content grid-cols-2 lg:grid-cols-4 gap-y-10 text-center">
-                {facts.map((f) => (
-                  <div key={f.label} className="px-3">
-                    <dt className="sr-only">{f.label}</dt>
-                    <dd className="font-display text-5xl sm:text-6xl text-ink tabular-nums">{f.n}</dd>
-                    <dd className="mx-auto mt-2 max-w-[14rem] text-sm sm:text-base leading-snug text-ink-soft">{f.label}</dd>
-                  </div>
+            {/* ── Sommaire ───────────────────────────────────────────────── */}
+            <nav aria-label={c.toc} className={`${s.toc} bg-surface overflow-x-auto px-5 pb-12 sm:px-6`}>
+              <ol className="mx-auto flex w-max gap-2">
+                {c.nav.map(([id, label]) => (
+                  <li key={id}><a href={`#${id}`} className="inline-flex rounded-full bg-cream px-4 py-2 text-sm text-ink-soft ring-1 ring-line transition-colors hover:bg-latte-soft hover:text-ink">{label}</a></li>
                 ))}
-              </dl>
-              <p className="mx-auto mt-14 flex max-w-content flex-wrap items-baseline justify-center gap-x-7 gap-y-2 text-center">
-                <span className="w-full sm:w-auto text-sm text-ink-faint">{t("hero.alreadyIn")}</span>
-                {partners.map((p) => <Link key={p.slug} to={`/partenaires/${p.slug}`} className="font-display italic text-xl text-ink-soft hover:text-coffee">{p.name}</Link>)}
-              </p>
-              <nav aria-label={c.toc} className={`${s.toc} mx-auto mt-10 max-w-content overflow-x-auto -mx-5 px-5 sm:mx-auto sm:px-0`}>
-                <ol className="mx-auto flex w-max gap-2">
-                  {c.nav.map(([id, label]) => (
-                    <li key={id}><a href={`#${id}`} className="inline-flex rounded-full bg-cream px-4 py-2 text-sm text-ink-soft transition-colors hover:bg-latte-soft hover:text-ink">{label}</a></li>
-                  ))}
-                </ol>
-              </nav>
-            </section>
-
+              </ol>
+            </nav>
             {/* ── 01 Manifeste ───────────────────────────────────────────── */}
             <section id="about" className={`${s.anchor} bg-cream px-5 sm:px-6 py-28 sm:py-40`}>
               <div className="mx-auto max-w-content">
                 <Kicker className={`${s.reveal} text-center`}>{t("about.eyebrow")}</Kicker>
-                <h2 className={`${s.reveal} mx-auto mt-6 max-w-5xl text-center font-display italic text-ink`} style={{ fontSize: "clamp(2.4rem, 1.3rem + 4.6vw, 5.6rem)", lineHeight: 1.04, letterSpacing: "-0.015em" }}>
+                <h2 className={`${s.reveal} mx-auto mt-6 max-w-5xl text-center font-display text-ink`} style={{ fontSize: "clamp(2.4rem, 1.3rem + 4.6vw, 5.6rem)", lineHeight: 1.04, letterSpacing: "-0.015em" }}>
                   {t("about.heading")}
                 </h2>
-                <ol className="mt-20 sm:mt-28 grid gap-14 md:grid-cols-3 md:gap-12">
+                <ol className="mt-16 sm:mt-24 grid gap-5 md:grid-cols-3">
                   {stages.map((st, i) => (
-                    <li key={st.tag} className={s.reveal}>
-                      <p className="font-display text-6xl leading-none text-coffee" aria-hidden="true">{pad(i + 1)}</p>
+                    <li key={st.tag} className={`${s.reveal} rounded-3xl bg-surface p-8 sm:p-10 ring-1 ring-line shadow-[0_30px_60px_-40px_rgba(17,27,39,0.35)]`}>
+                      <p className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-latte-soft font-display text-2xl text-coffee" aria-hidden="true">{pad(i + 1)}</p>
                       <h3 className="mt-5 text-xl font-semibold text-ink first-letter:uppercase">{st.tag}</h3>
                       <p className="mt-3 text-[1.05rem] leading-relaxed text-ink-soft">{st.text}</p>
                     </li>
@@ -202,7 +267,8 @@ export default function InfosPage() {
             </section>
 
             {/* ── 03 Parcours : fond sombre + démo ───────────────────────── */}
-            <section id="marketplace" className={`${s.anchor} bg-ink-fixed px-5 sm:px-6 py-28 sm:py-40 text-cream-fixed`}>
+            <section id="marketplace" className={`${s.anchor} bg-surface px-3 sm:px-5`}>
+              <div className={`${s.glowPanel} mx-auto max-w-[96rem] rounded-[2rem] sm:rounded-[3rem] px-5 sm:px-10 py-24 sm:py-36 text-cream-fixed`}>
               <div className="mx-auto max-w-content">
                 <div className={`${s.reveal} mx-auto max-w-3xl text-center`}>
                   <Kicker dark>{t("marketplace.eyebrow")}</Kicker>
@@ -221,6 +287,7 @@ export default function InfosPage() {
                     </li>
                   ))}
                 </ol>
+              </div>
               </div>
             </section>
 
@@ -281,15 +348,15 @@ export default function InfosPage() {
             <section id="partenaires" className={`${s.anchor} bg-cream px-5 sm:px-6 py-28 sm:py-40`}>
               <div className={`${s.reveal} mx-auto max-w-3xl text-center`}>
                 <Kicker>{`${t("partners.label")} · ${partners.length} ${t("partners.activeMembers")}`}</Kicker>
-                <h2 className="mt-5 font-display text-[2.6rem] sm:text-6xl lg:text-7xl leading-[1.02] tracking-[-0.015em] italic text-ink">{t("partners.heading")}</h2>
+                <h2 className="mt-5 font-display text-[2.6rem] sm:text-6xl lg:text-7xl leading-[1.02] tracking-[-0.015em] text-ink">{t("partners.heading")}</h2>
                 <p className="mx-auto mt-6 max-w-2xl text-lg sm:text-xl leading-relaxed text-ink-soft">{t("partners.lead")}</p>
               </div>
               <div className="mx-auto max-w-content">
                 <ul className="mt-16 sm:mt-20 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-                  {partners.map((p) => (
+                  {partners.map((p, i) => (
                     <li key={p.slug} className={s.reveal}>
                       <Link to={`/partenaires/${p.slug}`} className="group flex h-full flex-col overflow-hidden rounded-3xl bg-surface transition-transform duration-300 hover:-translate-y-1">
-                        <span className="relative flex h-40 items-end p-6" style={{ background: p.gradient }}>
+                        <span className="relative flex h-40 items-end p-6" style={{ background: SLATE_GRADIENTS[i % SLATE_GRADIENTS.length] }}>
                           <span className="font-display italic text-6xl leading-none text-cream-fixed/90">{p.initial}</span>
                           <ArrowUpRight size={18} aria-hidden="true" className="absolute right-5 top-5 text-cream-fixed/70 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                         </span>
@@ -311,7 +378,7 @@ export default function InfosPage() {
               <div className="mx-auto max-w-3xl">
                 <div className={`${s.reveal} text-center`}>
                   <Kicker>{t("faq.eyebrow")}</Kicker>
-                  <h2 className="mt-5 font-display text-[2.6rem] sm:text-6xl lg:text-7xl leading-[1.02] tracking-[-0.015em] italic text-ink">{t("faq.heading")}</h2>
+                  <h2 className="mt-5 font-display text-[2.6rem] sm:text-6xl lg:text-7xl leading-[1.02] tracking-[-0.015em] text-ink">{t("faq.heading")}</h2>
                 </div>
                 <div className="mt-14 sm:mt-16 border-t border-line">
                   {faqItems.map((item, i) => (
@@ -328,7 +395,8 @@ export default function InfosPage() {
             </section>
 
             {/* ── 07 Rejoindre : appel final ─────────────────────────────── */}
-            <section id="rejoindre" className={`${s.anchor} bg-ink-fixed px-5 sm:px-6 py-28 sm:py-40 text-cream-fixed`}>
+            <section id="rejoindre" className={`${s.anchor} bg-surface px-3 sm:px-5 pb-3 sm:pb-5`}>
+              <div className={`${s.glowPanel} mx-auto max-w-[96rem] rounded-[2rem] sm:rounded-[3rem] px-5 sm:px-10 py-24 sm:py-36 text-cream-fixed`}>
                 <div className="mx-auto max-w-content">
                   <div className="mx-auto max-w-4xl text-center">
                     <Kicker dark>{c.join.kicker}</Kicker>
@@ -376,6 +444,7 @@ export default function InfosPage() {
                     </ul>
                   </div>
                 </div>
+              </div>
             </section>
           </>
         )}
