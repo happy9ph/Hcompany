@@ -124,19 +124,25 @@ export default function InfosPage() {
 
         {ready && (
           <>
-            {/* ── 01 Manifeste ───────────────────────────────────────────── */}
+            {/* ── 01 Vision : titre fixe à gauche, frise des trois étapes à droite ── */}
             <section id="about" className={`${s.anchor} bg-cream px-5 sm:px-6 py-28 sm:py-40`}>
-              <div className="mx-auto max-w-content">
-                <Kicker className={`${s.show} text-center`}>{t("about.eyebrow")}</Kicker>
-                <h2 className={`${s.show} mx-auto mt-6 max-w-5xl text-center font-display text-ink`} style={{ fontSize: "clamp(2.4rem, 1.3rem + 4.6vw, 5.6rem)", lineHeight: 1.04, letterSpacing: "-0.015em" }}>
-                  {t("about.heading")}
-                </h2>
-                <ol className="mt-16 sm:mt-24 grid gap-5 md:grid-cols-3">
+              <div className="mx-auto grid max-w-content gap-14 lg:grid-cols-[0.95fr_1.05fr] lg:gap-20">
+                <div className="lg:sticky lg:top-32 lg:self-start">
+                  <Kicker className={s.show}>{t("about.eyebrow")}</Kicker>
+                  <h2 className={`${s.show} mt-6 font-display text-ink`} style={{ "--d": "80ms", fontSize: "clamp(2.4rem, 1.4rem + 3.4vw, 4.6rem)", lineHeight: 1.04, letterSpacing: "-0.02em" }}>
+                    {t("about.heading")}
+                  </h2>
+                  <p className={`${s.show} mt-6 text-lg text-ink-soft`} style={{ "--d": "160ms" }}>{c.visionKicker}</p>
+                </div>
+                <ol className="relative">
+                  <span aria-hidden="true" className="absolute bottom-10 left-[1.375rem] top-10 w-px sm:left-7 bg-gradient-to-b from-coffee/50 via-line to-transparent" />
                   {stages.map((st, i) => (
-                    <li key={st.tag} style={{ "--d": `${i * 90}ms` }} className={`${s.show} ${s.lift} rounded-3xl bg-surface p-8 sm:p-10 ring-1 ring-line shadow-[0_30px_60px_-40px_rgba(17,27,39,0.35)]`}>
-                      <p className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-latte-soft font-display text-2xl text-coffee" aria-hidden="true">{pad(i + 1)}</p>
-                      <h3 className="mt-5 text-xl font-semibold text-ink first-letter:uppercase">{st.tag}</h3>
-                      <p className="mt-3 text-[1.05rem] leading-relaxed text-ink-soft">{st.text}</p>
+                    <li key={st.tag} style={{ "--d": `${i * 110}ms` }} className={`${s.show} relative pb-6 pl-14 last:pb-0 sm:pb-8 sm:pl-20`}>
+                      <span aria-hidden="true" className="absolute left-0 top-0 flex h-11 w-11 items-center justify-center rounded-xl bg-surface font-display text-lg sm:h-14 sm:w-14 sm:rounded-2xl sm:text-2xl text-coffee shadow-[0_14px_30px_-18px_rgba(17,27,39,0.45)] ring-1 ring-line">{pad(i + 1)}</span>
+                      <div className={`${s.lift} rounded-3xl bg-surface p-6 sm:p-9 ring-1 ring-line`}>
+                        <h3 className="text-xl font-semibold text-ink first-letter:uppercase">{st.tag}</h3>
+                        <p className="mt-3 text-[1.05rem] leading-relaxed text-ink-soft">{st.text}</p>
+                      </div>
                     </li>
                   ))}
                 </ol>
@@ -146,10 +152,15 @@ export default function InfosPage() {
             {/* ── 02 Services : mosaïque illustrée ───────────────────────── */}
             <section id="explorer" className={`${s.anchor} bg-surface px-5 sm:px-6 py-28 sm:py-40`}>
               <div id="services" className="mx-auto max-w-content">
-                <div className={`${s.show} mx-auto max-w-3xl text-center`}>
-                  <Kicker>{c.servicesKicker}</Kicker>
-                  <h2 className="mt-5 font-display text-[2.6rem] sm:text-6xl lg:text-7xl leading-[1.02] tracking-[-0.015em] text-ink">{t("exploreServices.heading")}</h2>
-                  <p className="mx-auto mt-6 max-w-2xl text-lg sm:text-xl leading-relaxed text-ink-soft">{t("exploreServices.lead")}</p>
+                <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
+                  <div className={s.show}>
+                    <Kicker>{c.servicesKicker}</Kicker>
+                    <h2 className="mt-5 font-display text-[2.6rem] sm:text-6xl lg:text-7xl leading-[1.02] tracking-[-0.02em] text-ink">{t("exploreServices.heading")}</h2>
+                  </div>
+                  <div className={s.show} style={{ "--d": "120ms" }}>
+                    <p className="text-lg sm:text-xl leading-relaxed text-ink-soft">{t("exploreServices.lead")}</p>
+                    <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-latte-soft px-4 py-2 text-sm font-semibold text-coffee-dark"><span className="font-display text-base tabular-nums">{pad(list.length)}</span>{c.facts.services}</p>
+                  </div>
                 </div>
 
                 <ul className="mt-16 sm:mt-20 grid grid-cols-2 lg:grid-cols-4 auto-rows-[13.5rem] sm:auto-rows-[15rem] gap-3 sm:gap-4">
@@ -175,7 +186,7 @@ export default function InfosPage() {
                         </span>
                       </>
                     );
-                    const cls = "group relative block h-full w-full overflow-hidden rounded-2xl sm:rounded-3xl bg-ink-fixed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coffee";
+                    const cls = "group relative block h-full w-full overflow-hidden rounded-2xl sm:rounded-3xl bg-ink-fixed shadow-[0_20px_40px_-30px_rgba(17,27,39,0.6)] transition-[transform,box-shadow] duration-500 ease-out hover:-translate-y-1 hover:shadow-[0_34px_60px_-30px_rgba(17,27,39,0.7)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coffee";
                     return (
                       <li key={item.key} style={{ "--d": `${(i % 4) * 70}ms` }} className={`${s.show} ${big ? "col-span-2 row-span-2" : ""}`}>
                         {hasPage ? <Link to={servicePath(item.key)} className={cls} aria-label={label}>{body}</Link>
@@ -207,14 +218,22 @@ export default function InfosPage() {
                   <h2 className="mt-5 font-display text-[2.6rem] sm:text-6xl lg:text-7xl leading-[1.02] tracking-[-0.015em]">{t("marketplace.heading")}</h2>
                   <p className="mx-auto mt-6 max-w-2xl text-lg sm:text-xl leading-relaxed text-cream-fixed/70">{t("marketplace.lead")}</p>
                 </div>
-                <div className={`${s.show} mx-auto mt-16 sm:mt-20 max-w-5xl`}>
-                  <DemoPlayer />
+                <div className={`${s.show} relative mx-auto mt-16 sm:mt-20 max-w-5xl`}>
+                  <span aria-hidden="true" className="absolute -inset-x-10 -bottom-10 top-10 -z-10 rounded-[3rem] bg-[radial-gradient(closest-side,rgba(140,170,210,0.28),transparent)] blur-2xl" />
+                  <div className="rounded-[1.75rem] bg-cream-fixed/[0.06] p-2 ring-1 ring-cream-fixed/15 sm:p-3">
+                    <div className="flex items-center gap-1.5 px-3 pb-2.5 pt-1" aria-hidden="true">
+                      <span className="h-2.5 w-2.5 rounded-full bg-cream-fixed/25" /><span className="h-2.5 w-2.5 rounded-full bg-cream-fixed/25" /><span className="h-2.5 w-2.5 rounded-full bg-cream-fixed/25" />
+                      <span className="ml-3 hidden rounded-full bg-cream-fixed/10 px-3 py-1 text-xs text-cream-fixed/60 sm:inline">Rafiki · H-Company</span>
+                    </div>
+                    <DemoPlayer />
+                  </div>
                 </div>
-                <ol className="mt-16 sm:mt-20 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+                <ol className="relative mt-20 sm:mt-24 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+                  <span aria-hidden="true" className="absolute left-6 right-6 top-6 hidden h-px bg-gradient-to-r from-(--sl-accent-dark)/60 via-cream-fixed/20 to-transparent lg:block" />
                   {steps.map((st, i) => (
-                    <li key={st.title} style={{ "--d": `${i * 90}ms` }} className={`${s.show} rounded-3xl bg-cream-fixed/[0.05] p-6 ring-1 ring-cream-fixed/10 backdrop-blur`}>
-                      <span className="font-display italic text-5xl leading-none" style={{ color: GOLD }}>{i + 1}</span>
-                      <h3 className="mt-5 font-display text-xl">{st.title}</h3>
+                    <li key={st.title} style={{ "--d": `${i * 110}ms` }} className={`${s.show} relative`}>
+                      <span className="relative flex h-12 w-12 items-center justify-center rounded-full bg-ink-fixed font-display text-xl ring-1 ring-cream-fixed/20 shadow-[0_0_0_6px_var(--color-ink-fixed)]" style={{ color: GOLD }}>{i + 1}</span>
+                      <h3 className="mt-6 font-display text-xl">{st.title}</h3>
                       <p className="mt-2 text-sm leading-relaxed text-cream-fixed/65">{st.text}</p>
                     </li>
                   ))}
@@ -231,8 +250,8 @@ export default function InfosPage() {
                   <h2 className="mt-5 font-display text-[2.6rem] sm:text-6xl lg:text-7xl leading-[1.02] tracking-[-0.015em] text-ink">{c.metiersHeading}</h2>
                 </div>
                 <div className="mt-16 sm:mt-20 grid gap-5 lg:grid-cols-2">
-                  <article id="interpretation" className={`${s.anchor} ${s.show} relative isolate flex min-h-[38rem] flex-col justify-end overflow-hidden rounded-3xl bg-ink-fixed p-7 sm:p-10 text-cream-fixed`}>
-                    <img src="/images/interpretation.jpg" alt="" width={792} height={881} loading="lazy" decoding="async" className="absolute inset-0 -z-20 h-full w-full object-cover object-[center_25%]" />
+                  <article id="interpretation" className={`${s.anchor} ${s.show} group relative isolate flex min-h-[38rem] flex-col justify-end overflow-hidden rounded-3xl bg-ink-fixed p-7 sm:p-10 text-cream-fixed`}>
+                    <img src="/images/interpretation.jpg" alt="" width={792} height={881} loading="lazy" decoding="async" className="absolute inset-0 -z-20 h-full w-full object-cover object-[center_25%] transition-transform duration-[1.2s] ease-out group-hover:scale-105" />
                     <span aria-hidden="true" className={`${s.tileShade} absolute inset-0 -z-10`} />
                     <ul className="mb-auto flex gap-1.5" aria-label="FR, EN, SW, BEM">
                       {LANGS.map((lg) => <li key={lg} className="rounded-full bg-cream-fixed/90 px-3 py-1 text-xs font-semibold text-ink-fixed">{lg}</li>)}
@@ -249,7 +268,7 @@ export default function InfosPage() {
                     </div>
                   </article>
 
-                  <article id="learning" className={`${s.anchor} ${s.show} flex flex-col rounded-3xl bg-cream p-7 sm:p-10`}>
+                  <article id="learning" className={`${s.anchor} ${s.show} flex flex-col rounded-3xl bg-cream p-7 sm:p-10 ring-1 ring-line`} style={{ "--d": "120ms" }}>
                     <p className="text-sm font-semibold text-coffee">{t("learning.label")}</p>
                     <h3 className="mt-3 font-display italic text-4xl sm:text-5xl leading-[1.02] text-ink">{t("learning.heading")}</h3>
                     <p className="mt-4 leading-relaxed text-ink-soft">{t("learning.lead")}</p>
@@ -288,7 +307,9 @@ export default function InfosPage() {
                   {partners.map((p, i) => (
                     <li key={p.slug} style={{ "--d": `${i * 90}ms` }} className={s.show}>
                       <Link to={`/partenaires/${p.slug}`} className={`${s.lift} group flex h-full flex-col overflow-hidden rounded-3xl bg-surface ring-1 ring-line`}>
-                        <span className="relative flex h-40 items-end p-6" style={{ background: SLATE_GRADIENTS[i % SLATE_GRADIENTS.length] }}>
+                        <span className="relative flex h-44 items-end overflow-hidden p-6" style={{ background: SLATE_GRADIENTS[i % SLATE_GRADIENTS.length] }}>
+                          <span aria-hidden="true" className="absolute -bottom-16 -right-10 h-44 w-44 rounded-full border border-cream-fixed/15 transition-transform duration-700 group-hover:scale-110" />
+                          <span aria-hidden="true" className="absolute -bottom-8 -right-2 h-28 w-28 rounded-full border border-cream-fixed/20 transition-transform duration-700 group-hover:scale-125" />
                           <span className="font-display italic text-6xl leading-none text-cream-fixed/90">{p.initial}</span>
                           <ArrowUpRight size={18} aria-hidden="true" className="absolute right-5 top-5 text-cream-fixed/70 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                         </span>
@@ -305,21 +326,29 @@ export default function InfosPage() {
               </div>
             </section>
 
-            {/* ── 06 Questions ───────────────────────────────────────────── */}
+            {/* ── 06 Questions : titre + carte contact à gauche, accordéon à droite ── */}
             <section id="faq" className={`${s.anchor} bg-surface px-5 sm:px-6 py-28 sm:py-40`}>
-              <div className="mx-auto max-w-3xl">
-                <div className={`${s.show} text-center`}>
-                  <Kicker>{t("faq.eyebrow")}</Kicker>
-                  <h2 className="mt-5 font-display text-[2.6rem] sm:text-6xl lg:text-7xl leading-[1.02] tracking-[-0.015em] text-ink">{t("faq.heading")}</h2>
+              <div className="mx-auto grid max-w-content gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
+                <div className="lg:sticky lg:top-32 lg:self-start">
+                  <Kicker className={s.show}>{t("faq.eyebrow")}</Kicker>
+                  <h2 className={`${s.show} mt-5 font-display text-[2.6rem] sm:text-6xl leading-[1.02] tracking-[-0.02em] text-ink`} style={{ "--d": "80ms" }}>{t("faq.heading")}</h2>
+                  <div className={`${s.show} mt-10 rounded-3xl bg-cream p-7 ring-1 ring-line`} style={{ "--d": "160ms" }}>
+                    <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-surface text-coffee ring-1 ring-line"><Mail size={18} aria-hidden="true" /></span>
+                    <p className="mt-5 font-display text-2xl text-ink">{t("connectWithUs.contact.label")}</p>
+                    <p className="mt-2 text-sm leading-relaxed text-ink-soft">{t("connectWithUs.contact.description")}</p>
+                    <button type="button" onClick={() => setContactOpen(true)} className="group mt-6 inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-medium text-cream transition-colors hover:bg-coffee-dark">
+                      {c.join.write}<ArrowRight size={15} aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" />
+                    </button>
+                  </div>
                 </div>
-                <div className="mt-14 sm:mt-16 border-t border-line">
+                <div className="space-y-3">
                   {faqItems.map((item, i) => (
-                    <details key={item.q} className={`${s.faq} border-b border-line`} open={i === 0}>
-                      <summary className="flex cursor-pointer items-start justify-between gap-6 py-6 text-lg sm:text-xl font-semibold text-ink">
+                    <details key={item.q} style={{ "--d": `${i * 70}ms` }} className={`${s.faq} ${s.show} group rounded-2xl bg-cream px-6 ring-1 ring-line transition-colors open:bg-surface open:shadow-[0_24px_50px_-34px_rgba(17,27,39,0.45)]`} open={i === 0}>
+                      <summary className="flex cursor-pointer items-center justify-between gap-6 py-5 text-base sm:text-lg font-semibold text-ink">
                         {item.q}
-                        <span className={`${s.sign} mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-latte-soft text-coffee-dark`} aria-hidden="true"><Plus size={15} /></span>
+                        <span className={`${s.sign} flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-surface text-coffee-dark ring-1 ring-line group-open:bg-ink group-open:text-cream`} aria-hidden="true"><Plus size={15} /></span>
                       </summary>
-                      <p className="-mt-1 pb-6 pr-10 leading-relaxed text-ink-soft">{item.a}</p>
+                      <p className="pb-6 pr-12 leading-relaxed text-ink-soft">{item.a}</p>
                     </details>
                   ))}
                 </div>

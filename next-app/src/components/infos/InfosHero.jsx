@@ -100,8 +100,8 @@ export default function InfosHero({ t, c, list, labelsFor, partners, facts, lang
             <div className="flex h-full flex-col overflow-hidden rounded-t-[2rem] bg-cream px-3.5 pt-2.5">
               <span className="mx-auto h-5 w-20 shrink-0 rounded-full bg-ink-fixed" />
               <div className="mt-3 flex shrink-0 items-center justify-between">
-                <span className="font-display text-lg text-ink">H-Company</span>
-                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-coffee font-display text-xs text-on-coffee">H</span>
+                <span className="font-display text-lg text-ink">Rafiki</span>
+                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-coffee font-display text-xs text-on-coffee">R</span>
               </div>
               <span className="mt-3 flex shrink-0 items-center gap-2 rounded-full bg-surface px-3 py-2 text-[0.7rem] text-ink-faint ring-1 ring-line"><Search size={12} />{c.phone.search}</span>
               <div className={`${s.screenFade} mt-3 min-h-0 flex-1 overflow-hidden`}>

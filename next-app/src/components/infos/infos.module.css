@@ -192,3 +192,9 @@
   .drift { animation: infos-drift 14s ease-in-out infinite alternate; }
 }
 @keyframes infos-drift { from { translate: -12% 0; } to { translate: 12% 0; } }
+
+/* Accordéon : ouverture/fermeture animée là où le navigateur le permet (amélioration progressive). */
+.slate, .slateDark { interpolate-size: allow-keywords; }
+.faq::details-content { block-size: 0; overflow: clip; transition: block-size 0.4s cubic-bezier(0.22, 1, 0.36, 1), content-visibility 0.4s allow-discrete; }
+.faq[open]::details-content { block-size: auto; }
+@media (prefers-reduced-motion: reduce) { .faq::details-content { transition: none; } }
