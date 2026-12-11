@@ -1,0 +1,49 @@
+name: Vite CI
+
+# Site Vite (production actuelle, gelé pendant la migration) : tests + build à chaque changement hors next-app/.
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - "next-app/**"
+  pull_request:
+    branches:
+      - main
+    paths-ignore:
+      - "next-app/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vite-ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test-and-build:
+    name: Test & build (Vite)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install dependencies (npm ci)
+        run: npm ci
+
+      - name: Run tests (npm test)
+        run: npm test
+
+      - name: Build (npm run build)
+        run: npm run build
