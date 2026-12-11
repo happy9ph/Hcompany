@@ -3,6 +3,7 @@ name: Next.js CI
 on:
   push:
     branches:
+      - main
       - m2-a-transversal
     paths:
       - "next-app/**"

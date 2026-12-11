@@ -1,4 +1,5 @@
 "use client";
+import LocalLink from "@/components/LocalLink.jsx";
 // Tableau de bord partenaire — refonte « bleu ardoise » (aperçu de conception, données fictives).
 // Mêmes rubriques que l'espace partenaire porté de Vite (Mon espace, Modules, Promotions, Offres, Contrat, Activité, Carte QR).
 import { useState } from "react";
@@ -60,7 +61,7 @@ export default function PartnerConsole() {
             </div>
           </div>
           <div className="flex flex-wrap gap-2">
-            <a href="/app" className={cx(s.btn, s.btnGhost)}><Store size={16} aria-hidden="true" />Voir le catalogue</a>
+            <LocalLink href="/app" className={cx(s.btn, s.btnGhost)}><Store size={16} aria-hidden="true" />Voir le catalogue</LocalLink>
             <button type="button" aria-disabled="true" title="Non branché dans l'aperçu" className={cx(s.btn, s.btnPrimary)}><Plus size={16} aria-hidden="true" />Nouvelle offre</button>
           </div>
         </header>

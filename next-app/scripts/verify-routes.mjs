@@ -13,7 +13,7 @@ const check = (name, cond, detail = "") => { cond ? ok++ : ko++; if (!cond) cons
 const APP_DIR = path.join(path.dirname(new URL(import.meta.url).pathname), "../src/app");
 const GROUPS = { site: "(site)", auth: "(auth)", console: "(console)", app: "app", home: "(home)", port: "(port)" };
 // Page reprise de Vite (src/port) : rendu client, donc pas de marqueur data-route ni de garde dans le HTML serveur (vérifiés en navigateur par pcheck).
-const isPorted = (r) => { let segs = r.vite.split("/").filter(Boolean).map((x) => x.replace(/^:(\w+)$/, "[$1]")); if (r.layout === "app") segs = segs.slice(1); const f = path.join(APP_DIR, "(legacy)", GROUPS[r.layout] || "", ...segs, "page.jsx"); return fs.existsSync(f) && fs.readFileSync(f, "utf8").includes("@/port/"); };
+const isPorted = (r) => { let segs = r.vite.split("/").filter(Boolean).map((x) => x.replace(/^:(\w+)$/, "[$1]")); if (r.layout === "app") segs = segs.slice(1); const f = path.join(APP_DIR, "(legacy)", GROUPS[r.layout] || "", ...segs, "page.jsx"); if (!fs.existsSync(f)) return false; const src = fs.readFileSync(f, "utf8"); return src.includes("@/port/") || src.includes("@/components/h-learning/") || src.includes("@/components/h-services/") || src.includes("@/components/infos/") || src.includes("@/components/partenaires/"); };
 const fill = (p) => p.replace(/:(\w+)/g, "exemple");
 const get = (p, init = {}) => fetch(BASE + p, { redirect: "manual", ...init });
 // M3-P2-M1 : /infos, /formations, /connexion, /compte sont migrées (redirigées par le proxy vers /{lang}…). Pour elles,
