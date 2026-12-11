@@ -39,4 +39,21 @@ Clé = nom de fichier `public/images/services/<clé>.jpg`. Contexte visé : **hu
 ## Registre des images intégrées
 | Fichier | Source (URL) | Auteur | Licence | Date de vérification |
 |---|---|---|---|---|
-| _(aucune)_ | | | | |
+| `afrique/enfants-ensemble-senegal.jpg` | https://unsplash.com/photos/AdX3zAKr_jI | E. Diop (@ediop), Thiafoura, Mbour, Sénégal | Unsplash License | 2026-12-11 |
+| `afrique/ecriture-guinee-equatoriale.jpg` | https://unsplash.com/photos/O5EMzfdxedg | Santi Vedrí (@santivedri), Malabo, Guinée équatoriale | Unsplash License | 2026-12-11 |
+| `afrique/route-ouganda.jpg` | https://unsplash.com/photos/YwDo_HwORXs | Jeff Ackley (@ackley5), Ouganda | Unsplash License | 2026-12-11 |
+| `afrique/bus-ouganda.jpg` | https://unsplash.com/photos/f4djy36hXjs | Mugabi Owen (@spenz_official), Ouganda | Unsplash License | 2026-12-11 |
+| `afrique/cuisine-turkana-kenya.jpg` | https://unsplash.com/photos/9KslWJekVBQ | Regarn Hope (@regarn), Turkana, Kenya | Unsplash License | 2026-12-11 |
+| `afrique/eleves-ouganda.jpg` | https://unsplash.com/photos/EEbLJlfCnSI | Felicia Montenegro (@feliciamontenegro), Wakiso, Ouganda | Unsplash License | 2026-12-11 |
+| `afrique/boda-kampala-ouganda.jpg` | https://unsplash.com/photos/oZwH8m9gV7M | Random Institute (@randominstitute), Kampala, Ouganda | Unsplash License | 2026-12-11 |
+| `afrique/lodge-serengeti-tanzanie.jpg` | https://unsplash.com/photos/Ti9XCg6QOn4 | Uzuri Safaris Tanzania (@uzuri_safaris_tanzania), Serengeti, Tanzanie | Unsplash License | 2026-12-11 |
+| `afrique/chutes-victoria-zambie.jpg` | https://unsplash.com/photos/afGA-TbGNbA | Chris Boland (@londonweddingphotographer), Livingstone, Zambie | Unsplash License | 2026-12-11 |
+| `afrique/paiement-mobile-lagos.jpg` | https://unsplash.com/photos/O8SpYxOFnK8 | Francis Odeyemi (@cutinamoment), Lagos, Nigeria | Unsplash License | 2026-12-11 |
+| `afrique/marche-accra-ghana.jpg` | https://unsplash.com/photos/7jYqEcvPL7E | Langford Kwabena (@langf00rd), Accra, Ghana | Unsplash License | 2026-12-11 |
+| `afrique/code-lagos-nigeria.jpg` | https://unsplash.com/photos/IgUR1iX0mqM | X (@disruptxn), Lagos, Nigeria | Unsplash License | 2026-12-11 |
+| `afrique/classe-port-harcourt-nigeria.jpg` | https://unsplash.com/photos/VC6MGt9ZoBA | Emmanuel Ikwuegbu (@emmages), Port Harcourt, Nigeria | Unsplash License | 2026-12-11 |
+| `afrique/etudiant-ordinateur.jpg` | https://unsplash.com/photos/DeqswsZEO3Y | Seth Ebenezer Tetteh (@setmultimedia), lieu non précisé (tag « africa ») | Unsplash License | 2026-12-11 |
+| `afrique/diplomes.jpg` | https://unsplash.com/photos/zOt6a59k2BE | Nqobile Vundla (@nqoe), lieu non précisé | Unsplash License | 2026-12-11 |
+| `afrique/etudiante-campus.jpg` | https://unsplash.com/photos/dPQBwZ6d-NU | Oluwaseyi Akinlolu (@seyilostboy), lieu non précisé | Unsplash License | 2026-12-11 |
+
+Ces 16 photos (Unsplash, non Unsplash+) sont utilisées par `src/components/afrique-photos.js` (/infos, /h/*, /partenaires/*, /formations/*). Point 2 à valider par le propriétaire : la licence Unsplash couvre la photo, pas une autorisation des personnes visibles (enfants identifiables) pour un usage publicitaire.

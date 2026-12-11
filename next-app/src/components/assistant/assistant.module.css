@@ -1,0 +1,85 @@
+/* Assistante Avila : palette bleu ardoise de /infos (v4), appliquée uniquement au lanceur et au panneau.
+   Les variables --color-* sont redéfinies sur la racine du widget, donc les classes Tailwind (bg-surface,
+   text-ink…) et le module SupportChat du port prennent ces couleurs sans être modifiés. */
+.root {
+  --color-ink: #15202D;
+  --color-ink-soft: #4B5A6B;
+  --color-ink-faint: #6A788A;
+  --color-cream: #F4F7FA;
+  --color-line: #E1E7EE;
+  --color-stone: #5F6E80;
+  --color-coffee: #3B5A7D;
+  --color-coffee-light: #8AA4C1;
+  --color-coffee-dark: #2A4462;
+  --color-on-coffee: #FFFFFF;
+  --color-surface: #FFFFFF;
+  --color-ink-fixed: #111B27;
+  --color-cream-fixed: #F3F6F9;
+  --color-latte: #7891AE;
+  --color-latte-light: #D3DEEA;
+  --color-latte-soft: #EDF2F7;
+  --av-hero: linear-gradient(150deg, #1B2E46 0%, #2F4C6E 100%);
+  --av-mark: linear-gradient(145deg, #5A7EA6 0%, #2A4462 100%);
+  --av-shadow: 0 1px 2px rgba(15, 28, 43, 0.06), 0 12px 28px -6px rgba(15, 28, 43, 0.16), 0 40px 80px -20px rgba(15, 28, 43, 0.28);
+  font-family: var(--font-sans);
+}
+:global(.dark) .root {
+  /* Mode sombre identique à celui de /app (globals.css .dark). */
+  --color-ink: #ECE8E2;
+  --color-ink-soft: #BAB4AB;
+  --color-ink-faint: #908A81;
+  --color-cream: #121110;
+  --color-line: #2D2A27;
+  --color-stone: #A9A39A;
+  --color-coffee: #D6A56C;
+  --color-coffee-light: #E6C294;
+  --color-coffee-dark: #CE9A5E;
+  --color-on-coffee: #17130F;
+  --color-surface: #1A1918;
+  --color-ink-fixed: #0B0A09;
+  --color-latte: #D6A56C;
+  --color-latte-light: #2C2824;
+  --color-latte-soft: #232120;
+  --av-hero: linear-gradient(160deg, #0E0D0C 0%, #1F1C1A 60%, #2E2925 100%);
+  --av-mark: linear-gradient(145deg, #E0B27B 0%, #A8794A 100%);
+  --av-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 24px 60px -12px rgba(0, 0, 0, 0.7);
+}
+
+.panel { box-shadow: var(--av-shadow); }
+.hero { background: var(--av-hero); color: #fff; position: relative; overflow: hidden; }
+.mark { background: var(--av-mark); color: #fff; }
+.launcher { background: var(--av-hero); color: #fff; box-shadow: 0 10px 30px -8px rgba(15, 28, 43, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12); }
+.pulse { animation: av-pulse 2.4s ease-out infinite; }
+@keyframes av-pulse { 0% { box-shadow: 0 0 0 0 rgba(63, 184, 114, 0.55); } 70%, 100% { box-shadow: 0 0 0 6px rgba(63, 184, 114, 0); } }
+.scroll { scrollbar-width: thin; scrollbar-color: var(--color-line) transparent; }
+@media (prefers-reduced-motion: reduce) { .pulse { animation: none; } }
+
+/* Orbe d'Avila : dégradé conique flou qui tourne lentement. Couleurs ardoise en clair, ambre en sombre. */
+.root { --orb-a: #2A4462; --orb-b: #6F95BF; --orb-c: #B9CDE3; --orb-d: #3B5A7D; }
+:global(.dark) .root { --orb-a: #8A5D35; --orb-b: #D6A56C; --orb-c: #F0D3A8; --orb-d: #B07D46; }
+.orb {
+  position: relative; display: inline-block; border-radius: 9999px; overflow: hidden; isolation: isolate;
+  background: conic-gradient(from 0deg, var(--orb-a), var(--orb-b), var(--orb-c), var(--orb-d), var(--orb-a));
+  animation: av-spin 8s linear infinite;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+.orb::after {
+  content: ""; position: absolute; inset: 18%; border-radius: inherit;
+  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 60%);
+  filter: blur(2px);
+}
+.orbGlow { box-shadow: 0 12px 40px -6px color-mix(in srgb, var(--orb-b) 60%, transparent), inset 0 0 0 1px rgba(255, 255, 255, 0.2); }
+.orbThinking { animation: av-spin 1.6s linear infinite, av-breathe 1.6s ease-in-out infinite; }
+@keyframes av-spin { to { rotate: 360deg; } }
+@keyframes av-breathe { 50% { scale: 0.86; } }
+.gradientText {
+  background: linear-gradient(90deg, var(--orb-a), var(--orb-b));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.shimmerText {
+  background: linear-gradient(90deg, var(--color-ink-faint) 30%, var(--color-ink) 50%, var(--color-ink-faint) 70%);
+  background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: av-shimmer 1.6s linear infinite;
+}
+@keyframes av-shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+@media (prefers-reduced-motion: reduce) { .orb, .orbThinking, .shimmerText { animation: none; } }

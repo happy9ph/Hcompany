@@ -7,9 +7,11 @@ import { Stat, StatGrid, DataTable } from "@/components/ui/Data.jsx";
 import { Alert } from "@/components/ui/States.jsx";
 import Icon from "@/components/ui/Icon.jsx";
 import { DemoNote } from "./blocks.jsx";
+import PartnerConsole from "@/components/console/PartnerConsole.jsx";
 
 // Tableau de bord (partenaire, agent, admin, vendeur, hôte…) : indicateurs, tableau, raccourcis. Aucune action sensible.
 export default function Dashboard({ spec }) {
+  if (spec.variant === "partner") return <PartnerConsole />; // refonte « bleu ardoise » de l'espace partenaire
   const stats = spec.stats ?? [["Commandes", "128", "Package", "+12 %"], ["Chiffre d'affaires", "14 250 ZMW", "Banknote", "+8 %"], ["En attente", "6", "Clock", ""], ["Note moyenne", "4,6", "Star", ""]];
   const cols = spec.columns ?? [{ key: "ref", label: "Référence" }, { key: "who", label: "Client" }, { key: "st", label: "Statut" }, { key: "amt", label: "Montant", align: "right" }];
   const rows = spec.rows ?? [{ ref: "EX-1042", who: "Client A", st: <Badge tone="success">Livrée</Badge>, amt: "165 ZMW" }, { ref: "EX-1051", who: "Client B", st: <Badge tone="warning">En préparation</Badge>, amt: "120 ZMW" }, { ref: "EX-1060", who: "Client C", st: <Badge tone="danger">Annulée</Badge>, amt: "340 ZMW" }];
