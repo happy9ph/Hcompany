@@ -41,6 +41,14 @@ export const H_COPY = {
     free: "Gratuit",
     shopKicker: "Comment ça se passe",
     disclaimer: "Horaires, tarifs et disponibilités sont confirmés par le partenaire au moment de la demande.",
+    illus: {
+      bus: "Illustration : un bus chargé de bagages sur la route entre la RDC et la Zambie",
+      kitchen: "Illustration : une cuisinière prépare un plat dans une grande marmite au feu de bois",
+      ground: "Illustration : des enfants apprennent en écrivant sur le sol",
+      tincan: "Illustration : deux enfants se parlent avec un téléphone en boîtes de conserve",
+      phone: "Illustration : deux enfants apprennent avec un téléphone sous un baobab",
+      hands: "Illustration : deux enfants avancent main dans la main vers le soleil levant",
+    },
   },
   en: {
     home: "Home",
@@ -82,6 +90,14 @@ export const H_COPY = {
     free: "Free",
     shopKicker: "How it works",
     disclaimer: "Times, prices and availability are confirmed by the partner when you make your request.",
+    illus: {
+      bus: "Illustration: a bus loaded with luggage on the road between the DRC and Zambia",
+      kitchen: "Illustration: a cook preparing a dish in a large pot over a wood fire",
+      ground: "Illustration: children learning by writing on the ground",
+      tincan: "Illustration: two children talking through a tin-can telephone",
+      phone: "Illustration: two children learning with a phone under a baobab tree",
+      hands: "Illustration: two children walking hand in hand towards the sunrise",
+    },
   },
 };
 

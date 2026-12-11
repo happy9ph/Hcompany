@@ -33,6 +33,11 @@ export const INFOS_COPY = {
     servicesKicker: "L'écosystème",
     open: "Découvrir",
     partnersAlt: "Équipe travaillant ensemble, illustrant le réseau de partenaires",
+    illus: {
+      tincan: "Illustration : deux enfants se parlent avec un téléphone en boîtes de conserve",
+      ground: "Illustration : des enfants apprennent en écrivant sur le sol",
+      hands: "Illustration : deux enfants avancent main dans la main vers le soleil levant",
+    },
     soon: "Bientôt disponible",
     available: "Disponible",
     partnerTitle: "Un seul partenariat, tous les modules.",
@@ -89,6 +94,11 @@ export const INFOS_COPY = {
     servicesKicker: "The ecosystem",
     open: "Discover",
     partnersAlt: "Team working together, illustrating the partner network",
+    illus: {
+      tincan: "Illustration: two children talking through a tin-can telephone",
+      ground: "Illustration: children learning by writing on the ground",
+      hands: "Illustration: two children walking hand in hand towards the sunrise",
+    },
     soon: "Coming soon",
     available: "Available",
     partnerTitle: "One partnership, every module.",

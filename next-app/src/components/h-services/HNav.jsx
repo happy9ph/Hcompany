@@ -19,7 +19,7 @@ function CtaButton({ ctaTo, onCta, onDone, className, children }) {
   return <button type="button" onClick={() => { onDone?.(); onCta?.(); }} className={className}>{children}</button>;
 }
 
-export default function HNav({ links, cta, ctaTo, onCta, menuLabel, closeLabel, servicesLabel }) {
+export default function HNav({ links, cta, ctaTo, onCta, menuLabel, closeLabel, servicesLabel, backTo = "/infos#explorer" }) {
   const { t } = useLanguage();
   const { user, isAuthenticated, isLoading, signOut } = useUser();
   const [scrolled, setScrolled] = useState(false);
@@ -123,7 +123,7 @@ export default function HNav({ links, cta, ctaTo, onCta, menuLabel, closeLabel, 
 
           <nav aria-label={menuLabel} className="hidden lg:block">
             <ul className="flex items-center gap-1">
-              <li><Link to="/infos#explorer" className="flex items-center gap-1 rounded-full px-3.5 py-2 text-sm font-medium text-ink-soft transition-colors hover:text-ink"><ArrowLeft size={14} aria-hidden="true" />{servicesLabel}</Link></li>
+              <li><Link to={backTo} className="flex items-center gap-1 rounded-full px-3.5 py-2 text-sm font-medium text-ink-soft transition-colors hover:text-ink"><ArrowLeft size={14} aria-hidden="true" />{servicesLabel}</Link></li>
               <li aria-hidden="true" className="mx-1 h-4 w-px bg-line" />
               {links.map(([id, label]) => (
                 <li key={id} className="relative">
@@ -172,7 +172,7 @@ export default function HNav({ links, cta, ctaTo, onCta, menuLabel, closeLabel, 
               </ul>
               <div className="mt-6 grid gap-2.5">
                 <CtaButton ctaTo={ctaTo} onCta={onCta} onDone={() => setOpen(false)} className="flex items-center justify-center gap-2 rounded-full bg-ink px-6 py-3.5 text-base font-medium text-cream">{cta}<ArrowRight size={16} aria-hidden="true" /></CtaButton>
-                <Link to="/infos#explorer" onClick={() => setOpen(false)} className="flex items-center justify-center rounded-full px-6 py-3.5 text-base font-medium text-ink ring-1 ring-line">{servicesLabel}</Link>
+                <Link to={backTo} onClick={() => setOpen(false)} className="flex items-center justify-center rounded-full px-6 py-3.5 text-base font-medium text-ink ring-1 ring-line">{servicesLabel}</Link>
                 {!isAuthenticated && <Link to="/connexion" onClick={() => setOpen(false)} className="flex items-center justify-center rounded-full px-6 py-3.5 text-base font-medium text-ink ring-1 ring-line">{t("nav.signin")}</Link>}
               </div>
             </motion.div>

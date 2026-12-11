@@ -294,7 +294,7 @@ function OptionGrid({ items }) {
   );
 }
 
-function CourseGrid({ page, c }) {
+export function CourseGrid({ page, c }) {
   const { status, courses } = useCourses();
   if (status === "loading") return <p className="mt-14 text-sm text-ink-soft">{c.coursesLoading}</p>;
   return (
@@ -333,6 +333,24 @@ function LanguageGrid({ page }) {
   );
 }
 
+// Illustrations originales (culture africaine, SVG dessinés pour H-Company, dans public/illustrations).
+const ILLUS = {
+  h_transport_bus: ["bus-route-corridor.svg", "bus"],
+  h_restaurant: ["cuisine-marmite.svg", "kitchen"],
+  h_learning: ["enfants-ecriture-sol.svg", "ground"],
+  h_translate: ["enfants-telephone-boites.svg", "tincan"],
+};
+
+function Illustration({ page, c }) {
+  const il = ILLUS[page.key];
+  if (!il) return null;
+  return (
+    <figure className={`${x.show} mt-12 overflow-hidden rounded-[2rem] ring-1 ring-line`}>
+      <img src={`/illustrations/${il[0]}`} alt={c.illus[il[1]]} width={800} height={560} loading="lazy" decoding="async" className="aspect-[16/9] w-full object-cover object-bottom sm:aspect-[21/9]" />
+    </figure>
+  );
+}
+
 export function Showcase({ page, c, lang, Kicker }) {
   const ui = SERVICE_UI[lang] || SERVICE_UI.fr;
   let body = null, lead = page.showcaseLead;
@@ -359,6 +377,7 @@ export function Showcase({ page, c, lang, Kicker }) {
     <section id="apercu" className={`${h.anchor} bg-surface px-5 py-24 sm:px-6 sm:py-36`}>
       <div className="mx-auto max-w-content">
         <Head kicker={c.showcaseKicker} title={page.showcaseTitle} lead={lead} Kicker={Kicker} />
+        <Illustration page={page} c={c} />
         {body}
       </div>
     </section>
