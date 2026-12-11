@@ -1,0 +1,60 @@
+/* Compléments propres aux pages /h/:slug. La palette bleu ardoise, les apparitions au défilement, l'accordéon et le fond
+   du hero viennent de infos.module.css (même langage visuel que /infos v4). */
+
+.anchor { scroll-margin-top: 6rem; }
+
+/* Ligne pointillée animée (corridor, itinéraires). */
+.dash {
+  background-image: linear-gradient(90deg, currentColor 50%, transparent 0);
+  background-size: 12px 2px;
+  background-repeat: repeat-x;
+  height: 2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dash { animation: h-dash 1.4s linear infinite; }
+  .travel { animation: h-travel 5.5s cubic-bezier(0.65, 0, 0.35, 1) infinite alternate; }
+  .blink { animation: h-blink 1.6s ease-in-out infinite; }
+}
+@keyframes h-dash { to { background-position: 12px 0; } }
+@keyframes h-travel { from { left: 0; } to { left: calc(100% - 2.5rem); } }
+@keyframes h-blink { 50% { opacity: 0.35; } }
+
+/* Carte d'aperçu du hero : léger effet de verre et ombre longue. */
+.card {
+  background: color-mix(in srgb, var(--color-surface) 88%, transparent);
+  box-shadow: 0 60px 120px -60px rgba(17, 27, 39, 0.55), 0 1px 0 rgba(255, 255, 255, 0.6) inset;
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+}
+
+/* Découpe « billet » : deux encoches sur la ligne de séparation. */
+.ticketCut { position: relative; }
+.ticketCut::before, .ticketCut::after {
+  content: "";
+  position: absolute;
+  top: -0.6rem;
+  width: 1.2rem;
+  height: 1.2rem;
+  border-radius: 9999px;
+  background: var(--color-cream);
+}
+.ticketCut::before { left: -0.6rem; }
+.ticketCut::after { right: -0.6rem; }
+
+/* Carte d'étape : barre d'accent qui se remplit au survol. */
+.stepBar { transform-origin: left; transform: scaleX(0.18); transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+.stepCard:hover .stepBar { transform: scaleX(1); }
+
+/* Photo de fond du hero : discrète à gauche (texte), visible à droite, fondue vers le bas. */
+.heroPhoto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.heroPhoto::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(to top, var(--color-cream) 0%, var(--color-cream) 14%, transparent 48%),
+    linear-gradient(90deg, var(--color-cream) 0%, color-mix(in srgb, var(--color-cream) 94%, transparent) 36%, color-mix(in srgb, var(--color-cream) 55%, transparent) 62%, color-mix(in srgb, var(--color-cream) 20%, transparent) 100%);
+}
+@media (max-width: 1023px) {
+  .heroPhoto::after {
+    background: linear-gradient(to bottom, color-mix(in srgb, var(--color-cream) 55%, transparent) 0%, color-mix(in srgb, var(--color-cream) 88%, transparent) 30%, var(--color-cream) 60%);
+  }
+}

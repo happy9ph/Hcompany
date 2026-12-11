@@ -20,6 +20,7 @@ import { servicePath, SERVICE_PAGES } from "@/port/data/hServicePages.js";
 import { useServiceCatalog, resolveServices } from "@/port/hooks/useServiceCatalog.js";
 import { PARTNER_META, getPartnerContent } from "@/port/data/partners.js";
 import { INFOS_COPY } from "./copy.js";
+import { PHOTOS } from "../afrique-photos.js";
 import s from "./infos.module.css";
 
 const LANGS = ["FR", "EN", "SW", "BEM"]; // langues déjà affichées par la section interprétation existante
@@ -117,7 +118,7 @@ export default function InfosPage() {
   ];
 
   return (
-    <div id="top" ref={root} className={`${effective === "dark" ? s.slateDark : s.slate} min-h-screen bg-cream text-ink`}>
+    <div id="top" ref={root} className={`${effective === "dark" ? s.appDark : s.slate} min-h-screen bg-cream text-ink`}>
       <InfosNav links={c.nav} cta={c.heroSecondary} menuLabel={c.toc} closeLabel={c.close} />
       <main>
         <InfosHero t={t} c={c} list={list} labelsFor={labelsFor} partners={partners} facts={facts} langs={LANGS} ready={ready} />
@@ -243,12 +244,15 @@ export default function InfosPage() {
                   <h2 className="mt-5 font-display text-[2.6rem] sm:text-6xl lg:text-7xl leading-[1.02] tracking-[-0.015em] text-ink">{c.metiersHeading}</h2>
                 </div>
                 <div className="mt-16 sm:mt-20 grid gap-5 lg:grid-cols-2">
-                  <article id="interpretation" className={`${s.anchor} ${s.show} group relative isolate flex min-h-[38rem] flex-col justify-end overflow-hidden rounded-3xl bg-ink-fixed p-7 sm:p-10 text-cream-fixed`}>
-                    <img src="/images/interpretation.jpg" alt="" width={792} height={881} loading="lazy" decoding="async" className="absolute inset-0 -z-20 h-full w-full object-cover object-[center_25%] transition-transform duration-[1.2s] ease-out group-hover:scale-105" />
-                    <span aria-hidden="true" className={`${s.tileShade} absolute inset-0 -z-10`} />
-                    <ul className="mb-auto flex gap-1.5" aria-label="FR, EN, SW, BEM">
-                      {LANGS.map((lg) => <li key={lg} className="rounded-full bg-cream-fixed/90 px-3 py-1 text-xs font-semibold text-ink-fixed">{lg}</li>)}
-                    </ul>
+                  <article id="interpretation" className={`${s.anchor} ${s.show} group relative flex flex-col overflow-hidden rounded-3xl bg-ink-fixed text-cream-fixed`}>
+                    {/* Photo libre (Sénégal) : des enfants réunis qui se parlent. */}
+                    <div className="relative overflow-hidden">
+                      <img src={PHOTOS.tincan.src} alt={c.illus.tincan} width={PHOTOS.tincan.w} height={PHOTOS.tincan.h} style={{ objectPosition: PHOTOS.tincan.pos }} loading="lazy" decoding="async" className="aspect-[800/520] w-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.03]" />
+                      <ul className="absolute left-5 top-5 flex gap-1.5 sm:left-7 sm:top-7" aria-label="FR, EN, SW, BEM">
+                        {LANGS.map((lg) => <li key={lg} className="rounded-full bg-ink-fixed/85 px-3 py-1 text-xs font-semibold text-cream-fixed backdrop-blur">{lg}</li>)}
+                      </ul>
+                    </div>
+                    <div className="flex flex-1 flex-col p-7 sm:p-10">
                     <p className="text-sm font-semibold" style={{ color: GOLD }}>{t("interpretation.eyebrow")}</p>
                     <h3 className="mt-3 font-display italic text-4xl sm:text-5xl leading-[1.02]">{t("interpretation.heading")}</h3>
                     <p className="mt-4 max-w-lg leading-relaxed text-cream-fixed/80">{t("interpretation.lead")}</p>
@@ -259,9 +263,15 @@ export default function InfosPage() {
                       <Link to="#rejoindre" className="inline-flex items-center gap-2 rounded-full bg-cream-fixed px-6 py-3 text-sm font-semibold text-ink-fixed">{t("interpretation.cta")}<ArrowRight size={15} aria-hidden="true" /></Link>
                       <Link to="/interpretation" className="text-sm font-medium underline decoration-cream-fixed/40 underline-offset-4 hover:decoration-cream-fixed">{t("interpretation.detailCta")}</Link>
                     </div>
+                    </div>
                   </article>
 
-                  <article id="learning" className={`${s.anchor} ${s.show} flex flex-col rounded-3xl bg-cream p-7 sm:p-10 ring-1 ring-line`} style={{ "--d": "120ms" }}>
+                  <article id="learning" className={`${s.anchor} ${s.show} group flex flex-col overflow-hidden rounded-3xl bg-cream ring-1 ring-line`} style={{ "--d": "120ms" }}>
+                    {/* Photo libre (Guinée équatoriale) : des enfants apprennent à écrire. */}
+                    <div className="overflow-hidden">
+                      <img src={PHOTOS.ground.src} alt={c.illus.ground} width={PHOTOS.ground.w} height={PHOTOS.ground.h} style={{ objectPosition: PHOTOS.ground.pos }} loading="lazy" decoding="async" className="aspect-[800/520] w-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.03]" />
+                    </div>
+                    <div className="flex flex-1 flex-col p-7 sm:p-10">
                     <p className="text-sm font-semibold text-coffee">{t("learning.label")}</p>
                     <h3 className="mt-3 font-display italic text-4xl sm:text-5xl leading-[1.02] text-ink">{t("learning.heading")}</h3>
                     <p className="mt-4 leading-relaxed text-ink-soft">{t("learning.lead")}</p>
@@ -283,6 +293,7 @@ export default function InfosPage() {
                       <span className="flex-1 font-medium text-ink">{c.ustudy}</span>
                       <ArrowUpRight size={18} aria-hidden="true" className="text-ink-soft transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </Link>
+                    </div>
                   </article>
                 </div>
               </div>
@@ -290,9 +301,10 @@ export default function InfosPage() {
 
             {/* ── 05 Partenaires : mise en page d'origine du site (bandeau photo, liste, carrousel), en bleu ardoise ── */}
             <section id="partenaires" className={`${s.anchor} bg-surface pb-28 sm:pb-36`} style={PARTNER_VARS}>
-              <div className="relative h-[300px] w-full overflow-hidden">
-                <img src="/images/partners.jpg" alt={c.partnersAlt} width={1600} height={600} loading="lazy" decoding="async" className="h-full w-full object-cover [filter:grayscale(0.6)_contrast(1.05)_brightness(0.85)]" />
-                <span aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(115deg,rgba(17,27,39,0.9)_10%,rgba(42,68,98,0.45)_65%)]" />
+              <div className="relative h-[420px] w-full overflow-hidden bg-ink-fixed sm:h-[480px]">
+                {/* Photo libre (Ouganda) : des enfants avancent ensemble sur la route. */}
+                <img src={PHOTOS.hands.src} alt={c.illus.hands} width={PHOTOS.hands.w} height={PHOTOS.hands.h} loading="lazy" decoding="async" className="absolute inset-y-0 right-0 h-full w-full object-cover object-[50%_55%] md:w-[70%]" />
+                <span aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(0deg,rgba(17,27,39,0.88)_0%,rgba(17,27,39,0.35)_45%,transparent_70%)] md:bg-[linear-gradient(90deg,rgba(17,27,39,0.97)_0%,rgba(17,27,39,0.88)_28%,rgba(17,27,39,0.45)_44%,rgba(17,27,39,0.1)_58%,transparent_68%)]" />
                 <div className={`${s.show} absolute inset-0 mx-auto flex max-w-content flex-col justify-end px-5 pb-10 sm:px-6`}>
                   <p className="text-sm font-semibold text-(--sl-accent-dark)">{t("partners.label")} : {partners.length} {t("partners.activeMembers")}</p>
                   <h2 className="mt-3 max-w-[18ch] font-display italic text-cream-fixed" style={{ fontSize: "clamp(2rem, 1.5rem + 2vw, 3rem)", lineHeight: 1.15 }}>{t("partners.heading")}</h2>

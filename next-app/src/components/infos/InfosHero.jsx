@@ -115,7 +115,7 @@ export default function InfosHero({ t, c, list, labelsFor, partners, facts, lang
         {/* Repères flottants */}
         <div className={`${s.pop} absolute left-[3%] top-[2%] hidden md:block lg:left-[7%]`} style={{ "--d": "900ms" }}>
           <figure className={`${s.depth} ${s.floatSlow} w-44 overflow-hidden rounded-2xl bg-surface/85 p-1.5 ring-1 ring-line backdrop-blur-xl ${SHADOW}`} style={{ "--k": "16px" }}>
-            <img src="/images/interpretation.jpg" alt="" width={792} height={881} decoding="async" className="h-32 w-full rounded-xl object-cover object-[center_25%]" />
+            <img src="/images/afrique/enfants-ensemble-senegal.jpg" alt="" width={1200} height={900} decoding="async" className="h-32 w-full rounded-xl object-cover object-[center_40%]" />
             <figcaption className="flex justify-between px-1.5 pb-1 pt-2 text-[0.65rem] font-semibold tracking-wide text-ink-soft">{langs.map((lg) => <span key={lg}>{lg}</span>)}</figcaption>
           </figure>
         </div>
