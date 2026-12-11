@@ -1,0 +1,382 @@
+{
+ "base": "http://127.0.0.1:3500",
+ "rows": [
+  {
+   "route": "/dashboard",
+   "finalPath": "/dashboard",
+   "prev": true,
+   "login": false,
+   "len": 723,
+   "snip": "Aller au contenu principal h H-Company ESPACES DE GESTION Partenaire Agent Admin ← Retour à l'applic"
+  },
+  {
+   "route": "/app/money",
+   "finalPath": "/app/money",
+   "prev": false,
+   "login": true,
+   "len": 1240,
+   "snip": "Aller au contenu principal h H-Company Nouveau PRINCIPAL Accueil H-Money Factures Bus sur la carte C"
+  },
+  {
+   "route": "/app/factures",
+   "finalPath": "/app/factures",
+   "prev": false,
+   "login": true,
+   "len": 881,
+   "snip": "Aller au contenu principal h H-Company Nouveau PRINCIPAL Accueil H-Money Factures Bus sur la carte C"
+  },
+  {
+   "route": "/money/facture/:code",
+   "finalPath": "/connexion",
+   "prev": false,
+   "login": true,
+   "len": 731,
+   "snip": "Aller au contenu principal H-Company Se connecter Pas encore de compte ? Rejoignez le réseau Je suis"
+  },
+  {
+   "route": "/money",
+   "finalPath": "/money",
+   "prev": false,
+   "login": false,
+   "len": 976,
+   "snip": "Aller au contenu principal Accueil H-Money $ % Taux affichés d'avance Le montant exact reçu et les f"
+  },
+  {
+   "route": "/money/demande/:code",
+   "finalPath": "/connexion",
+   "prev": false,
+   "login": true,
+   "len": 731,
+   "snip": "Aller au contenu principal H-Company Se connecter Pas encore de compte ? Rejoignez le réseau Je suis"
+  },
+  {
+   "route": "/money/agent",
+   "finalPath": "/connexion",
+   "prev": false,
+   "login": true,
+   "len": 731,
+   "snip": "Aller au contenu principal H-Company Se connecter Pas encore de compte ? Rejoignez le réseau Je suis"
+  },
+  {
+   "route": "/demande-partenariat",
+   "finalPath": "/demande-partenariat",
+   "prev": false,
+   "login": false,
+   "len": 714,
+   "snip": "Aller au contenu principal H-Company Demande de partenariat Un seul formulaire. Après validation, vo"
+  },
+  {
+   "route": "/settings",
+   "finalPath": "/settings",
+   "prev": true,
+   "login": false,
+   "len": 787,
+   "snip": "Aller au contenu principal h H-Company Formations Shopping Transport Restaurant Tourisme Logement Mo"
+  },
+  {
+   "route": "/compte",
+   "finalPath": "/connexion",
+   "prev": false,
+   "login": true,
+   "len": 731,
+   "snip": "Aller au contenu principal H-Company Se connecter Pas encore de compte ? Rejoignez le réseau Je suis"
+  },
+  {
+   "route": "/admin",
+   "finalPath": "/admin",
+   "prev": false,
+   "login": false,
+   "len": 578,
+   "snip": "Aller au contenu principal Zone protégée Confirmez votre mot de passe pour voir les chiffres et régl"
+  },
+  {
+   "route": "/agent",
+   "finalPath": "/agent",
+   "prev": false,
+   "login": true,
+   "len": 478,
+   "snip": "Aller au contenu principal Espace agent Connectez-vous avec un compte agent pour continuer. Se conne"
+  },
+  {
+   "route": "/formations/inscription",
+   "finalPath": "/formations/inscription",
+   "prev": false,
+   "login": true,
+   "len": 1514,
+   "snip": "Aller au contenu principal H-Company Se connecter Formations INSCRIPTION · FORMATION EN PRÉSENTIEL R"
+  },
+  {
+   "route": "/formations/bouquets/:code/paiement",
+   "finalPath": "/formations/bouquets/EX-1042/paiement",
+   "prev": false,
+   "login": true,
+   "len": 851,
+   "snip": "Aller au contenu principal H-Company Se connecter Ce bouquet n'existe plus. Voir les bouquets h H-Co"
+  },
+  {
+   "route": "/formations/mon-bouquet",
+   "finalPath": "/formations/mon-bouquet",
+   "prev": false,
+   "login": true,
+   "len": 860,
+   "snip": "Aller au contenu principal H-Company Se connecter Connectez-vous pour voir votre bouquet. Se connect"
+  },
+  {
+   "route": "/formations/:id/regarder/:lessonId",
+   "finalPath": "/formations",
+   "prev": false,
+   "login": true,
+   "len": 5155,
+   "snip": "Aller au contenu principal H-Company Se connecter H-LEARNING Apprenez gratuitement. Formez-vous en v"
+  },
+  {
+   "route": "/scanner",
+   "finalPath": "/scanner",
+   "prev": false,
+   "login": true,
+   "len": 462,
+   "snip": "Aller au contenu principal Connectez-vous d'abord sur ce téléphone pour autoriser une connexion. Se "
+  },
+  {
+   "route": "/qr/:code",
+   "finalPath": "/qr/EX-1042",
+   "prev": false,
+   "login": true,
+   "len": 462,
+   "snip": "Aller au contenu principal Connectez-vous d'abord sur ce téléphone pour autoriser une connexion. Se "
+  },
+  {
+   "route": "/paiement/:offerId",
+   "finalPath": "/connexion",
+   "prev": false,
+   "login": true,
+   "len": 731,
+   "snip": "Aller au contenu principal H-Company Se connecter Pas encore de compte ? Rejoignez le réseau Je suis"
+  },
+  {
+   "route": "/shopping/commande",
+   "finalPath": "/shopping/commande",
+   "prev": false,
+   "login": true,
+   "len": 993,
+   "snip": "Aller au contenu principal H-Company Se connecter H-Shopping Favoris Mes commandes Panier Vendre Tou"
+  },
+  {
+   "route": "/shopping/mes-commandes",
+   "finalPath": "/shopping/mes-commandes",
+   "prev": false,
+   "login": true,
+   "len": 955,
+   "snip": "Aller au contenu principal H-Company Se connecter H-Shopping Favoris Mes commandes Panier Vendre Tou"
+  },
+  {
+   "route": "/shopping/mes-commandes/:code",
+   "finalPath": "/shopping/mes-commandes/EX-1042",
+   "prev": false,
+   "login": true,
+   "len": 955,
+   "snip": "Aller au contenu principal H-Company Se connecter H-Shopping Favoris Mes commandes Panier Vendre Tou"
+  },
+  {
+   "route": "/shopping/favoris",
+   "finalPath": "/shopping/favoris",
+   "prev": false,
+   "login": true,
+   "len": 967,
+   "snip": "Aller au contenu principal H-Company Se connecter H-Shopping Favoris Mes commandes Panier Vendre Tou"
+  },
+  {
+   "route": "/shopping/vendre",
+   "finalPath": "/shopping/vendre",
+   "prev": false,
+   "login": true,
+   "len": 1538,
+   "snip": "Aller au contenu principal H-Company Se connecter H-Shopping Favoris Mes commandes Panier Vendre Tou"
+  },
+  {
+   "route": "/shopping/vendeur",
+   "finalPath": "/shopping/vendeur",
+   "prev": false,
+   "login": true,
+   "len": 955,
+   "snip": "Aller au contenu principal H-Company Se connecter H-Shopping Favoris Mes commandes Panier Vendre Tou"
+  },
+  {
+   "route": "/shopping/vendeur/produit/:id",
+   "finalPath": "/shopping/vendeur/produit/1",
+   "prev": false,
+   "login": true,
+   "len": 955,
+   "snip": "Aller au contenu principal H-Company Se connecter H-Shopping Favoris Mes commandes Panier Vendre Tou"
+  },
+  {
+   "route": "/shopping/agence",
+   "finalPath": "/shopping/agence",
+   "prev": false,
+   "login": true,
+   "len": 955,
+   "snip": "Aller au contenu principal H-Company Se connecter H-Shopping Favoris Mes commandes Panier Vendre Tou"
+  },
+  {
+   "route": "/transport/reserver/:id",
+   "finalPath": "/transport/reserver/1",
+   "prev": false,
+   "login": true,
+   "len": 929,
+   "snip": "Aller au contenu principal H-Company Se connecter H-Transport Rechercher Mes billets Colis Espace ag"
+  },
+  {
+   "route": "/transport/mes-billets",
+   "finalPath": "/transport/mes-billets",
+   "prev": false,
+   "login": true,
+   "len": 929,
+   "snip": "Aller au contenu principal H-Company Se connecter H-Transport Rechercher Mes billets Colis Espace ag"
+  },
+  {
+   "route": "/transport/mes-billets/:code",
+   "finalPath": "/transport/mes-billets/EX-1042",
+   "prev": false,
+   "login": true,
+   "len": 929,
+   "snip": "Aller au contenu principal H-Company Se connecter H-Transport Rechercher Mes billets Colis Espace ag"
+  },
+  {
+   "route": "/transport/agence",
+   "finalPath": "/transport/agence",
+   "prev": false,
+   "login": true,
+   "len": 946,
+   "snip": "Aller au contenu principal H-Company Se connecter H-Transport Rechercher Mes billets Colis Espace ag"
+  },
+  {
+   "route": "/transport/mes-colis",
+   "finalPath": "/transport/mes-colis",
+   "prev": false,
+   "login": true,
+   "len": 929,
+   "snip": "Aller au contenu principal H-Company Se connecter H-Transport Rechercher Mes billets Colis Espace ag"
+  },
+  {
+   "route": "/restaurant/mes-reservations",
+   "finalPath": "/restaurant/mes-reservations",
+   "prev": false,
+   "login": true,
+   "len": 936,
+   "snip": "Aller au contenu principal H-Company Se connecter H-Food Plats Panier Mes commandes Mes réservations"
+  },
+  {
+   "route": "/restaurant/pro",
+   "finalPath": "/restaurant/pro",
+   "prev": false,
+   "login": true,
+   "len": 936,
+   "snip": "Aller au contenu principal H-Company Se connecter H-Food Plats Panier Mes commandes Mes réservations"
+  },
+  {
+   "route": "/restaurant/pro/commandes",
+   "finalPath": "/restaurant/pro/commandes",
+   "prev": false,
+   "login": true,
+   "len": 936,
+   "snip": "Aller au contenu principal H-Company Se connecter H-Food Plats Panier Mes commandes Mes réservations"
+  },
+  {
+   "route": "/restaurant/pro/avis",
+   "finalPath": "/restaurant/pro/avis",
+   "prev": false,
+   "login": true,
+   "len": 936,
+   "snip": "Aller au contenu principal H-Company Se connecter H-Food Plats Panier Mes commandes Mes réservations"
+  },
+  {
+   "route": "/restaurant/panier",
+   "finalPath": "/restaurant/panier",
+   "prev": false,
+   "login": true,
+   "len": 992,
+   "snip": "Aller au contenu principal H-Company Se connecter H-Food Plats Panier Mes commandes Mes réservations"
+  },
+  {
+   "route": "/restaurant/commandes",
+   "finalPath": "/restaurant/commandes",
+   "prev": false,
+   "login": true,
+   "len": 936,
+   "snip": "Aller au contenu principal H-Company Se connecter H-Food Plats Panier Mes commandes Mes réservations"
+  },
+  {
+   "route": "/tourisme/mes-reservations",
+   "finalPath": "/tourisme/mes-reservations",
+   "prev": false,
+   "login": true,
+   "len": 913,
+   "snip": "Aller au contenu principal H-Company Se connecter H-Tourisme Mes réservations Espace pro Retour Conn"
+  },
+  {
+   "route": "/tourisme/pro",
+   "finalPath": "/tourisme/pro",
+   "prev": false,
+   "login": true,
+   "len": 913,
+   "snip": "Aller au contenu principal H-Company Se connecter H-Tourisme Mes réservations Espace pro Retour Conn"
+  },
+  {
+   "route": "/logement/reserver/:slug",
+   "finalPath": "/logement/reserver/demo",
+   "prev": false,
+   "login": true,
+   "len": 874,
+   "snip": "Aller au contenu principal H-Company Se connecter Retour Impossible de charger les données pour le m"
+  },
+  {
+   "route": "/logement/mes-sejours",
+   "finalPath": "/logement/mes-sejours",
+   "prev": false,
+   "login": true,
+   "len": 931,
+   "snip": "Aller au contenu principal H-Company Se connecter H-Logement Favoris Mes séjours Mettre en location "
+  },
+  {
+   "route": "/logement/mes-sejours/:code",
+   "finalPath": "/logement/mes-sejours/EX-1042",
+   "prev": false,
+   "login": true,
+   "len": 931,
+   "snip": "Aller au contenu principal H-Company Se connecter H-Logement Favoris Mes séjours Mettre en location "
+  },
+  {
+   "route": "/logement/favoris",
+   "finalPath": "/logement/favoris",
+   "prev": false,
+   "login": true,
+   "len": 936,
+   "snip": "Aller au contenu principal H-Company Se connecter H-Logement Favoris Mes séjours Mettre en location "
+  },
+  {
+   "route": "/logement/hote",
+   "finalPath": "/logement/hote",
+   "prev": false,
+   "login": true,
+   "len": 927,
+   "snip": "Aller au contenu principal H-Company Se connecter H-Logement Favoris Mes séjours Mettre en location "
+  },
+  {
+   "route": "/logement/hote/logement/:id",
+   "finalPath": "/logement/hote/logement/1",
+   "prev": false,
+   "login": true,
+   "len": 927,
+   "snip": "Aller au contenu principal H-Company Se connecter H-Logement Favoris Mes séjours Mettre en location "
+  },
+  {
+   "route": "/bienvenue",
+   "finalPath": "/bienvenue",
+   "prev": false,
+   "login": false,
+   "len": 711,
+   "snip": "Aller au contenu principal h Passer Tout H-Company, dans une seule app Envoyez de l'argent, facturez"
+  }
+ ],
+ "nonGetRequests": []
+}

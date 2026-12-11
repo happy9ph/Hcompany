@@ -1,0 +1,13 @@
+
+ RUN  v5.1.2 /home/user/hcompany/next-app
+
+
+ Test Files  13 passed (13)
+      Tests  194 passed (194)
+   Start at  23:39:59
+   Duration  4.82s (environment 70%, setup 12%, tests 8%, transform 6%, import 3%)
+
+Environment  jsdom was created 13 times · 8.23s total, 70% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+

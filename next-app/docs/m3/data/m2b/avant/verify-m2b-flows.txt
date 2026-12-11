@@ -1,0 +1,16 @@
+ÉCHEC F1 /fr/connexion → /verifier : l'écran du code affiche l'e-mail (état transmis) — {"path":"/fr/connexion","usr":null}
+ÉCHEC F1 rechargement de /verifier : l'état est conservé — {"path":"/fr/connexion","usr":null}
+ÉCHEC F1 retour arrière : /fr/connexion, historique « suivant » conservé — {"path":"/fr/connexion","fwd":false}
+ÉCHEC F1 avance : /verifier avec son état — {"path":"/fr/connexion","usr":null}
+OK   F1 aucune donnée d'état dans l'URL ni dans le stockage du navigateur — [{"ls":[],"ss":[]},{"ls":[],"ss":[]},{"ls":[],"ss":[]},{"ls":[],"ss":[]}]
+ÉCHEC F2 /scanner → « Se connecter » : /fr/connexion reçoit redirectTo=/scanner — {"path":"/fr/connexion","usr":null,"redirections307":["/connexion","/connexion"]}
+ÉCHEC F2 puis /verifier : redirectTo=/scanner transmis — {"path":"/fr/connexion","usr":null}
+ÉCHEC F3 /qr/ABCDEFGH12 → « Se connecter » : /fr/connexion reçoit redirectTo=/qr/ABCDEFGH12 — {"path":"/fr/connexion","usr":null,"redirections307":["/connexion","/connexion"]}
+ÉCHEC F3 puis /verifier : redirectTo=/qr/ABCDEFGH12 transmis — {"path":"/fr/connexion","usr":null}
+ÉCHEC F4 cookie hc_lang=en : /scanner → /en/connexion (langue du proxy), état transmis, aucun 307 — {"path":"/en/connexion","usr":null,"redirections307":["/connexion"]}
+ÉCHEC F4 navigateur en anglais sans cookie : /scanner → /en/connexion (Accept-Language), état transmis — {"path":"/en/connexion","usr":null}
+OK   F5 /verifier → lien sans état vers /connexion : /fr/connexion sans état — {"path":"/fr/connexion","usr":null}
+OK   F6 accès direct à /verifier (sans état) : renvoi vers /connexion comme dans Vite (puis /fr/connexion) — {"path":"/fr/connexion"}
+OK   F7 /mot-de-passe-oublie : envoi refusé par le bouchon (pas d'API, hors périmètre), reste sur la page — {"path":"/mot-de-passe-oublie","texte":"H-Company Retour à la connexion Mot de passe oublié Entrez votre e-mail, on vous envoie un code pour en choisir un nouveau. Une erreur est survenue. Recevoir un"}
+
+4 OK, 10 échec(s)

@@ -1,0 +1,15 @@
+
+ RUN  v5.1.2 /home/user/hcompany/next-app
+
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+
+ Test Files  15 passed (15)
+      Tests  238 passed (238)
+   Start at  00:29:11
+   Duration  5.52s (environment 73%, setup 11%, tests 10%, import 4%, transform 1%)
+
+Environment  jsdom was created 15 times · 10.77s total, 73% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+

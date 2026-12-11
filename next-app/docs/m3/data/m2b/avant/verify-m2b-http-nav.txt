@@ -1,0 +1,296 @@
+OK   HTTP /demande-partenariat : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /demande-partenariat?token=a%2Bb%2F%3D&state=x&x=1&x=2 : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /demande-partenariat?t=a+b&u=%20&u=%2B : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /demande-partenariat?code=AbC-1_2.3~4&redirect=%2Fapp%3Fa%3D… : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /demande-partenariat?a=%E2%82%AC&b=%c3%a9&c=%25 : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /demande-partenariat?empty=&=novalue&flag : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /demande-partenariat?x=1&&y=2 : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /demande-partenariat?a=%2b&b=%2f&c=%3d : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /demande-partenariat?q=%7e%7E~ : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /demande-partenariat?k=a%20b+c : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /demande-partenariat?z=%00%0a : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /demande-partenariat?token=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA… : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /demande-partenariat?token=SYNTH-tok_1.2~3 : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /connexion-qr : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /connexion-qr?token=a%2Bb%2F%3D&state=x&x=1&x=2 : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /connexion-qr?t=a+b&u=%20&u=%2B : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /connexion-qr?code=AbC-1_2.3~4&redirect=%2Fapp%3Fa%3D… : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /connexion-qr?a=%E2%82%AC&b=%c3%a9&c=%25 : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /connexion-qr?empty=&=novalue&flag : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /connexion-qr?x=1&&y=2 : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /connexion-qr?a=%2b&b=%2f&c=%3d : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /connexion-qr?q=%7e%7E~ : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /connexion-qr?k=a%20b+c : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /connexion-qr?z=%00%0a : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /connexion-qr?token=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA… : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /connexion-qr?token=SYNTH-tok_1.2~3 : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /scanner : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /scanner?token=a%2Bb%2F%3D&state=x&x=1&x=2 : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /scanner?t=a+b&u=%20&u=%2B : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /scanner?code=AbC-1_2.3~4&redirect=%2Fapp%3Fa%3D… : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /scanner?a=%E2%82%AC&b=%c3%a9&c=%25 : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /scanner?empty=&=novalue&flag : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /scanner?x=1&&y=2 : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /scanner?a=%2b&b=%2f&c=%3d : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /scanner?q=%7e%7E~ : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /scanner?k=a%20b+c : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /scanner?z=%00%0a : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /scanner?token=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA… : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /scanner?token=SYNTH-tok_1.2~3 : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /qr/ABCDEFGH12 : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /qr/ABCDEFGH12?token=a%2Bb%2F%3D&state=x&x=1&x=2 : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /qr/ABCDEFGH12?t=a+b&u=%20&u=%2B : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /qr/ABCDEFGH12?code=AbC-1_2.3~4&redirect=%2Fapp%3Fa%3D… : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /qr/ABCDEFGH12?a=%E2%82%AC&b=%c3%a9&c=%25 : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /qr/ABCDEFGH12?empty=&=novalue&flag : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /qr/ABCDEFGH12?x=1&&y=2 : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /qr/ABCDEFGH12?a=%2b&b=%2f&c=%3d : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /qr/ABCDEFGH12?q=%7e%7E~ : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /qr/ABCDEFGH12?k=a%20b+c : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /qr/ABCDEFGH12?z=%00%0a : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /qr/ABCDEFGH12?token=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA… : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /qr/ABCDEFGH12?token=SYNTH-tok_1.2~3 : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /verifier : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /verifier?token=a%2Bb%2F%3D&state=x&x=1&x=2 : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /verifier?t=a+b&u=%20&u=%2B : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /verifier?code=AbC-1_2.3~4&redirect=%2Fapp%3Fa%3D… : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /verifier?a=%E2%82%AC&b=%c3%a9&c=%25 : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /verifier?empty=&=novalue&flag : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /verifier?x=1&&y=2 : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /verifier?a=%2b&b=%2f&c=%3d : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /verifier?q=%7e%7E~ : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /verifier?k=a%20b+c : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /verifier?z=%00%0a : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /verifier?token=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA… : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /verifier?token=SYNTH-tok_1.2~3 : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /mot-de-passe-oublie : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /mot-de-passe-oublie?token=a%2Bb%2F%3D&state=x&x=1&x=2 : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /mot-de-passe-oublie?t=a+b&u=%20&u=%2B : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /mot-de-passe-oublie?code=AbC-1_2.3~4&redirect=%2Fapp%3Fa%3D… : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /mot-de-passe-oublie?a=%E2%82%AC&b=%c3%a9&c=%25 : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /mot-de-passe-oublie?empty=&=novalue&flag : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /mot-de-passe-oublie?x=1&&y=2 : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /mot-de-passe-oublie?a=%2b&b=%2f&c=%3d : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /mot-de-passe-oublie?q=%7e%7E~ : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /mot-de-passe-oublie?k=a%20b+c : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /mot-de-passe-oublie?z=%00%0a : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /mot-de-passe-oublie?token=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA… : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /mot-de-passe-oublie?token=SYNTH-tok_1.2~3 : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /nouveau-mot-de-passe : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /nouveau-mot-de-passe?token=a%2Bb%2F%3D&state=x&x=1&x=2 : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /nouveau-mot-de-passe?t=a+b&u=%20&u=%2B : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /nouveau-mot-de-passe?code=AbC-1_2.3~4&redirect=%2Fapp%3Fa%3D… : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /nouveau-mot-de-passe?a=%E2%82%AC&b=%c3%a9&c=%25 : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /nouveau-mot-de-passe?empty=&=novalue&flag : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /nouveau-mot-de-passe?x=1&&y=2 : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /nouveau-mot-de-passe?a=%2b&b=%2f&c=%3d : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /nouveau-mot-de-passe?q=%7e%7E~ : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /nouveau-mot-de-passe?k=a%20b+c : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /nouveau-mot-de-passe?z=%00%0a : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /nouveau-mot-de-passe?token=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA… : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /nouveau-mot-de-passe?token=SYNTH-tok_1.2~3 : 200 sans redirection ni cookie, no-store, en-têtes de sécurité — {"s":200,"loc":null,"sc":null,"cc":"private, no-cache, no-store, max-age=0, must-revalidate"}
+OK   HTTP /fr/demande-partenariat : 404 natif, sans redirection — s=404
+OK   HTTP /en/demande-partenariat : 404 natif, sans redirection — s=404
+OK   HTTP /FR/demande-partenariat : 404 natif, sans redirection — s=404
+OK   HTTP /fr/connexion-qr : 404 natif, sans redirection — s=404
+OK   HTTP /en/connexion-qr : 404 natif, sans redirection — s=404
+OK   HTTP /FR/connexion-qr : 404 natif, sans redirection — s=404
+OK   HTTP /fr/scanner : 404 natif, sans redirection — s=404
+OK   HTTP /en/scanner : 404 natif, sans redirection — s=404
+OK   HTTP /FR/scanner : 404 natif, sans redirection — s=404
+OK   HTTP /fr/qr/ABCDEFGH12 : 404 natif, sans redirection — s=404
+OK   HTTP /en/qr/ABCDEFGH12 : 404 natif, sans redirection — s=404
+OK   HTTP /FR/qr/ABCDEFGH12 : 404 natif, sans redirection — s=404
+OK   HTTP /fr/verifier : 404 natif, sans redirection — s=404
+OK   HTTP /en/verifier : 404 natif, sans redirection — s=404
+OK   HTTP /FR/verifier : 404 natif, sans redirection — s=404
+OK   HTTP /fr/mot-de-passe-oublie : 404 natif, sans redirection — s=404
+OK   HTTP /en/mot-de-passe-oublie : 404 natif, sans redirection — s=404
+OK   HTTP /FR/mot-de-passe-oublie : 404 natif, sans redirection — s=404
+OK   HTTP /fr/nouveau-mot-de-passe : 404 natif, sans redirection — s=404
+OK   HTTP /en/nouveau-mot-de-passe : 404 natif, sans redirection — s=404
+OK   HTTP /FR/nouveau-mot-de-passe : 404 natif, sans redirection — s=404
+OK   NAV /demande-partenariat : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /demande-partenariat : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /demande-partenariat?token=a%2Bb%2F%3D&state=x&x=1&x=2 : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /demande-partenariat?token=a%2Bb%2F%3D&state=x&x=1 : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /demande-partenariat?t=a+b&u=%20&u=%2B : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /demande-partenariat?t=a+b&u=%20&u=%2B : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /demande-partenariat?code=AbC-1_2.3~4&redirect=%2Fapp%3Fa%3D… : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /demande-partenariat?code=AbC-1_2.3~4&redirect=%2F : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /demande-partenariat?a=%E2%82%AC&b=%c3%a9&c=%25 : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /demande-partenariat?a=%E2%82%AC&b=%c3%a9&c=%25 : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /demande-partenariat?empty=&=novalue&flag : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /demande-partenariat?empty=&=novalue&flag : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /demande-partenariat?x=1&&y=2 : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /demande-partenariat?x=1&&y=2 : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /demande-partenariat?a=%2b&b=%2f&c=%3d : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /demande-partenariat?a=%2b&b=%2f&c=%3d : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /demande-partenariat?q=%7e%7E~ : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /demande-partenariat?q=%7e%7E~ : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /demande-partenariat?k=a%20b+c : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /demande-partenariat?k=a%20b+c : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /demande-partenariat?z=%00%0a : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /demande-partenariat?z=%00%0a : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /demande-partenariat?token=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA… : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /demande-partenariat?token=AAAAAAAAAAAAAAAAAAAAAAA : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /demande-partenariat?token=SYNTH-tok_1.2~3 : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /demande-partenariat?token=SYNTH-tok_1.2~3 : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /connexion-qr : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /connexion-qr : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /connexion-qr?token=a%2Bb%2F%3D&state=x&x=1&x=2 : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /connexion-qr?token=a%2Bb%2F%3D&state=x&x=1 : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /connexion-qr?t=a+b&u=%20&u=%2B : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /connexion-qr?t=a+b&u=%20&u=%2B : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /connexion-qr?code=AbC-1_2.3~4&redirect=%2Fapp%3Fa%3D… : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /connexion-qr?code=AbC-1_2.3~4&redirect=%2F : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /connexion-qr?a=%E2%82%AC&b=%c3%a9&c=%25 : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /connexion-qr?a=%E2%82%AC&b=%c3%a9&c=%25 : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /connexion-qr?empty=&=novalue&flag : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /connexion-qr?empty=&=novalue&flag : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /connexion-qr?x=1&&y=2 : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /connexion-qr?x=1&&y=2 : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /connexion-qr?a=%2b&b=%2f&c=%3d : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /connexion-qr?a=%2b&b=%2f&c=%3d : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /connexion-qr?q=%7e%7E~ : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /connexion-qr?q=%7e%7E~ : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /connexion-qr?k=a%20b+c : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /connexion-qr?k=a%20b+c : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /connexion-qr?z=%00%0a : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /connexion-qr?z=%00%0a : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /connexion-qr?token=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA… : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /connexion-qr?token=AAAAAAAAAAAAAAAAAAAAAAA : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /connexion-qr?token=SYNTH-tok_1.2~3 : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /connexion-qr?token=SYNTH-tok_1.2~3 : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /scanner : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /scanner : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /scanner?token=a%2Bb%2F%3D&state=x&x=1&x=2 : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /scanner?token=a%2Bb%2F%3D&state=x&x=1 : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /scanner?t=a+b&u=%20&u=%2B : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /scanner?t=a+b&u=%20&u=%2B : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /scanner?code=AbC-1_2.3~4&redirect=%2Fapp%3Fa%3D… : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /scanner?code=AbC-1_2.3~4&redirect=%2F : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /scanner?a=%E2%82%AC&b=%c3%a9&c=%25 : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /scanner?a=%E2%82%AC&b=%c3%a9&c=%25 : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /scanner?empty=&=novalue&flag : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /scanner?empty=&=novalue&flag : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /scanner?x=1&&y=2 : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /scanner?x=1&&y=2 : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /scanner?a=%2b&b=%2f&c=%3d : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /scanner?a=%2b&b=%2f&c=%3d : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /scanner?q=%7e%7E~ : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /scanner?q=%7e%7E~ : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /scanner?k=a%20b+c : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /scanner?k=a%20b+c : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /scanner?z=%00%0a : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /scanner?z=%00%0a : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /scanner?token=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA… : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /scanner?token=AAAAAAAAAAAAAAAAAAAAAAA : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /scanner?token=SYNTH-tok_1.2~3 : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /scanner?token=SYNTH-tok_1.2~3 : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /qr/ABCDEFGH12 : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /qr/ABCDEFGH12 : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /qr/ABCDEFGH12?token=a%2Bb%2F%3D&state=x&x=1&x=2 : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /qr/ABCDEFGH12?token=a%2Bb%2F%3D&state=x&x=1 : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /qr/ABCDEFGH12?t=a+b&u=%20&u=%2B : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /qr/ABCDEFGH12?t=a+b&u=%20&u=%2B : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /qr/ABCDEFGH12?code=AbC-1_2.3~4&redirect=%2Fapp%3Fa%3D… : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /qr/ABCDEFGH12?code=AbC-1_2.3~4&redirect=%2F : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /qr/ABCDEFGH12?a=%E2%82%AC&b=%c3%a9&c=%25 : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /qr/ABCDEFGH12?a=%E2%82%AC&b=%c3%a9&c=%25 : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /qr/ABCDEFGH12?empty=&=novalue&flag : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /qr/ABCDEFGH12?empty=&=novalue&flag : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /qr/ABCDEFGH12?x=1&&y=2 : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /qr/ABCDEFGH12?x=1&&y=2 : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /qr/ABCDEFGH12?a=%2b&b=%2f&c=%3d : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /qr/ABCDEFGH12?a=%2b&b=%2f&c=%3d : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /qr/ABCDEFGH12?q=%7e%7E~ : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /qr/ABCDEFGH12?q=%7e%7E~ : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /qr/ABCDEFGH12?k=a%20b+c : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /qr/ABCDEFGH12?k=a%20b+c : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /qr/ABCDEFGH12?z=%00%0a : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /qr/ABCDEFGH12?z=%00%0a : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /qr/ABCDEFGH12?token=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA… : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /qr/ABCDEFGH12?token=AAAAAAAAAAAAAAAAAAAAAAA : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /qr/ABCDEFGH12?token=SYNTH-tok_1.2~3 : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /qr/ABCDEFGH12?token=SYNTH-tok_1.2~3 : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /verifier : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /verifier : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /verifier?token=a%2Bb%2F%3D&state=x&x=1&x=2 : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /verifier?token=a%2Bb%2F%3D&state=x&x=1 : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /verifier?t=a+b&u=%20&u=%2B : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /verifier?t=a+b&u=%20&u=%2B : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /verifier?code=AbC-1_2.3~4&redirect=%2Fapp%3Fa%3D… : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /verifier?code=AbC-1_2.3~4&redirect=%2F : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /verifier?a=%E2%82%AC&b=%c3%a9&c=%25 : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /verifier?a=%E2%82%AC&b=%c3%a9&c=%25 : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /verifier?empty=&=novalue&flag : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /verifier?empty=&=novalue&flag : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /verifier?x=1&&y=2 : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /verifier?x=1&&y=2 : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /verifier?a=%2b&b=%2f&c=%3d : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /verifier?a=%2b&b=%2f&c=%3d : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /verifier?q=%7e%7E~ : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /verifier?q=%7e%7E~ : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /verifier?k=a%20b+c : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /verifier?k=a%20b+c : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /verifier?z=%00%0a : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /verifier?z=%00%0a : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /verifier?token=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA… : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /verifier?token=AAAAAAAAAAAAAAAAAAAAAAA : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /verifier?token=SYNTH-tok_1.2~3 : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /verifier?token=SYNTH-tok_1.2~3 : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /mot-de-passe-oublie : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /mot-de-passe-oublie : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /mot-de-passe-oublie?token=a%2Bb%2F%3D&state=x&x=1&x=2 : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /mot-de-passe-oublie?token=a%2Bb%2F%3D&state=x&x=1 : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /mot-de-passe-oublie?t=a+b&u=%20&u=%2B : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /mot-de-passe-oublie?t=a+b&u=%20&u=%2B : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /mot-de-passe-oublie?code=AbC-1_2.3~4&redirect=%2Fapp%3Fa%3D… : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /mot-de-passe-oublie?code=AbC-1_2.3~4&redirect=%2F : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /mot-de-passe-oublie?a=%E2%82%AC&b=%c3%a9&c=%25 : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /mot-de-passe-oublie?a=%E2%82%AC&b=%c3%a9&c=%25 : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /mot-de-passe-oublie?empty=&=novalue&flag : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /mot-de-passe-oublie?empty=&=novalue&flag : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /mot-de-passe-oublie?x=1&&y=2 : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /mot-de-passe-oublie?x=1&&y=2 : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /mot-de-passe-oublie?a=%2b&b=%2f&c=%3d : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /mot-de-passe-oublie?a=%2b&b=%2f&c=%3d : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /mot-de-passe-oublie?q=%7e%7E~ : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /mot-de-passe-oublie?q=%7e%7E~ : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /mot-de-passe-oublie?k=a%20b+c : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /mot-de-passe-oublie?k=a%20b+c : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /mot-de-passe-oublie?z=%00%0a : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /mot-de-passe-oublie?z=%00%0a : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /mot-de-passe-oublie?token=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA… : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /mot-de-passe-oublie?token=AAAAAAAAAAAAAAAAAAAAAAA : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /mot-de-passe-oublie?token=SYNTH-tok_1.2~3 : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /mot-de-passe-oublie?token=SYNTH-tok_1.2~3 : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /nouveau-mot-de-passe : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /nouveau-mot-de-passe : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /nouveau-mot-de-passe?token=a%2Bb%2F%3D&state=x&x=1&x=2 : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /nouveau-mot-de-passe?token=a%2Bb%2F%3D&state=x&x=1 : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /nouveau-mot-de-passe?t=a+b&u=%20&u=%2B : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /nouveau-mot-de-passe?t=a+b&u=%20&u=%2B : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /nouveau-mot-de-passe?code=AbC-1_2.3~4&redirect=%2Fapp%3Fa%3D… : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /nouveau-mot-de-passe?code=AbC-1_2.3~4&redirect=%2F : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /nouveau-mot-de-passe?a=%E2%82%AC&b=%c3%a9&c=%25 : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /nouveau-mot-de-passe?a=%E2%82%AC&b=%c3%a9&c=%25 : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /nouveau-mot-de-passe?empty=&=novalue&flag : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /nouveau-mot-de-passe?empty=&=novalue&flag : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /nouveau-mot-de-passe?x=1&&y=2 : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /nouveau-mot-de-passe?x=1&&y=2 : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /nouveau-mot-de-passe?a=%2b&b=%2f&c=%3d : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /nouveau-mot-de-passe?a=%2b&b=%2f&c=%3d : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /nouveau-mot-de-passe?q=%7e%7E~ : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /nouveau-mot-de-passe?q=%7e%7E~ : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /nouveau-mot-de-passe?k=a%20b+c : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /nouveau-mot-de-passe?k=a%20b+c : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /nouveau-mot-de-passe?z=%00%0a : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /nouveau-mot-de-passe?z=%00%0a : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /nouveau-mot-de-passe?token=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA… : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /nouveau-mot-de-passe?token=AAAAAAAAAAAAAAAAAAAAAAA : jeton ni affiché, ni réémis, aucun tiers
+OK   NAV /nouveau-mot-de-passe?token=SYNTH-tok_1.2~3 : URL reçue par la page identique octet pour octet (ancre comprise)
+OK   NAV /nouveau-mot-de-passe?token=SYNTH-tok_1.2~3 : jeton ni affiché, ni réémis, aucun tiers
+
+294 OK, 0 échec(s)
