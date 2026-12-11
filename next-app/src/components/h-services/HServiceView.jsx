@@ -106,7 +106,7 @@ export default function HServiceView() {
   const words = page.tagline.split(" ");
 
   return (
-    <div id="top" ref={root} className={`${effective === "dark" ? x.slateDark : x.slate} min-h-screen bg-cream text-ink`}>
+    <div id="top" ref={root} className={`${effective === "dark" ? x.appDark : x.slate} min-h-screen bg-cream text-ink`}>
       <HNav links={navLinks} cta={page.cta} ctaTo={page.ctaTo} onCta={open} menuLabel={c.menu} closeLabel={c.close} servicesLabel={c.allServices} />
 
       <main>

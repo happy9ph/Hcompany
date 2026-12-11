@@ -118,7 +118,7 @@ export default function InfosPage() {
   ];
 
   return (
-    <div id="top" ref={root} className={`${effective === "dark" ? s.slateDark : s.slate} min-h-screen bg-cream text-ink`}>
+    <div id="top" ref={root} className={`${effective === "dark" ? s.appDark : s.slate} min-h-screen bg-cream text-ink`}>
       <InfosNav links={c.nav} cta={c.heroSecondary} menuLabel={c.toc} closeLabel={c.close} />
       <main>
         <InfosHero t={t} c={c} list={list} labelsFor={labelsFor} partners={partners} facts={facts} langs={LANGS} ready={ready} />

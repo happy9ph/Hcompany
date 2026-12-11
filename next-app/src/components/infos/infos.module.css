@@ -65,27 +65,12 @@
   --sl-glow: #CFDDEC;
   --sl-accent-dark: #A9C3E0;
 }
-/* Même palette en thème sombre (choisi par le visiteur). */
-.slateDark {
-  --color-ink: #E6ECF3;
-  --color-ink-soft: #A9B6C4;
-  --color-ink-faint: #8794A4;
-  --color-cream: #0D131A;
-  --color-line: #233040;
-  --color-stone: #A9B6C4;
-  --color-coffee: #93B3D8;
-  --color-coffee-light: #B7CDE6;
-  --color-coffee-dark: #A3C0E2;
-  --color-on-coffee: #0D131A;
-  --color-surface: #141C26;
-  --color-ink-fixed: #0A1119;
-  --color-cream-fixed: #F3F6F9;
-  --color-chocolate: #070C12;
-  --color-latte: #93B3D8;
-  --color-latte-light: #213044;
-  --color-latte-soft: #1A2533;
-  --sl-glow: #1C2C40;
-  --sl-accent-dark: #A9C3E0;
+/* Thème sombre (choisi par le visiteur) : on garde le mode sombre du site, celui de /app
+   (variables .dark de globals.css), sans teinte bleue. Seuls les deux tons propres à ces pages
+   sont redéfinis, dans la même famille graphite et ambre. */
+.appDark {
+  --sl-glow: #2A2520;
+  --sl-accent-dark: #E6C294;
 }
 
 /* Scène du hero : demi-cercles concentriques et halo derrière le téléphone. */
@@ -194,7 +179,7 @@
 @keyframes infos-drift { from { translate: -12% 0; } to { translate: 12% 0; } }
 
 /* Accordéon : ouverture/fermeture animée là où le navigateur le permet (amélioration progressive). */
-.slate, .slateDark { interpolate-size: allow-keywords; }
+.slate, .appDark { interpolate-size: allow-keywords; }
 .faq::details-content { block-size: 0; overflow: clip; transition: block-size 0.4s cubic-bezier(0.22, 1, 0.36, 1), content-visibility 0.4s allow-discrete; }
 .faq[open]::details-content { block-size: auto; }
 @media (prefers-reduced-motion: reduce) { .faq::details-content { transition: none; } }

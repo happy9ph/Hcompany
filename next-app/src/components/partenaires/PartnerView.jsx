@@ -85,7 +85,7 @@ export default function PartnerView({ slug: fixedSlug }) {
   ];
 
   return (
-    <div id="top" ref={root} className={`${effective === "dark" ? x.slateDark : x.slate} min-h-screen bg-cream text-ink`}>
+    <div id="top" ref={root} className={`${effective === "dark" ? x.appDark : x.slate} min-h-screen bg-cream text-ink`}>
       <HNav links={navLinks} cta={contactable ? `${t("partners.contactThis")} ${meta.name}` : c.join} ctaTo={contactable ? null : "/infos#rejoindre"} onCta={openContact}
         menuLabel={c.menu} closeLabel={c.close} servicesLabel={c.allPartners} backTo="/infos#partenaires" />
 
