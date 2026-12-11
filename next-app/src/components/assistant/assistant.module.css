@@ -24,22 +24,22 @@
   font-family: var(--font-sans);
 }
 :global(.dark) .root {
-  --color-ink: #E6ECF3;
-  --color-ink-soft: #A9B6C4;
-  --color-ink-faint: #8794A4;
-  --color-cream: #0D131A;
-  --color-line: #243142;
-  --color-stone: #A9B6C4;
-  --color-coffee: #93B3D8;
-  --color-coffee-light: #B7CDE6;
-  --color-coffee-dark: #A3C0E2;
-  --color-on-coffee: #0D131A;
-  --color-surface: #141C26;
-  --color-ink-fixed: #0A1119;
-  --color-latte: #93B3D8;
-  --color-latte-light: #213044;
-  --color-latte-soft: #1A2533;
-  --av-hero: linear-gradient(160deg, #0A121B 0%, #15253A 60%, #23405F 100%);
+  --color-ink: #E8EEF5;
+  --color-ink-soft: #B3C1D1;
+  --color-ink-faint: #8C9DB1;
+  --color-cream: #0B1624;
+  --color-line: #233650;
+  --color-stone: #A9B8C9;
+  --color-coffee: #8FB4DD;
+  --color-coffee-light: #B5CEEA;
+  --color-coffee-dark: #A6C4E6;
+  --color-on-coffee: #0B1624;
+  --color-surface: #112033;
+  --color-ink-fixed: #060E18;
+  --color-latte: #8FB4DD;
+  --color-latte-light: #1F3450;
+  --color-latte-soft: #172A41;
+  --av-hero: linear-gradient(160deg, #0A1726 0%, #173052 60%, #2C4E77 100%);
   --av-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 24px 60px -12px rgba(0, 0, 0, 0.7);
 }
 
