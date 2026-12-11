@@ -15,7 +15,7 @@ import { useTheme } from "@/port/context/ThemeContext.jsx";
 import Carousel from "@/port/components/sections/Carousel.jsx";
 import ServiceRequestPanel from "@/port/components/services/ServiceRequestPanel.jsx";
 import DemoPlayer from "@/port/components/sections/DemoPlayer.jsx";
-import ContactModal from "@/port/components/sections/ContactModal.jsx";
+import ContactModal from "@/components/contact/ContactDialog.jsx";
 import { servicePath, SERVICE_PAGES } from "@/port/data/hServicePages.js";
 import { useServiceCatalog, resolveServices } from "@/port/hooks/useServiceCatalog.js";
 import { PARTNER_META, getPartnerContent } from "@/port/data/partners.js";

@@ -7,15 +7,15 @@ import { CartProvider } from "@/port/context/CartContext.jsx";
 import { UserProvider } from "@/port/context/Usercontext.jsx";
 import { HeadManager } from "@/port/components/ui/HeadManager.jsx";
 import ScrollToTop from "@/port/components/ui/ScrollToTop.jsx";
-import CookieNotice from "@/port/components/ui/CookieNotice.jsx";
-import Chatbot from "@/port/components/chatbot/Chatbot.jsx";
+import CookieNotice from "@/components/consent/CookieConsent.jsx";
+import Chatbot from "@/components/assistant/Assistant.jsx";
 import ClientOnly from "@/port/ClientOnly.jsx";
 import PortBanner from "@/port/PortBanner.jsx";
 
 const FloatingPromo = dynamic(() => import("@/port/components/app/FloatingPromo.jsx"), { ssr: false });
 
 // Providers et éléments globaux de App.jsx (Vite) : langue, région, toasts, utilisateur factice (aucune session),
-// titres de page, remontée en haut, bandeau cookies, assistant (Avila), bannière promo.
+// titres de page, remontée en haut, bandeau cookies, assistant (Avila, présentation dans components/assistant), bannière promo.
 // clientOnly=true : rendu 100 % client (voir docs/m3/SSR_SEO_ANALYSIS.md).
 export default function PortProviders({ children, clientOnly = false, lang = "fr" }) {
   // HeadManager/ScrollToTop lisent useSearchParams : ils ne sont montés qu'en mode client, pour ne pas faire basculer
