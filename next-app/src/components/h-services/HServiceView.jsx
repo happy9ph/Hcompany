@@ -20,6 +20,7 @@ import { HeroPreview, Showcase, hasShowcase } from "./HShowcases.jsx";
 import { H_COPY, PARTNERS } from "./copy.js";
 import x from "../infos/infos.module.css";
 import h from "./h.module.css";
+import { PHOTOS, SERVICE_PHOTO } from "../afrique-photos.js";
 
 // Pictogrammes sobres des services (mêmes que les cartes de /infos).
 export const SERVICE_ICONS = {
@@ -89,6 +90,7 @@ export default function HServiceView() {
   const partner = page.partner ? PARTNERS[page.partner] : null;
   const related = SERVICE_ORDER.filter((k) => k !== key).slice(0, 4);
   const showcase = hasShowcase(page);
+  const photo = PHOTOS[SERVICE_PHOTO[page.key]];
   const open = () => setPanelOpen(true);
   // Ouvre l'assistante du site (son lanceur flottant), quelle que soit sa version.
   const ask = () => {
@@ -110,7 +112,13 @@ export default function HServiceView() {
       <main>
         {/* ── Ouverture : texte à gauche, aperçu concret du service à droite ── */}
         <section className="relative overflow-hidden px-5 pb-16 pt-28 sm:px-6 sm:pb-24 sm:pt-36">
-          <span aria-hidden="true" className={`${x.heroBg} pointer-events-none absolute inset-0`} />
+          {photo ? (
+            <span aria-hidden="true" className={`${h.heroPhoto} pointer-events-none absolute inset-0`}>
+              <img src={photo.src} alt="" width={photo.w} height={photo.h} fetchPriority="high" decoding="async" style={{ objectPosition: photo.pos }} />
+            </span>
+          ) : (
+            <span aria-hidden="true" className={`${x.heroBg} pointer-events-none absolute inset-0`} />
+          )}
           <span aria-hidden="true" className={`${x.heroGlow} pointer-events-none absolute inset-x-0 top-0 h-[38rem]`} />
           <div className="relative mx-auto grid max-w-content items-center gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:gap-16">
             <div>

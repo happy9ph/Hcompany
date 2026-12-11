@@ -9,7 +9,7 @@ import { useCourses } from "@/port/data/courses.js";
 import { SERVICE_UI } from "@/port/i18n/servicePageUi.js";
 import x from "../infos/infos.module.css";
 import h from "./h.module.css";
-import { PHOTOS } from "../afrique-photos.js";
+import { PHOTOS, SERVICE_PHOTO } from "../afrique-photos.js";
 
 const pad = (n) => String(n).padStart(2, "0");
 const stopsOf = (routes) => [...new Set(routes.flatMap((r) => [r.from, r.to]))];
@@ -335,10 +335,9 @@ function LanguageGrid({ page }) {
 }
 
 // Photos libres prises en Afrique (voir components/afrique-photos.js).
-const ILLUS = { h_transport_bus: "bus", h_restaurant: "kitchen", h_learning: "ground", h_translate: "tincan" };
 
 function Illustration({ page, c }) {
-  const il = ILLUS[page.key];
+  const il = SERVICE_PHOTO[page.key];
   if (!il) return null;
   return (
     <figure className={`${x.show} mt-12 overflow-hidden rounded-[2rem] ring-1 ring-line`}>
