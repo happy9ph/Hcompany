@@ -180,9 +180,7 @@ export default function Assistant() {
                   </button>
 
                   <div className="rounded-2xl bg-surface border border-line overflow-hidden">
-                    <button onClick={() => goTab("help")} className="w-full flex items-center gap-2.5 px-4 py-3 text-left text-[13px] text-ink-faint border-b border-line hover:bg-latte-soft/60 transition-colors">
-                      <Search size={15} />{fr ? "Rechercher dans l'aide" : "Search for help"}
-                    </button>
+                    <p className="px-4 pt-3.5 pb-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-faint">{fr ? "Questions fréquentes" : "Popular questions"}</p>
                     <ul>
                       {menu.slice(0, 4).map((it) => (
                         <li key={it.key}>
@@ -240,11 +238,6 @@ export default function Assistant() {
             {tab === "chat" && !agentMode && (
               <>
                 <div ref={scrollRef} className={`flex-1 overflow-y-auto px-4 py-5 space-y-3.5 ${s.scroll}`} aria-live="polite">
-                  <div className="flex flex-col items-center text-center pb-2">
-                    <Mark size={44} />
-                    <p className="mt-2 text-[13px] font-semibold">Avila</p>
-                    <p className="text-[11.5px] text-ink-faint">{fr ? "Assistante H-Company" : "H-Company assistant"}</p>
-                  </div>
                   {messages.map((m, i) => {
                     const mine = m.from === "user";
                     const showMark = !mine && (i === messages.length - 1 || messages[i + 1]?.from !== "bot");

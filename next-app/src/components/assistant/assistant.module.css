@@ -18,7 +18,7 @@
   --color-latte: #7891AE;
   --color-latte-light: #D3DEEA;
   --color-latte-soft: #EDF2F7;
-  --av-hero: linear-gradient(160deg, #0F1C2B 0%, #1E3350 55%, #3B5A7D 100%);
+  --av-hero: linear-gradient(150deg, #1B2E46 0%, #2F4C6E 100%);
   --av-mark: linear-gradient(145deg, #5A7EA6 0%, #2A4462 100%);
   --av-shadow: 0 1px 2px rgba(15, 28, 43, 0.06), 0 12px 28px -6px rgba(15, 28, 43, 0.16), 0 40px 80px -20px rgba(15, 28, 43, 0.28);
   font-family: var(--font-sans);
@@ -47,17 +47,6 @@
 
 .panel { box-shadow: var(--av-shadow); }
 .hero { background: var(--av-hero); color: #fff; position: relative; overflow: hidden; }
-/* Halo doux et grille fine dans l'en-tête, comme l'ouverture de /infos. */
-.hero::before {
-  content: ""; position: absolute; inset: -40% -20% auto auto; width: 320px; height: 320px; border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(138, 164, 193, 0.45), transparent); pointer-events: none;
-}
-.hero::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.07;
-  background-image: linear-gradient(to right, #fff 1px, transparent 1px), linear-gradient(to bottom, #fff 1px, transparent 1px);
-  background-size: 22px 22px;
-  mask-image: linear-gradient(to bottom, #000, transparent 85%);
-}
 .mark { background: var(--av-mark); color: #fff; }
 .launcher { background: var(--av-hero); color: #fff; box-shadow: 0 10px 30px -8px rgba(15, 28, 43, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12); }
 .pulse { animation: av-pulse 2.4s ease-out infinite; }

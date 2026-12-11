@@ -10,24 +10,22 @@ import s from "../assistant/assistant.module.css";
 
 const COPY = {
   fr: {
-    kicker: "Confidentialité", title: "Vos données, vos choix.",
+    title: "Vos cookies, vos choix",
     text: "H-Company utilise un cookie de session indispensable et, si vous l'acceptez, des cookies de préférence (langue, thème, pays). Aucun cookie publicitaire, aucun suivi.",
     short: "Un cookie de session indispensable et, si vous acceptez, vos préférences. Aucun suivi publicitaire.",
     more: "Politique de confidentialité", accept: "Tout accepter", essential: "Essentiels seulement", customize: "Personnaliser", save: "Enregistrer mes choix", back: "Retour",
     region: "Votre région", regionHelp: "Estimée d'après votre réseau ou votre fuseau horaire. Aucune position précise n'est demandée.", country: "Pays", currency: "Devise", change: "Modifier",
     essTitle: "Essentiels", essText: "Session sécurisée, protection de votre compte et panier (identifiants des plats et quantités, 7 jours).", always: "Toujours actifs",
     prefTitle: "Préférences", prefText: "Mémorise la langue, le thème, le pays et la devise pour votre prochaine visite.",
-    noAds: "Aucune publicité", noTrack: "Aucun traceur",
   },
   en: {
-    kicker: "Privacy", title: "Your data, your choice.",
+    title: "Your cookies, your choice",
     text: "H-Company uses one essential session cookie and, if you accept, preference cookies (language, theme, country). No advertising cookies, no tracking.",
     short: "One essential session cookie and, if you accept, your preferences. No ad tracking.",
     more: "Privacy policy", accept: "Accept all", essential: "Essential only", customize: "Customize", save: "Save my choices", back: "Back",
     region: "Your region", regionHelp: "Estimated from your network or time zone. We never ask for your precise location.", country: "Country", currency: "Currency", change: "Change",
     essTitle: "Essential", essText: "Secure session, account protection and your cart (dish ids and quantities, 7 days).", always: "Always on",
     prefTitle: "Preferences", prefText: "Remembers your language, theme, country and currency for your next visit.",
-    noAds: "No ads", noTrack: "No trackers",
   },
 };
 
@@ -75,30 +73,22 @@ export default function CookieConsent() {
   const choose = (v) => { consent.set(v); setOpen(false); window.dispatchEvent(new Event("hc:consent")); };
   const L = lang === "en" ? "en" : "fr";
   const selectCls = "w-full appearance-none rounded-xl border border-line bg-surface px-3 py-2.5 text-[13.5px] text-ink focus-visible:outline-2 focus-visible:outline-coffee";
-  const primary = "inline-flex items-center justify-center gap-1.5 rounded-full bg-coffee text-on-coffee text-[14px] font-semibold px-4 py-3 shadow-[0_6px_16px_-6px_rgba(42,68,98,0.6)] hover:brightness-110 active:scale-[0.98] transition";
-  const secondary = "inline-flex items-center justify-center gap-1.5 rounded-full bg-latte-soft text-ink text-[14px] font-semibold px-4 py-3 hover:bg-latte-light active:scale-[0.98] transition";
+  const primary = "inline-flex items-center justify-center gap-1.5 rounded-full bg-coffee text-on-coffee text-[14px] font-semibold px-4 py-2.5 hover:brightness-110 active:scale-[0.98] transition";
+  const secondary = "inline-flex items-center justify-center gap-1.5 rounded-full bg-latte-soft text-ink text-[14px] font-semibold px-4 py-2.5 hover:bg-latte-light active:scale-[0.98] transition";
 
   return (
     <div className={s.root}>
       <motion.div ref={ref} role="dialog" aria-modal="false" aria-labelledby={`${panelId}-t`}
         initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1], delay: 0.3 }}
-        className={`${s.panel} fixed inset-x-0 bottom-0 sm:inset-x-auto sm:left-6 sm:bottom-6 sm:w-[420px] z-[60] max-h-[85vh] overflow-y-auto rounded-t-[24px] sm:rounded-[22px] border border-line bg-surface text-ink`}>
+        className={`${s.panel} fixed inset-x-0 bottom-0 sm:inset-x-auto sm:left-6 sm:bottom-6 sm:w-[380px] z-[60] max-h-[85vh] overflow-y-auto rounded-t-[24px] sm:rounded-[22px] border border-line bg-surface text-ink`}>
 
-        {/* En-tête : bande ardoise avec pictogramme, comme l'assistante */}
-        <div className={`${s.hero} px-5 sm:px-6 pt-4 pb-4 sm:pt-5 sm:pb-5`}>
-          <div className="relative z-[1] flex items-center gap-3">
-            <span className="flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-2xl bg-white/12 ring-1 ring-white/20 backdrop-blur"><Cookie size={20} aria-hidden="true" /></span>
-            <div className="min-w-0">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-white/65">{c.kicker}</p>
-              <h2 id={`${panelId}-t`} className="text-[17px] sm:text-[19px] font-semibold tracking-[-0.01em] leading-tight">{c.title}</h2>
-            </div>
-          </div>
-          <div className="relative z-[1] mt-3 hidden sm:flex gap-2 text-[11.5px] font-medium">
-            {[c.noAds, c.noTrack].map((t) => <span key={t} className="inline-flex items-center gap-1 rounded-full bg-white/10 ring-1 ring-white/15 px-2.5 py-1"><Check size={12} aria-hidden="true" />{t}</span>)}
-          </div>
+        {/* En-tête simple : pictogramme + titre */}
+        <div className="flex items-center gap-3 px-5 sm:px-6 pt-5">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-latte-soft text-coffee-dark"><Cookie size={19} aria-hidden="true" /></span>
+          <h2 id={`${panelId}-t`} className="min-w-0 flex-1 text-[16px] font-semibold tracking-[-0.01em] leading-tight">{c.title}</h2>
         </div>
 
-        <div className="px-5 sm:px-6 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:pb-6">
+        <div className="px-5 sm:px-6 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] sm:pb-5">
           <AnimatePresence mode="wait" initial={false}>
             {!panel ? (
               <motion.div key="main" initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -12 }} transition={{ duration: 0.18 }}>
@@ -107,20 +97,11 @@ export default function CookieConsent() {
                   <Link to="/confidentialite" className="font-medium text-coffee-dark underline decoration-coffee/30 underline-offset-[3px] hover:decoration-coffee">{c.more}</Link>
                 </p>
 
-                <div className="hidden sm:flex mt-4 items-center gap-3 rounded-2xl border border-line bg-cream px-3.5 py-3 text-[13px]">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-surface text-coffee border border-line"><MapPin size={15} aria-hidden="true" /></span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block text-[11.5px] text-ink-faint">{c.region}</span>
-                    <span className="block font-semibold truncate">{region.info.flag} {region.info.name[L]} · {region.currency}</span>
-                  </span>
-                  <button type="button" onClick={() => setPanel(true)} className="text-[12.5px] font-semibold text-coffee-dark hover:underline">{c.change}</button>
-                </div>
-
                 <div className="mt-4 flex flex-wrap gap-2 [&>button]:flex-1 [&>button]:basis-[140px] [&>button]:whitespace-nowrap">
                   <button type="button" onClick={() => choose("all")} className={primary}>{c.accept}</button>
                   <button type="button" onClick={() => choose("essential")} className={secondary}>{c.essential}</button>
                 </div>
-                <button type="button" onClick={() => setPanel(true)} aria-expanded="false" aria-controls={panelId} className="mt-2 w-full inline-flex items-center justify-center gap-1.5 rounded-full py-2 text-[13px] font-semibold text-ink-soft hover:text-ink transition-colors">
+                <button type="button" onClick={() => setPanel(true)} aria-expanded="false" aria-controls={panelId} className="mt-1 w-full inline-flex items-center justify-center gap-1.5 rounded-full py-2 text-[13px] font-semibold text-ink-soft hover:text-ink transition-colors">
                   <SlidersHorizontal size={14} aria-hidden="true" />{c.customize}
                 </button>
               </motion.div>
