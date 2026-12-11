@@ -67,25 +67,26 @@
 }
 /* Même palette en thème sombre (choisi par le visiteur). */
 .slateDark {
-  --color-ink: #E6ECF3;
-  --color-ink-soft: #A9B6C4;
-  --color-ink-faint: #8794A4;
-  --color-cream: #0D131A;
-  --color-line: #233040;
-  --color-stone: #A9B6C4;
-  --color-coffee: #93B3D8;
-  --color-coffee-light: #B7CDE6;
-  --color-coffee-dark: #A3C0E2;
-  --color-on-coffee: #0D131A;
-  --color-surface: #141C26;
-  --color-ink-fixed: #0A1119;
+  /* Mode sombre identique à celui de /app (globals.css .dark) : graphite chaud, accent ambre. */
+  --color-ink: #ECE8E2;
+  --color-ink-soft: #BAB4AB;
+  --color-ink-faint: #908A81;
+  --color-cream: #121110;
+  --color-line: #2D2A27;
+  --color-stone: #A9A39A;
+  --color-coffee: #D6A56C;
+  --color-coffee-light: #E6C294;
+  --color-coffee-dark: #CE9A5E;
+  --color-on-coffee: #17130F;
+  --color-surface: #1A1918;
+  --color-ink-fixed: #0B0A09;
   --color-cream-fixed: #F3F6F9;
-  --color-chocolate: #070C12;
-  --color-latte: #93B3D8;
-  --color-latte-light: #213044;
-  --color-latte-soft: #1A2533;
-  --sl-glow: #1C2C40;
-  --sl-accent-dark: #A9C3E0;
+  --color-chocolate: #0B0A09;
+  --color-latte: #D6A56C;
+  --color-latte-light: #2C2824;
+  --color-latte-soft: #232120;
+  --sl-glow: #2A2520;
+  --sl-accent-dark: #E6C294;
 }
 
 /* Scène du hero : demi-cercles concentriques et halo derrière le téléphone. */
