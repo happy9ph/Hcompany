@@ -24,22 +24,24 @@
   font-family: var(--font-sans);
 }
 :global(.dark) .root {
-  --color-ink: #E8EEF5;
-  --color-ink-soft: #B3C1D1;
-  --color-ink-faint: #8C9DB1;
-  --color-cream: #0B1624;
-  --color-line: #233650;
-  --color-stone: #A9B8C9;
-  --color-coffee: #8FB4DD;
-  --color-coffee-light: #B5CEEA;
-  --color-coffee-dark: #A6C4E6;
-  --color-on-coffee: #0B1624;
-  --color-surface: #112033;
-  --color-ink-fixed: #060E18;
-  --color-latte: #8FB4DD;
-  --color-latte-light: #1F3450;
-  --color-latte-soft: #172A41;
-  --av-hero: linear-gradient(160deg, #0A1726 0%, #173052 60%, #2C4E77 100%);
+  /* Mode sombre identique à celui de /app (globals.css .dark). */
+  --color-ink: #ECE8E2;
+  --color-ink-soft: #BAB4AB;
+  --color-ink-faint: #908A81;
+  --color-cream: #121110;
+  --color-line: #2D2A27;
+  --color-stone: #A9A39A;
+  --color-coffee: #D6A56C;
+  --color-coffee-light: #E6C294;
+  --color-coffee-dark: #CE9A5E;
+  --color-on-coffee: #17130F;
+  --color-surface: #1A1918;
+  --color-ink-fixed: #0B0A09;
+  --color-latte: #D6A56C;
+  --color-latte-light: #2C2824;
+  --color-latte-soft: #232120;
+  --av-hero: linear-gradient(160deg, #0E0D0C 0%, #1F1C1A 60%, #2E2925 100%);
+  --av-mark: linear-gradient(145deg, #E0B27B 0%, #A8794A 100%);
   --av-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 24px 60px -12px rgba(0, 0, 0, 0.7);
 }
 

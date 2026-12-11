@@ -57,7 +57,7 @@ export default function ContactDialog({ onClose, context }) {
   return (
     <div className={s.root}>
       <AnimatePresence>
-        <motion.div key="bg" className="fixed inset-0 z-[195] bg-[#0B1520]/55 backdrop-blur-[6px]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} />
+        <motion.div key="bg" className="fixed inset-0 z-[195] bg-black/50 backdrop-blur-[6px]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} />
         <div key="wrap" className="fixed inset-0 z-[200] flex items-end sm:items-center justify-center sm:p-6 pointer-events-none">
           <motion.div role="dialog" aria-modal="true" aria-labelledby={`${id}-t`}
             initial={{ opacity: 0, y: 32, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 20 }} transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
