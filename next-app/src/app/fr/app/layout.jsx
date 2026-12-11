@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import PortProviders from "@/port/PortProviders.jsx";
+import PortProviders from "@/components/providers/SiteProviders.jsx";
 import AppShell from "@/port/components/app/AppShell.jsx";
 import { OutletProvider } from "@/port/router.jsx";
 // M2-A / T4 — coque /app reprise de Vite sous /{lang}/app : même arbre que le layout historique ((legacy)/app/layout.jsx),
