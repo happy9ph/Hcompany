@@ -15,7 +15,6 @@ import { useTheme } from "@/port/context/ThemeContext.jsx";
 import { iconFor } from "@/port/data/serviceIcons.js";
 import { DEFAULT_SOON, KEY_BY_SLUG, SERVICE_ORDER, getServicePage, servicePath } from "@/port/data/hServicePages.js";
 import { useServiceCatalog, resolveServices } from "@/port/hooks/useServiceCatalog.js";
-import { OPEN_ASSISTANT_EVENT } from "@/components/chatbot/events.js";
 import HNav from "./HNav.jsx";
 import { HeroPreview, Showcase, hasShowcase } from "./HShowcases.jsx";
 import { H_COPY, PARTNERS } from "./copy.js";
@@ -91,7 +90,11 @@ export default function HServiceView() {
   const related = SERVICE_ORDER.filter((k) => k !== key).slice(0, 4);
   const showcase = hasShowcase(page);
   const open = () => setPanelOpen(true);
-  const ask = () => window.dispatchEvent(new CustomEvent(OPEN_ASSISTANT_EVENT));
+  // Ouvre l'assistante du site (son lanceur flottant), quelle que soit sa version.
+  const ask = () => {
+    const launcher = [...document.querySelectorAll("button[aria-expanded][aria-label]")].find((b) => /assistant/i.test(b.getAttribute("aria-label")));
+    if (launcher && launcher.getAttribute("aria-expanded") !== "true") launcher.click();
+  };
   const navLinks = [
     ...(showcase ? [["apercu", c.nav.apercu]] : []),
     ["atouts", c.nav.atouts],
