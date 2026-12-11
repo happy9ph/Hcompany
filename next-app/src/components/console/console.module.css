@@ -1,7 +1,7 @@
 /* Espaces de gestion (partenaire, admin) — palette « bleu ardoise » de /infos v4 et des pages /h.
    Les variables --color-* sont redéfinies sur l'enveloppe : toutes les classes utilitaires (bg-surface,
    text-ink, border-line…) des composants internes, y compris ceux portés de Vite, changent de valeur.
-   Mode sombre : bleu ardoise foncé (mêmes valeurs que le thème sombre du site, PR 44). */
+   Mode sombre : celui de /app (graphite chaud, accent ambre). */
 .slate {
   --color-ink: #15202D;
   --color-ink-soft: #4B5A6B;
@@ -22,6 +22,8 @@
   --color-latte-soft: #E9EFF6;
   --side-bg: #0F1B2B;
   --side-line: rgba(255, 255, 255, 0.08);
+  --side-accent: #8FB4DD;
+  --side-accent-rgb: 143, 180, 221;
   --card-shadow: 0 1px 2px rgba(15, 27, 43, 0.04), 0 4px 16px -8px rgba(15, 27, 43, 0.08);
   --bar: #3B5A7D;
   --bar-soft: #C9D6E5;
@@ -34,31 +36,34 @@
 }
 
 :global(.dark) .slate {
-  --color-ink: #E8EEF5;
-  --color-ink-soft: #B3C1D1;
-  --color-ink-faint: #8C9DB1;
-  --color-cream: #0B1624;
-  --color-line: #233650;
-  --color-stone: #A9B8C9;
-  --color-coffee: #8FB4DD;
-  --color-coffee-light: #B5CEEA;
-  --color-coffee-dark: #A6C4E6;
-  --color-on-coffee: #0B1624;
-  --color-surface: #112033;
-  --color-ink-fixed: #08121E;
-  --color-chocolate: #060E18;
-  --color-latte: #8FB4DD;
-  --color-latte-light: #1F3450;
-  --color-latte-soft: #172A41;
-  --side-bg: #08121E;
-  --side-line: rgba(143, 180, 221, 0.12);
-  --card-shadow: 0 1px 0 rgba(255, 255, 255, 0.02) inset, 0 8px 24px -12px rgba(0, 0, 0, 0.5);
-  --bar: #8FB4DD;
-  --bar-soft: #2A4462;
+  /* Mode sombre identique à celui de /app (graphite chaud, accent ambre) — choix du propriétaire, 11/12. */
+  --color-ink: #ECE8E2;
+  --color-ink-soft: #BAB4AB;
+  --color-ink-faint: #908A81;
+  --color-cream: #121110;
+  --color-line: #2D2A27;
+  --color-stone: #A9A39A;
+  --color-coffee: #D6A56C;
+  --color-coffee-light: #E6C294;
+  --color-coffee-dark: #CE9A5E;
+  --color-on-coffee: #17130F;
+  --color-surface: #1A1918;
+  --color-ink-fixed: #0E0D0C;
+  --color-chocolate: #0B0A09;
+  --color-latte: #D6A56C;
+  --color-latte-light: #2C2824;
+  --color-latte-soft: #232120;
+  --side-bg: #0E0D0C;
+  --side-line: rgba(255, 255, 255, 0.07);
+  --side-accent: #D6A56C;
+  --side-accent-rgb: 214, 165, 108;
+  --card-shadow: 0 1px 0 rgba(255, 255, 255, 0.02) inset, 0 8px 24px -12px rgba(0, 0, 0, 0.55);
+  --bar: #D6A56C;
+  --bar-soft: #4A3D2E;
   --ok-bg: rgba(52, 168, 110, 0.16); --ok-ink: #8EDDB4;
   --warn-bg: rgba(230, 160, 50, 0.16); --warn-ink: #F3C77E;
   --bad-bg: rgba(230, 80, 80, 0.16); --bad-ink: #F4A5A5;
-  --info-bg: rgba(143, 180, 221, 0.16); --info-ink: #B5CEEA;
+  --info-bg: rgba(214, 165, 108, 0.14); --info-ink: #E6C294;
 }
 
 /* ───── Coque ───── */
@@ -74,8 +79,8 @@
   color: rgba(232, 238, 245, 0.72); transition: background-color 0.15s, color 0.15s;
 }
 .sideItem:hover { background: rgba(255, 255, 255, 0.06); color: #fff; }
-.sideItem[aria-current="page"] { background: rgba(143, 180, 221, 0.16); color: #fff; font-weight: 500; box-shadow: inset 2px 0 0 #8FB4DD; }
-.sideCount { margin-left: auto; min-width: 1.5rem; border-radius: 999px; background: rgba(143, 180, 221, 0.2); color: #DCE8F5; font-size: 11px; font-weight: 600; text-align: center; padding: 0.05rem 0.4rem; }
+.sideItem[aria-current="page"] { background: rgba(var(--side-accent-rgb), 0.16); color: #fff; font-weight: 500; box-shadow: inset 2px 0 0 var(--side-accent); }
+.sideCount { margin-left: auto; min-width: 1.5rem; border-radius: 999px; background: rgba(var(--side-accent-rgb), 0.2); color: #F1EDE6; font-size: 11px; font-weight: 600; text-align: center; padding: 0.05rem 0.4rem; }
 
 .topbar {
   background: color-mix(in srgb, var(--color-surface) 86%, transparent);
@@ -183,9 +188,9 @@
 @keyframes console-grow { from { scale: 1 0; } to { scale: 1 1; } }
 
 /* Écran verrouillé de l'admin (composant porté, non modifié) : accent ardoise au lieu de l'or. */
-.slate :global(.text-\[\#C89A3D\]) { color: #8FB4DD; }
+.slate :global(.text-\[\#C89A3D\]) { color: var(--side-accent); }
 .slate :global(.min-h-screen.bg-ink-fixed) {
   background:
-    radial-gradient(ellipse 60% 50% at 50% 0%, rgba(143, 180, 221, 0.18), transparent),
+    radial-gradient(ellipse 60% 50% at 50% 0%, rgba(var(--side-accent-rgb), 0.18), transparent),
     var(--color-ink-fixed);
 }

@@ -65,7 +65,7 @@ function Sidebar({ view, setView, onClose }) {
         ))}
       </nav>
       <div className="flex items-center gap-3 border-t border-white/10 p-4">
-        <span className="grid h-9 w-9 place-items-center rounded-full bg-[#8FB4DD] text-sm font-semibold text-[#0B1624]">A</span>
+        <span className="grid h-9 w-9 place-items-center rounded-full bg-[var(--side-accent)] text-sm font-semibold text-[#0B0A09]">A</span>
         <div className="min-w-0 flex-1"><p className="truncate text-sm font-medium">Administrateur</p><p className="truncate text-xs text-white/55">Compte de démonstration</p></div>
         <span aria-hidden="true" className="text-white/50"><LogOut size={16} /></span>
       </div>
