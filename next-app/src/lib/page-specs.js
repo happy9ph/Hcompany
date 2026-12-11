@@ -41,7 +41,7 @@ export const SPECS = {
   "/oauth-callback": { t: "auth", variant: "oauth", title: "Retour de connexion", desc: "Cette page n'est jamais utilisée directement : elle sert de point de retour technique." },
 
   // ——— Espaces de gestion
-  "/dashboard": { t: "dashboard", eyebrow: "Espace partenaire", title: "Tableau de bord partenaire", desc: "Votre activité sur H-Company.", warning: "Accès réservé aux partenaires approuvés (règle à appliquer avec la session réelle).", actions: [{ label: "Voir le catalogue", icon: "Store" }] },
+  "/dashboard": { t: "dashboard", variant: "partner", eyebrow: "Espace partenaire", title: "Tableau de bord partenaire", desc: "Votre activité sur H-Company.", warning: "Accès réservé aux partenaires approuvés (règle à appliquer avec la session réelle).", actions: [{ label: "Voir le catalogue", icon: "Store" }] },
   "/agent": { t: "dashboard", eyebrow: "Espace agent", title: "Tableau de bord agent", desc: "Demandes et opérations à traiter.", stats: [["Demandes", "23", "Inbox", ""], ["Traitées", "17", "CircleCheck", ""], ["En attente", "6", "Clock", ""], ["Satisfaction", "4,7", "Star", ""]] },
   "/admin": { t: "dashboard", eyebrow: "Administration", title: "Console d'administration", desc: "Vue d'ensemble de la plateforme.", warning: "Aperçu visuel : aucune action d'administration n'est disponible.", stats: [["Utilisateurs", "12 480", "Users", ""], ["Partenaires", "312", "Handshake", ""], ["Demandes en attente", "18", "Inbox", ""], ["Incidents", "0", "ShieldCheck", ""]], tableTitle: "Demandes de partenariat" },
 

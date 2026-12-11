@@ -44,7 +44,7 @@ describe("inventaire des routes (Vite → Next)", () => {
     const missing = pages.filter((r) => !fs.existsSync(pageFile(r))).map((r) => r.vite);
     expect(missing).toEqual([]);
     const expected = new Set(pages.map(pageFile));
-    const allowed = new Set(["page.jsx", "m1-check/page.jsx", "m2-check/page.jsx", "m2-check/crash/page.jsx"].map((p) => path.join(appDir, p)));
+    const allowed = new Set(["page.jsx", "m1-check/page.jsx", "m2-check/page.jsx", "m2-check/crash/page.jsx", "(port)/admin/apercu/page.jsx" /* aperçu de conception de la console admin (hors manifeste Vite) */].map((p) => path.join(appDir, p)));
     const orphans = walk(appDir).filter((f) => !expected.has(f) && !allowed.has(f));
     expect(orphans).toEqual([]);
   });
@@ -83,7 +83,7 @@ describe("inventaire des routes (Vite → Next)", () => {
   });
   it("'/' et les pages techniques restent identifiés comme temporaires", () => {
     expect(ROUTES.find((r) => r.vite === "/").kind).toBe("temporary");
-    for (const f of ["page.jsx", "m1-check/page.jsx", "m2-check/page.jsx", "m2-check/crash/page.jsx"]) {
+    for (const f of ["page.jsx", "m1-check/page.jsx", "m2-check/page.jsx", "m2-check/crash/page.jsx", "(port)/admin/apercu/page.jsx" /* aperçu de conception de la console admin (hors manifeste Vite) */]) {
       expect(fs.readFileSync(path.join(appDir, f), "utf8"), f).toMatch(/TEMPORAIRE|temporaire/i);
     }
   });
