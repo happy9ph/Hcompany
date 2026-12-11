@@ -50,5 +50,10 @@ Clé = nom de fichier `public/images/services/<clé>.jpg`. Contexte visé : **hu
 | `afrique/chutes-victoria-zambie.jpg` | https://unsplash.com/photos/afGA-TbGNbA | Chris Boland (@londonweddingphotographer), Livingstone, Zambie | Unsplash License | 2026-12-11 |
 | `afrique/paiement-mobile-lagos.jpg` | https://unsplash.com/photos/O8SpYxOFnK8 | Francis Odeyemi (@cutinamoment), Lagos, Nigeria | Unsplash License | 2026-12-11 |
 | `afrique/marche-accra-ghana.jpg` | https://unsplash.com/photos/7jYqEcvPL7E | Langford Kwabena (@langf00rd), Accra, Ghana | Unsplash License | 2026-12-11 |
+| `afrique/code-lagos-nigeria.jpg` | https://unsplash.com/photos/IgUR1iX0mqM | X (@disruptxn), Lagos, Nigeria | Unsplash License | 2026-12-11 |
+| `afrique/classe-port-harcourt-nigeria.jpg` | https://unsplash.com/photos/VC6MGt9ZoBA | Emmanuel Ikwuegbu (@emmages), Port Harcourt, Nigeria | Unsplash License | 2026-12-11 |
+| `afrique/etudiant-ordinateur.jpg` | https://unsplash.com/photos/DeqswsZEO3Y | Seth Ebenezer Tetteh (@setmultimedia), lieu non précisé (tag « africa ») | Unsplash License | 2026-12-11 |
+| `afrique/diplomes.jpg` | https://unsplash.com/photos/zOt6a59k2BE | Nqobile Vundla (@nqoe), lieu non précisé | Unsplash License | 2026-12-11 |
+| `afrique/etudiante-campus.jpg` | https://unsplash.com/photos/dPQBwZ6d-NU | Oluwaseyi Akinlolu (@seyilostboy), lieu non précisé | Unsplash License | 2026-12-11 |
 
-Ces 11 photos (Unsplash, non Unsplash+) sont utilisées par `src/components/afrique-photos.js` (/infos, /h/*, /partenaires/*). Point 2 à valider par le propriétaire : la licence Unsplash couvre la photo, pas une autorisation des personnes visibles (enfants identifiables) pour un usage publicitaire.
+Ces 16 photos (Unsplash, non Unsplash+) sont utilisées par `src/components/afrique-photos.js` (/infos, /h/*, /partenaires/*, /formations/*). Point 2 à valider par le propriétaire : la licence Unsplash couvre la photo, pas une autorisation des personnes visibles (enfants identifiables) pour un usage publicitaire.

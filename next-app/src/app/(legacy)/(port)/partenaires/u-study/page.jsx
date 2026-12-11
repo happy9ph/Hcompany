@@ -1,6 +1,6 @@
-// /partenaires/u-study (et /fr, /en). Refonte v4 de décembre 2026 : même gabarit que les autres partenaires, avec les
-// badges de téléchargement et les cours H-Learning. La page du port (UstudyPage.jsx) reste intacte.
-import PartnerView from "@/components/partenaires/PartnerView.jsx";
+// /partenaires/u-study (et /fr, /en) : refonte H-Learning de décembre 2026 (components/h-learning). La page du port (UstudyPage.jsx)
+// reste intacte ; la logique (données, API, progression, paiement) est reprise à l'identique, seule la présentation change.
+import Page from "@/components/h-learning/UStudyView.jsx";
 
 export const metadata = { title: "Ustudy Page — H-Company" };
-export default function P() { return <PartnerView slug="u-study" />; }
+export default function P() { return <Page />; }

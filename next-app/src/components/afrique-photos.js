@@ -13,6 +13,12 @@ export const PHOTOS = {
   falls: { src: "/images/afrique/chutes-victoria-zambie.jpg", w: 1200, h: 900, pos: "50% 55%" },
   money: { src: "/images/afrique/paiement-mobile-lagos.jpg", w: 1200, h: 900, pos: "50% 40%" },
   market: { src: "/images/afrique/marche-accra-ghana.jpg", w: 1200, h: 900, pos: "70% 50%" },
+  // H-Learning et U-Study (refonte de décembre 2026).
+  code: { src: "/images/afrique/code-lagos-nigeria.jpg", w: 1200, h: 799, pos: "55% 45%" },
+  classroom: { src: "/images/afrique/classe-port-harcourt-nigeria.jpg", w: 1200, h: 801, pos: "40% 40%" },
+  laptop: { src: "/images/afrique/etudiant-ordinateur.jpg", w: 900, h: 1125, pos: "50% 30%" },
+  graduates: { src: "/images/afrique/diplomes.jpg", w: 800, h: 1200, pos: "50% 25%" },
+  campus: { src: "/images/afrique/etudiante-campus.jpg", w: 800, h: 1200, pos: "50% 30%" },
 };
 
 // Photo associée à chaque service /h (fond du hero et visuel de l'aperçu).
