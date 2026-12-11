@@ -20,6 +20,7 @@ import { servicePath, SERVICE_PAGES } from "@/port/data/hServicePages.js";
 import { useServiceCatalog, resolveServices } from "@/port/hooks/useServiceCatalog.js";
 import { PARTNER_META, getPartnerContent } from "@/port/data/partners.js";
 import { INFOS_COPY } from "./copy.js";
+import { PHOTOS } from "../afrique-photos.js";
 import s from "./infos.module.css";
 
 const LANGS = ["FR", "EN", "SW", "BEM"]; // langues déjà affichées par la section interprétation existante
@@ -244,9 +245,9 @@ export default function InfosPage() {
                 </div>
                 <div className="mt-16 sm:mt-20 grid gap-5 lg:grid-cols-2">
                   <article id="interpretation" className={`${s.anchor} ${s.show} group relative flex flex-col overflow-hidden rounded-3xl bg-ink-fixed text-cream-fixed`}>
-                    {/* Illustration originale : deux enfants se parlent avec un téléphone en boîtes de conserve. */}
+                    {/* Photo libre (Sénégal) : des enfants réunis qui se parlent. */}
                     <div className="relative overflow-hidden">
-                      <img src="/illustrations/enfants-telephone-boites.svg" alt={c.illus.tincan} width={800} height={560} loading="lazy" decoding="async" className="aspect-[800/520] w-full object-cover object-bottom transition-transform duration-[1.2s] ease-out group-hover:scale-[1.03]" />
+                      <img src={PHOTOS.tincan.src} alt={c.illus.tincan} width={PHOTOS.tincan.w} height={PHOTOS.tincan.h} style={{ objectPosition: PHOTOS.tincan.pos }} loading="lazy" decoding="async" className="aspect-[800/520] w-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.03]" />
                       <ul className="absolute left-5 top-5 flex gap-1.5 sm:left-7 sm:top-7" aria-label="FR, EN, SW, BEM">
                         {LANGS.map((lg) => <li key={lg} className="rounded-full bg-ink-fixed/85 px-3 py-1 text-xs font-semibold text-cream-fixed backdrop-blur">{lg}</li>)}
                       </ul>
@@ -266,9 +267,9 @@ export default function InfosPage() {
                   </article>
 
                   <article id="learning" className={`${s.anchor} ${s.show} group flex flex-col overflow-hidden rounded-3xl bg-cream ring-1 ring-line`} style={{ "--d": "120ms" }}>
-                    {/* Illustration originale : des enfants apprennent en écrivant sur le sol, comme autrefois. */}
+                    {/* Photo libre (Guinée équatoriale) : des enfants apprennent à écrire. */}
                     <div className="overflow-hidden">
-                      <img src="/illustrations/enfants-ecriture-sol.svg" alt={c.illus.ground} width={800} height={560} loading="lazy" decoding="async" className="aspect-[800/520] w-full object-cover object-bottom transition-transform duration-[1.2s] ease-out group-hover:scale-[1.03]" />
+                      <img src={PHOTOS.ground.src} alt={c.illus.ground} width={PHOTOS.ground.w} height={PHOTOS.ground.h} style={{ objectPosition: PHOTOS.ground.pos }} loading="lazy" decoding="async" className="aspect-[800/520] w-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.03]" />
                     </div>
                     <div className="flex flex-1 flex-col p-7 sm:p-10">
                     <p className="text-sm font-semibold text-coffee">{t("learning.label")}</p>
@@ -300,9 +301,9 @@ export default function InfosPage() {
 
             {/* ── 05 Partenaires : mise en page d'origine du site (bandeau photo, liste, carrousel), en bleu ardoise ── */}
             <section id="partenaires" className={`${s.anchor} bg-surface pb-28 sm:pb-36`} style={PARTNER_VARS}>
-              <div className="relative h-[420px] w-full overflow-hidden bg-[#F2D2A2] sm:h-[480px]">
-                {/* Illustration originale : deux enfants avancent main dans la main vers le soleil levant. */}
-                <img src="/illustrations/enfants-main-dans-la-main.svg" alt={c.illus.hands} width={800} height={560} loading="lazy" decoding="async" className="absolute inset-y-0 right-0 h-full w-full object-cover object-[70%_60%] md:w-[70%]" />
+              <div className="relative h-[420px] w-full overflow-hidden bg-ink-fixed sm:h-[480px]">
+                {/* Photo libre (Ouganda) : des enfants avancent ensemble sur la route. */}
+                <img src={PHOTOS.hands.src} alt={c.illus.hands} width={PHOTOS.hands.w} height={PHOTOS.hands.h} loading="lazy" decoding="async" className="absolute inset-y-0 right-0 h-full w-full object-cover object-[50%_55%] md:w-[70%]" />
                 <span aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(0deg,rgba(17,27,39,0.88)_0%,rgba(17,27,39,0.35)_45%,transparent_70%)] md:bg-[linear-gradient(90deg,rgba(17,27,39,0.97)_0%,rgba(17,27,39,0.88)_28%,rgba(17,27,39,0.45)_44%,rgba(17,27,39,0.1)_58%,transparent_68%)]" />
                 <div className={`${s.show} absolute inset-0 mx-auto flex max-w-content flex-col justify-end px-5 pb-10 sm:px-6`}>
                   <p className="text-sm font-semibold text-(--sl-accent-dark)">{t("partners.label")} : {partners.length} {t("partners.activeMembers")}</p>

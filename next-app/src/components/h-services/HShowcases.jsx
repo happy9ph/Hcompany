@@ -9,6 +9,7 @@ import { useCourses } from "@/port/data/courses.js";
 import { SERVICE_UI } from "@/port/i18n/servicePageUi.js";
 import x from "../infos/infos.module.css";
 import h from "./h.module.css";
+import { PHOTOS } from "../afrique-photos.js";
 
 const pad = (n) => String(n).padStart(2, "0");
 const stopsOf = (routes) => [...new Set(routes.flatMap((r) => [r.from, r.to]))];
@@ -333,20 +334,15 @@ function LanguageGrid({ page }) {
   );
 }
 
-// Illustrations originales (culture africaine, SVG dessinés pour H-Company, dans public/illustrations).
-const ILLUS = {
-  h_transport_bus: ["bus-route-corridor.svg", "bus"],
-  h_restaurant: ["cuisine-marmite.svg", "kitchen"],
-  h_learning: ["enfants-ecriture-sol.svg", "ground"],
-  h_translate: ["enfants-telephone-boites.svg", "tincan"],
-};
+// Photos libres prises en Afrique (voir components/afrique-photos.js).
+const ILLUS = { h_transport_bus: "bus", h_restaurant: "kitchen", h_learning: "ground", h_translate: "tincan" };
 
 function Illustration({ page, c }) {
   const il = ILLUS[page.key];
   if (!il) return null;
   return (
     <figure className={`${x.show} mt-12 overflow-hidden rounded-[2rem] ring-1 ring-line`}>
-      <img src={`/illustrations/${il[0]}`} alt={c.illus[il[1]]} width={800} height={560} loading="lazy" decoding="async" className="aspect-[16/9] w-full object-cover object-bottom sm:aspect-[21/9]" />
+      <img src={PHOTOS[il].src} alt={c.illus[il]} width={PHOTOS[il].w} height={PHOTOS[il].h} loading="lazy" decoding="async" style={{ objectPosition: PHOTOS[il].pos }} className="aspect-[16/9] w-full object-cover sm:aspect-[21/9]" />
     </figure>
   );
 }

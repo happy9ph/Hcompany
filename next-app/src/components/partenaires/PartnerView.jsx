@@ -1,7 +1,7 @@
 "use client";
 // Pages partenaires (/partenaires/lukondo, /partenaires/confismila, /partenaires/u-study et leurs versions /fr, /en),
 // refonte v4 de décembre 2026 : même langage visuel que /infos v4 et les pages /h, avec une illustration originale
-// (culture africaine, SVG dans public/illustrations) pour chaque partenaire.
+// (photo libre prise en Afrique, voir components/afrique-photos.js) pour chaque partenaire.
 // Isolation : src/port n'est pas modifié. Textes, chiffres et FAQ viennent tels quels des traductions et de
 // src/port/data/partners.js ; aucune donnée nouvelle.
 import { useEffect, useRef, useState } from "react";
@@ -21,16 +21,12 @@ import { CourseGrid } from "../h-services/HShowcases.jsx";
 import { SERVICE_ICONS } from "../h-services/HServiceView.jsx";
 import { PARTNER_COPY } from "./copy.js";
 import x from "../infos/infos.module.css";
+import { PHOTOS } from "../afrique-photos.js";
 
 // Partenaires qui exploitent déjà un service ouvert au public : bouton « Contacter » (comme l'ancienne page).
 const CONTACTABLE = ["lukondo", "confismila"];
 // Illustration de chaque partenaire.
-const ART = {
-  lukondo: ["bus-route-corridor.svg", "bus"],
-  confismila: ["cuisine-marmite.svg", "kitchen"],
-  "h-learning": ["enfants-ecriture-sol.svg", "ground"],
-  "u-study": ["enfants-telephone-apprendre.svg", "phone"],
-};
+const ART = { lukondo: "bus", confismila: "kitchen", "h-learning": "ground", "u-study": "phone" };
 // Services H-Company opérés avec ce partenaire (champ `partner` de hServicePages.js ; U-Study prolonge H-Learning).
 const servicesOf = (meta) => meta.slug === "u-study" ? ["h_learning"] : Object.keys(SERVICE_PAGES).filter((k) => SERVICE_PAGES[k].partner === meta.key);
 const pad = (n) => String(n).padStart(2, "0");
@@ -137,7 +133,7 @@ export default function PartnerView({ slug: fixedSlug }) {
               <span aria-hidden="true" className="absolute -inset-8 -z-10 rounded-[3rem] bg-[radial-gradient(closest-side,var(--sl-glow),transparent)]" />
               {art && (
                 <figure className="overflow-hidden rounded-[2rem] shadow-[0_60px_120px_-60px_rgba(17,27,39,0.6)] ring-1 ring-line">
-                  <img src={`/illustrations/${art[0]}`} alt={c.illus[art[1]]} width={800} height={560} decoding="async" className="aspect-[800/560] w-full object-cover" />
+                  <img src={PHOTOS[art].src} alt={c.illus[art]} width={PHOTOS[art].w} height={PHOTOS[art].h} decoding="async" style={{ objectPosition: PHOTOS[art].pos }} className="aspect-[4/3] w-full object-cover" />
                 </figure>
               )}
             </div>
@@ -255,7 +251,7 @@ export default function PartnerView({ slug: fixedSlug }) {
                 return (
                   <li key={p.slug} style={{ "--d": `${i * 80}ms` }} className={x.show}>
                     <Link to={`/partenaires/${p.slug}`} className="group flex h-full flex-col overflow-hidden rounded-3xl bg-surface ring-1 ring-line transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_30px_60px_-36px_rgba(17,27,39,0.45)]">
-                      {pa && <span className="block overflow-hidden"><img src={`/illustrations/${pa[0]}`} alt="" width={800} height={560} loading="lazy" decoding="async" className="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-105" /></span>}
+                      {pa && <span className="block overflow-hidden"><img src={PHOTOS[pa].src} alt="" width={PHOTOS[pa].w} height={PHOTOS[pa].h} style={{ objectPosition: PHOTOS[pa].pos }} loading="lazy" decoding="async" className="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-105" /></span>}
                       <span className="flex flex-1 flex-col p-6">
                         <span className="font-display text-2xl text-ink">{p.name}</span>
                         <span className="mt-1 text-sm leading-relaxed text-ink-soft">{pc.role}</span>
