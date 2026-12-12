@@ -7,7 +7,7 @@
 // Pas de bannière promotionnelle des services à venir (réservée à l'app). Pas d'emoji.
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { ArrowRight, ArrowUpRight, Clock3, Flame, Sparkles, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Clock3, Flame, ShoppingBag, Sparkles, X } from "lucide-react";
 import { Link, useOutletContext } from "@/port/router.jsx";
 import { useLanguage } from "@/port/context/LanguageContext.jsx";
 import { useTheme } from "@/port/context/ThemeContext.jsx";
@@ -86,16 +86,33 @@ function SectionHead({ Icon, title, sub, id }) {
   );
 }
 
+/** Une annonce réelle (promo) : lien interne, lien externe (sponsored) ou carte simple. Clic compté par l'API. */
+function PromoCard({ p, c, className, label }) {
+  const ext = /^https?:/.test(p.link || "");
+  const img = p.image_url ? (/^https?:|^\//.test(p.image_url) ? p.image_url : uploadUrl(p.image_url)) : null;
+  const inner = (
+    <>
+      {img && <><img className={s.adImg} src={img} alt="" loading="lazy" /><span className={s.adShade} /></>}
+      <span className={s.adBody}>
+        {p.sponsored && <span className={s.adKicker}>{c.sponsored}</span>}
+        <span className={s.adTitle} style={{ display: "block" }}>{p.title}</span>
+        {p.body && <span className={s.adText}>{p.body}</span>}
+      </span>
+      {p.cta_label && <span className={s.adCta} style={{ position: "relative", zIndex: 1 }}>{p.cta_label}<ArrowUpRight size={14} aria-hidden="true" /></span>}
+    </>
+  );
+  const click = () => api.promos.clicked(p.id);
+  const aria = label ? `${label} : ${p.title}` : p.title;
+  if (!p.link) return <div className={className} aria-label={aria}>{inner}</div>;
+  return ext
+    ? <a href={p.link} target="_blank" rel="noopener noreferrer sponsored" className={className} onClick={click} aria-label={aria}>{inner}</a>
+    : <Link to={p.link} className={className} onClick={click} aria-label={aria}>{inner}</Link>;
+}
+
 /** « À la une » : vraies annonces GET /api/v1/promos?placement=app_home. Vide ou erreur : section masquée. */
-function Featured({ c, i }) {
-  const [items, setItems] = useState([]);
+function Featured({ c, i, items }) {
   const [active, setActive] = useState(0);
   const track = useRef(null);
-  useEffect(() => {
-    let on = true;
-    api.promos.serve("app_home", 5).then((r) => on && Array.isArray(r) && setItems(r.filter((p) => p && p.id && p.title))).catch(() => {});
-    return () => { on = false; };
-  }, []);
   const onScroll = useCallback(() => {
     const el = track.current; if (!el || !el.children.length) return;
     const w = el.children[0].getBoundingClientRect().width + 12;
@@ -107,27 +124,7 @@ function Featured({ c, i }) {
     <section className={`${s.section} ${s.reveal}`} style={{ "--i": i }} aria-labelledby="rf-featured">
       <SectionHead Icon={Sparkles} title={c.featured} id="rf-featured" />
       <div ref={track} className={s.carousel} onScroll={onScroll}>
-        {items.map((p, k) => {
-          const ext = /^https?:/.test(p.link || "");
-          const img = p.image_url ? (/^https?:|^\//.test(p.image_url) ? p.image_url : uploadUrl(p.image_url)) : null;
-          const inner = (
-            <>
-              {img && <><img className={s.adImg} src={img} alt="" loading="lazy" /><span className={s.adShade} /></>}
-              <span className={s.adBody}>
-                {p.sponsored && <span className={s.adKicker}>{c.sponsored}</span>}
-                <span className={s.adTitle} style={{ display: "block" }}>{p.title}</span>
-                {p.body && <span className={s.adText}>{p.body}</span>}
-              </span>
-              {p.cta_label && <span className={s.adCta} style={{ position: "relative", zIndex: 1 }}>{p.cta_label}<ArrowUpRight size={14} aria-hidden="true" /></span>}
-            </>
-          );
-          const click = () => api.promos.clicked(p.id);
-          const label = c.slide(k + 1, items.length);
-          if (!p.link) return <div key={p.id} className={s.ad} aria-label={label}>{inner}</div>;
-          return ext
-            ? <a key={p.id} href={p.link} target="_blank" rel="noopener noreferrer sponsored" className={s.ad} onClick={click} aria-label={`${label} : ${p.title}`}>{inner}</a>
-            : <Link key={p.id} to={p.link} className={s.ad} onClick={click} aria-label={`${label} : ${p.title}`}>{inner}</Link>;
-        })}
+        {items.map((p, k) => <PromoCard key={p.id} p={p} c={c} className={s.ad} label={c.slide(k + 1, items.length)} />)}
       </div>
       {items.length > 1 && (
         <div className={s.dots}>
@@ -138,8 +135,15 @@ function Featured({ c, i }) {
   );
 }
 
+/** Fil mêlé, comme dans l'app : une annonce après chaque groupe de 3 restaurants (jamais d'annonce seule). */
+function mix(restos, promos) {
+  const out = []; let k = 0;
+  restos.forEach((r, n) => { out.push({ r }); if ((n + 1) % 3 === 0 && k < promos.length) out.push({ promo: promos[k++] }); });
+  return out;
+}
+
 /** « Une petite faim ? » : restaurants de GET /api/v1/restaurant/home (featured) avec photo. Rien de vrai : section masquée. */
-function Hungry({ c, i }) {
+function Hungry({ c, i, promos = [] }) {
   const [list, setList] = useState([]);
   useEffect(() => {
     let on = true;
@@ -155,10 +159,52 @@ function Hungry({ c, i }) {
     <section className={`${s.section} ${s.reveal}`} style={{ "--i": i }} aria-labelledby="rf-hungry">
       <SectionHead Icon={Flame} title={c.hungry} sub={c.hungrySub} id="rf-hungry" />
       <div className={s.feed}>
-        {list.map((r) => (
-          <Link key={r.id} to={`/restaurant/r/${r.slug}`} className={s.resto}>
-            <img src={r.src} alt="" loading="lazy" />
-            <span>{r.name}</span>
+        {mix(list, promos).map((x) => x.promo
+          ? <PromoCard key={`p${x.promo.id}`} p={x.promo} c={c} className={`${s.ad} ${s.feedAd}`} />
+          : (
+            <Link key={x.r.id} to={`/restaurant/r/${x.r.slug}`} className={s.resto}>
+              <img src={x.r.src} alt="" loading="lazy" />
+              <span>{x.r.name}</span>
+            </Link>
+          ))}
+      </div>
+    </section>
+  );
+}
+
+/** Bande boutique : une vraie boutique de GET /api/v1/shopping/home et ses produits avec photo. Rien de vrai : masquée. */
+function ShopBand({ c, i }) {
+  const [band, setBand] = useState(null);
+  useEffect(() => {
+    let on = true;
+    api.shop.home().then((d) => {
+      if (!on || !d) return;
+      const seen = new Set();
+      const products = [...(d.featured || []), ...(d.best_sellers || []), ...(d.newest || [])]
+        .filter((p) => p && p.id && p.title && !seen.has(p.id) && seen.add(p.id))
+        .map((p) => ({ ...p, src: p.image ? uploadUrl(p.image) : null })).filter((p) => p.src);
+      for (const shop of d.shops || []) {
+        if (!shop?.slug || !shop.name) continue;
+        const items = products.filter((p) => p.shop?.id === shop.id);
+        if (items.length) { setBand({ shop, items: items.slice(0, 12), logo: shop.logo ? uploadUrl(shop.logo) : null }); return; }
+      }
+    }).catch(() => {});
+    return () => { on = false; };
+  }, []);
+  if (!band) return null;
+  const { shop, items, logo } = band;
+  return (
+    <section className={`${s.section} ${s.band} ${s.reveal}`} style={{ "--i": i }} aria-labelledby="rf-shop">
+      <div className={s.bandHead}>
+        {logo ? <img className={s.bandLogo} src={logo} alt="" /> : <span className={s.badge} aria-hidden="true"><ShoppingBag size={22} /></span>}
+        <div className={s.bandTitle}><h2 id="rf-shop">{shop.name}</h2>{(shop.city || shop.tagline) && <p>{shop.city || shop.tagline}</p>}</div>
+        <Link to={`/shopping/boutique/${shop.slug}`} className={s.bandLink}>{c.seeShop}<ArrowRight size={14} aria-hidden="true" /></Link>
+      </div>
+      <div className={s.bandTrack}>
+        {items.map((p) => (
+          <Link key={p.id} to={`/shopping/produit/${p.id}`} className={s.product}>
+            <span className={s.productImg}><img src={p.src} alt="" loading="lazy" /></span>
+            <span className={s.productTitle}>{p.title}</span>
           </Link>
         ))}
       </div>
@@ -177,6 +223,13 @@ export default function AccueilRafiki() {
   useEffect(() => { const v = new URLSearchParams(window.location.search).get("rf"); if (v === "ardoise" || v === "orange") setPreview(v); }, []);
   const theme = effective === "dark" ? "dark" : preview || "orange";
   const [all, setAll] = useState(false);
+  // Annonces réelles (placement app_home) : les 3 premières dans « À la une », les suivantes mêlées au fil restaurants.
+  const [promos, setPromos] = useState([]);
+  useEffect(() => {
+    let on = true;
+    api.promos.serve("app_home", 8).then((r) => on && Array.isArray(r) && setPromos(r.filter((p) => p && p.id && p.title))).catch(() => {});
+    return () => { on = false; };
+  }, []);
 
   return (
     <div className={s.root} data-rf={theme}>
@@ -188,8 +241,9 @@ export default function AccueilRafiki() {
         <section aria-label={c.services} className={s.reveal} style={{ "--i": 1 }}>
           <ServiceGrid lang={lang} c={c} onAll={() => setAll(true)} />
         </section>
-        <Featured c={c} i={2} />
-        <Hungry c={c} i={3} />
+        <Featured c={c} i={2} items={promos.slice(0, 3)} />
+        <Hungry c={c} i={3} promos={promos.slice(3)} />
+        <ShopBand c={c} i={4} />
       </div>
       <AllServicesSheet open={all} onClose={() => setAll(false)} lang={lang} c={c} />
     </div>

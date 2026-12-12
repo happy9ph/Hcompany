@@ -212,3 +212,23 @@ button.allTile:active { transform: scale(0.97); }
 .close:focus-visible { outline: 3px solid var(--rf-accent); outline-offset: 2px; }
 .allGrid { display: grid; gap: var(--rf-gap); grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: clamp(7rem, 30vw, 8.75rem); }
 @media (max-width: 329px) { .allGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Annonce dans le fil : même carte que « À la une », à la largeur de la colonne */
+.feedAd { display: flex; break-inside: avoid; margin-bottom: 10px; width: 100%; min-height: 200px; max-height: none; }
+
+/* Bande boutique (rayon 30), produits en défilement horizontal */
+.band { background: var(--rf-tile); border-radius: 30px; padding: 16px 0 16px 16px; }
+.bandHead { display: flex; align-items: center; gap: 12px; padding-right: 16px; margin-bottom: 12px; }
+.bandLogo { width: 40px; height: 40px; flex: none; border-radius: 13px; object-fit: cover; background: var(--rf-page); }
+.bandTitle { min-width: 0; flex: 1; }
+.bandTitle h2 { font-size: 1.125rem; font-weight: 800; letter-spacing: -0.3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bandTitle p { font-size: 0.8125rem; color: var(--rf-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bandLink { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; flex: none; font-size: 0.875rem; font-weight: 700; color: var(--rf-accent); text-decoration: none; }
+.bandLink:focus-visible, .product:focus-visible { outline: 3px solid var(--rf-accent); outline-offset: 2px; border-radius: 12px; }
+.bandTrack { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; padding-right: 16px; }
+.bandTrack::-webkit-scrollbar { display: none; }
+.product { flex: 0 0 136px; scroll-snap-align: start; color: var(--rf-ink); text-decoration: none; }
+@media (min-width: 1024px) { .product { flex-basis: 168px; } }
+.productImg { display: block; aspect-ratio: 4 / 5; border-radius: 18px; overflow: hidden; background: var(--rf-page); }
+.productImg img { width: 100%; height: 100%; object-fit: cover; }
+.productTitle { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 6px; font-size: 0.8125rem; font-weight: 700; line-height: 1.3; }

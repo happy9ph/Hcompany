@@ -30,11 +30,11 @@ export const COPY = {
   fr: {
     hello: "Bonjour", sub: "Que fait-on aujourd'hui ?", services: "Services", all: "Tous les services", soon: "Bientôt", soonLong: "Bientôt disponible",
     close: "Fermer", featured: "À la une", sponsored: "Sponsorisé", hungry: "Une petite faim ?", hungrySub: "Les restaurants du moment, près de chez vous",
-    slide: (i, n) => `Annonce ${i} sur ${n}`,
+    slide: (i, n) => `Annonce ${i} sur ${n}`, seeShop: "Voir la boutique",
   },
   en: {
     hello: "Hello", sub: "What shall we do today?", services: "Services", all: "All services", soon: "Soon", soonLong: "Coming soon",
     close: "Close", featured: "Featured", sponsored: "Sponsored", hungry: "Feeling hungry?", hungrySub: "Restaurants of the moment, near you",
-    slide: (i, n) => `Ad ${i} of ${n}`,
+    slide: (i, n) => `Ad ${i} of ${n}`, seeShop: "Visit the store",
   },
 };

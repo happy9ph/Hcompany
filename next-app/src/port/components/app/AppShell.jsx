@@ -186,21 +186,21 @@ export default function AppShell() {
             <Link to="/connexion" state={{ redirectTo: location.pathname }} className="inline-flex shrink-0 whitespace-nowrap items-center rounded-full bg-ink text-cream text-sm font-medium px-4 py-2 hover:bg-coffee-dark">{fr ? "Se connecter" : "Sign in"}</Link>
           </>)}
         </header>
-        <main id="app-main" className="flex-1 min-w-0 pb-24 md:pb-10"><Outlet context={{ first }} /></main>
+        <main id="app-main" className={`flex-1 min-w-0 ${location.pathname === "/app" ? "pb-10" : "pb-24"} md:pb-10`}><Outlet context={{ first }} /></main>
       </div>
 
       {gate && <LoginGateModal onClose={() => setGate(false)} redirectTo={location.pathname} />}
       <IntegrationsModal open={integ} onClose={() => setInteg(false)} fr={fr} />
       {palette && <SearchPalette fr={fr} onClose={() => setPalette(false)} onGo={(to) => { setPalette(false); navigate(to); }} />}
 
-      {/* Barre du bas — mobile */}
-      <nav aria-label={fr ? "Navigation rapide" : "Quick navigation"} className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-surface/95 backdrop-blur border-t border-line pb-[env(safe-area-inset-bottom)]">
+      {/* Barre du bas — mobile (masquée sur l'accueil /app, comme dans l'app Rafiki) */}
+      {location.pathname !== "/app" && <nav aria-label={fr ? "Navigation rapide" : "Quick navigation"} className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-surface/95 backdrop-blur border-t border-line pb-[env(safe-area-inset-bottom)]">
         <div className="grid grid-cols-4 text-[11px]">
           {MOBILE_TABS.map(({ to, end, Icon, ...t }) => (
             <NavLink key={to} to={to} end={end} className={({ isActive }) => `flex flex-col items-center gap-1 py-2.5 ${isActive ? "text-coffee-dark font-semibold" : "text-ink-soft"}`}><Icon size={19} strokeWidth={1.7} />{(t[lang] || t.fr).replace(" sur la carte", "").replace(" on the map", "")}</NavLink>
           ))}
         </div>
-      </nav>
+      </nav>}
     </div>
   );
 }
