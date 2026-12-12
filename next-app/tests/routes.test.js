@@ -51,7 +51,7 @@ describe("inventaire des routes (Vite → Next)", () => {
   it("chaque page appelle PageRenderer avec sa propre route", () => {
     for (const r of pages.filter((x) => x.layout !== "home" && x.layout !== "port")) {
       const src = fs.readFileSync(pageFile(r), "utf8");
-      if (src.includes("@/port/")) continue; // page reprise de Vite (src/port)
+      if (src.includes("@/port/") || src.includes("@/components/accueil/")) continue; // page reprise de Vite (src/port) ou accueil /app refait (src/components/accueil)
       expect(src, r.vite).toContain(`id=${JSON.stringify(r.vite)}`);
     }
   });

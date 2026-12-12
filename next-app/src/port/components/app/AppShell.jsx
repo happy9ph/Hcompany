@@ -6,7 +6,7 @@ import { BedDouble, Bus, ChevronsLeft, ChevronsRight, FileText, GraduationCap, H
 import { useUser } from "../../context/Usercontext.jsx";
 import { useRegion } from "../../context/RegionContext.jsx";
 import { useLanguage } from "../../context/LanguageContext.jsx";
-import Logo from "../ui/Logo.jsx";
+import RafikiBrand from "@/components/brand/RafikiBrand.jsx";
 import BackButton from "../ui/BackButton.jsx";
 import { homeFor } from "../../lib/home.js";
 import NotificationBell from "../layout/NotificationBell.jsx";
@@ -131,7 +131,7 @@ export default function AppShell() {
       <aside data-app-sidebar ref={aside} aria-label={fr ? "Navigation" : "Navigation"} data-testid="sidebar"
         className={`hidden md:flex fixed inset-y-0 left-0 z-30 flex-col bg-surface text-ink border-r border-line overflow-hidden ${dragging ? "" : "transition-[width] duration-200"}`} style={{ width: w }}>
         <div className={`h-16 shrink-0 flex items-center ${prefs.rail ? "justify-center" : "justify-between px-4"} border-b border-line`}>
-          <Link to="/" className="flex items-center gap-2.5 min-w-0"><Logo size={30} />{!prefs.rail && <span className="font-display text-lg truncate">H-Company</span>}</Link>
+          <Link to="/app" aria-label="Rafiki, from Hcompany" className="flex items-center min-w-0"><RafikiBrand size={32} compact={prefs.rail} /></Link>
           {!prefs.rail && <button onClick={() => set({ rail: true })} aria-label={fr ? "Réduire la barre latérale" : "Collapse sidebar"} className="w-8 h-8 rounded-lg text-ink-soft hover:bg-latte-soft flex items-center justify-center"><ChevronsLeft size={16} /></button>}
         </div>
         <div className={`px-3 pt-4 ${prefs.rail ? "flex justify-center" : ""}`}>
@@ -164,7 +164,7 @@ export default function AppShell() {
         <div className="md:hidden fixed inset-0 z-50">
           <button aria-label="Fermer" className="absolute inset-0 bg-black/50" onClick={() => setDrawer(false)} />
           <div role="dialog" aria-modal="true" className="absolute inset-y-0 left-0 w-[82%] max-w-xs bg-surface text-ink flex flex-col">
-            <div className="h-16 px-4 flex items-center justify-between border-b border-line"><span className="flex items-center gap-2.5"><Logo size={28} /><span className="font-display text-lg">H-Company</span></span><button onClick={() => setDrawer(false)} aria-label="Fermer" className="w-9 h-9 rounded-lg hover:bg-latte-soft flex items-center justify-center"><X size={18} /></button></div>
+            <div className="h-16 px-4 flex items-center justify-between border-b border-line"><RafikiBrand size={30} compact /><button onClick={() => setDrawer(false)} aria-label="Fermer" className="w-9 h-9 rounded-lg hover:bg-latte-soft flex items-center justify-center"><X size={18} /></button></div>
             <nav className="flex-1 overflow-y-auto px-3 py-5"><NavItems lang={lang} rail={false} onNavigate={() => setDrawer(false)} /></nav>
             {isAuthenticated && <div className="p-3 border-t border-line"><button onClick={() => signOut()} className="w-full flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-ink-soft hover:bg-latte-soft"><LogOut size={18} />{fr ? "Se déconnecter" : "Sign out"}</button></div>}
           </div>
@@ -176,7 +176,7 @@ export default function AppShell() {
         <header data-app-topbar className="sticky top-0 z-20 h-16 bg-cream/90 backdrop-blur border-b border-line flex items-center gap-2 px-3 sm:px-5">
           <button onClick={() => setDrawer(true)} aria-label="Menu" className="md:hidden w-10 h-10 rounded-xl hover:bg-latte-soft flex items-center justify-center"><Menu size={20} /></button>
           <button onClick={() => set({ hidden: !prefs.hidden })} aria-pressed={prefs.hidden} aria-label={prefs.hidden ? (fr ? "Afficher la barre latérale" : "Show sidebar") : (fr ? "Masquer la barre latérale" : "Hide sidebar")} className="hidden md:flex w-10 h-10 rounded-xl hover:bg-latte-soft items-center justify-center text-ink-soft"><PanelLeft size={19} /></button>
-          {location.pathname !== "/app" ? <BackButton fallback="/app" compact className="md:hidden" /> : <Link to="/app" className="md:hidden flex items-center gap-2"><Logo size={26} /></Link>}
+          {location.pathname !== "/app" ? <BackButton fallback="/app" compact className="md:hidden" /> : <Link to="/app" aria-label="Rafiki, from Hcompany" className="md:hidden flex items-center min-w-0"><RafikiBrand size={30} compact /></Link>}
           {location.pathname !== "/app" && <BackButton fallback="/app" className="hidden md:inline-flex" />}
           <button onClick={() => setPalette(true)} className="hidden md:flex flex-1 min-w-0 max-w-xl items-center gap-2.5 whitespace-nowrap overflow-hidden rounded-xl bg-latte-soft/60 hover:bg-latte-soft px-4 py-2.5 text-sm text-ink-soft text-left"><Search size={16} />{fr ? "Rechercher un service, une page…" : "Search a service, a page…"}</button>
           <div className="flex-1" />
