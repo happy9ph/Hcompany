@@ -7,78 +7,67 @@
 // Pas de bannière promotionnelle des services à venir (réservée à l'app). Pas d'emoji.
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { ArrowRight, ArrowUpRight, Clock3, Compass, FileText, Flame, GraduationCap, MapPin, Package, ShoppingBag, Sparkles, UtensilsCrossed, X, Zap } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Clock3, Compass, FileText, Flame, GraduationCap, MapPin, Package, ShoppingBag, Sparkles, UtensilsCrossed, Zap } from "lucide-react";
 import { Link, useOutletContext } from "@/port/router.jsx";
 import { useLanguage } from "@/port/context/LanguageContext.jsx";
 import { useTheme } from "@/port/context/ThemeContext.jsx";
 import { usePageMeta } from "@/port/components/ui/HeadManager.jsx";
 import { api, uploadUrl } from "@/port/lib/api.js";
-import { ALL_ORDER, COPY, DISCOVER, HOME_GRID, SERVICES, SHORTCUTS } from "./services.js";
+import { AVAILABLE, COPY, DISCOVER, SERVICES, SHORTCUTS, UPCOMING } from "./services.js";
 import { PHOTOS } from "../afrique-photos.js";
 
 const SHORTCUT_ICONS = { Package, MapPin, UtensilsCrossed, ShoppingBag, FileText, GraduationCap };
 import s from "./accueil.module.css";
 
-const SIZE_CLASS = { big: s.big, medium: s.medium, compact: s.compact };
+const VARIANT = { hero: s.hero, card: s.card, soonTile: s.soonTile };
 
 /** Une tuile de service : un seul élément focalisable, libellé complet « nom, description, état ». */
-export function ServiceTile({ id, size = "compact", lang = "fr", c, area = false, priority = false, onNavigate, index }) {
+export function ServiceTile({ id, variant = "card", lang = "fr", c, priority = false, index }) {
   const sv = SERVICES[id];
   const desc = sv[lang] || sv.fr;
   const soon = sv.status !== "available" || !sv.to;
-  const cls = `${s.tile} ${SIZE_CLASS[size]} ${soon ? s.soon : ""} ${index !== undefined ? s.pop : ""}`;
-  const style = { "--glow": sv.glow, ...(area ? { gridArea: id } : {}), ...(index !== undefined ? { "--t": index } : {}) };
+  const cls = `${s.tile} ${VARIANT[variant]} ${soon ? s.soon : ""} ${index !== undefined ? s.pop : ""}`;
+  const style = { "--glow": sv.glow, gridArea: soon ? undefined : id, ...(index !== undefined ? { "--t": index } : {}) };
   const body = (
     <>
       <span className={s.glow} aria-hidden="true" />
+      <span className={s.head}>
+        <span className={s.title}>{sv.name}</span>
+        <span className={s.desc}>{desc}</span>
+        {soon && <span className={s.pill}><Clock3 size={11} strokeWidth={2.4} aria-hidden="true" />{c.soon}</span>}
+      </span>
+      {!soon && variant === "hero" && <span className={s.open} aria-hidden="true">{c.open}<ArrowRight size={15} strokeWidth={2.4} /></span>}
       {!soon && <span className={s.go} aria-hidden="true"><ArrowUpRight size={16} strokeWidth={2.4} /></span>}
-      <span className={s.title}>{sv.name}</span>
-      {size === "big" && <span className={s.desc}>{desc}</span>}
-      {soon && <span className={s.pill}><Clock3 size={11} strokeWidth={2.4} aria-hidden="true" />{c.soon}</span>}
       <span className={s.visual} aria-hidden="true">
         <Image src={`/images/services/${sv.img}.png`} alt="" width={sv.w} height={sv.h} priority={priority}
-          sizes={size === "big" ? "(min-width: 1024px) 400px, 50vw" : size === "medium" ? "(min-width: 1024px) 260px, 34vw" : "(min-width: 1024px) 200px, 30vw"} />
+          sizes={variant === "hero" ? "(min-width: 1024px) 480px, 55vw" : "(min-width: 1024px) 260px, 45vw"} />
       </span>
     </>
   );
   if (soon) return <div role="link" aria-disabled="true" tabIndex={0} aria-label={`${sv.name}, ${desc}, ${c.soonLong}`} className={cls} style={style}>{body}</div>;
-  return <Link to={sv.to} aria-label={`${sv.name}, ${desc}`} className={cls} style={style} onClick={onNavigate}>{body}</Link>;
+  return <Link to={sv.to} aria-label={`${sv.name}, ${desc}`} className={cls} style={style}>{body}</Link>;
 }
 
-/** Grille de l'accueil : 5 services + « Tous les services ». */
-export function ServiceGrid({ lang, c, onAll }) {
+/** Section Services : les services disponibles en mosaïque, puis ceux à venir, à part et en retrait. */
+export function ServiceGrid({ lang, c }) {
   return (
-    <div className={s.grid}>
-      {HOME_GRID.map(({ key, size }, k) => <ServiceTile key={key} id={key} size={size} lang={lang} c={c} area priority={key === "food"} index={k} />)}
-      <button type="button" onClick={onAll} aria-haspopup="dialog" className={`${s.tile} ${s.compact} ${s.allTile} ${s.pop}`} style={{ "--t": HOME_GRID.length }}>
-        <span className={s.allTitle}>{c.all}</span>
-        <span className={s.arrow} aria-hidden="true"><ArrowRight size={20} strokeWidth={2.4} /></span>
-      </button>
-    </div>
-  );
-}
-
-/** Feuille « Tous les services » : <dialog> natif (focus piégé, Échap ferme). */
-function AllServicesSheet({ open, onClose, lang, c }) {
-  const ref = useRef(null);
-  useEffect(() => {
-    const d = ref.current; if (!d) return;
-    if (open && !d.open) d.showModal();
-    if (!open && d.open) d.close();
-  }, [open]);
-  return (
-    <dialog ref={ref} className={s.sheet} aria-labelledby="rf-all-title" onClose={onClose} onClick={(e) => { if (e.target === ref.current) onClose(); }}>
-      <div className={s.sheetInner}>
-        <div className={s.grabber} aria-hidden="true" />
-        <div className={s.sheetHead}>
-          <h2 id="rf-all-title">{c.all}</h2>
-          <button type="button" className={s.close} onClick={onClose} aria-label={c.close}><X size={20} /></button>
-        </div>
-        <div className={s.allGrid}>
-          {ALL_ORDER.map((id) => <ServiceTile key={id} id={id} size="compact" lang={lang} c={c} onNavigate={onClose} />)}
-        </div>
+    <>
+      <div className={s.servicesHead}>
+        <h2 id="rf-services">{c.services}</h2>
+        <p className={s.count}>
+          <span className={s.dotOk} aria-hidden="true" /><span>{c.available(AVAILABLE.length)}</span>
+          <span className={s.sep} aria-hidden="true">·</span>
+          <span className={s.dotSoon} aria-hidden="true" /><span>{c.upcoming(UPCOMING.length)}</span>
+        </p>
       </div>
-    </dialog>
+      <div className={s.grid}>
+        {AVAILABLE.map((key, k) => <ServiceTile key={key} id={key} variant={key === "food" ? "hero" : "card"} lang={lang} c={c} priority={key === "food"} index={k} />)}
+      </div>
+      <p className={s.soonLabel}><Clock3 size={14} strokeWidth={2.4} aria-hidden="true" />{c.soonTitle}</p>
+      <div className={s.soonRow}>
+        {UPCOMING.map((key, k) => <ServiceTile key={key} id={key} variant="soonTile" lang={lang} c={c} index={AVAILABLE.length + k} />)}
+      </div>
+    </>
   );
 }
 
@@ -277,7 +266,6 @@ export default function AccueilRafiki() {
   const [preview, setPreview] = useState(null);
   useEffect(() => { const v = new URLSearchParams(window.location.search).get("rf"); if (v === "ardoise" || v === "orange") setPreview(v); }, []);
   const theme = effective === "dark" ? "dark" : preview || "orange";
-  const [all, setAll] = useState(false);
   // Date du jour et salutation selon l'heure : calculées après le montage (heure locale du visiteur, aucun écart d'hydratation).
   const [now, setNow] = useState(null);
   useEffect(() => { setNow(new Date()); }, []);
@@ -299,8 +287,8 @@ export default function AccueilRafiki() {
           <h1>{greet}{first ? `, ${first}` : ""}</h1>
           <p className={s.sub}>{c.sub}</p>
         </header>
-        <section aria-label={c.services} className={s.reveal} style={{ "--i": 1 }}>
-          <ServiceGrid lang={lang} c={c} onAll={() => setAll(true)} />
+        <section aria-labelledby="rf-services" className={s.reveal} style={{ "--i": 1 }}>
+          <ServiceGrid lang={lang} c={c} />
         </section>
         <Shortcuts c={c} lang={lang} i={2} />
         <Featured c={c} i={3} items={promos.slice(0, 3)} />
@@ -308,7 +296,6 @@ export default function AccueilRafiki() {
         <Hungry c={c} i={5} promos={promos.slice(3)} />
         <ShopBand c={c} i={6} />
       </div>
-      <AllServicesSheet open={all} onClose={() => setAll(false)} lang={lang} c={c} />
     </div>
   );
 }

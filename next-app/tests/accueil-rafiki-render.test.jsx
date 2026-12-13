@@ -34,6 +34,8 @@ describe("accueil /app : sections pilotées par les données", () => {
     expect(screen.getByRole("heading", { level: 1, name: /^(Bonjour|Bonsoir)$/ })).toBeTruthy();
     expect(screen.getByRole("link", { name: "H-Food, Restaurants et commandes" }).getAttribute("href")).toBe("/restaurant");
     expect(screen.getByRole("link", { name: "H-Transport, Voyages en bus, Bientôt disponible" }).getAttribute("aria-disabled")).toBe("true");
+    expect(screen.getByRole("link", { name: "H-Learning, Formations Hcompany" }).getAttribute("href")).toBe("/formations");
+    expect(screen.getByText("5 disponibles")).toBeTruthy();
     await new Promise((r) => setTimeout(r, 20));
     expect(screen.queryByText("À la une")).toBeNull();
     expect(screen.queryByText("Une petite faim ?")).toBeNull();

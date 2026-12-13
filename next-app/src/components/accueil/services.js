@@ -14,14 +14,10 @@ export const SERVICES = {
   services: { glow: "100, 116, 139", name: "H-Services", fr: "Tourisme, traduction, techniciens…", en: "Tourism, translation, technicians…", img: "services", w: 489, h: 313, to: null, status: "soon" },
 };
 
-/** Grille de l'accueil : H-Food domine, Shopping et Colis moyens, Money et Transport compacts, puis « Tous les services ». */
-export const HOME_GRID = [
-  { key: "food", size: "big" },
-  { key: "shopping", size: "medium" },
-  { key: "colis", size: "medium" },
-  { key: "money", size: "compact" },
-  { key: "transport", size: "compact" },
-];
+/** Section Services : d'abord les services disponibles (H-Food en tête), puis ceux à venir. L'état vient de SERVICES. */
+export const ORDER = ["food", "shopping", "colis", "money", "learning", "transport", "lodging", "services"];
+export const AVAILABLE = ORDER.filter((k) => SERVICES[k].status === "available");
+export const UPCOMING = ORDER.filter((k) => SERVICES[k].status !== "available");
 
 /** Raccourcis : vraies pages du site, aucune donnée. */
 export const SHORTCUTS = [
@@ -43,17 +39,14 @@ export const DISCOVER = [
     en: { kicker: "H-Colis", title: "Your parcels, door to door", text: "Prepare a shipment and follow it from your space.", cta: "Send a parcel" } },
 ];
 
-/** Ordre de la feuille « Tous les services » (identique à l'app). */
-export const ALL_ORDER = ["money", "food", "colis", "shopping", "learning", "transport", "lodging", "services"];
-
 export const COPY = {
   fr: {
-    hello: "Bonjour", evening: "Bonsoir", sub: "Que fait-on aujourd'hui ?", shortcuts: "Raccourcis", discover: "À découvrir", open: "Ouvrir", services: "Services", all: "Tous les services", soon: "Bientôt", soonLong: "Bientôt disponible",
+    hello: "Bonjour", evening: "Bonsoir", sub: "Que fait-on aujourd'hui ?", shortcuts: "Raccourcis", discover: "À découvrir", open: "Ouvrir", services: "Services", soonTitle: "Bientôt disponibles", available: (n) => `${n} disponibles`, upcoming: (n) => `${n} bientôt`, soon: "Bientôt", soonLong: "Bientôt disponible",
     close: "Fermer", featured: "À la une", sponsored: "Sponsorisé", hungry: "Une petite faim ?", hungrySub: "Les restaurants du moment, près de chez vous",
     slide: (i, n) => `Annonce ${i} sur ${n}`, seeShop: "Voir la boutique",
   },
   en: {
-    hello: "Hello", evening: "Good evening", sub: "What shall we do today?", shortcuts: "Shortcuts", discover: "Discover", open: "Open", services: "Services", all: "All services", soon: "Soon", soonLong: "Coming soon",
+    hello: "Hello", evening: "Good evening", sub: "What shall we do today?", shortcuts: "Shortcuts", discover: "Discover", open: "Open", services: "Services", soonTitle: "Coming soon", available: (n) => `${n} available`, upcoming: (n) => `${n} coming soon`, soon: "Soon", soonLong: "Coming soon",
     close: "Close", featured: "Featured", sponsored: "Sponsored", hungry: "Feeling hungry?", hungrySub: "Restaurants of the moment, near you",
     slide: (i, n) => `Ad ${i} of ${n}`, seeShop: "Visit the store",
   },

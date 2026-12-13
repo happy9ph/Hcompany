@@ -2,19 +2,16 @@
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
-import { ALL_ORDER, COPY, HOME_GRID, SERVICES } from "../src/components/accueil/services.js";
+import { AVAILABLE, COPY, ORDER, SERVICES, UPCOMING } from "../src/components/accueil/services.js";
 
 const dir = path.join(process.cwd(), "src/components/accueil");
 const sources = fs.readdirSync(dir).map((f) => fs.readFileSync(path.join(dir, f), "utf8")).join("\n");
 
 describe("accueil /app (design Rafiki)", () => {
-  it("grille : H-Food, H-Shopping, H-Colis, H-Money, H-Transport dans cet ordre", () => {
-    expect(HOME_GRID.map((t) => t.key)).toEqual(["food", "shopping", "colis", "money", "transport"]);
-    expect(HOME_GRID.map((t) => t.size)).toEqual(["big", "medium", "medium", "compact", "compact"]);
-  });
-  it("« Tous les services » : les 8 services, ordre de l'app", () => {
-    expect(ALL_ORDER).toEqual(["money", "food", "colis", "shopping", "learning", "transport", "lodging", "services"]);
-    expect(new Set(ALL_ORDER)).toEqual(new Set(Object.keys(SERVICES)));
+  it("services disponibles d'abord (H-Food en tête), puis les 3 à venir", () => {
+    expect(AVAILABLE).toEqual(["food", "shopping", "colis", "money", "learning"]);
+    expect(UPCOMING).toEqual(["transport", "lodging", "services"]);
+    expect(new Set(ORDER)).toEqual(new Set(Object.keys(SERVICES)));
   });
   it("un service « Bientôt » n'a aucun lien ; un service disponible en a un", () => {
     for (const [k, sv] of Object.entries(SERVICES)) {
