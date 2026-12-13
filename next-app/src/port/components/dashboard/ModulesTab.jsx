@@ -3,6 +3,7 @@ import { useEffect, useState, useCallback } from "react";
 import { Link } from "@/port/router.jsx";
 import { ArrowUpRight, Check, Loader2, Plus, Trash2, UserPlus, Users } from "lucide-react";
 import { api } from "../../lib/api.js";
+import { seatsLabel } from "../../lib/learningSeats.js";
 import { useUser } from "../../context/Usercontext.jsx";
 import { useLanguage } from "../../context/LanguageContext.jsx";
 import { useToast } from "../../context/ToastContext.jsx";
@@ -74,7 +75,7 @@ export function ModulesTab({ state, setState, onOpen }) {
   );
 }
 
-function LearningInline() {
+export function LearningInline() {
   const { lang } = useLanguage();
   const fr = lang === "fr";
   const { withAuth } = useUser();
@@ -107,7 +108,7 @@ function LearningInline() {
       <div className="rounded-2xl bg-latte-soft p-5 flex flex-wrap gap-x-8 gap-y-2 text-sm">
         <div><p className="text-xs text-ink-faint">{fr ? "Bouquet" : "Plan"}</p><p className="text-ink font-medium">{sub.plan_name}</p></div>
         <div><p className="text-xs text-ink-faint">{team ? (fr ? "Équipe" : "Team") : (fr ? "Type" : "Type")}</p><p className="text-ink font-medium">{team ? (sub.org_name || "—") : (fr ? "Individuel" : "Individual")}</p></div>
-        <div><p className="text-xs text-ink-faint">{fr ? "Places" : "Seats"}</p><p className="text-ink font-medium">{(sub.members || []).length + 1} / {sub.seats}</p></div>
+        <div><p className="text-xs text-ink-faint">{fr ? "Places" : "Seats"}</p><p className="text-ink font-medium" data-testid="learning-seats">{seatsLabel(sub, fr)}</p></div>
         {sub.days_left != null && <div><p className="text-xs text-ink-faint">{fr ? "Jours restants" : "Days left"}</p><p className="text-ink font-medium">{sub.days_left}</p></div>}
       </div>
       {sub.is_owner && sub.seats > 1 && (
