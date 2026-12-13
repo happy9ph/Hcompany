@@ -7,7 +7,7 @@
 // Pas de bannière promotionnelle des services à venir (réservée à l'app). Pas d'emoji.
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { ArrowRight, ArrowUpRight, Clock3, Compass, FileText, Flame, GraduationCap, MapPin, Package, ShoppingBag, Sparkles, UtensilsCrossed, Zap } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ChevronRight, Clock3, Compass, FileText, Flame, GraduationCap, MapPin, Package, ShoppingBag, Sparkles, UtensilsCrossed, Zap } from "lucide-react";
 import { Link, useOutletContext } from "@/port/router.jsx";
 import { useLanguage } from "@/port/context/LanguageContext.jsx";
 import { useTheme } from "@/port/context/ThemeContext.jsx";
@@ -19,37 +19,36 @@ import { PHOTOS } from "../afrique-photos.js";
 const SHORTCUT_ICONS = { Package, MapPin, UtensilsCrossed, ShoppingBag, FileText, GraduationCap };
 import s from "./accueil.module.css";
 
-const VARIANT = { hero: s.hero, card: s.card, soonTile: s.soonTile };
-
-/** Une tuile de service : un seul élément focalisable, libellé complet « nom, description, état ». */
-export function ServiceTile({ id, variant = "card", lang = "fr", c, priority = false, index }) {
+/** Un service du lanceur : un seul élément focalisable, libellé complet « nom, description, état ». */
+export function ServiceTile({ id, lang = "fr", c, priority = false, index }) {
   const sv = SERVICES[id];
   const desc = sv[lang] || sv.fr;
   const soon = sv.status !== "available" || !sv.to;
-  const cls = `${s.tile} ${VARIANT[variant]} ${soon ? s.soon : ""} ${index !== undefined ? s.pop : ""}`;
-  const style = { "--glow": sv.glow, gridArea: soon ? undefined : id, ...(index !== undefined ? { "--t": index } : {}) };
+  const cls = `${s.tile} ${soon ? s.soon : ""} ${index !== undefined ? s.pop : ""}`;
+  const style = { "--glow": sv.glow, ...(index !== undefined ? { "--t": index } : {}) };
   const body = (
     <>
-      <span className={s.glow} aria-hidden="true" />
-      <span className={s.head}>
+      <span className={s.icon} aria-hidden="true">
+        <span className={s.visual}>
+          <Image src={`/images/services/${sv.img}.png`} alt="" width={sv.w} height={sv.h} priority={priority} sizes="76px" />
+        </span>
+      </span>
+      <span className={s.text}>
         <span className={s.title}>{sv.name}</span>
         <span className={s.desc}>{desc}</span>
-        {soon && <span className={s.pill}><Clock3 size={11} strokeWidth={2.4} aria-hidden="true" />{c.soon}</span>}
       </span>
-      {!soon && variant === "hero" && <span className={s.open} aria-hidden="true">{c.open}<ArrowRight size={15} strokeWidth={2.4} /></span>}
-      {!soon && <span className={s.go} aria-hidden="true"><ArrowUpRight size={16} strokeWidth={2.4} /></span>}
-      <span className={s.visual} aria-hidden="true">
-        <Image src={`/images/services/${sv.img}.png`} alt="" width={sv.w} height={sv.h} priority={priority}
-          sizes={variant === "hero" ? "(min-width: 1024px) 480px, 55vw" : "(min-width: 1024px) 260px, 45vw"} />
-      </span>
+      {soon
+        ? <span className={s.pill} aria-hidden="true"><Clock3 size={10} strokeWidth={2.6} />{c.soon}</span>
+        : <span className={s.chev} aria-hidden="true"><ChevronRight size={18} strokeWidth={2.4} /></span>}
     </>
   );
   if (soon) return <div role="link" aria-disabled="true" tabIndex={0} aria-label={`${sv.name}, ${desc}, ${c.soonLong}`} className={cls} style={style}>{body}</div>;
   return <Link to={sv.to} aria-label={`${sv.name}, ${desc}`} className={cls} style={style}>{body}</Link>;
 }
 
-/** Section Services : les services disponibles en mosaïque, puis ceux à venir, à part et en retrait. */
+/** Section Services : un lanceur compact, les disponibles d'abord, puis ceux à venir en retrait dans la même grille. */
 export function ServiceGrid({ lang, c }) {
+  const all = [...AVAILABLE, ...UPCOMING];
   return (
     <>
       <div className={s.servicesHead}>
@@ -60,13 +59,9 @@ export function ServiceGrid({ lang, c }) {
           <span className={s.dotSoon} aria-hidden="true" /><span>{c.upcoming(UPCOMING.length)}</span>
         </p>
       </div>
-      <div className={s.grid}>
-        {AVAILABLE.map((key, k) => <ServiceTile key={key} id={key} variant={key === "food" ? "hero" : "card"} lang={lang} c={c} priority={key === "food"} index={k} />)}
-      </div>
-      <p className={s.soonLabel}><Clock3 size={14} strokeWidth={2.4} aria-hidden="true" />{c.soonTitle}</p>
-      <div className={s.soonRow}>
-        {UPCOMING.map((key, k) => <ServiceTile key={key} id={key} variant="soonTile" lang={lang} c={c} index={AVAILABLE.length + k} />)}
-      </div>
+      <ul className={s.grid}>
+        {all.map((key, k) => <li key={key} style={{ display: "contents" }}><ServiceTile id={key} lang={lang} c={c} priority={k < 4} index={k} /></li>)}
+      </ul>
     </>
   );
 }
