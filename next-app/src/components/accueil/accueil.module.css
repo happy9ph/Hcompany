@@ -105,20 +105,20 @@
   display: grid; gap: var(--rf-gap);
   grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-template-areas: "food food" "shopping colis" "money learning";
-  grid-template-rows: clamp(10rem, 44vw, 13rem) repeat(2, clamp(9.5rem, 42vw, 12rem));
+  grid-template-rows: clamp(8.5rem, 36vw, 10.5rem) repeat(2, clamp(7.75rem, 34vw, 9.5rem));
 }
 @media (min-width: 1024px) {
   .grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     grid-template-areas: "food food shopping colis" "food food money learning";
-    grid-template-rows: repeat(2, 13.5rem);
+    grid-template-rows: repeat(2, 10.75rem);
   }
 }
 
 .tile {
   position: relative; display: block; overflow: hidden; isolation: isolate;
   background: var(--rf-tile); color: var(--rf-ink);
-  border-radius: var(--rf-radius-tile); padding: 16px;
+  border-radius: var(--rf-radius-tile); padding: 14px;
   text-decoration: none;
   transition: transform var(--rf-fast) var(--rf-ease), background-color var(--rf-fast) var(--rf-ease);
 }
@@ -127,7 +127,7 @@ a.tile:active { transform: scale(0.97); }
 .tile:focus-visible { outline: 3px solid var(--rf-accent); outline-offset: 2px; }
 
 .head { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; max-width: 100%; }
-.title { display: block; font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; font-size: clamp(1.0625rem, 1.6vw, 1.375rem); }
+.title { display: block; font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; font-size: clamp(1rem, 1.4vw, 1.1875rem); }
 .desc { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 0.8125rem; line-height: 1.35; color: var(--rf-muted); }
 @media (min-width: 1024px) { .desc { font-size: 0.875rem; } }
 
@@ -136,22 +136,21 @@ a.tile:active { transform: scale(0.97); }
 .visual img { width: 100%; height: 100%; object-fit: contain; }
 
 /* Carte H-Food (héros) */
-.hero { border-radius: var(--rf-radius-tile-big); padding: 18px; }
-.hero .title { font-size: clamp(1.5rem, 3vw, 2.25rem); }
-.hero .desc { font-size: 0.9375rem; max-width: 14rem; }
+.hero { border-radius: var(--rf-radius-tile-big); padding: 16px; }
+.hero .title { font-size: clamp(1.375rem, 2.5vw, 1.875rem); }
+.hero .desc { font-size: 0.875rem; max-width: 14rem; }
 .hero .head { max-width: 46%; }
 .hero .visual { right: 4px; bottom: 6px; width: 58%; height: 92%; }
 .hero .visual img { object-position: right bottom; }
-.open { position: absolute; left: 18px; bottom: 18px; z-index: 2; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 16px; border-radius: var(--rf-radius-pill);
-  background: var(--rf-accent); color: var(--rf-on-accent); font-size: 0.875rem; font-weight: 800; transition: gap var(--rf-fast) var(--rf-ease); }
+.open { position: absolute; left: 16px; bottom: 16px; z-index: 2; display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px; border-radius: var(--rf-radius-pill);
+  background: var(--rf-accent); color: var(--rf-on-accent); font-size: 0.8125rem; font-weight: 800; transition: gap var(--rf-fast) var(--rf-ease); }
 a.tile:hover .open { gap: 10px; }
 @media (min-width: 1024px) {
-  .hero { padding: 24px; }
-  .hero .head { max-width: 100%; }
-  .hero .desc { max-width: 20rem; font-size: 1rem; }
-  .hero .open { left: 24px; bottom: 24px; }
-  .hero .visual { left: 10%; right: 4%; bottom: 8%; width: auto; height: 64%; }
-  .hero .visual img { object-position: center bottom; }
+  .hero { padding: 20px; }
+  .hero .desc { max-width: 20rem; font-size: 0.9375rem; }
+  .hero .open { left: 20px; bottom: 20px; }
+  .hero .visual { left: 46%; right: 3%; bottom: 6%; width: auto; height: 78%; }
+  .hero .visual img { object-position: right bottom; }
 }
 
 /* Cartes des autres services disponibles */
@@ -162,7 +161,7 @@ a.tile:hover .open { gap: 10px; }
 /* Services à venir : rangée à part, en retrait */
 .soonLabel { display: flex; align-items: center; gap: 6px; margin: 18px 0 10px; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--rf-muted); }
 .soonRow { display: grid; gap: var(--rf-gap); grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.soonTile { min-height: clamp(7rem, 28vw, 8.5rem); padding: 12px; border-radius: 20px; background: transparent; border: 1.5px dashed var(--rf-line); }
+.soonTile { min-height: clamp(5.75rem, 24vw, 6.75rem); padding: 10px 12px; border-radius: 20px; background: transparent; border: 1.5px dashed var(--rf-line); }
 .soonTile .title { font-size: clamp(0.875rem, 1.3vw, 1.0625rem); }
 .soonTile .desc { display: none; }
 @media (min-width: 1024px) { .soonTile .desc { display: -webkit-box; -webkit-line-clamp: 1; } .soonTile { padding: 14px 16px; } }
@@ -186,7 +185,7 @@ a.tile:hover .visual img, a.tile:focus-visible .visual img { transform: scale(1.
 .glow { position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0.75; transition: opacity 320ms var(--rf-ease);
   background: radial-gradient(70% 65% at 78% 92%, rgba(var(--glow, 0,0,0), 0.18), transparent 70%); }
 .hero .glow { background: radial-gradient(70% 70% at 75% 85%, rgba(var(--glow, 0,0,0), 0.2), transparent 70%); }
-@media (min-width: 1024px) { .hero .glow { background: radial-gradient(75% 55% at 50% 86%, rgba(var(--glow, 0,0,0), 0.2), transparent 70%); } }
+@media (min-width: 1024px) { .hero .glow { background: radial-gradient(60% 70% at 75% 80%, rgba(var(--glow, 0,0,0), 0.2), transparent 70%); } }
 a.tile:hover .glow, a.tile:focus-visible .glow { opacity: 1; }
 .soon .glow { display: none; }
 .root[data-rf="dark"] .glow { opacity: 1; filter: saturate(1.2); }
