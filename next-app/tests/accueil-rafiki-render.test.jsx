@@ -18,7 +18,7 @@ vi.mock("@/port/router.jsx", () => ({
 vi.mock("@/port/context/LanguageContext.jsx", () => ({ useLanguage: () => ({ lang: "fr" }) }));
 vi.mock("@/port/context/ThemeContext.jsx", () => ({ useTheme: () => ({ effective: "light" }) }));
 vi.mock("@/port/components/ui/HeadManager.jsx", () => ({ usePageMeta: () => {} }));
-vi.mock("next/image", () => ({ default: ({ priority, ...p }) => <img {...p} /> })); // eslint-disable-line no-unused-vars
+vi.mock("next/image", () => ({ default: ({ priority, fill, ...p }) => <img {...p} /> })); // eslint-disable-line no-unused-vars
 
 const { default: AccueilRafiki } = await import("../src/components/accueil/AccueilRafiki.jsx");
 
@@ -31,7 +31,7 @@ describe("accueil /app : sections pilotées par les données", () => {
   it("sans données : seule la grille des services s'affiche", async () => {
     data.promos = null;
     render(<AccueilRafiki />);
-    expect(screen.getByRole("heading", { level: 1, name: "Bonjour" })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 1, name: /^(Bonjour|Bonsoir)$/ })).toBeTruthy();
     expect(screen.getByRole("link", { name: "H-Food, Restaurants et commandes" }).getAttribute("href")).toBe("/restaurant");
     expect(screen.getByRole("link", { name: "H-Transport, Voyages en bus, Bientôt disponible" }).getAttribute("aria-disabled")).toBe("true");
     await new Promise((r) => setTimeout(r, 20));

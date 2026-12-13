@@ -7,26 +7,31 @@
 // Pas de bannière promotionnelle des services à venir (réservée à l'app). Pas d'emoji.
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { ArrowRight, ArrowUpRight, Clock3, Flame, ShoppingBag, Sparkles, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Clock3, Compass, FileText, Flame, GraduationCap, MapPin, Package, ShoppingBag, Sparkles, UtensilsCrossed, X, Zap } from "lucide-react";
 import { Link, useOutletContext } from "@/port/router.jsx";
 import { useLanguage } from "@/port/context/LanguageContext.jsx";
 import { useTheme } from "@/port/context/ThemeContext.jsx";
 import { usePageMeta } from "@/port/components/ui/HeadManager.jsx";
 import { api, uploadUrl } from "@/port/lib/api.js";
-import { ALL_ORDER, COPY, HOME_GRID, SERVICES } from "./services.js";
+import { ALL_ORDER, COPY, DISCOVER, HOME_GRID, SERVICES, SHORTCUTS } from "./services.js";
+import { PHOTOS } from "../afrique-photos.js";
+
+const SHORTCUT_ICONS = { Package, MapPin, UtensilsCrossed, ShoppingBag, FileText, GraduationCap };
 import s from "./accueil.module.css";
 
 const SIZE_CLASS = { big: s.big, medium: s.medium, compact: s.compact };
 
 /** Une tuile de service : un seul élément focalisable, libellé complet « nom, description, état ». */
-export function ServiceTile({ id, size = "compact", lang = "fr", c, area = false, priority = false, onNavigate }) {
+export function ServiceTile({ id, size = "compact", lang = "fr", c, area = false, priority = false, onNavigate, index }) {
   const sv = SERVICES[id];
   const desc = sv[lang] || sv.fr;
   const soon = sv.status !== "available" || !sv.to;
-  const cls = `${s.tile} ${SIZE_CLASS[size]} ${soon ? s.soon : ""}`;
-  const style = area ? { gridArea: id } : undefined;
+  const cls = `${s.tile} ${SIZE_CLASS[size]} ${soon ? s.soon : ""} ${index !== undefined ? s.pop : ""}`;
+  const style = { "--glow": sv.glow, ...(area ? { gridArea: id } : {}), ...(index !== undefined ? { "--t": index } : {}) };
   const body = (
     <>
+      <span className={s.glow} aria-hidden="true" />
+      {!soon && <span className={s.go} aria-hidden="true"><ArrowUpRight size={16} strokeWidth={2.4} /></span>}
       <span className={s.title}>{sv.name}</span>
       {size === "big" && <span className={s.desc}>{desc}</span>}
       {soon && <span className={s.pill}><Clock3 size={11} strokeWidth={2.4} aria-hidden="true" />{c.soon}</span>}
@@ -44,8 +49,8 @@ export function ServiceTile({ id, size = "compact", lang = "fr", c, area = false
 export function ServiceGrid({ lang, c, onAll }) {
   return (
     <div className={s.grid}>
-      {HOME_GRID.map(({ key, size }) => <ServiceTile key={key} id={key} size={size} lang={lang} c={c} area priority={key === "food"} />)}
-      <button type="button" onClick={onAll} aria-haspopup="dialog" className={`${s.tile} ${s.compact} ${s.allTile}`}>
+      {HOME_GRID.map(({ key, size }, k) => <ServiceTile key={key} id={key} size={size} lang={lang} c={c} area priority={key === "food"} index={k} />)}
+      <button type="button" onClick={onAll} aria-haspopup="dialog" className={`${s.tile} ${s.compact} ${s.allTile} ${s.pop}`} style={{ "--t": HOME_GRID.length }}>
         <span className={s.allTitle}>{c.all}</span>
         <span className={s.arrow} aria-hidden="true"><ArrowRight size={20} strokeWidth={2.4} /></span>
       </button>
@@ -172,6 +177,56 @@ function Hungry({ c, i, promos = [] }) {
   );
 }
 
+/** Raccourcis vers de vraies pages du site (aucune donnée affichée). */
+function Shortcuts({ c, lang, i }) {
+  return (
+    <section className={`${s.section} ${s.reveal}`} style={{ "--i": i }} aria-labelledby="rf-shortcuts">
+      <SectionHead Icon={Zap} title={c.shortcuts} id="rf-shortcuts" />
+      <ul className={s.chips}>
+        {SHORTCUTS.map((x) => {
+          const Icon = SHORTCUT_ICONS[x.icon];
+          return (
+            <li key={x.key}>
+              <Link to={x.to} className={s.chip}>
+                <span className={s.chipIcon} aria-hidden="true"><Icon size={18} strokeWidth={2} /></span>
+                <span className={s.chipLabel}>{x[lang] || x.fr}</span>
+                <ArrowRight size={15} className={s.chipArrow} aria-hidden="true" />
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
+/** « À découvrir » : deux services disponibles, grandes cartes photo (photos libres prises en Afrique). */
+function Discover({ c, lang, i }) {
+  return (
+    <section className={`${s.section} ${s.reveal}`} style={{ "--i": i }} aria-labelledby="rf-discover">
+      <SectionHead Icon={Compass} title={c.discover} id="rf-discover" />
+      <div className={s.discover}>
+        {DISCOVER.map((d) => {
+          const t = d[lang] || d.fr;
+          const ph = PHOTOS[d.photo];
+          return (
+            <Link key={d.key} to={d.to} className={s.story} aria-label={`${t.kicker}, ${t.title}. ${t.cta}`}>
+              <Image className={s.storyImg} src={ph.src} alt="" fill sizes="(min-width: 1024px) 600px, 100vw" style={{ objectPosition: ph.pos }} />
+              <span className={s.storyShade} aria-hidden="true" />
+              <span className={s.storyBody}>
+                <span className={s.storyKicker}>{t.kicker}</span>
+                <span className={s.storyTitle}>{t.title}</span>
+                <span className={s.storyText}>{t.text}</span>
+                <span className={s.storyCta}>{t.cta}<ArrowRight size={16} aria-hidden="true" /></span>
+              </span>
+            </Link>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
 /** Bande boutique : une vraie boutique de GET /api/v1/shopping/home et ses produits avec photo. Rien de vrai : masquée. */
 function ShopBand({ c, i }) {
   const [band, setBand] = useState(null);
@@ -223,6 +278,11 @@ export default function AccueilRafiki() {
   useEffect(() => { const v = new URLSearchParams(window.location.search).get("rf"); if (v === "ardoise" || v === "orange") setPreview(v); }, []);
   const theme = effective === "dark" ? "dark" : preview || "orange";
   const [all, setAll] = useState(false);
+  // Date du jour et salutation selon l'heure : calculées après le montage (heure locale du visiteur, aucun écart d'hydratation).
+  const [now, setNow] = useState(null);
+  useEffect(() => { setNow(new Date()); }, []);
+  const today = now ? now.toLocaleDateString(lang === "en" ? "en-GB" : "fr-FR", { weekday: "long", day: "numeric", month: "long" }) : null;
+  const greet = now && now.getHours() >= 18 ? c.evening : c.hello;
   // Annonces réelles (placement app_home) : les 3 premières dans « À la une », les suivantes mêlées au fil restaurants.
   const [promos, setPromos] = useState([]);
   useEffect(() => {
@@ -235,15 +295,18 @@ export default function AccueilRafiki() {
     <div className={s.root} data-rf={theme}>
       <div className={s.inner}>
         <header className={`${s.hello} ${s.reveal}`} style={{ "--i": 0 }}>
-          <h1>{c.hello}{first ? `, ${first}` : ""}</h1>
-          <p>{c.sub}</p>
+          {today && <p className={s.date}>{today}</p>}
+          <h1>{greet}{first ? `, ${first}` : ""}</h1>
+          <p className={s.sub}>{c.sub}</p>
         </header>
         <section aria-label={c.services} className={s.reveal} style={{ "--i": 1 }}>
           <ServiceGrid lang={lang} c={c} onAll={() => setAll(true)} />
         </section>
-        <Featured c={c} i={2} items={promos.slice(0, 3)} />
-        <Hungry c={c} i={3} promos={promos.slice(3)} />
-        <ShopBand c={c} i={4} />
+        <Shortcuts c={c} lang={lang} i={2} />
+        <Featured c={c} i={3} items={promos.slice(0, 3)} />
+        <Discover c={c} lang={lang} i={4} />
+        <Hungry c={c} i={5} promos={promos.slice(3)} />
+        <ShopBand c={c} i={6} />
       </div>
       <AllServicesSheet open={all} onClose={() => setAll(false)} lang={lang} c={c} />
     </div>

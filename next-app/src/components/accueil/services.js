@@ -4,14 +4,14 @@
 // Visuels : planche Hcompany détourée (PNG transparent), copiée depuis happy9ph/rafiki assets/illustrations (ff37802).
 
 export const SERVICES = {
-  food: { name: "H-Food", fr: "Restaurants et commandes", en: "Restaurants and orders", img: "food", w: 492, h: 287, to: "/restaurant", status: "available" },
-  shopping: { name: "H-Shopping", fr: "Boutiques en ligne", en: "Online stores", img: "shopping", w: 461, h: 341, to: "/shopping", status: "available" },
-  colis: { name: "H-Colis", fr: "Envois de colis", en: "Parcel delivery", img: "colis", w: 362, h: 249, to: "/app/colis", status: "available" },
-  money: { name: "H-Money", fr: "Transferts Zambie – RDC", en: "Zambia – DRC transfers", img: "money", w: 462, h: 329, to: "/app/money", status: "available" },
-  learning: { name: "H-Learning", fr: "Formations Hcompany", en: "Hcompany courses", img: "learning", w: 481, h: 329, to: "/formations", status: "available" },
-  transport: { name: "H-Transport", fr: "Voyages en bus", en: "Bus travel", img: "transport", w: 482, h: 292, to: null, status: "soon" },
-  lodging: { name: "H-Lodging", fr: "Logements et séjours", en: "Stays and lodging", img: "lodging", w: 487, h: 326, to: null, status: "soon" },
-  services: { name: "H-Services", fr: "Tourisme, traduction, techniciens…", en: "Tourism, translation, technicians…", img: "services", w: 489, h: 313, to: null, status: "soon" },
+  food: { glow: "242, 140, 40", name: "H-Food", fr: "Restaurants et commandes", en: "Restaurants and orders", img: "food", w: 492, h: 287, to: "/restaurant", status: "available" },
+  shopping: { glow: "242, 107, 29", name: "H-Shopping", fr: "Boutiques en ligne", en: "Online stores", img: "shopping", w: 461, h: 341, to: "/shopping", status: "available" },
+  colis: { glow: "37, 99, 235", name: "H-Colis", fr: "Envois de colis", en: "Parcel delivery", img: "colis", w: 362, h: 249, to: "/app/colis", status: "available" },
+  money: { glow: "22, 163, 74", name: "H-Money", fr: "Transferts Zambie – RDC", en: "Zambia – DRC transfers", img: "money", w: 462, h: 329, to: "/app/money", status: "available" },
+  learning: { glow: "124, 58, 237", name: "H-Learning", fr: "Formations Hcompany", en: "Hcompany courses", img: "learning", w: 481, h: 329, to: "/formations", status: "available" },
+  transport: { glow: "100, 116, 139", name: "H-Transport", fr: "Voyages en bus", en: "Bus travel", img: "transport", w: 482, h: 292, to: null, status: "soon" },
+  lodging: { glow: "180, 120, 70", name: "H-Lodging", fr: "Logements et séjours", en: "Stays and lodging", img: "lodging", w: 487, h: 326, to: null, status: "soon" },
+  services: { glow: "100, 116, 139", name: "H-Services", fr: "Tourisme, traduction, techniciens…", en: "Tourism, translation, technicians…", img: "services", w: 489, h: 313, to: null, status: "soon" },
 };
 
 /** Grille de l'accueil : H-Food domine, Shopping et Colis moyens, Money et Transport compacts, puis « Tous les services ». */
@@ -23,17 +23,37 @@ export const HOME_GRID = [
   { key: "transport", size: "compact" },
 ];
 
+/** Raccourcis : vraies pages du site, aucune donnée. */
+export const SHORTCUTS = [
+  { key: "colis", to: "/app/colis", icon: "Package", fr: "Envoyer un colis", en: "Send a parcel" },
+  { key: "track", to: "/transport/mes-colis", icon: "MapPin", fr: "Suivre mes colis", en: "Track my parcels" },
+  { key: "meal", to: "/restaurant/plats", icon: "UtensilsCrossed", fr: "Commander un repas", en: "Order a meal" },
+  { key: "shop", to: "/shopping/produits", icon: "ShoppingBag", fr: "Parcourir les boutiques", en: "Browse stores" },
+  { key: "invoice", to: "/app/factures", icon: "FileText", fr: "Mes factures", en: "My invoices" },
+  { key: "learn", to: "/formations", icon: "GraduationCap", fr: "Se former", en: "Learn a skill" },
+];
+
+/** « À découvrir » : deux services réels mis en avant, photos libres prises en Afrique (components/afrique-photos.js). */
+export const DISCOVER = [
+  { key: "learning", photo: "classroom", to: "/formations",
+    fr: { kicker: "H-Learning", title: "Apprenez un métier, à votre rythme", text: "Les formations Hcompany se suivent ici, sur le web.", cta: "Voir les formations" },
+    en: { kicker: "H-Learning", title: "Learn a trade, at your own pace", text: "Hcompany courses are taken right here, on the web.", cta: "See the courses" } },
+  { key: "colis", photo: "parcel", to: "/app/colis",
+    fr: { kicker: "H-Colis", title: "Vos colis, de porte à porte", text: "Préparez un envoi et suivez-le depuis votre espace.", cta: "Envoyer un colis" },
+    en: { kicker: "H-Colis", title: "Your parcels, door to door", text: "Prepare a shipment and follow it from your space.", cta: "Send a parcel" } },
+];
+
 /** Ordre de la feuille « Tous les services » (identique à l'app). */
 export const ALL_ORDER = ["money", "food", "colis", "shopping", "learning", "transport", "lodging", "services"];
 
 export const COPY = {
   fr: {
-    hello: "Bonjour", sub: "Que fait-on aujourd'hui ?", services: "Services", all: "Tous les services", soon: "Bientôt", soonLong: "Bientôt disponible",
+    hello: "Bonjour", evening: "Bonsoir", sub: "Que fait-on aujourd'hui ?", shortcuts: "Raccourcis", discover: "À découvrir", open: "Ouvrir", services: "Services", all: "Tous les services", soon: "Bientôt", soonLong: "Bientôt disponible",
     close: "Fermer", featured: "À la une", sponsored: "Sponsorisé", hungry: "Une petite faim ?", hungrySub: "Les restaurants du moment, près de chez vous",
     slide: (i, n) => `Annonce ${i} sur ${n}`, seeShop: "Voir la boutique",
   },
   en: {
-    hello: "Hello", sub: "What shall we do today?", services: "Services", all: "All services", soon: "Soon", soonLong: "Coming soon",
+    hello: "Hello", evening: "Good evening", sub: "What shall we do today?", shortcuts: "Shortcuts", discover: "Discover", open: "Open", services: "Services", all: "All services", soon: "Soon", soonLong: "Coming soon",
     close: "Close", featured: "Featured", sponsored: "Sponsored", hungry: "Feeling hungry?", hungrySub: "Restaurants of the moment, near you",
     slide: (i, n) => `Ad ${i} of ${n}`, seeShop: "Visit the store",
   },
