@@ -1,6 +1,7 @@
 import { matchMigrated } from "../src/lib/migrated-routes.js";
-// Étape 2 (M3 Phase 1) : les 4 aperçus de conception (D-07) affichent la mention « Aperçu de conception — données fictives »,
-// n'émettent aucune requête applicative, ne stockent rien et ne traitent aucun jeton.
+// Étape 2 (M3 Phase 1), révisé au lot 2 (20 déc. 2026) : les 4 anciennes routes d'aperçu servent désormais les VRAIES pages Vite portées.
+// Contre un build SANS API (adaptateur sans réseau) : plus aucune mention « Aperçu de conception », aucune requête applicative ni
+// écriture, rien dans le stockage, aucun jeton affiché. Le comportement AVEC API est vérifié par scripts/verify-auth-next.mjs (PART=lot2).
 // Usage : BASE=http://127.0.0.1:3200 node scripts/verify-previews.mjs   (contre `next start`, sans API_ORIGIN)
 // Les valeurs saisies et les jetons ci-dessous sont des textes factices : rien de réel n'est utilisé ni envoyé.
 import { createRequire } from "node:module";
@@ -32,8 +33,8 @@ for (const vp of [{ w: 1280, h: 800 }, { w: 390, h: 844 }]) {
     await page.goto(url, { waitUntil: "networkidle" });
     const tag = `${route} [${vp.w}px]`;
     const text = await page.evaluate(() => document.body.innerText);
-    check(`mention « Aperçu de conception » ${tag}`, /Aperçu de conception/.test(text));
-    check(`mention « données fictives » ${tag}`, /données fictives/i.test(text));
+    check(`plus de mention « Aperçu de conception » (vraie page) ${tag}`, !/Aperçu de conception/.test(text));
+    check(`la page affiche du contenu (pas d'écran vide ni d'erreur globale) ${tag}`, text.trim().length > 20 && !/Application error|Une erreur est survenue sur cette page/i.test(text), text.slice(0, 80));
     check(`le jeton factice n'est pas affiché ${tag}`, !text.includes(FAKE));
 
     // Interactions : saisie dans tous les champs puis clic sur tous les boutons de la zone principale (hors liens).
@@ -48,7 +49,7 @@ for (const vp of [{ w: 1280, h: 800 }, { w: 390, h: 844 }]) {
     check(`aucun stockage local ${tag}`, store.ls === 0 && store.ss === 0, JSON.stringify({ ls: store.ls, ss: store.ss }));
     check(`aucun jeton ni session en cookie ${tag}`, !/token|session|refresh|auth/i.test(store.ck), store.ck);
     const after = await page.evaluate(() => document.body.innerText);
-    check(`la page reste un aperçu après interaction ${tag}`, /Aperçu de conception/.test(after) && !after.includes(FAKE));
+    check(`aucun jeton affiché après interaction ${tag}`, !after.includes(FAKE));
     await ctx.close();
   }
 }

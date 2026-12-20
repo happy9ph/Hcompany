@@ -7,7 +7,11 @@ import { API_LIVE } from "@/port/lib/api.js";
 import { useNavigate } from "@/port/router.jsx";
 import * as S from "./session.js";
 
-const NONE = { user: null, token: null, isAuthenticated: false, isLoading: false, signOut: () => {}, withAuth: async () => { throw new Error("Aucune session dans cette phase."); } };
+// Lot 2 : sans API, toutes les actions de session existent (comme dans Vite) et échouent proprement au lieu de planter la page
+// (ex. /oauth-callback appelle completeOAuth dès le montage).
+const OFF = async () => { throw new Error("Aucune session dans cette phase."); };
+const NONE = { user: null, token: null, isAuthenticated: false, isLoading: false, error: null, signOut: () => {}, withAuth: OFF,
+  signIn: OFF, signInPartner: OFF, signUp: OFF, signInWithOtp: OFF, resetPassword: OFF, completeOAuth: OFF, adoptSession: OFF };
 
 function LiveProvider({ children }) {
   useEffect(() => { S.ensureRestored(); }, []);

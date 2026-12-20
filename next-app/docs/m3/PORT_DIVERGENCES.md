@@ -33,6 +33,7 @@ Environ 250 fichiers ne diffèrent que par : la directive `"use client";` en tê
 | `PortBanner.jsx` | Bannière « Aperçu hors ligne · données fictives » |
 | `data/photos.js` | Registre des photos de service réellement présentes (vide) |
 | `lib/api.live.js` | Auth Next / H-Money : copie de `src/lib/api.js` (Vite), contrat identique ; seule différence `BASE_URL = ""` (même origine, rewrites `/api/v1/*` vers `API_ORIGIN`), sans `import.meta.env` |
+| `RootGate.jsx` | Lot 2 : « / » comme le `RootGate` de `App.jsx` (Vite, non copié) : redirection côté client vers `homeFor(user)`, ou `/app` sans session |
 | `lib/api.stub.js` | Adaptateur sans réseau de la Phase 1 (ancien `lib/api.js`, contenu inchangé) |
 | `context/session.js` | Auth Next : état de session au niveau du module (restauration unique par `/auth/refresh`, `withAuth` avec rejeu après 401, connexion/déconnexion) |
 

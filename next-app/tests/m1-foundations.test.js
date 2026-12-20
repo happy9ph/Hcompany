@@ -321,10 +321,10 @@ describe("M2-A / T4 — layouts par langue des coques (site), (console), app", (
     expect(legacy).toContain("<OutletProvider outlet={children}><AppShell /></OutletProvider>");
     for (const lang of LANGS) expect(read(`src/app/${lang}/app/layout.jsx`)).toContain("<Suspense fallback={null}><OutletProvider outlet={children}><AppShell /></OutletProvider></Suspense>");
   });
-  it("(site) et (console) réexportent le layout historique sans modification (langue du contenu inchangée : gabarits non traduits)", () => {
+  it("(site) et (console) réexportent le layout historique ; lot 2 : ce layout est celui des pages portées (PortProviders, rendu client)", () => {
     for (const lang of LANGS) for (const g of ["(site)", "(console)"]) {
       expect(read(`src/app/${lang}/${g}/layout.jsx`), `${lang}/${g}`).toContain(`export { default } from "@/app/(legacy)/${g}/layout.jsx";`);
-      expect(read(`src/app/(legacy)/${g}/layout.jsx`)).toMatch(/<div lang="fr" className="contents">/);
+      expect(read(`src/app/(legacy)/${g}/layout.jsx`)).toMatch(/<PortProviders clientOnly lang=\{await getRequestLang\(\)\}>/);
     }
   });
 });
