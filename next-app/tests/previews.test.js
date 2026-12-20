@@ -23,7 +23,7 @@ describe("D-07 — mentions des aperçus de conception", () => {
     const s = read("components/templates/Auth.jsx");
     expect((s.match(/Aperçu de conception — données fictives/g) || []).length).toBeGreaterThanOrEqual(3);
   });
-  it("les 4 aperçus passent par PageRenderer (aucune page privée réelle n'est remplacée par un aperçu)", () => {
-    for (const p of PREVIEW_PAGES) expect(read(p)).toMatch(/PageRenderer/);
+  it("lot 2 (20 déc. 2026) : les 4 anciens aperçus sont remplacés par les pages réelles de Vite (plus aucun PageRenderer)", () => {
+    for (const p of PREVIEW_PAGES) { expect(read(p)).not.toMatch(/PageRenderer/); expect(read(p)).toMatch(/from "@\/port\/pages\//); }
   });
 });

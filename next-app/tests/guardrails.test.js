@@ -23,9 +23,10 @@ const PREVIEW_PAGES = [
 ];
 describe("D-09 — dépendances du système générique (PageRenderer / page-specs)", () => {
   const files = walk(SRC);
-  it("seules les 4 routes d'aperçu importent PageRenderer", () => {
+  it("lot 2 (20 déc. 2026) : plus aucune route n'importe PageRenderer (les 4 anciens aperçus sont les pages réelles de Vite)", () => {
     const users = files.filter((f) => /PageRenderer/.test(fs.readFileSync(f, "utf8")) && !rel(f).endsWith("components/PageRenderer.jsx")).map(rel).sort();
-    expect(users).toEqual([...PREVIEW_PAGES].sort());
+    expect(users).toEqual([]);
+    for (const p of PREVIEW_PAGES) expect(fs.readFileSync(path.join(SRC, p), "utf8"), p).toMatch(/from "@\/port\/pages\//);
   });
   it("le code porté depuis Vite (src/port) n'importe rien du système générique", () => {
     const bad = files.filter((f) => rel(f).startsWith("port/") && /(components\/(templates|shells|PageRenderer|AccessGate)|lib\/page-specs|lib\/mock)/.test(fs.readFileSync(f, "utf8"))).map(rel);

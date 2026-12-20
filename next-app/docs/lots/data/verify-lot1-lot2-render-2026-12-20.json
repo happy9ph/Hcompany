@@ -1,0 +1,201 @@
+{
+  "base": "http://localhost:3200",
+  "at": "2026-12-20T14:16:33.452Z",
+  "results": [
+    {
+      "name": "garde : Render relayé par Next répond simulated=true (aucun paiement réel possible)",
+      "ok": true,
+      "detail": "simulated=true"
+    },
+    {
+      "name": "page privée sans session → page de connexion",
+      "ok": true,
+      "detail": "http://localhost:3200/fr/connexion"
+    },
+    {
+      "name": "connexion UI : /auth/login 200 via le relais Next (même origine)",
+      "ok": true,
+      "detail": "{\"path\":\"/api/v1/auth/login\",\"status\":200,\"method\":\"POST\",\"auth\":false}"
+    },
+    {
+      "name": "connexion UI → retour sur la page demandée (/money/agent)",
+      "ok": true,
+      "detail": "http://localhost:3200/money/agent"
+    },
+    {
+      "name": "session restaurée après rechargement complet (agent/me envoyé avec jeton ; compte client → 403 métier, jamais 401)",
+      "ok": true,
+      "detail": "{\"path\":\"/api/v1/money/agent/me\",\"status\":403,\"method\":\"GET\",\"auth\":true}"
+    },
+    {
+      "name": "chargement complet /fr/compte : session restaurée par un seul /auth/refresh 200",
+      "ok": true,
+      "detail": "[{\"path\":\"/api/v1/auth/refresh\",\"status\":200,\"method\":\"POST\",\"auth\":false}]"
+    },
+    {
+      "name": "/fr/compte affiche le compte connecté",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "F5 sur /fr/compte : session toujours restaurée",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "cookie refresh_token : httpOnly, Secure, Path=/api/v1/auth, hôte du site Next (first-party)",
+      "ok": true,
+      "detail": "{\"name\":\"refresh_token\",\"value\":\"…\",\"domain\":\"localhost\",\"path\":\"/api/v1/auth\",\"expires\":1800368101.820392,\"httpOnly\":true,\"secure\":true,\"sameSite\":\"None\"}"
+    },
+    {
+      "name": "aucun jeton lisible par JavaScript (document.cookie, localStorage, sessionStorage)",
+      "ok": true,
+      "detail": "{\"cookie\":\"hc_consent=essential\",\"ls\":[],\"ss\":[]}"
+    },
+    {
+      "name": "le cookie n'est pas envoyé hors de /api/v1/auth",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "jeton expiré : 401 → /auth/refresh 200 (Render) → rejeu 200, sans déconnexion",
+      "ok": true,
+      "detail": "/api/v1/auth/refresh:200 /api/v1/auth/refresh:200 /api/v1/money/transfers:401 /api/v1/auth/refresh:200 /api/v1/money/transfers:200"
+    },
+    {
+      "name": "OTP : /fr/connexion → /verifier, demande de code envoyée UNE fois depuis /verifier (202)",
+      "ok": true,
+      "detail": "http://localhost:3200/verifier [{\"path\":\"/api/v1/auth/otp/request\",\"status\":202,\"method\":\"POST\",\"auth\":false}]"
+    },
+    {
+      "name": "OTP : l'écran confirme l'envoi (réponse neutre du backend)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "OTP : drapeau sendOtp retiré de l'entrée d'historique",
+      "ok": true,
+      "detail": "{\"email\":\"aucun-compte-1797776114156@example.com\",\"purpose\":\"login\",\"redirectTo\":\"/\",\"sendOtp\":false}"
+    },
+    {
+      "name": "OTP : une actualisation de /verifier ne renvoie pas de code",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "OTP : code erroné → 400 du backend, message affiché, aucune session",
+      "ok": true,
+      "detail": "{\"path\":\"/api/v1/auth/otp/verify\",\"status\":400,\"method\":\"POST\",\"auth\":false}"
+    },
+    {
+      "name": "Google : /auth/google/login 200 via le relais, puis redirection vers accounts.google.com",
+      "ok": true,
+      "detail": "{\"path\":\"/api/v1/auth/google/login\",\"status\":200,\"method\":\"GET\",\"auth\":false} redirigé"
+    },
+    {
+      "name": "Google : redirect_uri = callback du backend central (pas localhost)",
+      "ok": true,
+      "detail": "https://hcompany-backend-cp9u.onrender.com/api/v1/auth/google/callback"
+    },
+    {
+      "name": "déconnexion : /auth/logout 200 et retour sur /app",
+      "ok": true,
+      "detail": "200 http://localhost:3200/fr/app"
+    },
+    {
+      "name": "déconnexion : cookie refresh_token effacé",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "après déconnexion : page privée → connexion (refresh 401)",
+      "ok": true,
+      "detail": "http://localhost:3200/fr/connexion"
+    },
+    {
+      "name": "/dashboard sans session : plus d'aperçu de conception (page réelle Vite)",
+      "ok": true,
+      "detail": "/fr/dashboard"
+    },
+    {
+      "name": "/settings sans session : plus d'aperçu de conception (page réelle Vite)",
+      "ok": true,
+      "detail": "/fr/settings"
+    },
+    {
+      "name": "/nouveau-mot-de-passe sans session : renvoi vers /mot-de-passe-oublie (comportement Vite), pas d'aperçu",
+      "ok": true,
+      "detail": "/mot-de-passe-oublie"
+    },
+    {
+      "name": "/oauth-callback sans jeton : page réelle, aucun aperçu",
+      "ok": true,
+      "detail": "/oauth-callback"
+    },
+    {
+      "name": "pages raccordées : aucune erreur JavaScript",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/oauth-callback : jetons du fragment → /auth/oauth/complete 200, puis sortie de la page",
+      "ok": true,
+      "detail": "{\"path\":\"/api/v1/auth/oauth/complete\",\"status\":200,\"method\":\"POST\",\"auth\":false} → http://localhost:3200/fr/app"
+    },
+    {
+      "name": "/oauth-callback : jetons retirés de l'URL",
+      "ok": true,
+      "detail": "http://localhost:3200/fr/app"
+    },
+    {
+      "name": "/oauth-callback : cookie de session posé (first-party)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/settings connecté : page réelle (session restaurée, aucun aperçu)",
+      "ok": true,
+      "detail": "/fr/settings"
+    },
+    {
+      "name": "/fr/settings connecté : même page réelle",
+      "ok": true,
+      "detail": "/fr/settings"
+    },
+    {
+      "name": "/nouveau-mot-de-passe connecté : formulaire réel affiché (non soumis : le mot de passe de test n'est pas changé)",
+      "ok": true,
+      "detail": "/nouveau-mot-de-passe"
+    },
+    {
+      "name": "/dashboard connecté (compte client) : page réelle, appels partenaire avec jeton",
+      "ok": true,
+      "detail": "POST /api/v1/auth/refresh:200 GET /api/v1/partners/me:404 GET /api/v1/geo/rates:200 GET /api/v1/partner/modules:200 GET /api/v1/services/me:200 GET /api/v1/services/catalog:200 GET /api/v1/contact/me:200"
+    },
+    {
+      "name": "H-Money /app/money : données chargées via Render, aucune erreur",
+      "ok": true,
+      "detail": "/api/v1/money/change:200 /api/v1/money/transfers:200 /api/v1/money/invoices:200 /api/v1/money/corridors:200"
+    },
+    {
+      "name": "H-Money /app/factures : données chargées via Render, aucune erreur",
+      "ok": true,
+      "detail": "/api/v1/money/invoices:200"
+    },
+    {
+      "name": "H-Money /money : données chargées via Render, aucune erreur",
+      "ok": true,
+      "detail": "/api/v1/money/change:200 /api/v1/money/transfers:200 /api/v1/money/invoices:200 /api/v1/money/corridors:200"
+    },
+    {
+      "name": "H-Money : aucune erreur JavaScript",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "aucune opération d'écriture H-Money envoyée pendant les tests",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}
