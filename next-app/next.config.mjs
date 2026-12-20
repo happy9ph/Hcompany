@@ -25,6 +25,19 @@ export function buildRewrites(origin = process.env.API_ORIGIN) {
   ];
 }
 
+// Auth Next / H-Money — client API réel du port (src/port/lib/api.js) : activé AU BUILD seulement si
+//   1) HC_API_LIVE=1 est demandé explicitement, 2) API_ORIGIN est valide (rewrites actifs), et
+//   3) API_ORIGIN est une adresse de boucle locale (localhost / 127.0.0.1 / [::1]), sauf HC_API_ALLOW_REMOTE=1
+//      (réservé à une décision ultérieure du propriétaire : aucune origine distante n'est autorisée dans cette mission).
+// Sans ces trois conditions, l'adaptateur sans réseau de la Phase 1 reste en place : un build Vercel existant ne bascule jamais seul.
+export function isLoopbackOrigin(origin) {
+  try { return ["localhost", "127.0.0.1", "[::1]"].includes(new URL(String(origin)).hostname); } catch { return false; }
+}
+export function apiLive(env = process.env) {
+  if (env.HC_API_LIVE !== "1" || buildRewrites(env.API_ORIGIN).length === 0) return false;
+  return isLoopbackOrigin(env.API_ORIGIN) || env.HC_API_ALLOW_REMOTE === "1";
+}
+
 // M2 — redirections de l'ancien routeur Vite (App.jsx). Temporaires (307) tant que la migration n'est pas validée :
 // un 308 serait mis en cache par les navigateurs. Le fragment (#ancre) de l'URL d'origine est conservé par le navigateur
 // lorsque Location n'en porte pas (RFC 9110 §10.2.2) — vérifié en navigateur dans le rapport M2.
@@ -40,6 +53,7 @@ const nextConfig = {
   // Le dépôt contient aussi le projet Vite (package-lock.json parent) : on fixe la racine pour éviter l'inférence ambiguë.
   turbopack: { root: path.dirname(fileURLToPath(import.meta.url)) },
   reactStrictMode: true,
+  env: { HC_API_LIVE: apiLive() ? "1" : "0" }, // valeur figée au build (aucune URL ni secret exposé : un simple drapeau)
   poweredByHeader: false,
   // Par défaut Next.js ne met en mémoire que 10 Mo du corps d'une requête relayée et TRONQUE le reste
   // (constaté en M1 : upload multipart de 12 Mo -> « socket hang up »). On relève la limite ; la vraie limite
