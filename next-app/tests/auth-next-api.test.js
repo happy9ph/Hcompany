@@ -20,22 +20,31 @@ describe("activation du client réel au build", () => {
     expect(selected.BASE_URL).toBe("");
     return expect(selected.api.money.corridors()).rejects.toThrow(/Non branché/);
   });
-  it("HC_API_LIVE=1 + API_ORIGIN local : activé", () => {
-    expect(apiLive({ HC_API_LIVE: "1", API_ORIGIN: "http://localhost:8000" })).toBe(true);
-    expect(apiLive({ HC_API_LIVE: "1", API_ORIGIN: "http://127.0.0.1:8000" })).toBe(true);
+  it("HC_API_LIVE=1 + backend central Render (HTTPS) : activé", () => {
+    expect(apiLive({ HC_API_LIVE: "1", API_ORIGIN: "https://hcompany-backend-cp9u.onrender.com" })).toBe(true);
+    expect(apiLive({ HC_API_LIVE: "1", API_ORIGIN: "https://hcompany-backend-cp9u.onrender.com/" })).toBe(true);
   });
-  it("refusé sans drapeau, sans origine valide, ou avec une origine distante (production comprise)", () => {
-    expect(apiLive({ API_ORIGIN: "http://localhost:8000" })).toBe(false);
+  it("refusé sans drapeau, sans origine valide, en HTTP, ou vers un hôte non autorisé", () => {
+    expect(apiLive({ API_ORIGIN: "https://hcompany-backend-cp9u.onrender.com" })).toBe(false);
     expect(apiLive({ HC_API_LIVE: "1" })).toBe(false);
     expect(apiLive({ HC_API_LIVE: "1", API_ORIGIN: "javascript:alert(1)" })).toBe(false);
-    expect(apiLive({ HC_API_LIVE: "1", API_ORIGIN: "https://hcompany-backend-cp9u.onrender.com" })).toBe(false);
+    expect(apiLive({ HC_API_LIVE: "1", API_ORIGIN: "http://hcompany-backend-cp9u.onrender.com" })).toBe(false);
+    expect(apiLive({ HC_API_LIVE: "1", API_ORIGIN: "https://hcompany-backend-cp9u.onrender.com:8443" })).toBe(false);
     expect(apiLive({ HC_API_LIVE: "1", API_ORIGIN: "https://api.pawapay.io" })).toBe(false);
+    expect(apiLive({ HC_API_LIVE: "1", API_ORIGIN: "https://evil.onrender.com" })).toBe(false);
     expect(apiLive({ HC_API_LIVE: "1", API_ORIGIN: "http://localhost.evil.example" })).toBe(false);
   });
-  it("une origine distante n'est possible qu'avec HC_API_ALLOW_REMOTE=1 (décision future, non utilisée ici)", () => {
-    expect(apiLive({ HC_API_LIVE: "1", API_ORIGIN: "https://recette.example.org", HC_API_ALLOW_REMOTE: "1" })).toBe(true);
+  it("aucun backend local : boucle locale refusée par défaut, réseau privé toujours refusé", () => {
+    expect(apiLive({ HC_API_LIVE: "1", API_ORIGIN: "http://localhost:8000" })).toBe(false);
+    expect(apiLive({ HC_API_LIVE: "1", API_ORIGIN: "http://127.0.0.1:8000" })).toBe(false);
+    expect(apiLive({ HC_API_LIVE: "1", API_ORIGIN: "http://192.168.8.100:8000", HC_API_ALLOW_LOOPBACK: "1" })).toBe(false);
+    expect(apiLive({ HC_API_LIVE: "1", API_ORIGIN: "http://localhost:8000", HC_API_ALLOW_LOOPBACK: "1" })).toBe(true); // faux backend des tests
     expect(isLoopbackOrigin("http://[::1]:8000")).toBe(true);
     expect(isLoopbackOrigin("nope")).toBe(false);
+  });
+  it("un futur service de recette (même code) s'ajoute par HC_API_ALLOWED_HOSTS, en HTTPS seulement", () => {
+    expect(apiLive({ HC_API_LIVE: "1", API_ORIGIN: "https://hcompany-recette.onrender.com", HC_API_ALLOWED_HOSTS: "hcompany-recette.onrender.com" })).toBe(true);
+    expect(apiLive({ HC_API_LIVE: "1", API_ORIGIN: "http://hcompany-recette.onrender.com", HC_API_ALLOWED_HOSTS: "hcompany-recette.onrender.com" })).toBe(false);
   });
 });
 

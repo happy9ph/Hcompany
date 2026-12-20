@@ -150,3 +150,16 @@ export function subscribeNavState(cb) {
   w?.addEventListener?.("popstate", onPop);
   return () => { listeners.delete(cb); w?.removeEventListener?.("popstate", onPop); };
 }
+
+/**
+ * Lot 1 (correctif OTP) : modifie l'état de l'entrée d'historique ACTIVE sans naviguer (clés de Next conservées).
+ * Sert à retirer un drapeau à usage unique (ex. sendOtp de /verifier) pour qu'une actualisation ne le rejoue pas.
+ * Une navigation vers la même URL ne convient pas : la page ne change pas, l'état en attente ne serait jamais écrit.
+ */
+export function patchNavState(patch) {
+  const w = env(); if (!w) return;
+  const cur = readNavState();
+  const next = { ...(cur && typeof cur === "object" ? cur : {}), ...patch };
+  if (memo && memo.loc === locOf(w)) memo = { ...memo, state: next };
+  try { w.history.replaceState({ ...(w.history.state || {}), [STATE_KEY]: next }, ""); } catch { /* état non sérialisable : inchangé */ }
+}

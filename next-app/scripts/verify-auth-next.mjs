@@ -1,7 +1,8 @@
 // Auth Next / H-Money — vérification navigateur de bout en bout contre un backend LOCAL en mode SIMULÉ.
 // Usage : BASE=http://127.0.0.1:3000 [OUT=f.json] [PART=guard,protect,login,persist,cookie,errors,refused,request,invoice,send,logout,expiry]
 //         [CHROME=/usr/bin/google-chrome] node scripts/verify-auth-next.mjs
-// Prérequis : `next build` + `next start` avec HC_API_LIVE=1 et API_ORIGIN=http://127.0.0.1:8000 (backend main, SQLite,
+// Historique (12 déc.) : depuis la décision du 20 déc. (aucun backend local), le parcours de référence est scripts/verify-lot1-render.mjs.
+// Prérequis : `next build` + `next start` avec HC_API_LIVE=1, HC_API_ALLOW_LOOPBACK=1 et API_ORIGIN=http://127.0.0.1:8000 (backend main, SQLite,
 // MONEY_PROVIDER=simulated) ; comptes de test alice@example.com et bob@example.com (vérifiés), carol@example.com (NON vérifié),
 // mot de passe TEST_PASSWORD (par défaut « Test-pass-123 »). Comptes et données FICTIFS, jamais de production.
 // Garde-fou : le script refuse de continuer si l'API répond `simulated !== true` ou si BASE n'est pas une adresse locale.

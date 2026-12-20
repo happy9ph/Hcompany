@@ -7,7 +7,6 @@ import AuthLayout from "../../components/auth/AuthLayout.jsx";
 import LockoutNotice from "../../components/auth/LockoutNotice.jsx";
 import GoogleButton from "../../components/auth/GoogleButton.jsx";
 import SlowHint from "../../components/auth/SlowHint.jsx";
-import { startOtp } from "../../lib/otpTracker.js";
 import { useUser } from "../../context/Usercontext.jsx";
 import { useLanguage } from "../../context/LanguageContext.jsx";
 import { api, ApiError } from "../../lib/api.js";
@@ -39,8 +38,9 @@ export default function SignIn() {
   function handleOtpSubmit(e) {
     e.preventDefault();
     setError(null);
-    startOtp(email.trim(), "login");
-    navigate("/verifier", { state: { email: email.trim(), purpose: "login", redirectTo } });
+    // Next (correctif OTP, lot 1) : /fr/connexion et /verifier n'ont pas la même mise en page racine, donc la navigation
+    // recharge le document et interromprait un envoi lancé ici. L'envoi est confié à /verifier (drapeau sendOtp de l'état).
+    navigate("/verifier", { state: { email: email.trim(), purpose: "login", redirectTo, sendOtp: true } });
   }
 
   async function handlePasswordSubmit(e) {

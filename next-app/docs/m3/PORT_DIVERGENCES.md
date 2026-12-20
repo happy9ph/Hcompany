@@ -20,6 +20,9 @@ Environ 250 fichiers ne diffèrent que par : la directive `"use client";` en tê
 | `components/sections/Learning.jsx` | Modifié | `aria-label` ajouté au lien de couverture de cours (défaut `link-name`) | D-03 ; A11Y-08 |
 | `components/sections/ExploreServices.jsx` | Modifié | Le lien « Devenir partenaire » (`<a href="/infos#rejoindre">`) passe par `Link` : sous un préfixe `/fr` ou `/en`, un lien HTML simple vers une route migrée forçait une redirection du proxy et pouvait changer de langue (cookie absent) | M3-P2-M1 ; adaptateur centralisé |
 | `components/ui/StoreBadges.jsx` | Modifié | Les badges (`<a href={to}>`, par exemple vers `/partenaires/u-study` depuis `/infos`) passent par `Link` : sous un préfixe `/fr` ou `/en`, un lien HTML simple vers une route migrée forçait une redirection du proxy et pouvait changer de langue. Même correction que `ExploreServices.jsx` ; `to="#"` reste inchangé | M3-P2-M2-A (T2) ; adaptateur centralisé |
+| `pages/auth/SignIn.jsx` | Modifié | Correctif OTP (lot 1, 20 déc. 2026) : `/fr/connexion` et `/verifier` n'ont pas la même mise en page racine, la navigation recharge donc le document et pouvait interrompre l'envoi du code lancé juste avant (et l'écran /verifier perdait l'état de cet envoi). L'envoi n'est plus lancé ici : l'état de navigation porte `sendOtp: true` et `/verifier` l'envoie | Lot 1 |
+| `pages/auth/Register.jsx` | Modifié | Même correctif OTP (lot 1) pour `/fr/creer-un-compte` → `/verifier` | Lot 1 |
+| `pages/auth/VerifyOtp.jsx` | Modifié | Correctif OTP (lot 1) : envoie le code quand l'état porte `sendOtp`, une seule fois (sans doublon si l'envoi est déjà en cours), puis retire le drapeau de l'entrée d'historique (`patchNavState` de `src/lib/nav-state.js`) : une actualisation ne renvoie pas de code, comme dans Vite | Lot 1 |
 
 ## Fichiers ajoutés (écrits à la main, absents de Vite)
 | Fichier (relatif à `src/port/`) | Rôle |
