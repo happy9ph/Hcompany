@@ -32,8 +32,15 @@ describe("activation du client réel au build", () => {
     expect(apiLive({ HC_API_LIVE: "1", API_ORIGIN: "https://api.pawapay.io" })).toBe(false);
     expect(apiLive({ HC_API_LIVE: "1", API_ORIGIN: "http://localhost.evil.example" })).toBe(false);
   });
-  it("une origine distante n'est possible qu'avec HC_API_ALLOW_REMOTE=1 (décision future, non utilisée ici)", () => {
-    expect(apiLive({ HC_API_LIVE: "1", API_ORIGIN: "https://recette.example.org", HC_API_ALLOW_REMOTE: "1" })).toBe(true);
+  it("une origine distante n'est possible qu'en HTTPS et nommée à l'identique dans HC_API_ALLOWED_ORIGIN", () => {
+    const R = "https://hcompany-recette.onrender.com";
+    expect(apiLive({ HC_API_LIVE: "1", API_ORIGIN: R, HC_API_ALLOWED_ORIGIN: R })).toBe(true);
+    expect(apiLive({ HC_API_LIVE: "1", API_ORIGIN: R + "/", HC_API_ALLOWED_ORIGIN: R })).toBe(true);
+    expect(apiLive({ HC_API_LIVE: "1", API_ORIGIN: R })).toBe(false); // non nommée
+    expect(apiLive({ HC_API_LIVE: "1", API_ORIGIN: R, HC_API_ALLOWED_ORIGIN: "https://autre.onrender.com" })).toBe(false);
+    expect(apiLive({ HC_API_LIVE: "1", API_ORIGIN: "http://recette.example.org", HC_API_ALLOWED_ORIGIN: "http://recette.example.org" })).toBe(false); // HTTP refusé
+    expect(apiLive({ HC_API_LIVE: "1", API_ORIGIN: R, HC_API_ALLOW_REMOTE: "1" })).toBe(false); // ancien interrupteur global : sans effet
+    expect(apiLive({ HC_API_LIVE: "0", API_ORIGIN: R, HC_API_ALLOWED_ORIGIN: R })).toBe(false);
     expect(isLoopbackOrigin("http://[::1]:8000")).toBe(true);
     expect(isLoopbackOrigin("nope")).toBe(false);
   });

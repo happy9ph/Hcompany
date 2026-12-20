@@ -1,9 +1,9 @@
 // Auth Next / H-Money — vérification navigateur de bout en bout contre un backend LOCAL en mode SIMULÉ.
-// Usage : BASE=http://127.0.0.1:3000 [OUT=f.json] [PART=guard,protect,login,persist,cookie,errors,refused,request,invoice,send,logout,expiry]
+// Usage : BASE=http://127.0.0.1:3000 [OUT=f.json] [BACKEND_LOG=…] [PART=guard,protect,login,persist,cookie,errors,refused,request,invoice,send,banner,otp,register,logout,expiry]
 //         [CHROME=/usr/bin/google-chrome] node scripts/verify-auth-next.mjs
 // Prérequis : `next build` + `next start` avec HC_API_LIVE=1 et API_ORIGIN=http://127.0.0.1:8000 (backend main, SQLite,
 // MONEY_PROVIDER=simulated) ; comptes de test alice@example.com et bob@example.com (vérifiés), carol@example.com (NON vérifié),
-// mot de passe TEST_PASSWORD (par défaut « Test-pass-123 »). Comptes et données FICTIFS, jamais de production.
+// (fixture : is_verified=0 forcé dans la base de test), mot de passe TEST_PASSWORD (par défaut « Test-pass-123 »). Comptes et données FICTIFS, jamais de production.
 // Garde-fou : le script refuse de continuer si l'API répond `simulated !== true` ou si BASE n'est pas une adresse locale.
 import fs from "node:fs";
 import { createRequire } from "node:module";
@@ -13,7 +13,9 @@ const { chromium } = pw;
 
 const BASE = process.env.BASE; if (!BASE) { console.error("BASE manquante"); process.exit(2); }
 const PASS = process.env.TEST_PASSWORD || "Test-pass-123";
-const PARTS = (process.env.PART || "guard,protect,login,persist,cookie,errors,refused,request,invoice,send,logout,expiry").split(",");
+const PARTS = (process.env.PART || "guard,protect,login,persist,cookie,errors,refused,request,invoice,send,banner,otp,register,logout,expiry").split(",");
+// Lot 1 : codes OTP lus dans le journal du backend de test (aucun SMTP : le backend écrit « e-mail simulé à … : … est : 123456 »).
+const BACKEND_LOG = process.env.BACKEND_LOG || "/tmp/hmrun/backend.log";
 const results = []; let fails = 0;
 const check = (name, ok, detail = "") => { results.push({ name, ok: !!ok, detail }); if (!ok) fails++; console.log(`${ok ? "OK  " : "ÉCHEC"} ${name}${detail ? " — " + detail : ""}`); };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -273,6 +275,104 @@ if (PARTS.includes("send")) {
   check(`envoi : opération ${last?.code} terminée en mode simulé (status=${last?.status}) et « Transfert réussi » affiché`, done && last?.simulated === true && last?.status === "completed", JSON.stringify(last && { status: last.status, simulated: last.simulated, done }));
   check("envoi : aucune erreur JavaScript", errors.length === 0, errors.join(" | "));
   if (fails) await page.screenshot({ path: "/tmp/hmrun/send-fail.png", fullPage: true }).catch(() => {});
+  await ctx.close();
+}
+
+// Lot 1 — bannière, OTP (L-1) et inscription ----------------------------------------------------------------------------
+const logSize = () => { try { return fs.statSync(BACKEND_LOG).size; } catch { return 0; } };
+async function otpFor(email, from, timeout = 20000) {
+  const t0 = Date.now(); const needle = `e-mail simulé à ${email}:`;
+  while (Date.now() - t0 < timeout) {
+    const txt = fs.readFileSync(BACKEND_LOG, "utf8").slice(from); // la limite d'octets suffit : le journal est en UTF-8 et n'est qu'ajouté
+    const lines = txt.split("\n").filter((l) => l.includes(needle));
+    const m = lines.length ? lines[lines.length - 1].match(/est : (\d{6})/) : null;
+    if (m) return { code: m[1], count: lines.length };
+    await sleep(300);
+  }
+  return null;
+}
+async function typeCode(page, code) {
+  const boxes = page.locator('input[inputmode="numeric"]');
+  await boxes.first().waitFor({ timeout: 20000 });
+  for (let i = 0; i < 6; i++) await boxes.nth(i).fill(code[i]);
+}
+const otpReqs = (log, from = 0) => log.slice(from).filter((x) => x.path === "/api/v1/auth/otp/request");
+
+if (PARTS.includes("banner")) {
+  const { ctx, page } = await newCtx();
+  await page.goto(BASE + "/money"); await settle(page);
+  check("mode API : la bannière « Aperçu hors ligne · données fictives » n'est plus affichée", (await page.locator("[data-port-banner]").count()) === 0);
+  await ctx.close();
+}
+
+if (PARTS.includes("otp")) {
+  const { ctx, page, log, errors } = await newCtx();
+  const off = logSize();
+  await page.goto(BASE + "/fr/connexion");
+  await page.waitForSelector('input[type="email"]', { timeout: 20000 });
+  const form = page.locator("form:has(input[type=\"email\"])").first();
+  await form.locator('input[type="email"]').fill("alice@example.com");
+  const n0 = log.length;
+  await form.locator('button[type="submit"]').click();
+  await page.waitForURL((u) => u.pathname === "/verifier", { timeout: 20000 }).catch(() => {});
+  await page.waitForResponse((r) => r.url().endsWith("/api/v1/auth/otp/request"), { timeout: 20000 }).catch(() => {});
+  await settle(page);
+  check("OTP : /fr/connexion → /verifier (rechargement complet entre layouts racine)", new URL(page.url()).pathname === "/verifier", page.url());
+  const r1 = otpReqs(log, n0);
+  check("OTP (L-1) : le code est demandé une seule fois, depuis /verifier, et accepté (202)", r1.length === 1 && r1[0].status === 202, JSON.stringify(r1));
+  const st = await page.evaluate(() => history.state?.usr || null);
+  check("OTP (L-1) : le drapeau sendOtp est retiré de l'entrée d'historique après l'envoi", st && st.sendOtp === false && st.email === "alice@example.com", JSON.stringify(st));
+  check("OTP : écran « code envoyé » affiché", await page.getByRole("status").filter({ hasText: /envoy|sent/i }).count() > 0);
+  const n1 = log.length;
+  await page.reload(); await settle(page);
+  check("OTP (L-1) : F5 sur /verifier ne renvoie pas de code", otpReqs(log, n1).length === 0, JSON.stringify(otpReqs(log, n1)));
+  const got = await otpFor("alice@example.com", off);
+  check("OTP : un seul e-mail de code reçu par le backend pour cette connexion", got?.count === 1, JSON.stringify(got && { count: got.count }));
+  if (got) {
+    const n2 = log.length;
+    await typeCode(page, "000000".slice(0, 5) + (got.code[5] === "9" ? "0" : "9")); // code faux d'abord (6 chiffres, ≠ du bon)
+    await page.waitForResponse((r) => r.url().endsWith("/api/v1/auth/otp/verify"), { timeout: 20000 }).catch(() => {});
+    await settle(page);
+    const bad = log.slice(n2).filter((x) => x.path === "/api/v1/auth/otp/verify");
+    check("OTP : un code faux est refusé (400) et reste sur /verifier avec un message", bad[0]?.status === 400 && new URL(page.url()).pathname === "/verifier", JSON.stringify(bad));
+    await typeCode(page, got.code);
+    await page.waitForURL((u) => u.pathname !== "/verifier", { timeout: 20000 }).catch(() => {});
+    await settle(page);
+    const ok = log.filter((x) => x.path === "/api/v1/auth/otp/verify").pop();
+    check("OTP : le bon code ouvre la session (otp/verify 200) et mène à l'espace de l'utilisateur (/fr/app), sans retour parasite vers /connexion", ok?.status === 200 && /^\/(fr|en)\/app$/.test(new URL(page.url()).pathname), `${ok?.status} → ${page.url()}`);
+    const n3 = log.length;
+    await page.goto(BASE + "/app/money");
+    await page.waitForResponse((r) => r.url().endsWith("/api/v1/money/transfers"), { timeout: 20000 }).catch(() => {});
+    check("OTP : session persistée après rechargement (refresh 200, transfers 200 avec jeton)", log.slice(n3).some((x) => x.path === "/api/v1/auth/refresh" && x.status === 200) && log.slice(n3).some((x) => x.path === "/api/v1/money/transfers" && x.status === 200 && x.auth));
+  }
+  check("OTP : aucune erreur JavaScript", errors.length === 0, errors.join(" | "));
+  await ctx.close();
+}
+
+if (PARTS.includes("register")) {
+  const { ctx, page, log, errors } = await newCtx();
+  const email = `dave.${Date.now()}@example.com`; const off = logSize();
+  await page.goto(BASE + "/fr/creer-un-compte");
+  await page.waitForSelector('input[type="email"]', { timeout: 20000 });
+  await page.locator('form input:not([type])').first().fill("Dave Test");
+  await page.locator('input[type="email"]').fill(email);
+  await page.locator('input[type="password"]').fill(PASS);
+  const n0 = log.length;
+  await page.locator('button[type="submit"]').click();
+  await page.waitForURL((u) => u.pathname === "/verifier", { timeout: 20000 }).catch(() => {});
+  await page.waitForResponse((r) => r.url().endsWith("/api/v1/auth/otp/request"), { timeout: 20000 }).catch(() => {});
+  await settle(page);
+  const reg = log.slice(n0).find((x) => x.path === "/api/v1/auth/register");
+  check("inscription : compte créé (register 201) puis /verifier", reg?.status === 201 && new URL(page.url()).pathname === "/verifier", `${reg?.status} ${page.url()}`);
+  check("inscription (L-1) : code demandé une seule fois depuis /verifier", otpReqs(log, n0).length === 1, JSON.stringify(otpReqs(log, n0)));
+  const got = await otpFor(email, off);
+  if (got) {
+    await typeCode(page, got.code);
+    await page.waitForURL((u) => u.pathname !== "/verifier", { timeout: 20000 }).catch(() => {});
+    await settle(page);
+    check("inscription : code valide → session ouverte et page de bienvenue", /\/bienvenue$/.test(new URL(page.url()).pathname), page.url());
+  } else check("inscription : code reçu par le backend", false);
+  check("inscription : aucune erreur JavaScript", errors.length === 0, errors.join(" | "));
   await ctx.close();
 }
 

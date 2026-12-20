@@ -7,7 +7,6 @@ import AuthLayout from "../../components/auth/AuthLayout.jsx";
 import LockoutNotice from "../../components/auth/LockoutNotice.jsx";
 import GoogleButton from "../../components/auth/GoogleButton.jsx";
 import SlowHint from "../../components/auth/SlowHint.jsx";
-import { startOtp } from "../../lib/otpTracker.js";
 import { useUser } from "../../context/Usercontext.jsx";
 import { useLanguage } from "../../context/LanguageContext.jsx";
 import { api, ApiError } from "../../lib/api.js";
@@ -39,8 +38,9 @@ export default function SignIn() {
   function handleOtpSubmit(e) {
     e.preventDefault();
     setError(null);
-    startOtp(email.trim(), "login");
-    navigate("/verifier", { state: { email: email.trim(), purpose: "login", redirectTo } });
+    // Next (lot 1, L-1) : /verifier recharge la page en venant de /fr|/en/connexion, ce qui interromprait un envoi lancé ici.
+    // Le code est donc demandé par /verifier à l'arrivée (sendOtp), une seule fois.
+    navigate("/verifier", { state: { email: email.trim(), purpose: "login", redirectTo, sendOtp: true } });
   }
 
   async function handlePasswordSubmit(e) {

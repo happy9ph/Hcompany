@@ -13,14 +13,16 @@ vi.mock("next/navigation", () => ({
   useParams: () => nav.params,
 }));
 vi.mock("next/link", () => ({ default: ({ href, children, ...rest }) => <a href={href} {...rest}>{children}</a> }));
-const apiMock = vi.hoisted(() => ({ invite: null }));
+const apiMock = vi.hoisted(() => ({ invite: null, otp: [] }));
 vi.mock("@/port/lib/api.js", async (orig) => {
   const m = await orig();
   // Seul l'appel de lecture d'invitation est simulé (pour afficher les liens de connexion) ; tout le reste garde le bouchon.
-  return { ...m, api: new Proxy(m.api, { get: (t, k) => (k === "partnerHub" ? { invite: (c) => (apiMock.invite ? Promise.resolve(apiMock.invite(c)) : Promise.reject(new Error("off"))) } : t[k]) }) };
+  // Lot 1 (L-1) : la demande de code OTP est enregistrée (apiMock.otp) pour vérifier QUI l'envoie et combien de fois.
+  const auth = new Proxy(m.api.auth, { get: (t, k) => (k === "requestOtp" ? (...a) => { apiMock.otp.push(a); return Promise.resolve({}); } : t[k]) });
+  return { ...m, api: new Proxy(m.api, { get: (t, k) => (k === "partnerHub" ? { invite: (c) => (apiMock.invite ? Promise.resolve(apiMock.invite(c)) : Promise.reject(new Error("off"))) } : k === "auth" ? auth : t[k]) }) };
 });
 
-import { __setNavEnv, navigateWithState, syncNavState, readNavState, resolveNavState, resetNavState, stateTarget, rootOf, proxyLang, STATE_KEY } from "../src/lib/nav-state.js";
+import { __setNavEnv, __afterReload, navigateWithState, syncNavState, readNavState, resolveNavState, resetNavState, stateTarget, rootOf, proxyLang, STATE_KEY } from "../src/lib/nav-state.js";
 import { Link, Navigate, useNavigate, useLocation } from "../src/port/router.jsx";
 import { LanguageProvider } from "../src/port/context/LanguageContext.jsx";
 import { ToastProvider } from "../src/port/context/ToastContext.jsx";
@@ -40,7 +42,7 @@ function makeEnv(start, cookie = "") {
   const parse = (u) => new URL(u, "http://localhost");
   e.location = {
     get pathname() { return parse(e.cur.url).pathname; }, get search() { return parse(e.cur.url).search; },
-    reload: vi.fn(() => { e.reloads++; }), assign: vi.fn((u) => e.assigned.push(u)), replace: vi.fn((u) => e.assigned.push(u)),
+    reload: vi.fn(() => { e.reloads++; __afterReload(); }), /* le document rechargé repart d'un module neuf */ assign: vi.fn((u) => e.assigned.push(u)), replace: vi.fn((u) => e.assigned.push(u)),
   };
   e.history = {
     get state() { return e.cur.state; },
@@ -59,7 +61,7 @@ const nextPush = (env) => (u) => { nextRender(u); nextCommit(env, u); };
 const renderState = () => resolveNavState(nav.pathname, nav.search, readNavState());
 
 let env;
-const go = (start, cookie) => { env = makeEnv(start, cookie); __setNavEnv(env); nav.pathname = env.location.pathname; nav.search = env.location.search.slice(1); resetNavState(); };
+const go = (start, cookie) => { __afterReload(); env = makeEnv(start, cookie); __setNavEnv(env); nav.pathname = env.location.pathname; nav.search = env.location.search.slice(1); resetNavState(); };
 beforeEach(() => { nav.push.mockReset(); nav.replace.mockReset(); nav.params = {}; apiMock.invite = null; });
 afterAll(() => __setNavEnv(null));
 const Providers = ({ children }) => <LanguageProvider initialLang="fr"><ToastProvider>{children}</ToastProvider></LanguageProvider>;
@@ -218,6 +220,22 @@ describe("M2-B2 — composants de l'adaptateur", () => {
   });
 });
 
+describe("Lot 1 — page qui part pendant un rechargement complet", () => {
+  it("après une navigation entre racines, la page qui part garde SON état et ses navigations suivantes sont ignorées", () => {
+    go("/verifier", "hc_lang=fr"); env.entries[0].state = { __NA: true, usr: { email: "a@example.test", purpose: "login" } };
+    env.location.reload = vi.fn(() => { env.reloads++; }); // rechargement lancé mais pas encore effectué
+    const r = { push: vi.fn(), replace: vi.fn() };
+    expect(navigateWithState({ router: r, href: "/app", state: { justSignedIn: true } })).toBe("hard");
+    expect(env.location.pathname).toBe("/fr/app");
+    expect(resolveNavState("/verifier", "", readNavState())).toEqual({ email: "a@example.test", purpose: "login" });
+    expect(navigateWithState({ router: r, href: "/connexion" })).toBe("ignored");
+    expect(navigateWithState({ router: r, href: "/connexion", state: { x: 1 } })).toBe("ignored");
+    expect(r.push).not.toHaveBeenCalled(); expect(env.history.pushState).toHaveBeenCalledTimes(1);
+    __afterReload();
+    expect(resolveNavState("/fr/app", "", readNavState())).toEqual({ justSignedIn: true });
+  });
+});
+
 describe("M2-B2 — parcours des pages portées (comportement Vite rétabli)", () => {
   it("/verifier avec l'état reçu de /connexion : affiche l'e-mail, aucun renvoi vers /connexion", () => {
     go("/verifier"); env.entries[0].state = { __NA: true, usr: { email: "a@example.test", purpose: "login", redirectTo: "/scanner" } };
@@ -234,8 +252,31 @@ describe("M2-B2 — parcours des pages portées (comportement Vite rétabli)", (
     const input = document.querySelector('input[type="email"]');
     fireEvent.change(input, { target: { value: " a@example.test " } });
     fireEvent.submit(input.closest("form"));
-    expect(env.history.pushState).toHaveBeenCalledWith({ __NA: true, usr: { email: "a@example.test", purpose: "login", redirectTo: "/" } }, "", "/verifier");
+    expect(env.history.pushState).toHaveBeenCalledWith({ __NA: true, usr: { email: "a@example.test", purpose: "login", redirectTo: "/", sendOtp: true } }, "", "/verifier");
     expect(env.location.reload).toHaveBeenCalled();
+  });
+  it("L-1 : /connexion ne demande plus le code avant le rechargement (la requête serait coupée)", () => {
+    apiMock.otp = [];
+    go("/fr/connexion"); render(<Providers><SignIn /></Providers>);
+    const input = document.querySelector('input[type="email"]');
+    fireEvent.change(input, { target: { value: "a@example.test" } }); fireEvent.submit(input.closest("form"));
+    expect(apiMock.otp).toEqual([]);
+  });
+  it("L-1 : /verifier arrivé avec sendOtp demande le code UNE fois, puis retire le drapeau de l'entrée (F5 ne renvoie rien)", async () => {
+    apiMock.otp = [];
+    go("/verifier"); env.entries[0].state = { __NA: true, usr: { email: "l1@example.test", purpose: "login", redirectTo: "/", sendOtp: true } };
+    render(<Providers><VerifyOtp /></Providers>);
+    await act(async () => {});
+    expect(apiMock.otp).toEqual([["l1@example.test", "email", "login"]]);
+    expect(env.history.state.usr).toEqual({ email: "l1@example.test", purpose: "login", redirectTo: "/", sendOtp: false });
+    expect(env.history.state.__NA).toBe(true); // clés de Next conservées
+  });
+  it("L-1 : /verifier sans sendOtp (F5, retour arrière, mot de passe oublié) n'envoie aucun code", async () => {
+    apiMock.otp = [];
+    go("/verifier"); env.entries[0].state = { __NA: true, usr: { email: "l1b@example.test", purpose: "reset_password", sendOtp: false } };
+    render(<Providers><VerifyOtp /></Providers>);
+    await act(async () => {});
+    expect(apiMock.otp).toEqual([]);
   });
   it("/connexion relit redirectTo reçu (ex. depuis /scanner) et le transmet à /verifier", () => {
     go("/fr/connexion"); env.entries[0].state = { __NA: true, usr: { redirectTo: "/scanner" } };
