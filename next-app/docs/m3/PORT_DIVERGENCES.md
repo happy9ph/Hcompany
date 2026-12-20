@@ -10,8 +10,8 @@ Environ 250 fichiers ne diffèrent que par : la directive `"use client";` en tê
 ## Fichiers de Vite modifiés sur le fond
 | Fichier (relatif à `src/port/`) | Nature | Raison | Référence |
 |---|---|---|---|
-| `lib/api.js` | Remplacé en entier | Aucun appel réseau en Phase 1 : chaque appel est rejeté avec « Non branché dans cette phase » ; les listes publiques (`services.catalog`, `shop.categories`) se résolvent à vide ; `auth.warmup`, `promos.seen/clicked` se résolvent sans erreur | Règles de Phase 1 ; D-07 |
-| `context/Usercontext.jsx` | Remplacé en entier | Aucune session : utilisateur « aucun », toute connexion/rafraîchissement/OAuth échoue | Règles de Phase 1 ; D-07 |
+| `lib/api.js` | Remplacé en entier | Sélecteur (Auth Next / H-Money, 12 déc. 2026) : client réel `lib/api.live.js` si le build fixe `HC_API_LIVE=1` (voir `next.config.mjs` : API_ORIGIN valide et local), sinon adaptateur `lib/api.stub.js`, par défaut. Adaptateur, inchangé : aucun appel réseau : chaque appel est rejeté avec « Non branché dans cette phase » ; les listes publiques (`services.catalog`, `shop.categories`) se résolvent à vide ; `auth.warmup`, `promos.seen/clicked` se résolvent sans erreur | Règles de Phase 1 ; D-07 |
+| `context/Usercontext.jsx` | Remplacé en entier | Sans API (par défaut) : aucune session, comme en Phase 1. Avec API (`HC_API_LIVE=1`) : même API publique que Vite (`useUser`), mais l'état vit dans `context/session.js` (un seul état par chargement de page, partagé par les 9 layouts) au lieu d'un état React par fournisseur ; échec du rafraîchissement après un 401 = session effacée | Règles de Phase 1 ; D-07 ; Auth Next |
 | `context/ThemeContext.jsx` | Remplacé (réexport) | Réutilise le fournisseur de thème Next (cookie `hc_theme`, anti-flash) | M1 |
 | `context/LanguageContext.jsx` | Modifié | La langue initiale vient du serveur (prop `initialLang` : cookie `hc_lang` > `Accept-Language` > `fr`, `src/lib/lang.js`) ; plus de lecture de `navigator.language` ni de bascule après montage. La traduction automatique (EN) est armée dans un `useLayoutEffect` (avant la première peinture). La suite (changement de langue par l'utilisateur, cookie `hc_lang` déjà existant dans Vite) est inchangée, sauf que sous un préfixe `/fr` ou `/en` la bascule navigue vers l'autre préfixe (M3-P2-M1, aucun cookie requis) | D-06 ; étape 3 |
 | `i18n/autoTranslate.js` | Modifié | La traduction des nœuds ajoutés se fait en micro-tâche (`queueMicrotask`) au lieu de l'image suivante (`requestAnimationFrame`) : un texte français inséré pendant l'hydratation n'est plus peint avant sa traduction (EN). Dictionnaire et règles inchangés | D-06 ; étape 3 |
@@ -20,6 +20,9 @@ Environ 250 fichiers ne diffèrent que par : la directive `"use client";` en tê
 | `components/sections/Learning.jsx` | Modifié | `aria-label` ajouté au lien de couverture de cours (défaut `link-name`) | D-03 ; A11Y-08 |
 | `components/sections/ExploreServices.jsx` | Modifié | Le lien « Devenir partenaire » (`<a href="/infos#rejoindre">`) passe par `Link` : sous un préfixe `/fr` ou `/en`, un lien HTML simple vers une route migrée forçait une redirection du proxy et pouvait changer de langue (cookie absent) | M3-P2-M1 ; adaptateur centralisé |
 | `components/ui/StoreBadges.jsx` | Modifié | Les badges (`<a href={to}>`, par exemple vers `/partenaires/u-study` depuis `/infos`) passent par `Link` : sous un préfixe `/fr` ou `/en`, un lien HTML simple vers une route migrée forçait une redirection du proxy et pouvait changer de langue. Même correction que `ExploreServices.jsx` ; `to="#"` reste inchangé | M3-P2-M2-A (T2) ; adaptateur centralisé |
+| `pages/auth/SignIn.jsx` | Modifié | Correctif OTP (lot 1, 20 déc. 2026) : `/fr/connexion` et `/verifier` n'ont pas la même mise en page racine, la navigation recharge donc le document et pouvait interrompre l'envoi du code lancé juste avant (et l'écran /verifier perdait l'état de cet envoi). L'envoi n'est plus lancé ici : l'état de navigation porte `sendOtp: true` et `/verifier` l'envoie | Lot 1 |
+| `pages/auth/Register.jsx` | Modifié | Même correctif OTP (lot 1) pour `/fr/creer-un-compte` → `/verifier` | Lot 1 |
+| `pages/auth/VerifyOtp.jsx` | Modifié | Correctif OTP (lot 1) : envoie le code quand l'état porte `sendOtp`, une seule fois (sans doublon si l'envoi est déjà en cours), puis retire le drapeau de l'entrée d'historique (`patchNavState` de `src/lib/nav-state.js`) : une actualisation ne renvoie pas de code, comme dans Vite | Lot 1 |
 
 ## Fichiers ajoutés (écrits à la main, absents de Vite)
 | Fichier (relatif à `src/port/`) | Rôle |
@@ -29,6 +32,9 @@ Environ 250 fichiers ne diffèrent que par : la directive `"use client";` en tê
 | `ClientOnly.jsx` | Rendu client uniquement après montage (D-01, option A) |
 | `PortBanner.jsx` | Bannière « Aperçu hors ligne · données fictives » |
 | `data/photos.js` | Registre des photos de service réellement présentes (vide) |
+| `lib/api.live.js` | Auth Next / H-Money : copie de `src/lib/api.js` (Vite), contrat identique ; seule différence `BASE_URL = ""` (même origine, rewrites `/api/v1/*` vers `API_ORIGIN`), sans `import.meta.env` |
+| `lib/api.stub.js` | Adaptateur sans réseau de la Phase 1 (ancien `lib/api.js`, contenu inchangé) |
+| `context/session.js` | Auth Next : état de session au niveau du module (restauration unique par `/auth/refresh`, `withAuth` avec rejeu après 401, connexion/déconnexion) |
 
 ## Fichiers de Vite non copiés
 `main.jsx` (point d'entrée Vite), `dev3d.jsx` (outil de développement), `App.jsx` (remplacé par les layouts Next et `PortProviders.jsx`).

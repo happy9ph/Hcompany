@@ -225,6 +225,22 @@ describe("M2-B2 — parcours des pages portées (comportement Vite rétabli)", (
     expect(screen.getAllByText("a@example.test").length).toBeGreaterThan(0);
     expect(nav.push).not.toHaveBeenCalled(); expect(env.history.pushState).not.toHaveBeenCalled();
   });
+  it("correctif OTP (lot 1) : /verifier envoie le code demandé par sendOtp une seule fois, puis retire le drapeau de l'entrée", async () => {
+    go("/verifier"); env.entries[0].state = { __NA: true, usr: { email: "otp@example.test", purpose: "login", redirectTo: "/", sendOtp: true } };
+    render(<Providers><VerifyOtp /></Providers>);
+    // L'envoi est lancé à l'arrivée (adaptateur sans réseau en test : il échoue, et l'écran propose « Réessayer »)
+    expect(await screen.findByRole("alert")).toBeTruthy();
+    expect(env.history.replaceState).toHaveBeenCalledTimes(1);
+    expect(env.cur.state.usr).toEqual({ email: "otp@example.test", purpose: "login", redirectTo: "/", sendOtp: false });
+    expect(env.cur.state.__NA).toBe(true); // clés de Next conservées
+    expect(nav.push).not.toHaveBeenCalled(); expect(nav.replace).not.toHaveBeenCalled();
+  });
+  it("correctif OTP (lot 1) : sans sendOtp (actualisation, retour arrière), aucun code n'est renvoyé", () => {
+    go("/verifier"); env.entries[0].state = { __NA: true, usr: { email: "otp2@example.test", purpose: "login", sendOtp: false } };
+    render(<Providers><VerifyOtp /></Providers>);
+    expect(screen.queryByRole("alert")).toBeNull(); expect(screen.queryByRole("status")).toBeNull();
+    expect(env.history.replaceState).not.toHaveBeenCalled();
+  });
   it("/verifier sans état (accès direct) : renvoi vers /connexion, ou /creer-un-compte pour une inscription (inchangé)", () => {
     go("/verifier"); render(<Providers><VerifyOtp /></Providers>);
     expect(nav.push).toHaveBeenCalledWith("/connexion");
@@ -234,7 +250,7 @@ describe("M2-B2 — parcours des pages portées (comportement Vite rétabli)", (
     const input = document.querySelector('input[type="email"]');
     fireEvent.change(input, { target: { value: " a@example.test " } });
     fireEvent.submit(input.closest("form"));
-    expect(env.history.pushState).toHaveBeenCalledWith({ __NA: true, usr: { email: "a@example.test", purpose: "login", redirectTo: "/" } }, "", "/verifier");
+    expect(env.history.pushState).toHaveBeenCalledWith({ __NA: true, usr: { email: "a@example.test", purpose: "login", redirectTo: "/", sendOtp: true } }, "", "/verifier");
     expect(env.location.reload).toHaveBeenCalled();
   });
   it("/connexion relit redirectTo reçu (ex. depuis /scanner) et le transmet à /verifier", () => {

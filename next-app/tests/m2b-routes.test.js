@@ -24,7 +24,7 @@ const M2B_ROUTES = [
   { path: "/qr/ABCDEFGH12", page: "src/app/(legacy)/(port)/qr/[code]/page.jsx", port: "@/port/pages/qr/QrScan.jsx" },
   { path: "/verifier", page: "src/app/(legacy)/(port)/verifier/page.jsx", port: "@/port/pages/auth/VerifyOtp.jsx" },
   { path: "/mot-de-passe-oublie", page: "src/app/(legacy)/(port)/mot-de-passe-oublie/page.jsx", port: "@/port/pages/auth/ForgotPassword.jsx" },
-  { path: "/nouveau-mot-de-passe", page: "src/app/(legacy)/(auth)/nouveau-mot-de-passe/page.jsx", port: null }, // aperçu Phase 1 (B4 non autorisé)
+  { path: "/nouveau-mot-de-passe", page: "src/app/(legacy)/(auth)/nouveau-mot-de-passe/page.jsx", port: "@/port/pages/auth/NewPassword.jsx" }, // lot 2 : page réelle (D-B4 levée le 20 déc. 2026)
 ];
 // Formes de requête de la preuve E-a (M1) : encodages, répétitions, valeurs vides, jeton long.
 const RAWS = [
@@ -97,11 +97,10 @@ describe("M2-B1 — structure des pages (état documenté au 7 déc. 2026)", () 
       }
     }
   });
-  it("les pages portées importent la page Vite telle quelle ; /nouveau-mot-de-passe reste l'aperçu de la Phase 1 (D-B4 : B4 non autorisé)", () => {
+  it("les pages portées importent la page Vite telle quelle (lot 2 : /nouveau-mot-de-passe compris)", () => {
     for (const { page, port } of M2B_ROUTES) {
       const s = read(page);
-      if (port) expect(s, page).toContain(`from "${port}"`);
-      else expect(s).toMatch(/PageRenderer id="\/nouveau-mot-de-passe"/);
+      expect(s, page).toContain(`from "${port}"`);
     }
   });
   it("le jeton d'invitation n'est lu que par useSearchParams().get(\"token\") ; aucune page M2-B n'écrit dans l'URL ni ne lit redirectTo depuis l'URL", () => {

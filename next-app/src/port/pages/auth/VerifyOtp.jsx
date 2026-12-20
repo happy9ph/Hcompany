@@ -11,6 +11,7 @@ import { useLanguage } from "../../context/LanguageContext.jsx";
 import SlowHint from "../../components/auth/SlowHint.jsx";
 import { ApiError } from "../../lib/api.js";
 import { startOtp, useOtpStatus } from "../../lib/otpTracker.js";
+import { patchNavState } from "@/lib/nav-state.js";
 
 const CODE_LENGTH = 6;
 const RESEND_SECONDS = 45;
@@ -43,6 +44,16 @@ export default function VerifyOtp() {
   useEffect(() => {
     if (!email) navigate(purpose === "register" ? "/creer-un-compte" : "/connexion");
   }, [email, purpose, navigate]);
+
+  // Next (correctif OTP, lot 1) : l'écran précédent demande l'envoi (sendOtp) au lieu de le lancer lui-même, car la navigation
+  // vers /verifier recharge le document. On l'envoie ici une seule fois, puis on retire le drapeau de l'entrée d'historique :
+  // une actualisation ou un retour arrière ne renvoie donc pas de code (même règle que Vite).
+  const sendOtp = !!location.state?.sendOtp;
+  useEffect(() => {
+    if (!email || !sendOtp) return;
+    startOtp(email, purpose); // sans doublon si le même envoi est déjà en cours (otpTracker)
+    patchNavState({ sendOtp: false });
+  }, [email, purpose, sendOtp]);
 
   useEffect(() => {
     if (resendIn <= 0) return;

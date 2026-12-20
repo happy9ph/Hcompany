@@ -6,7 +6,6 @@ import AuthLayout from "../../components/auth/AuthLayout.jsx";
 import LockoutNotice from "../../components/auth/LockoutNotice.jsx";
 import GoogleButton from "../../components/auth/GoogleButton.jsx";
 import SlowHint from "../../components/auth/SlowHint.jsx";
-import { startOtp } from "../../lib/otpTracker.js";
 import { useUser } from "../../context/Usercontext.jsx";
 import { useLanguage } from "../../context/LanguageContext.jsx";
 import { api, ApiError } from "../../lib/api.js";
@@ -41,8 +40,9 @@ export default function Register() {
     // Le compte existe : on part tout de suite sur l'écran du code. L'envoi
     // de l'e-mail continue en arrière-plan (état et bouton « Réessayer »
     // sur l'écran suivant) au lieu de rallonger l'attente ici.
-    startOtp(email.trim(), "register");
-    navigate("/verifier", { state: { email: email.trim(), purpose: "register" } });
+    // Next (correctif OTP, lot 1) : /fr/creer-un-compte → /verifier recharge le document (mises en page racine différentes) ;
+    // l'envoi est confié à /verifier (drapeau sendOtp de l'état) pour ne pas être interrompu.
+    navigate("/verifier", { state: { email: email.trim(), purpose: "register", sendOtp: true } });
   }
 
   // Réveille le serveur pendant que la personne remplit le formulaire.

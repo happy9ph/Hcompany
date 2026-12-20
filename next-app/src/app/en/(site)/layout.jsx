@@ -1,4 +1,4 @@
-// M2-A / T4 — coque publique (site) sous /{lang}/… : réutilise le layout historique sans modification.
-// Son <div lang="fr"> déclare la langue du CONTENU (gabarits Phase 1, français uniquement, non traduits ; WCAG 3.1.2) : il reste « fr » sous /en,
-// limite linguistique documentée (comme les textes légaux). La langue du document (<html lang>) est la constante du dossier (layout racine).
-export { default } from "@/app/(legacy)/(site)/layout.jsx";
+import { Suspense } from "react";
+import PortProviders from "@/port/PortProviders.jsx";
+// Lot 2 (20 déc. 2026) : page réelle reprise de Vite (src/port), rendu client. La langue vient de l'URL, jamais d'un cookie.
+export default async function Layout({ children }) { const lang = "en"; return <PortProviders clientOnly lang={lang}><Suspense fallback={null}>{children}</Suspense></PortProviders>; }
