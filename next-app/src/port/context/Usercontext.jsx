@@ -22,7 +22,7 @@ export const UserProvider = API_LIVE ? LiveProvider : ({ children }) => children
 function useLiveUser() {
   const s = useSyncExternalStore(S.subscribe, S.getSnapshot, S.getServerSnapshot);
   const navigate = useNavigate();
-  const signOut = useCallback(async () => { await S.signOutSession(); navigate("/app", { replace: true }); }, [navigate]); // retour au new app (mode invité), comme Vite
+  const signOut = useCallback(async () => { await S.signOutSession(); navigate("/", { replace: true }); }, [navigate]); // retour au new app (mode invité), comme Vite
   return useMemo(() => ({
     user: s.user, token: s.token, isAuthenticated: !!s.user, isLoading: s.status === "loading", error: null,
     signIn: S.signIn, signInPartner: S.signInPartner, signUp: S.signUp, signInWithOtp: S.signInWithOtp, resetPassword: S.resetPassword,

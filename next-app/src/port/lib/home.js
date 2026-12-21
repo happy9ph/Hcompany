@@ -4,7 +4,7 @@ export function homeFor(user) {
   if (role === "admin") return "/admin";
   if (role === "agent") return "/agent";
   if (role === "partner") return "/dashboard";
-  return "/app";
+  return "/";
 }
 /** Une destination explicite (page qui demandait la connexion) prime ; « / » seul veut dire « pas de préférence ». */
 export function afterLogin(redirectTo, user) {

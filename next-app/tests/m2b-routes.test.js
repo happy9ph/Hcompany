@@ -33,9 +33,9 @@ const RAWS = [
 ];
 
 describe("M2-B1 — routes à jeton hors registre, hors matcher (D-03, D-B1)", () => {
-  it("aucune route M2-B n'est migrée ni dans le matcher ; le matcher reste celui de M2-A (20 motifs)", () => {
+  it("aucune route M2-B n'est migrée ni dans le matcher ; le matcher reste celui de M2-A moins /app (19 motifs)", () => {
     expect(config.matcher).toEqual(PROXY_MATCHER);
-    expect(PROXY_MATCHER).toHaveLength(20);
+    expect(PROXY_MATCHER).toHaveLength(19);
     for (const { path: p } of M2B_ROUTES) {
       expect(matchMigrated(p), p).toBeNull();
       const seg = p.split("/")[1];

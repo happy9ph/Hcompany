@@ -85,7 +85,7 @@ export default function MoneyHome({ embedded = false }) {
 
   return (
     <div className={embedded ? "pb-6" : "min-h-screen bg-cream pb-16"}>
-      {!embedded && <header className="border-b border-line bg-surface/80 backdrop-blur sticky top-0 z-20"><div className="max-w-5xl mx-auto px-5 h-14 flex items-center justify-between"><Link to="/app" className="inline-flex items-center gap-1.5 text-sm text-ink-soft hover:text-ink"><ArrowLeft size={15} />Accueil</Link><p className="font-display text-lg text-ink">H-Money</p><span className="w-16" /></div></header>}
+      {!embedded && <header className="border-b border-line bg-surface/80 backdrop-blur sticky top-0 z-20"><div className="max-w-5xl mx-auto px-5 h-14 flex items-center justify-between"><Link to="/" className="inline-flex items-center gap-1.5 text-sm text-ink-soft hover:text-ink"><ArrowLeft size={15} />Accueil</Link><p className="font-display text-lg text-ink">H-Money</p><span className="w-16" /></div></header>}
       <main className="max-w-5xl mx-auto px-4 sm:px-6 pt-8">{body}</main>
       {modal}
       {gate && <LoginGateModal onClose={() => setGate(false)} redirectTo={embedded ? "/app/money" : "/money"} />}

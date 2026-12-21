@@ -6,7 +6,7 @@ import { api } from "../../lib/api.js";
 import { consent } from "../../lib/memStore.js";
 
 const THEME = { coffee: "linear-gradient(135deg,#4A3020,#2A1A10)", gold: "linear-gradient(135deg,#D9B05A,#B8862C)", ink: "linear-gradient(135deg,#2A1A10,#120A05)", cream: "linear-gradient(135deg,#F3E9D6,#E4D3B3)" };
-const SHOW_ON = ["/app", "/shopping", "/transport", "/logement", "/restaurant", "/tourisme", "/formations", "/interpretation", "/money"];
+const SHOW_ON = ["/shopping", "/transport", "/logement", "/restaurant", "/tourisme", "/formations", "/interpretation", "/money"];
 const REAPPEAR_MS = 45000; // une pub réduite revient d'elle-même, avec l'annonce suivante
 const FIRST_MS = 1200;
 const HOUSE = [

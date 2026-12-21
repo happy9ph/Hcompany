@@ -1,12 +1,12 @@
 // GÉNÉRÉ à partir de src/App.jsx (Vite) lors de la mission M2 — inventaire des routes et statut de migration.
 // access = règle PROVISOIRE (scan statique + nommage) à confirmer en M3 ; aucune garde réelle n'est branchée en M2.
 export const ROUTES = [
-  {"vite": "/", "next": "/", "kind": "temporary", "layout": null, "access": "public", "module": "racine", "title": "Root Gate", "source": "App.jsx (RootGate)", "note": "Lot 2 (20 déc. 2026) : RootGate de Vite porté (src/port/RootGate.jsx), redirection côté client selon la session. Reste « temporary » dans ce registre tant que la bascule n'a pas fixé une redirection serveur."},
+  {"vite": "/", "next": "/", "kind": "page", "layout": "home", "access": "public", "module": "infos", "title": "Accueil du site", "source": "components/infos/InfosPage.jsx", "note": "Bascule (21 déc. 2026) : « / » affiche directement la page d'accueil du site (contenu de /infos). Remplace le RootGate de Vite."},
   {"vite": "/infos", "next": "/infos", "kind": "page", "layout": "home", "access": "public", "module": "infos", "title": "Home", "source": "pages/Home.jsx", "note": ""},
   {"vite": "/partenaires", "next": "/infos", "kind": "redirect", "layout": null, "access": "public", "module": "partenaires", "title": "Old Infos Redirect", "source": null, "note": "redirection déclarée dans next.config.mjs (307)"},
   {"vite": "/dashboard", "next": "/dashboard", "kind": "page", "layout": "console", "access": "partner", "module": "dashboard", "title": "Partner Dashboard", "source": "pages/PartnerDashboard.jsx", "note": ""},
   {"vite": "/app", "next": "/app", "kind": "layout", "layout": "app", "access": "public", "module": "app", "title": "App Shell", "source": "components/app/AppShell.jsx", "note": "AppShell → src/app/app/layout.jsx (coque statique, sans données)"},
-  {"vite": "/app", "next": "/app", "kind": "page", "layout": "app", "access": "public", "module": "app", "title": "App Home", "source": "pages/app/AppHome.jsx", "note": ""},
+  {"vite": "/app", "next": "/", "kind": "redirect", "layout": null, "access": "public", "module": "app", "title": "App Home", "source": "pages/app/AppHome.jsx", "note": "Bascule (21 déc. 2026) : l'accueil client /app est retiré du site (remplacé par l'application Rafiki) ; /app redirige vers « / ». Les pages /app/* restent."},
   {"vite": "/app/money", "next": "/app/money", "kind": "page", "layout": "app", "access": "private", "module": "app", "title": "Money Home", "source": "pages/money/MoneyHome.jsx", "note": ""},
   {"vite": "/app/factures", "next": "/app/factures", "kind": "page", "layout": "app", "access": "private", "module": "app", "title": "Invoices", "source": "pages/money/Invoices.jsx", "note": ""},
   {"vite": "/app/transport", "next": "/app/transport", "kind": "page", "layout": "app", "access": "public", "module": "app", "title": "Transport Map", "source": "pages/app/TransportMap.jsx", "note": ""},

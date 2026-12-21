@@ -9,7 +9,7 @@ export const SITE_NAV = [
   { label: "Money", href: "/money", icon: "Wallet", service: "money" },
 ];
 export const APP_NAV = [
-  { label: "Accueil", href: "/app", icon: "House" },
+  { label: "Accueil", href: "/", icon: "House" },
   { label: "Money", href: "/app/money", icon: "Wallet" },
   { label: "Factures", href: "/app/factures", icon: "Receipt" },
   { label: "Transport", href: "/app/transport", icon: "Bus" },

@@ -25,7 +25,7 @@ describe("registre des routes migrées (contrats)", () => {
   });
   it("le matcher littéral du proxy est strictement égal à celui du registre", () => {
     expect(config.matcher).toEqual(PROXY_MATCHER);
-    expect(PROXY_MATCHER).toHaveLength(20); // 6 routes pilotes + /interpretation (M2-A T1) + 5 pages publiques (M2-A T2) + 2 listes fermées (M2-A T3) + 5 coques/pages restreintes (M2-A T5) + identifiants de formation invalides sous /fr|/en (ex-rewrite E-b n°1)
+    expect(PROXY_MATCHER).toHaveLength(19); // bascule 21 déc. 2026 : /app retirée (redirigée vers « / ») ; 6 routes pilotes + /interpretation (M2-A T1) + 5 pages publiques (M2-A T2) + 2 listes fermées (M2-A T3) + 5 coques/pages restreintes (M2-A T5) + identifiants de formation invalides sous /fr|/en (ex-rewrite E-b n°1)
   });
   it("chaque route migrée existe dans le manifeste et sous src/app/fr ET src/app/en ; aucune page hors registre ; plus de segment [lang]", () => {
     const manifest = new Set(ROUTES.filter((r) => r.kind === "page").map((r) => r.vite));
@@ -111,7 +111,7 @@ describe("adaptateur : localizePath / stripLang", () => {
     // non préfixés
     ["/formations/-1", "en", "/formations/-1"], ["/formations/0", "en", "/formations/0"], ["/formations/100000", "en", "/formations/100000"],
     ["/formations/bouquets", "en", "/formations/bouquets"], ["/formations/bouquets?plan=equipe#equipe", "en", "/formations/bouquets?plan=equipe#equipe"],
-    ["/h/inconnu", "en", "/h/inconnu"], ["/", "en", "/"], ["/app", "fr", "/fr/app"], ["/app/money", "fr", "/app/money"], ["/app/factures?x=1", "en", "/app/factures?x=1"], ["/oauth-callback?code=a", "en", "/oauth-callback?code=a"], ["/qr/EX-1", "fr", "/qr/EX-1"],
+    ["/h/inconnu", "en", "/h/inconnu"], ["/", "en", "/"], ["/app", "fr", "/app"], ["/app/money", "fr", "/app/money"], ["/app/factures?x=1", "en", "/app/factures?x=1"], ["/oauth-callback?code=a", "en", "/oauth-callback?code=a"], ["/qr/EX-1", "fr", "/qr/EX-1"],
     ["/api/v1/x", "en", "/api/v1/x"], ["/uploads/a.png", "en", "/uploads/a.png"], ["https://example.com/infos", "en", "https://example.com/infos"], ["//example.com/infos", "en", "//example.com/infos"],
     ["mailto:a@b.c", "en", "mailto:a@b.c"], ["tel:+260", "en", "tel:+260"], ["#explorer", "en", "#explorer"], ["infos", "en", "infos"], ["?a=1", "en", "?a=1"],
     ["/fr/infos", "en", "/fr/infos"], // jamais de double préfixe
@@ -125,8 +125,8 @@ describe("adaptateur : localizePath / stripLang", () => {
     // valeur VALIDE de l'exemple par route à liste fermée (M2-A T3 : /services et /partenaires ont leur propre liste ; /h garde « learning »)
     const SAMPLE_SLUG = { "/services/:slug": SERVICE_SLUGS[0], "/partenaires/:slug": PARTNER_SLUGS[0] };
     const sample = (v) => v.replace(/:slug$/, SAMPLE_SLUG[v] ?? "learning").replace(/:id$/, "1").replace(/:\w+/g, "x1");
-    const all = ROUTES.filter((r) => r.kind === "page" || r.kind === "temporary"); // 94 pages + « / » temporaire = les 95 routes
-    expect(all.length).toBe(95);
+    const all = ROUTES.filter((r) => r.kind === "page" || r.kind === "temporary"); // bascule : « / » devient une page, /app une redirection → 94
+    expect(all.length).toBe(94);
     const pilots = new Set(MIGRATED_ROUTES.map((r) => r.pattern));
     let prefixed = 0;
     for (const r of ROUTES) for (const lang of LANGS) {
@@ -134,7 +134,7 @@ describe("adaptateur : localizePath / stripLang", () => {
       const out = localizePath(p, lang);
       if ((r.kind === "page" || r.kind === "layout") && pilots.has(r.vite)) { expect(out, r.vite).toBe(`/${lang}${p}`); if (lang === "fr" && r.kind === "page") prefixed++; } else expect(out, r.vite).toBe(p); // M2-A T5 : l'entrée « layout » de /app partage l'URL de la page
     }
-    expect(prefixed).toBe(19); // 6 pilotes M1 + /interpretation (M2-A T1) + 5 pages publiques (M2-A T2) + 2 listes fermées (M2-A T3) + 5 (M2-A T5)
+    expect(prefixed).toBe(18); // 6 pilotes M1 + /interpretation (M2-A T1) + 5 pages publiques (M2-A T2) + 2 listes fermées (M2-A T3) + 4 (M2-A T5, sans /app depuis la bascule)
   });
   it("les liens du code source ne contiennent aucun préfixe de langue codé en dur", () => {
     const hits = [];
@@ -185,8 +185,8 @@ describe("proxy de langue (unitaire)", () => {
     };
     const res = PROXY_MATCHER.map(toRe);
     const hit = (p) => res.some((re) => re.test(p));
-    for (const p of ["/", "/fr", "/en", "/app/money", "/app/factures", "/app/x/y", "/apps", "/dashboard/x", "/admin/x", "/agents", "/settings/x", "/oauth-callback", "/qr/EX-1", "/api/v1/x", "/uploads/a.png", "/_next/x", "/formations/bouquets", "/formations/inscription", "/formations/-1", "/formations/mon-bouquet", "/money", "/services/inconnu", "/services/design/x", "/partenaires/h-learning", "/partenaires/inconnu", "/fr/services/design", "/fr/infos", "/en/formations/1", "/en/formations/99999", "/fr/formations"]) expect(hit(p), p).toBe(false);
-    for (const p of ["/infos", "/h/learning", "/formations", "/formations/12", "/connexion", "/compte", "/interpretation", "/confidentialite", "/conditions", "/creer-un-compte", "/bienvenue", "/partenaires/u-study", "/services/design", "/partenaires/lukondo", "/app", "/dashboard", "/settings", "/admin", "/agent", "/fr/formations/abc", "/en/formations/0", "/fr/formations/100000"]) expect(hit(p), p).toBe(true);
+    for (const p of ["/", "/fr", "/en", "/app", "/app/money", "/app/factures", "/app/x/y", "/apps", "/dashboard/x", "/admin/x", "/agents", "/settings/x", "/oauth-callback", "/qr/EX-1", "/api/v1/x", "/uploads/a.png", "/_next/x", "/formations/bouquets", "/formations/inscription", "/formations/-1", "/formations/mon-bouquet", "/money", "/services/inconnu", "/services/design/x", "/partenaires/h-learning", "/partenaires/inconnu", "/fr/services/design", "/fr/infos", "/en/formations/1", "/en/formations/99999", "/fr/formations"]) expect(hit(p), p).toBe(false);
+    for (const p of ["/infos", "/h/learning", "/formations", "/formations/12", "/connexion", "/compte", "/interpretation", "/confidentialite", "/conditions", "/creer-un-compte", "/bienvenue", "/partenaires/u-study", "/services/design", "/partenaires/lukondo", "/dashboard", "/settings", "/admin", "/agent", "/fr/formations/abc", "/en/formations/0", "/fr/formations/100000"]) expect(hit(p), p).toBe(true);
   });
   it("le proxy ne lit ni session ni jeton (aucune décision d'accès)", () => {
     const s = read("src/proxy.js").replace(/\/\/.*$/gm, "");
@@ -330,8 +330,8 @@ describe("M2-A / T4 — layouts par langue des coques (site), (console), app", (
 });
 
 describe("M2-A / T5 — coque /app et pages à accès restreint", () => {
-  const T5 = ["/app", "/dashboard", "/settings", "/admin", "/agent"];
-  const FILE = { "/app": "app", "/dashboard": "(console)/dashboard", "/settings": "(site)/settings", "/admin": "(port)/admin", "/agent": "(port)/agent" };
+  const T5 = ["/dashboard", "/settings", "/admin", "/agent"]; // bascule : /app retirée (redirigée vers « / »)
+  const FILE = { "/dashboard": "(console)/dashboard", "/settings": "(site)/settings", "/admin": "(port)/admin", "/agent": "(port)/agent" };
   it("sont migrées : 307 vers /{lang} sans cookie, sans lecture de session ; préfixées par l'adaptateur", () => {
     for (const p of T5) {
       expect(matchMigrated(p)?.pattern, p).toBe(p);
@@ -342,7 +342,7 @@ describe("M2-A / T5 — coque /app et pages à accès restreint", () => {
     }
   });
   it("seule la page d'accueil de /app est migrée : les sous-routes /app/* restent sans préfixe et hors proxy", () => {
-    for (const p of ["/app/money", "/app/factures", "/app/transport", "/app/colis", "/app/logement", "/app/"]) {
+    for (const p of ["/app", "/app/money", "/app/factures", "/app/transport", "/app/colis", "/app/logement", "/app/"]) {
       expect(matchMigrated(p), p).toBeNull(); expect(localizePath(p, "fr"), p).toBe(p);
       expect(proxy(req(p, { "accept-language": "en" })).headers.get("location"), p).toBeNull();
     }
@@ -351,7 +351,7 @@ describe("M2-A / T5 — coque /app et pages à accès restreint", () => {
     for (const lang of LANGS) for (const p of T5) {
       const f = read(`src/app/${lang}/${FILE[p]}/page.jsx`);
       expect(f, `${lang}${p}`).toContain(`export { default, metadata } from "@/app/(legacy)/${FILE[p]}/page.jsx";`);
-      if (p === "/app") expect(f).not.toMatch(/force-dynamic/); else expect(f, p).toContain('export const dynamic = "force-dynamic";');
+      expect(f, p).toContain('export const dynamic = "force-dynamic";');
     }
     expect(read("src/app/(legacy)/(port)/admin/page.jsx")).toContain("<AdminConfirmGate>");
   });

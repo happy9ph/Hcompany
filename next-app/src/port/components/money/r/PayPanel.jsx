@@ -12,7 +12,7 @@ export default function PayPanel({ head, amount, sub, children, q, payCountry, o
   return (
     <div className="min-h-screen bg-cream px-4 py-8">
       <div className="max-w-[520px] mx-auto">
-        <Link to="/app" className="font-display text-xl text-ink">H-Money</Link>
+        <Link to="/" className="font-display text-xl text-ink">H-Money</Link>
         <div className="mt-6 rounded-2xl border border-line bg-surface p-6 sm:p-8">
           <p className="text-sm text-ink-soft">{head}</p>
           <p className="font-bold text-4xl text-ink tabular-nums mt-1">{amount}</p>

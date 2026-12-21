@@ -24,7 +24,7 @@ describe("LocalLink", () => {
       nav.pathname = where;
       render(<>{TARGETS.map((t) => <LocalLink key={t} href={t}>{t}</LocalLink>)}</>);
       for (const t of TARGETS) expect(hrefOf(t), t).toBe(localizePath(t, lang));
-      if (lang) { expect(hrefOf("/app")).toBe(`/${lang}/app`); expect(hrefOf("/app/money")).toBe("/app/money"); expect(hrefOf("/fr/infos")).toBe("/fr/infos"); expect(hrefOf("/demande-partenariat")).toBe("/demande-partenariat"); }
+      if (lang) { expect(hrefOf("/app")).toBe("/app"); expect(hrefOf("/dashboard")).toBe(`/${lang}/dashboard`); expect(hrefOf("/app/money")).toBe("/app/money"); expect(hrefOf("/fr/infos")).toBe("/fr/infos"); expect(hrefOf("/demande-partenariat")).toBe("/demande-partenariat"); }
       else for (const t of TARGETS) expect(hrefOf(t), t).toBe(t);
     });
   }

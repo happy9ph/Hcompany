@@ -225,14 +225,14 @@ describe("Lot 1 — page qui part pendant un rechargement complet", () => {
     go("/verifier", "hc_lang=fr"); env.entries[0].state = { __NA: true, usr: { email: "a@example.test", purpose: "login" } };
     env.location.reload = vi.fn(() => { env.reloads++; }); // rechargement lancé mais pas encore effectué
     const r = { push: vi.fn(), replace: vi.fn() };
-    expect(navigateWithState({ router: r, href: "/app", state: { justSignedIn: true } })).toBe("hard");
-    expect(env.location.pathname).toBe("/fr/app");
+    expect(navigateWithState({ router: r, href: "/dashboard", state: { justSignedIn: true } })).toBe("hard");
+    expect(env.location.pathname).toBe("/fr/dashboard");
     expect(resolveNavState("/verifier", "", readNavState())).toEqual({ email: "a@example.test", purpose: "login" });
     expect(navigateWithState({ router: r, href: "/connexion" })).toBe("ignored");
     expect(navigateWithState({ router: r, href: "/connexion", state: { x: 1 } })).toBe("ignored");
     expect(r.push).not.toHaveBeenCalled(); expect(env.history.pushState).toHaveBeenCalledTimes(1);
     __afterReload();
-    expect(resolveNavState("/fr/app", "", readNavState())).toEqual({ justSignedIn: true });
+    expect(resolveNavState("/fr/dashboard", "", readNavState())).toEqual({ justSignedIn: true });
   });
 });
 

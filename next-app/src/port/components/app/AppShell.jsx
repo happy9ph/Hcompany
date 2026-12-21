@@ -19,7 +19,7 @@ const RAIL = 72, MIN = 200, MAX = 380, DEF = 264, KEY = "hc_app_sidebar";
 
 const GROUPS = [
   { fr: "Principal", en: "Main", items: [
-    { to: "/app", end: true, Icon: Home, fr: "Accueil", en: "Home" },
+    { to: "/", end: true, Icon: Home, fr: "Accueil", en: "Home" },
     { to: "/app/money", Icon: Wallet, fr: "H-Money", en: "H-Money" },
     { to: "/app/factures", Icon: FileText, fr: "Factures", en: "Invoices" },
     { to: "/app/transport", Icon: Bus, fr: "Bus sur la carte", en: "Buses on the map" },
@@ -103,7 +103,7 @@ export default function AppShell() {
   useEffect(() => { mem.set(KEY, prefs); }, [prefs]);
   useEffect(() => { setDrawer(false); }, [location.pathname]);
   // Partenaires, agents et admins ont leur propre espace.
-  useEffect(() => { if (user && homeFor(user) !== "/app") navigate(homeFor(user), { replace: true }); }, [user, navigate]);
+  useEffect(() => { if (user && homeFor(user) !== "/") navigate(homeFor(user), { replace: true }); }, [user, navigate]);
   useEffect(() => { if (!drawer) return; const k = (e) => e.key === "Escape" && setDrawer(false); window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k); }, [drawer]);
 
   const set = useCallback((p) => setPrefs((s) => ({ ...s, ...p })), []);
@@ -176,8 +176,8 @@ export default function AppShell() {
         <header data-app-topbar className="sticky top-0 z-20 h-16 bg-cream/90 backdrop-blur border-b border-line flex items-center gap-2 px-3 sm:px-5">
           <button onClick={() => setDrawer(true)} aria-label="Menu" className="md:hidden w-10 h-10 rounded-xl hover:bg-latte-soft flex items-center justify-center"><Menu size={20} /></button>
           <button onClick={() => set({ hidden: !prefs.hidden })} aria-pressed={prefs.hidden} aria-label={prefs.hidden ? (fr ? "Afficher la barre latérale" : "Show sidebar") : (fr ? "Masquer la barre latérale" : "Hide sidebar")} className="hidden md:flex w-10 h-10 rounded-xl hover:bg-latte-soft items-center justify-center text-ink-soft"><PanelLeft size={19} /></button>
-          {location.pathname !== "/app" ? <BackButton fallback="/app" compact className="md:hidden" /> : <Link to="/app" className="md:hidden flex items-center gap-2"><Logo size={26} /></Link>}
-          {location.pathname !== "/app" && <BackButton fallback="/app" className="hidden md:inline-flex" />}
+          {location.pathname !== "/" ? <BackButton fallback="/" compact className="md:hidden" /> : <Link to="/" className="md:hidden flex items-center gap-2"><Logo size={26} /></Link>}
+          {location.pathname !== "/" && <BackButton fallback="/" className="hidden md:inline-flex" />}
           <button onClick={() => setPalette(true)} className="hidden md:flex flex-1 min-w-0 max-w-xl items-center gap-2.5 whitespace-nowrap overflow-hidden rounded-xl bg-latte-soft/60 hover:bg-latte-soft px-4 py-2.5 text-sm text-ink-soft text-left"><Search size={16} />{fr ? "Rechercher un service, une page…" : "Search a service, a page…"}</button>
           <div className="flex-1" />
           <span className="hidden sm:inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1.5 text-xs text-ink-soft" title={fr ? "Modifiable en bas du site" : "Change it in the site footer"}>{region.info.flag} {region.currency}</span>

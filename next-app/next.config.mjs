@@ -53,7 +53,11 @@ export const REDIRECTS = [
   { source: "/cours/:id", destination: "/formations/:id", permanent: false },
   { source: "/formation-equipe", destination: "/formations/bouquets?plan=equipe#equipe", permanent: false },
   { source: "/logement/quartier", destination: "/app/logement", permanent: false },
+  // Bascule (21 déc. 2026) : l'accueil client /app est retiré du site, « / » est l'accueil (contenu de /infos).
+  { source: "/app", destination: "/", permanent: false },
 ];
+// Hors manifeste Vite : anciennes URL préfixées de l'accueil client (servies par Next de M2-A à la bascule).
+export const LOCALE_REDIRECTS = [{ source: "/:lang(fr|en)/app", destination: "/", permanent: false }];
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -67,7 +71,7 @@ const nextConfig = {
   // (constaté en M1 : upload multipart de 12 Mo -> « socket hang up »). On relève la limite ; la vraie limite
   // métier reste celle du backend (images 5 Mo par défaut). À revérifier sur la preview Vercel (routage différent).
   experimental: { proxyClientMaxBodySize: "50mb", globalNotFound: true }, // M3-P2-M1 (N-5) : 404 global avec plusieurs layouts racine
-  async redirects() { return REDIRECTS; },
+  async redirects() { return [...REDIRECTS, ...LOCALE_REDIRECTS]; },
   async rewrites() { return [...buildRewrites()]; },
   async headers() { return [{ source: "/:path*", headers: SECURITY_HEADERS }]; },
 };

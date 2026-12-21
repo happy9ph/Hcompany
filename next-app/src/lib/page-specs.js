@@ -2,7 +2,7 @@
 // jeu de données fictives, champs de formulaire. Aucune logique métier, aucun appel réseau.
 // Les textes décrivent l'interface cible ; ils ne promettent aucune fonctionnalité non branchée.
 const T = (label, href) => ({ label, href });
-const home = T("Accueil", "/app");
+const home = T("Accueil", "/");
 const bc = (svc, href, ...rest) => [home, T(svc, href), ...rest.map((l) => T(l))];
 const f = (label, o = {}) => ({ label, ...o });
 const F = {
@@ -12,7 +12,6 @@ const F = {
 
 export const SPECS = {
   // ——— Application (/app)
-  "/app": { t: "appHome", title: "Bonjour", desc: "Vos services, vos paiements et vos activités récentes." },
   "/app/money": { t: "dashboard", svc: "money", title: "H-Money", desc: "Solde, transactions et paiements.", stats: [["Solde", "1 250,00 ZMW", "Wallet", ""], ["Reçu ce mois", "2 400 ZMW", "ArrowDownLeft", ""], ["Dépensé ce mois", "1 150 ZMW", "ArrowUpRight", ""], ["Factures à payer", "2", "Receipt", ""]], tableTitle: "Transactions récentes", columns: [{ key: "d", label: "Date" }, { key: "l", label: "Libellé" }, { key: "s", label: "Statut" }, { key: "a", label: "Montant", align: "right" }], rowsFrom: "tx", shortcuts: ["Envoyer de l'argent", "Payer une facture", "Demander un paiement"], warning: "Aperçu visuel : H-Money n'est pas encore branché. Aucun solde ni paiement réel." },
   "/app/factures": { t: "list", svc: "money", title: "Factures", desc: "Vos factures à payer et payées.", dataset: "orders", chips: ["Toutes", "Livrée", "En préparation"], emptyTitle: "Aucune facture", emptyIcon: "Receipt", detailHref: "/money/facture/{id}" },
   "/app/transport": { t: "map", svc: "transport", title: "Transport", desc: "Trouvez un bus ou une agence près de vous.", dataset: "trips" },

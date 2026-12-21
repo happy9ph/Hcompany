@@ -50,7 +50,6 @@ export const MIGRATED_ROUTES = [
   { pattern: "/partenaires/:slug", render: "ssg", re: /^\/partenaires\/([^/]+)$/, valid: (m) => isKnownPartnerSlug(m[1]) },
   // M2-A / T5 : coque /app (page d'accueil SEULEMENT : /app/money, /app/factures… restent sans préfixe) et pages à accès restreint.
   // Les gardes d'accès sont celles des pages historiques, réexportées sans changement (D-08). Pages privées : rendu dynamique conservé (no-store).
-  { pattern: "/app", render: "ssg", re: /^\/app$/, valid: () => true },
   { pattern: "/dashboard", render: "dynamic", re: /^\/dashboard$/, valid: () => true },
   { pattern: "/settings", render: "dynamic", re: /^\/settings$/, valid: () => true },
   { pattern: "/admin", render: "dynamic", re: /^\/admin$/, valid: () => true },
@@ -90,7 +89,7 @@ export const SERVICE_MATCHER = "/services/:slug(cybersecurite|developpement|desi
 export const PARTNER_MATCHER = "/partenaires/:slug(lukondo|confismila)";
 export const PROXY_MATCHER = ["/infos", "/h/:slug", "/formations", "/formations/:id(\\d+)", "/connexion", "/compte", "/interpretation",
   "/confidentialite", "/conditions", "/creer-un-compte", "/bienvenue", "/partenaires/u-study",
-  SERVICE_MATCHER, PARTNER_MATCHER, "/app", "/dashboard", "/settings", "/admin", "/agent",
+  SERVICE_MATCHER, PARTNER_MATCHER, "/dashboard", "/settings", "/admin", "/agent",
   INVALID_FORMATION_ID_MATCHER]; // M2-A : « /interpretation » (T1) ; T2 : 5 pages publiques statiques ; T3 : 2 listes fermées ; T5 : /app (exact) + 4 pages à accès restreint
 
 // Exclusions obligatoires de toute redirection linguistique (défense en profondeur : contrôlées aussi dans la fonction du proxy).

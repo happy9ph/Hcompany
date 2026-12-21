@@ -45,7 +45,7 @@ export default function MoneyAgent() {
   return (
     <div className="min-h-screen bg-cream px-5 py-8">
       <div className="max-w-4xl mx-auto">
-        <Link to="/app" className="inline-flex items-center gap-1.5 text-sm text-ink-soft"><ArrowLeft size={15} />Accueil</Link>
+        <Link to="/" className="inline-flex items-center gap-1.5 text-sm text-ink-soft"><ArrowLeft size={15} />Accueil</Link>
         <h1 className="font-display text-3xl text-ink mt-4">Agent H-Money</h1>
         {!me ? <p className="mt-6 text-ink-soft">{err || "Vous n'êtes agent d'aucun pays pour l'instant."}</p> : (
           <>
