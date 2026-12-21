@@ -21,7 +21,7 @@ export default function SiteShell({ children }) {
           <div className="ml-auto flex items-center gap-1.5">
             <ThemeToggle />
             <Button href="/connexion" variant="dark" size="sm" className="max-sm:hidden" icon="LogIn">Connexion</Button>
-            <MobileMenu items={SITE_NAV} extra={[{ label: "Connexion", href: "/connexion", primary: true }, { label: "Créer un compte", href: "/creer-un-compte" }]} />
+            <MobileMenu items={SITE_NAV} extra={[{ label: "Connexion", href: "/connexion", primary: true }]} />
           </div>
         </div>
       </header>
