@@ -2,14 +2,12 @@ import "@fontsource-variable/inter/wght.css";
 import "@fontsource-variable/fraunces/opsz.css";
 import "@fontsource-variable/fraunces/opsz-italic.css";
 import "../globals.css";
+import { SITE_METADATA, SITE_VIEWPORT } from "@/lib/site-metadata.js";
 import Providers from "./providers.jsx";
 import { getRequestLang } from "@/lib/lang-server.js";
 
-export const metadata = {
-  title: "H-Company (fondation Next.js)",
-  description: "Environnement de migration — non destiné au public.",
-  robots: { index: false, follow: false }, // la preview ne doit jamais être indexée
-};
+export const metadata = SITE_METADATA; // titre, description et icônes de Vite ; noindex hors production (HC_SITE_PUBLIC)
+export const viewport = SITE_VIEWPORT;
 
 // Anti-flash du thème : lit le cookie hc_theme avant la première peinture.
 const THEME_SCRIPT = `(function(){try{var m=(document.cookie.match(/(?:^|; )hc_theme=([^;]*)/)||[])[1];m=m?decodeURIComponent(m):"system";var d=m==="dark"||(m==="system"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);var e=document.documentElement;e.classList.toggle("dark",d);e.style.colorScheme=d?"dark":"light"}catch(_){}})();`;
