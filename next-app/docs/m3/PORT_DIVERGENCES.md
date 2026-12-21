@@ -31,6 +31,7 @@ Environ 250 fichiers ne diffèrent que par : la directive `"use client";` en tê
 | `components/ui/LoginGateModal.jsx` | Modifié (bascule) | Destination par défaut après connexion : `/` au lieu de `/app` | Bascule Next (21 déc. 2026, décision du propriétaire) : « / » est l'accueil du site (contenu de `/infos`) et l'accueil client `/app` est retiré (remplacé par l'application Rafiki) |
 | `pages/money/MoneyAgent.jsx` | Modifié (bascule) | Lien « Accueil » : `/` au lieu de `/app` | Bascule Next (21 déc. 2026, décision du propriétaire) : « / » est l'accueil du site (contenu de `/infos`) et l'accueil client `/app` est retiré (remplacé par l'application Rafiki) |
 | `pages/money/MoneyHome.jsx` | Modifié (bascule) | Lien « Accueil » : `/` au lieu de `/app` | Bascule Next (21 déc. 2026, décision du propriétaire) : « / » est l'accueil du site (contenu de `/infos`) et l'accueil client `/app` est retiré (remplacé par l'application Rafiki) |
+| `components/ui/Logo.jsx` | Modifié (identité) | Le logo flamme est remplacé par le nouveau H « Élan » (trois traits arrondis orange, famille du R de Rafiki), choisi par le propriétaire le 2026-12-21 ; le fichier réexporte `src/components/brand/Logo.jsx` | Bas |
 
 ## Fichiers ajoutés (écrits à la main, absents de Vite)
 | Fichier (relatif à `src/port/`) | Rôle |

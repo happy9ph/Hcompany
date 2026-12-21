@@ -5,6 +5,7 @@
 // proposés ici (décision du propriétaire, 2026-12-21). Les routes /connexion-qr et /mot-de-passe-oublie existent toujours.
 // Isolation : ce composant remplace la page du port uniquement dans la route /connexion. Il réutilise SANS LES MODIFIER
 // le bouton Google, le client API et le parcours /verifier du port (envoi du code à l'arrivée, drapeau sendOtp, lot 1 L-1).
+import Logo from "@/components/brand/Logo.jsx";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, GraduationCap, Mail, Package, ShieldCheck, ShoppingBag, UtensilsCrossed, Wallet } from "lucide-react";
@@ -99,7 +100,7 @@ export default function ConnexionPage() {
         <section className="flex flex-col px-5 pb-8 pt-5 sm:px-10 lg:px-16 xl:px-24">
           <header className="flex items-center justify-between gap-4">
             <Link to="/" className="flex items-center gap-2.5 font-display text-xl tracking-tight text-ink">
-              <span aria-hidden="true" className="flex h-8 w-8 items-center justify-center rounded-xl bg-ink font-display text-base text-cream">H</span>
+              <Logo size={32} title="" className="shrink-0" />
               H-Company
             </Link>
             <Link to="/" className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-medium text-ink-soft ring-1 ring-line transition-colors hover:text-ink hover:ring-coffee-light">
