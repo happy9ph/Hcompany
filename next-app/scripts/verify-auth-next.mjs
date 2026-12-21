@@ -361,13 +361,15 @@ if (PARTS.includes("otp")) {
 if (PARTS.includes("register")) {
   const { ctx, page, log, errors } = await newCtx();
   const email = `dave.${Date.now()}@example.com`; const off = logSize();
+  // Depuis le 2026-12-21 : plus de formulaire d'inscription. /creer-un-compte renvoie vers /connexion, qui crée le compte
+  // (register 201, mot de passe aléatoire) puis demande un code « register ».
   await page.goto(BASE + "/fr/creer-un-compte");
+  await page.waitForURL((u) => /\/(fr|en)\/connexion$/.test(u.pathname), { timeout: 20000 }).catch(() => {});
+  check("inscription : /creer-un-compte renvoie vers /connexion", /\/(fr|en)\/connexion$/.test(new URL(page.url()).pathname), page.url());
   await page.waitForSelector('input[type="email"]', { timeout: 20000 });
-  await page.locator('form input:not([type])').first().fill("Dave Test");
   await page.locator('input[type="email"]').fill(email);
-  await page.locator('input[type="password"]').fill(PASS);
   const n0 = log.length;
-  await page.locator('button[type="submit"]').click();
+  await page.locator('form:has(input[type="email"]) button[type="submit"]').click();
   await page.waitForURL((u) => u.pathname === "/verifier", { timeout: 20000 }).catch(() => {});
   await page.waitForResponse((r) => r.url().endsWith("/api/v1/auth/otp/request"), { timeout: 20000 }).catch(() => {});
   await settle(page);

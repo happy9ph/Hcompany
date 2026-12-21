@@ -22,7 +22,7 @@ const M2B_ROUTES = [
   { path: "/connexion-qr", page: "src/app/(legacy)/(port)/connexion-qr/page.jsx", port: "@/port/pages/qr/QrLogin.jsx" },
   { path: "/scanner", page: "src/app/(legacy)/(port)/scanner/page.jsx", port: "@/port/pages/qr/QrScan.jsx" },
   { path: "/qr/ABCDEFGH12", page: "src/app/(legacy)/(port)/qr/[code]/page.jsx", port: "@/port/pages/qr/QrScan.jsx" },
-  { path: "/verifier", page: "src/app/(legacy)/(port)/verifier/page.jsx", port: "@/port/pages/auth/VerifyOtp.jsx" },
+  { path: "/verifier", page: "src/app/(legacy)/(port)/verifier/page.jsx", port: "@/components/auth/VerifierPage.jsx" }, // 2026-12-21 : page redessinée (même logique que VerifyOtp.jsx)
   { path: "/mot-de-passe-oublie", page: "src/app/(legacy)/(port)/mot-de-passe-oublie/page.jsx", port: "@/port/pages/auth/ForgotPassword.jsx" },
   { path: "/nouveau-mot-de-passe", page: "src/app/(legacy)/(auth)/nouveau-mot-de-passe/page.jsx", port: "@/port/pages/auth/NewPassword.jsx" }, // lot 2 (D-B4) : vraie page
 ];
@@ -107,7 +107,7 @@ describe("M2-B1 — structure des pages (état documenté au 7 déc. 2026)", () 
   it("le jeton d'invitation n'est lu que par useSearchParams().get(\"token\") ; aucune page M2-B n'écrit dans l'URL ni ne lit redirectTo depuis l'URL", () => {
     const pa = read("src/port/pages/PartnerApply.jsx");
     expect(pa).toMatch(/params\.get\("token"\)/);
-    for (const f of ["src/port/pages/PartnerApply.jsx", "src/port/pages/qr/QrLogin.jsx", "src/port/pages/qr/QrScan.jsx", "src/port/pages/auth/VerifyOtp.jsx", "src/port/pages/auth/ForgotPassword.jsx", "src/port/pages/auth/NewPassword.jsx", "src/port/pages/auth/SignIn.jsx"]) {
+    for (const f of ["src/port/pages/PartnerApply.jsx", "src/port/pages/qr/QrLogin.jsx", "src/port/pages/qr/QrScan.jsx", "src/port/pages/auth/VerifyOtp.jsx", "src/port/pages/auth/ForgotPassword.jsx", "src/port/pages/auth/NewPassword.jsx", "src/port/pages/auth/SignIn.jsx", "src/components/auth/VerifierPage.jsx", "src/components/auth/ConnexionPage.jsx"]) {
       const s = read(f);
       expect(s, f).not.toMatch(/setSearchParams|setParams\(|history\.(push|replace)State|location\.(assign|replace|href\s*=)/);
       expect(s, f).not.toMatch(/get\("redirect/);
