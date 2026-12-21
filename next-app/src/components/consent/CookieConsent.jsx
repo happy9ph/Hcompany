@@ -47,7 +47,11 @@ export default function CookieConsent() {
   const { lang } = useLanguage();
   const c = COPY[lang === "en" ? "en" : "fr"];
   const region = useRegion();
-  const [open, setOpen] = useState(() => !consent.get());
+  // Rendu serveur et première hydratation identiques (bandeau fermé) : le cookie hc_consent n'est lu qu'après le montage.
+  // Lire le cookie dans l'initialiseur faisait diverger le HTML serveur (bandeau) et le client (rien) pour tout visiteur
+  // ayant déjà répondu : erreur React #418 sur les pages rendues côté serveur (/infos).
+  const [open, setOpen] = useState(false);
+  useEffect(() => { if (!consent.get()) setOpen(true); }, []);
   const [panel, setPanel] = useState(false);
   const [prefs, setPrefs] = useState(true);
   const ref = useRef(null);
