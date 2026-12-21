@@ -54,15 +54,26 @@ describe("D-10 — routes techniques temporaires", () => {
   });
 });
 
-// D-07 / M3 : aucun accès réseau applicatif dans la couche portée (adaptateurs).
-describe("Phase 1 — pas d'accès réseau dans les adaptateurs du port", () => {
-  it("aucun fetch / XMLHttpRequest / WebSocket / sendBeacon dans src/port", () => {
-    const bad = walk(path.join(SRC, "port")).filter((f) => /\b(fetch\(|XMLHttpRequest|new WebSocket|sendBeacon|EventSource)/.test(fs.readFileSync(f, "utf8"))).map(rel);
+// D-07 / M3, révisé par la mission Auth Next / H-Money (autorisation du 12 déc. 2026) : un SEUL fichier du port peut parler au
+// réseau (le client réel api.live.js, même origine), et seulement si le build l'active. Tout autre accès réseau reste interdit.
+describe("Port — accès réseau limité au client API réel", () => {
+  const LIVE = "port/lib/api.live.js";
+  it("aucun fetch / XMLHttpRequest / WebSocket / sendBeacon dans src/port, hors api.live.js", () => {
+    const bad = walk(path.join(SRC, "port")).filter((f) => rel(f) !== LIVE && /\b(fetch\(|XMLHttpRequest|new WebSocket|sendBeacon|EventSource)/.test(fs.readFileSync(f, "utf8"))).map(rel);
     expect(bad).toEqual([]);
   });
-  it("l'adaptateur api.js n'envoie aucune requête (aucun import réseau, promesses rejetées « non branché »)", () => {
-    const src = fs.readFileSync(path.join(SRC, "port/lib/api.js"), "utf8");
-    expect(src).not.toMatch(/fetch\(|XMLHttpRequest|axios/);
-    expect(src).toMatch(/NetworkError/);
+  it("l'adaptateur sans réseau existe toujours et reste le choix par défaut", () => {
+    const stub = fs.readFileSync(path.join(SRC, "port/lib/api.stub.js"), "utf8");
+    expect(stub).not.toMatch(/fetch\(|XMLHttpRequest|axios/);
+    expect(stub).toMatch(/NetworkError/);
+    const sel = fs.readFileSync(path.join(SRC, "port/lib/api.js"), "utf8");
+    expect(sel).toMatch(/process\.env\.HC_API_LIVE === "1"/);
+    expect(sel).not.toMatch(/fetch\(/);
+  });
+  it("le client réel n'utilise que la même origine (aucune URL absolue de backend)", () => {
+    const src = fs.readFileSync(path.join(SRC, LIVE), "utf8");
+    expect(src).toMatch(/export const BASE_URL = "";/);
+    expect(src).not.toMatch(/https?:\/\/(?!localhost)[a-z0-9.-]+\.[a-z]{2,}/i);
+    expect(src).not.toMatch(/onrender|pawapay|import\.meta/i);
   });
 });

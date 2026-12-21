@@ -25,6 +25,26 @@ export function buildRewrites(origin = process.env.API_ORIGIN) {
   ];
 }
 
+// Auth Next / H-Money (lot 1) — client API réel du port (src/port/lib/api.js) : activé AU BUILD seulement si
+//   1) HC_API_LIVE=1 est demandé explicitement, 2) API_ORIGIN est valide (rewrites actifs), et
+//   3) l'origine est AUTORISÉE : soit une origine distante HTTPS nommée exactement dans HC_API_ALLOWED_ORIGIN (recette Render isolée,
+//      puis backend central au moment de la bascule), soit une adresse de boucle locale (poste de développement et tests uniquement).
+// Une origine distante n'est jamais acceptée « par défaut » : il faut l'écrire deux fois (API_ORIGIN et HC_API_ALLOWED_ORIGIN), à l'identique.
+// Sans ces conditions, l'adaptateur sans réseau de la Phase 1 reste en place : un build Vercel existant ne bascule jamais seul.
+const trimOrigin = (o) => String(o || "").trim().replace(/\/+$/, "");
+export function isLoopbackOrigin(origin) {
+  try { return ["localhost", "127.0.0.1", "[::1]"].includes(new URL(String(origin)).hostname); } catch { return false; }
+}
+export function isAllowedRemoteOrigin(origin, allowed) {
+  const o = trimOrigin(origin); const a = trimOrigin(allowed);
+  if (!o || !a || o.toLowerCase() !== a.toLowerCase()) return false;
+  try { const u = new URL(o); return u.protocol === "https:" && u.origin.toLowerCase() === o.toLowerCase(); } catch { return false; }
+}
+export function apiLive(env = process.env) {
+  if (env.HC_API_LIVE !== "1" || buildRewrites(env.API_ORIGIN).length === 0) return false;
+  return isLoopbackOrigin(env.API_ORIGIN) || isAllowedRemoteOrigin(env.API_ORIGIN, env.HC_API_ALLOWED_ORIGIN);
+}
+
 // M2 — redirections de l'ancien routeur Vite (App.jsx). Temporaires (307) tant que la migration n'est pas validée :
 // un 308 serait mis en cache par les navigateurs. Le fragment (#ancre) de l'URL d'origine est conservé par le navigateur
 // lorsque Location n'en porte pas (RFC 9110 §10.2.2) — vérifié en navigateur dans le rapport M2.
@@ -40,6 +60,7 @@ const nextConfig = {
   // Le dépôt contient aussi le projet Vite (package-lock.json parent) : on fixe la racine pour éviter l'inférence ambiguë.
   turbopack: { root: path.dirname(fileURLToPath(import.meta.url)) },
   reactStrictMode: true,
+  env: { HC_API_LIVE: apiLive() ? "1" : "0" }, // valeur figée au build (aucune URL ni secret exposé : un simple drapeau)
   poweredByHeader: false,
   // Par défaut Next.js ne met en mémoire que 10 Mo du corps d'une requête relayée et TRONQUE le reste
   // (constaté en M1 : upload multipart de 12 Mo -> « socket hang up »). On relève la limite ; la vraie limite

@@ -11,6 +11,7 @@ import { useLanguage } from "../../context/LanguageContext.jsx";
 import SlowHint from "../../components/auth/SlowHint.jsx";
 import { ApiError } from "../../lib/api.js";
 import { startOtp, useOtpStatus } from "../../lib/otpTracker.js";
+import { replaceCurrentNavState } from "@/lib/nav-state.js";
 
 const CODE_LENGTH = 6;
 const RESEND_SECONDS = 45;
@@ -43,6 +44,18 @@ export default function VerifyOtp() {
   useEffect(() => {
     if (!email) navigate(purpose === "register" ? "/creer-un-compte" : "/connexion");
   }, [email, purpose, navigate]);
+
+  // Next (lot 1, L-1) : /connexion et /creer-un-compte vivent sous /fr|/en, /verifier non : y arriver recharge la page, ce qui
+  // coupait l'envoi du code lancé avant le départ. Le code est donc demandé ICI, une fois par arrivée (state.sendOtp), puis le
+  // drapeau est retiré de l'entrée d'historique : une actualisation (F5) ou un retour arrière ne renvoie pas de nouveau code.
+  const sendOtp = location.state?.sendOtp === true;
+  const sentRef = useRef(false);
+  useEffect(() => {
+    if (!email || !sendOtp || sentRef.current) return;
+    sentRef.current = true;
+    startOtp(email, purpose); // sans effet si le même envoi est déjà en cours
+    replaceCurrentNavState({ ...location.state, sendOtp: false });
+  }, [email, purpose, sendOtp, location.state]);
 
   useEffect(() => {
     if (resendIn <= 0) return;

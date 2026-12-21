@@ -48,6 +48,11 @@ if (typeof window !== "undefined" && !window.__hcNavStatePop) {
   }, true);
 }
 
+// Lot 1 : une fois un rechargement complet lancé (navigation entre racines), la page qui part est « gelée » jusqu'au rechargement :
+// elle continue de voir SON état (pas celui de l'entrée qu'on vient d'écrire pour la page d'arrivée) et toute autre navigation
+// est ignorée. Sans cela, /verifier, rendu une dernière fois avec l'état { justSignedIn } de /app, croyait avoir perdu l'e-mail et
+// renvoyait vers /connexion, ce qui écrasait la navigation vers l'espace de l'utilisateur.
+let unloading = null; // { state } : état servi à la page qui part
 let pending = null; // { state, path, from } : état à attacher à l'entrée créée par une navigation douce en cours (from, path : formes normalisées)
 let memo = null; // { loc, state } : dernier état attaché (repli si Next réécrit history.state sans lui sur la même entrée)
 const listeners = new Set();
@@ -81,6 +86,8 @@ const pathOf = (href) => href.split(/[?#]/)[0] || "/";
 
 /** Toute navigation SANS état efface l'état en attente (comme React Router : la nouvelle entrée n'a pas d'état). */
 export function resetNavState() { pending = null; memo = null; }
+/** Tests uniquement : la page simulée a été rechargée. */
+export function __afterReload() { unloading = null; }
 
 /**
  * Navigation de l'adaptateur. `state === undefined` : exactement router.push/replace(href), comme avant M2-B2.
@@ -88,10 +95,12 @@ export function resetNavState() { pending = null; memo = null; }
  */
 export function navigateWithState({ router, href, state, replace = false }) {
   const w = env();
+  if (unloading) return "ignored";
   if (state === undefined || !w || !isAppPath(href)) { resetNavState(); replace ? router.replace(href) : router.push(href); return "plain"; }
   const cur = w.location.pathname;
   const target = stateTarget(href, cur, proxyLang());
   if (rootOf(cur) !== rootOf(pathOf(target))) {
+    const leaving = { state: readNavState() };
     resetNavState();
     try {
       const data = { __NA: true, [STATE_KEY]: state }; // __NA : Next laisse passer l'appel sans le transformer en navigation douce
@@ -100,6 +109,7 @@ export function navigateWithState({ router, href, state, replace = false }) {
       replace ? w.location.replace(target) : w.location.assign(target);
       return "hard";
     }
+    unloading = leaving;
     w.location.reload();
     return "hard";
   }
@@ -121,6 +131,17 @@ export function syncNavState() {
   emit();
 }
 
+/**
+ * Lot 1 (L-1) : remplace l'état de l'entrée ACTIVE sans naviguer (équivalent de navigate(même URL, { replace, state }) de React Router,
+ * que l'adaptateur ne sait pas faire sur la même URL). Clés de Next conservées. Ne fait rien côté serveur.
+ */
+export function replaceCurrentNavState(state) {
+  const w = env(); if (!w) return;
+  memo = { loc: locOf(w), state };
+  try { w.history.replaceState({ ...(w.history.state || {}), [STATE_KEY]: state }, ""); } catch { /* état gardé en mémoire seulement */ }
+  emit();
+}
+
 /** État de l'entrée d'historique ACTIVE du navigateur (null s'il n'y en a pas). Référence stable tant que l'entrée ne change pas. */
 export function readNavState() {
   const w = env(); if (!w) return null;
@@ -138,6 +159,7 @@ export function readNavState() {
  */
 export function resolveNavState(renderPath, renderSearch, entryState) {
   const w = env(); if (!w || typeof renderPath !== "string") return null;
+  if (unloading) return unloading.state;
   const render = normLoc(renderPath, renderSearch);
   if (pending && render !== pending.from && safeDecode(stripLang(renderPath)) === pending.path) return pending.state;
   if (render !== winLoc(w)) return null;
