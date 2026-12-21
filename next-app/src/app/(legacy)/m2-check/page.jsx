@@ -1,3 +1,5 @@
+import { notFound } from "next/navigation";
+import { SITE_PUBLIC } from "@/lib/site-metadata.js"; // en production publique : route technique retirée (404)
 import Link from "next/link";
 import { ROUTES } from "@/lib/routes-manifest.js";
 
@@ -6,6 +8,7 @@ export const metadata = { title: "Contrôle M2 (temporaire)" };
 // TEMPORAIRE (M2) : index de toutes les routes migrées + accès au déclencheur d'erreur.
 // À SUPPRIMER avant toute mise en production (avec "/" technique, /m1-check et /m2-check/crash).
 export default function M2Check() {
+  if (SITE_PUBLIC) notFound();
   const pages = ROUTES.filter((r) => r.kind === "page");
   const others = ROUTES.filter((r) => r.kind !== "page");
   return (

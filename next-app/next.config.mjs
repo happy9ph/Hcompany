@@ -60,7 +60,8 @@ const nextConfig = {
   // Le dépôt contient aussi le projet Vite (package-lock.json parent) : on fixe la racine pour éviter l'inférence ambiguë.
   turbopack: { root: path.dirname(fileURLToPath(import.meta.url)) },
   reactStrictMode: true,
-  env: { HC_API_LIVE: apiLive() ? "1" : "0" }, // valeur figée au build (aucune URL ni secret exposé : un simple drapeau)
+  // valeurs figées au build (aucune URL ni secret exposé : de simples drapeaux). HC_SITE_PUBLIC : voir src/lib/site-metadata.js.
+  env: { HC_API_LIVE: apiLive() ? "1" : "0", HC_SITE_PUBLIC: process.env.HC_SITE_PUBLIC === "1" ? "1" : "0" },
   poweredByHeader: false,
   // Par défaut Next.js ne met en mémoire que 10 Mo du corps d'une requête relayée et TRONQUE le reste
   // (constaté en M1 : upload multipart de 12 Mo -> « socket hang up »). On relève la limite ; la vraie limite
