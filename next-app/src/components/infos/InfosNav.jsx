@@ -6,6 +6,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { ArrowRight, LayoutDashboard, LogOut, Menu, Settings as SettingsIcon, X } from "lucide-react";
+import Logo from "@/components/brand/Logo.jsx";
 import { Link } from "@/port/router.jsx";
 import { useUser } from "@/port/context/Usercontext.jsx";
 import { useLanguage } from "@/port/context/LanguageContext.jsx";
@@ -112,7 +113,7 @@ export default function InfosNav({ links, cta, ctaHref = "#rejoindre", menuLabel
         <div className={`mx-auto mt-2.5 flex max-w-[76rem] items-center justify-between gap-4 rounded-full py-2 pl-5 pr-2 transition-all duration-500 ease-out sm:mt-3 ${
           scrolled ? "bg-surface/75 shadow-[0_12px_40px_-18px_rgba(17,27,39,0.35)] ring-1 ring-line backdrop-blur-xl backdrop-saturate-150" : "bg-transparent ring-1 ring-transparent"}`}>
           <a href="#top" className="flex items-center gap-2.5 font-display text-xl tracking-tight text-ink">
-            <span aria-hidden="true" className="flex h-8 w-8 items-center justify-center rounded-xl bg-ink font-display text-base text-cream">H</span>
+            <Logo size={32} title="" className="shrink-0" />
             H-Company
           </a>
 
@@ -151,7 +152,7 @@ export default function InfosNav({ links, cta, ctaHref = "#rejoindre", menuLabel
               initial={{ y: -24, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -16, opacity: 0 }} transition={{ duration: 0.4, ease: EASE }}
               className="absolute inset-x-3 top-3 overflow-hidden rounded-[1.75rem] bg-surface p-5 shadow-2xl ring-1 ring-line">
               <div className="flex items-center justify-between">
-                <span className="flex items-center gap-2.5 font-display text-xl text-ink"><span aria-hidden="true" className="flex h-8 w-8 items-center justify-center rounded-xl bg-ink font-display text-base text-cream">H</span>H-Company</span>
+                <span className="flex items-center gap-2.5 font-display text-xl text-ink"><Logo size={32} title="" className="shrink-0" />H-Company</span>
                 <button type="button" onClick={() => setOpen(false)} aria-label={closeLabel} className="flex h-10 w-10 items-center justify-center rounded-full bg-latte-soft text-ink"><X size={18} aria-hidden="true" /></button>
               </div>
               <ul className="mt-6">

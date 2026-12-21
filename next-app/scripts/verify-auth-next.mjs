@@ -54,17 +54,27 @@ async function newCtx() {
   page.on("pageerror", (e) => errors.push(String(e)));
   return { ctx, page, log, errors };
 }
+// Depuis la refonte de /connexion (2026-12-21), la page ne propose plus que Google et le code par e-mail :
+// la connexion par l'interface passe donc par le code OTP (lu dans le journal du backend simulé).
+// Le backend limite /auth/otp/request à 6 appels par minute et par adresse : on en lance au plus 5 par fenêtre de 61 s.
+const logSize = () => { try { return fs.statSync(BACKEND_LOG).size; } catch { return 0; } };
+const otpSends = [];
+async function otpThrottle() {
+  for (;;) { const now = Date.now(); while (otpSends.length && now - otpSends[0] > 61000) otpSends.shift(); if (otpSends.length < 5) break; await sleep(61000 - (now - otpSends[0]) + 200); }
+  otpSends.push(Date.now());
+}
 async function uiLogin(page, email, from = "/fr/connexion") {
   if (from) await page.goto(BASE + from);
   await page.waitForSelector('input[type="email"]', { timeout: 20000 });
-  if (!(await page.locator('input[type="password"]').count())) await page.getByRole("button", { name: /préférez un mot de passe/i }).first().click(); // le mode par défaut est le code OTP
-  await page.waitForSelector('input[type="password"]', { timeout: 10000 });
-  const form = page.locator('form:has(input[type="password"])');
-  await throttle();
+  await otpThrottle();
+  const off = logSize();
+  const form = page.locator('form:has(input[type="email"])').first();
   await form.locator('input[type="email"]').fill(email);
-  await form.locator('input[type="password"]').fill(PASS);
   await form.locator('button[type="submit"]').click();
-  await page.waitForURL((u) => !/connexion$/.test(u.pathname), { timeout: 20000 }).catch(() => {});
+  await page.waitForURL((u) => u.pathname === "/verifier", { timeout: 20000 }).catch(() => {});
+  const got = await otpFor(email, off);
+  if (got) await typeCode(page, got.code);
+  await page.waitForURL((u) => !/(connexion|verifier)$/.test(u.pathname), { timeout: 20000 }).catch(() => {});
   await settle(page);
 }
 async function settle(page) { await page.waitForLoadState("networkidle", { timeout: 20000 }).catch(() => {}); await sleep(300); }
@@ -279,7 +289,6 @@ if (PARTS.includes("send")) {
 }
 
 // Lot 1 — bannière, OTP (L-1) et inscription ----------------------------------------------------------------------------
-const logSize = () => { try { return fs.statSync(BACKEND_LOG).size; } catch { return 0; } };
 async function otpFor(email, from, timeout = 20000) {
   const t0 = Date.now(); const needle = `e-mail simulé à ${email}:`;
   while (Date.now() - t0 < timeout) {
