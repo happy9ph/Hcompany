@@ -61,7 +61,7 @@ export default function PartnerConsole() {
             </div>
           </div>
           <div className="flex flex-wrap gap-2">
-            <LocalLink href="/app" className={cx(s.btn, s.btnGhost)}><Store size={16} aria-hidden="true" />Voir le catalogue</LocalLink>
+            <LocalLink href="/" className={cx(s.btn, s.btnGhost)}><Store size={16} aria-hidden="true" />Voir le catalogue</LocalLink>
             <button type="button" aria-disabled="true" title="Non branché dans l'aperçu" className={cx(s.btn, s.btnPrimary)}><Plus size={16} aria-hidden="true" />Nouvelle offre</button>
           </div>
         </header>

@@ -1,6 +1,6 @@
 // Identités de service (M3). `ready: false` = interface visuelle seulement, jamais présentée comme fonctionnelle.
 export const SERVICES = {
-  brand:     { key: "brand",     label: "H-Company",  tone: "brand",     icon: "Home",        tagline: "Une seule plateforme pour vos services du quotidien.", href: "/app", ready: true },
+  brand:     { key: "brand",     label: "H-Company",  tone: "brand",     icon: "Home",        tagline: "Une seule plateforme pour vos services du quotidien.", href: "/", ready: true },
   money:     { key: "money",     label: "H-Money",    tone: "money",     icon: "Wallet",      tagline: "Payer, recevoir et suivre votre argent.",             href: "/money", ready: false },
   food:      { key: "food",      label: "H-Food",     tone: "food",      icon: "UtensilsCrossed", tagline: "Restaurants et vendeurs près de chez vous.",      href: "/restaurant", ready: false },
   learning:  { key: "learning",  label: "H-Learning", tone: "learning",  icon: "GraduationCap", tagline: "Apprenez à votre rythme, avec des formateurs locaux.", href: "/formations", ready: false },

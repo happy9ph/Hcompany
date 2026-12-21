@@ -95,7 +95,7 @@ describe("connexion et déconnexion", () => {
     await act(() => S.signIn("alice@example.com", "pw"));
     expect(screen.getByTestId("p")).toHaveTextContent("in:alice@example.com:A0");
   });
-  it("signOut efface la session même si /auth/logout échoue, puis ramène sur /app", async () => {
+  it("signOut efface la session même si /auth/logout échoue, puis ramène sur « / » (bascule : /app retiré)", async () => {
     A.logout = vi.fn(async () => { throw new Error("hors ligne"); });
     let out;
     function Btn() { out = useUser().signOut; return null; }
@@ -103,7 +103,7 @@ describe("connexion et déconnexion", () => {
     await waitFor(() => expect(screen.getByTestId("p")).toHaveTextContent("in:"));
     await act(() => out());
     expect(screen.getByTestId("p")).toHaveTextContent("out");
-    expect(nav.replace).toHaveBeenCalledWith("/app");
+    expect(nav.replace).toHaveBeenCalledWith("/");
   });
   it("aucun jeton n'est écrit dans le stockage du navigateur ni dans un cookie lisible", async () => {
     const setItem = vi.spyOn(Storage.prototype, "setItem");

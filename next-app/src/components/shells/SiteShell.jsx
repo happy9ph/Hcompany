@@ -14,7 +14,7 @@ export default function SiteShell({ children }) {
     <div className="flex min-h-screen flex-col">
       <header className="sticky top-0 z-40 border-b border-line bg-surface/90 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-content items-center gap-3 px-4 sm:px-6">
-          <Link href="/app" className="flex items-center gap-2 rounded-lg" aria-label="H-Company, accueil"><Logo size={30} /><span className="whitespace-nowrap font-display text-xl font-semibold">H-Company</span></Link>
+          <Link href="/" className="flex items-center gap-2 rounded-lg" aria-label="H-Company, accueil"><Logo size={30} /><span className="whitespace-nowrap font-display text-xl font-semibold">H-Company</span></Link>
           <nav aria-label="Navigation principale" className="ml-4 hidden items-center gap-0.5 lg:flex">
             {SITE_NAV.map((n) => <NavLink key={n.href} href={n.href}>{n.label}</NavLink>)}
           </nav>

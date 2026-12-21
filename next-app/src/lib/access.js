@@ -8,7 +8,7 @@ export function homeFor(user) {
   if (role === "admin") return "/admin";
   if (role === "agent") return "/agent";
   if (role === "partner") return "/dashboard";
-  return "/app";
+  return "/";
 }
 
 /** access : "public" | "private" | "partner" | "agent" | "admin". user : null si pas de session. */

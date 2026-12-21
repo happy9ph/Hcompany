@@ -81,9 +81,10 @@ describe("inventaire des routes (Vite → Next)", () => {
       expect(ROUTES.some((r) => r.vite === p && r.kind === "page"), p).toBe(true);
     }
   });
-  it("'/' et les pages techniques restent identifiés comme temporaires", () => {
-    expect(ROUTES.find((r) => r.vite === "/").kind).toBe("temporary");
-    for (const f of ["page.jsx", "m1-check/page.jsx", "m2-check/page.jsx", "m2-check/crash/page.jsx", "(port)/admin/apercu/page.jsx" /* aperçu de conception de la console admin (hors manifeste Vite) */]) {
+  it("'/' est l'accueil du site ; les pages techniques restent identifiées comme temporaires", () => {
+    expect(ROUTES.find((r) => r.vite === "/").kind).toBe("page"); // bascule 21 déc. 2026 : « / » = contenu de /infos
+    expect(fs.readFileSync(path.join(appDir, "(home)/page.jsx"), "utf8")).toContain("InfosPage");
+    for (const f of ["m1-check/page.jsx", "m2-check/page.jsx", "m2-check/crash/page.jsx", "(port)/admin/apercu/page.jsx" /* aperçu de conception de la console admin (hors manifeste Vite) */]) {
       expect(fs.readFileSync(path.join(appDir, f), "utf8"), f).toMatch(/TEMPORAIRE|temporaire/i);
     }
   });
@@ -111,10 +112,10 @@ describe("contrôle d'accès (structure, sans session ni backend)", () => {
     expect(canAccess("partner", { role: "partner" })).toBe(true);
     expect(canAccess("inconnu", { role: "admin" })).toBe(false);
   });
-  it("homeFor est identique à src/lib/home.js de Vite", async () => {
+  it("homeFor est celui de Vite, sauf le client : « / » au lieu de /app (bascule)", async () => {
     const vite = await import("../../src/lib/home.js");
     for (const u of [null, undefined, {}, { role: "admin" }, { role: "agent" }, { role: "partner" }, { role: "user" }]) {
-      expect(homeFor(u)).toBe(vite.homeFor(u));
+      const v = vite.homeFor(u); expect(homeFor(u)).toBe(v === "/app" ? "/" : v);
     }
   });
   it("chaque route non publique déclare un niveau d'accès connu", () => {

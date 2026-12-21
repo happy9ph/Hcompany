@@ -23,6 +23,14 @@ Environ 250 fichiers ne diffèrent que par : la directive `"use client";` en tê
 | `components/sections/Learning.jsx` | Modifié | `aria-label` ajouté au lien de couverture de cours (défaut `link-name`) | D-03 ; A11Y-08 |
 | `components/sections/ExploreServices.jsx` | Modifié | Le lien « Devenir partenaire » (`<a href="/infos#rejoindre">`) passe par `Link` : sous un préfixe `/fr` ou `/en`, un lien HTML simple vers une route migrée forçait une redirection du proxy et pouvait changer de langue (cookie absent) | M3-P2-M1 ; adaptateur centralisé |
 | `components/ui/StoreBadges.jsx` | Modifié | Les badges (`<a href={to}>`, par exemple vers `/partenaires/u-study` depuis `/infos`) passent par `Link` : sous un préfixe `/fr` ou `/en`, un lien HTML simple vers une route migrée forçait une redirection du proxy et pouvait changer de langue. Même correction que `ExploreServices.jsx` ; `to="#"` reste inchangé | M3-P2-M2-A (T2) ; adaptateur centralisé |
+| `lib/home.js` | Modifié (bascule) | `homeFor` renvoie `/` (au lieu de `/app`) pour un client ; admin, agent et partenaire inchangés | Bascule Next (21 déc. 2026, décision du propriétaire) : « / » est l'accueil du site (contenu de `/infos`) et l'accueil client `/app` est retiré (remplacé par l'application Rafiki) |
+| `components/app/AppShell.jsx` | Modifié (bascule) | Onglet « Accueil », logo et retour arrière de secours visent `/` au lieu de `/app` ; la garde de rôle compare `homeFor(user)` à `/` | Bascule Next (21 déc. 2026, décision du propriétaire) : « / » est l'accueil du site (contenu de `/infos`) et l'accueil client `/app` est retiré (remplacé par l'application Rafiki) |
+| `components/app/FloatingPromo.jsx` | Modifié (bascule) | `/app` retiré de la liste des pages qui affichent la promo flottante | Bascule Next (21 déc. 2026, décision du propriétaire) : « / » est l'accueil du site (contenu de `/infos`) et l'accueil client `/app` est retiré (remplacé par l'application Rafiki) |
+| `components/money/r/PayPanel.jsx` | Modifié (bascule) | Lien du logo H-Money : `/` au lieu de `/app` | Bascule Next (21 déc. 2026, décision du propriétaire) : « / » est l'accueil du site (contenu de `/infos`) et l'accueil client `/app` est retiré (remplacé par l'application Rafiki) |
+| `components/ui/BackButton.jsx` | Modifié (bascule) | Retour de secours à la racine d'un service : `/` au lieu de `/app` | Bascule Next (21 déc. 2026, décision du propriétaire) : « / » est l'accueil du site (contenu de `/infos`) et l'accueil client `/app` est retiré (remplacé par l'application Rafiki) |
+| `components/ui/LoginGateModal.jsx` | Modifié (bascule) | Destination par défaut après connexion : `/` au lieu de `/app` | Bascule Next (21 déc. 2026, décision du propriétaire) : « / » est l'accueil du site (contenu de `/infos`) et l'accueil client `/app` est retiré (remplacé par l'application Rafiki) |
+| `pages/money/MoneyAgent.jsx` | Modifié (bascule) | Lien « Accueil » : `/` au lieu de `/app` | Bascule Next (21 déc. 2026, décision du propriétaire) : « / » est l'accueil du site (contenu de `/infos`) et l'accueil client `/app` est retiré (remplacé par l'application Rafiki) |
+| `pages/money/MoneyHome.jsx` | Modifié (bascule) | Lien « Accueil » : `/` au lieu de `/app` | Bascule Next (21 déc. 2026, décision du propriétaire) : « / » est l'accueil du site (contenu de `/infos`) et l'accueil client `/app` est retiré (remplacé par l'application Rafiki) |
 
 ## Fichiers ajoutés (écrits à la main, absents de Vite)
 | Fichier (relatif à `src/port/`) | Rôle |
@@ -33,7 +41,6 @@ Environ 250 fichiers ne diffèrent que par : la directive `"use client";` en tê
 | `PortBanner.jsx` | Bannière « Aperçu hors ligne · données fictives » |
 | `data/photos.js` | Registre des photos de service réellement présentes (vide) |
 | `lib/api.live.js` | Auth Next / H-Money : copie de `src/lib/api.js` (Vite), contrat identique ; seule différence `BASE_URL = ""` (même origine, rewrites `/api/v1/*` vers `API_ORIGIN`), sans `import.meta.env` |
-| `RootGate.jsx` | Lot 2 : « / » comme le `RootGate` de `App.jsx` (Vite, non copié) : redirection côté client vers `homeFor(user)`, ou `/app` sans session |
 | `lib/api.stub.js` | Adaptateur sans réseau de la Phase 1 (ancien `lib/api.js`, contenu inchangé) |
 | `context/session.js` | Auth Next : état de session au niveau du module (restauration unique par `/auth/refresh`, `withAuth` avec rejeu après 401, connexion/déconnexion) |
 

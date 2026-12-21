@@ -30,6 +30,6 @@ export function PageBack({ root }) {
   const { isAuthenticated } = useUserSafe();
   const atRoot = pathname === root;
   if (atRoot && !isAuthenticated) return null;
-  return <div className="mb-4 print:hidden"><BackButton fallback={atRoot ? "/app" : root} label={atRoot ? (document.documentElement.lang === "en" ? "My space" : "Mon espace") : undefined} /></div>;
+  return <div className="mb-4 print:hidden"><BackButton fallback={atRoot ? "/" : root} label={atRoot ? (document.documentElement.lang === "en" ? "My space" : "Mon espace") : undefined} /></div>;
 }
 function useUserSafe() { try { return useUser(); } catch { return {}; } }

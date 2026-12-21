@@ -5,7 +5,7 @@ import { LockKeyhole, X } from "lucide-react";
 import { useLanguage } from "../../context/LanguageContext.jsx";
 
 /** Invité : il peut tout regarder ; au moment de transactionner, on lui propose de se connecter ou de créer un compte. */
-export default function LoginGateModal({ onClose, redirectTo = "/app" }) {
+export default function LoginGateModal({ onClose, redirectTo = "/" }) {
   const { lang } = useLanguage();
   const fr = lang !== "en";
   useEffect(() => { const k = (e) => e.key === "Escape" && onClose(); window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k); }, [onClose]);
