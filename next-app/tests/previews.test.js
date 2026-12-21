@@ -23,7 +23,9 @@ describe("D-07 — mentions des aperçus de conception", () => {
     const s = read("components/templates/Auth.jsx");
     expect((s.match(/Aperçu de conception — données fictives/g) || []).length).toBeGreaterThanOrEqual(3);
   });
-  it("les 4 aperçus passent par PageRenderer (aucune page privée réelle n'est remplacée par un aperçu)", () => {
-    for (const p of PREVIEW_PAGES) expect(read(p)).toMatch(/PageRenderer/);
+  it("lot 2 : les 4 anciennes routes d'aperçu servent la vraie page Vite portée (plus aucun aperçu à données fictives)", () => {
+    const PORT = { "app/(legacy)/(console)/dashboard/page.jsx": "@/port/pages/PartnerDashboard.jsx", "app/(legacy)/(site)/settings/page.jsx": "@/port/pages/Settings.jsx",
+      "app/(legacy)/(auth)/nouveau-mot-de-passe/page.jsx": "@/port/pages/auth/NewPassword.jsx", "app/(legacy)/(auth)/oauth-callback/page.jsx": "@/port/pages/auth/OAuthCallback.jsx" };
+    for (const p of PREVIEW_PAGES) { expect(read(p), p).not.toMatch(/PageRenderer/); expect(read(p), p).toContain(`from "${PORT[p]}"`); }
   });
 });

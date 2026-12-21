@@ -1,5 +1,5 @@
 // Auth Next / H-Money — vérification navigateur de bout en bout contre un backend LOCAL en mode SIMULÉ.
-// Usage : BASE=http://127.0.0.1:3000 [OUT=f.json] [BACKEND_LOG=…] [PART=guard,protect,login,persist,cookie,errors,refused,request,invoice,send,banner,otp,register,logout,expiry]
+// Usage : BASE=http://127.0.0.1:3000 [OUT=f.json] [BACKEND_LOG=…] [PART=guard,protect,login,persist,cookie,errors,refused,request,invoice,send,banner,otp,register,root,google,oauth,reset,partner,settings,logout,expiry]
 //         [CHROME=/usr/bin/google-chrome] node scripts/verify-auth-next.mjs
 // Prérequis : `next build` + `next start` avec HC_API_LIVE=1 et API_ORIGIN=http://127.0.0.1:8000 (backend main, SQLite,
 // MONEY_PROVIDER=simulated) ; comptes de test alice@example.com et bob@example.com (vérifiés), carol@example.com (NON vérifié),
@@ -13,7 +13,7 @@ const { chromium } = pw;
 
 const BASE = process.env.BASE; if (!BASE) { console.error("BASE manquante"); process.exit(2); }
 const PASS = process.env.TEST_PASSWORD || "Test-pass-123";
-const PARTS = (process.env.PART || "guard,protect,login,persist,cookie,errors,refused,request,invoice,send,banner,otp,register,logout,expiry").split(",");
+const PARTS = (process.env.PART || "guard,protect,login,persist,cookie,errors,refused,request,invoice,send,banner,otp,register,root,google,oauth,reset,partner,settings,logout,expiry").split(",");
 // Lot 1 : codes OTP lus dans le journal du backend de test (aucun SMTP : le backend écrit « e-mail simulé à … : … est : 123456 »).
 const BACKEND_LOG = process.env.BACKEND_LOG || "/tmp/hmrun/backend.log";
 const results = []; let fails = 0;
@@ -373,6 +373,131 @@ if (PARTS.includes("register")) {
     check("inscription : code valide → session ouverte et page de bienvenue", /\/bienvenue$/.test(new URL(page.url()).pathname), page.url());
   } else check("inscription : code reçu par le backend", false);
   check("inscription : aucune erreur JavaScript", errors.length === 0, errors.join(" | "));
+  await ctx.close();
+}
+
+// Lot 2 — « / », Google OAuth (côté site), mot de passe oublié, espace partenaire, paramètres ------------------------------
+async function apiTokens(email, password = PASS) {
+  await throttle();
+  const r = await fetch(`${BASE}/api/v1/auth/login`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ email, password }) });
+  return { status: r.status, body: await r.json().catch(() => null) };
+}
+if (PARTS.includes("root")) {
+  const a = await newCtx();
+  await a.page.goto(BASE + "/"); await a.page.waitForURL((u) => u.pathname !== "/", { timeout: 20000 }).catch(() => {}); await settle(a.page);
+  check("« / » sans session → /app (RootGate de Vite)", /^\/(fr|en)\/app$/.test(new URL(a.page.url()).pathname), a.page.url());
+  await a.ctx.close();
+}
+if (PARTS.includes("google")) {
+  const { ctx, page, log } = await newCtx();
+  await page.goto(BASE + "/fr/connexion"); await page.waitForSelector('input[type="email"]', { timeout: 20000 });
+  const n0 = log.length;
+  await page.getByRole("button", { name: /google/i }).first().click();
+  await page.waitForResponse((r) => r.url().includes("/api/v1/auth/google/login"), { timeout: 20000 }).catch(() => {});
+  await settle(page);
+  const g = log.slice(n0).find((x) => x.path === "/api/v1/auth/google/login");
+  const txt = await page.evaluate(() => document.body.innerText);
+  check("Google : le bouton appelle /auth/google/login en même origine (503 ici : Google non configuré sur le backend de test) et affiche un message, sans quitter le site", g?.status === 503 && new URL(page.url()).origin === new URL(BASE).origin && /Google/i.test(txt), `${g?.status}`);
+  await ctx.close();
+}
+if (PARTS.includes("oauth")) {
+  // Le retour de Google (backend /auth/google/callback) redirige vers /oauth-callback#access_token=…&refresh_token=…&new_account=0.
+  // Google lui-même ne peut pas être joint ici : les jetons sont émis par le backend de test (connexion de Bob), puis la page est
+  // ouverte exactement comme après la redirection du backend.
+  const t = await apiTokens("bob@example.com");
+  const { ctx, page, log, errors } = await newCtx();
+  await page.goto(`${BASE}/oauth-callback#access_token=${t.body.access_token}&refresh_token=${t.body.refresh_token}&new_account=0`);
+  await page.waitForURL((u) => u.pathname !== "/oauth-callback", { timeout: 20000 }).catch(() => {});
+  await settle(page);
+  const c = log.find((x) => x.path === "/api/v1/auth/oauth/complete");
+  check("OAuth : /oauth-callback finalise (oauth/complete 200) puis mène à /app", c?.status === 200 && /^\/(fr|en)\/app$/.test(new URL(page.url()).pathname), `${c?.status} → ${page.url()}`);
+  const ck = (await ctx.cookies()).find((x) => x.name === "refresh_token");
+  check("OAuth : cookie refresh_token posé en même origine (httpOnly, Path=/api/v1/auth)", ck?.httpOnly && ck?.path === "/api/v1/auth", JSON.stringify(ck && { httpOnly: ck.httpOnly, path: ck.path }));
+  check("OAuth : les jetons ne restent ni dans l'URL ni dans le stockage", !page.url().includes("access_token") && (await page.evaluate(() => localStorage.length + sessionStorage.length)) === 0);
+  const n0 = log.length;
+  await page.goto(BASE + "/app/factures");
+  await page.waitForResponse((r) => r.url().endsWith("/api/v1/money/invoices"), { timeout: 20000 }).catch(() => {});
+  check("OAuth : session restaurée après rechargement (refresh 200, factures 200)", log.slice(n0).some((x) => x.path === "/api/v1/auth/refresh" && x.status === 200) && log.slice(n0).some((x) => x.path === "/api/v1/money/invoices" && x.status === 200));
+  await page.goto(`${BASE}/oauth-callback#access_token=faux&refresh_token=faux&new_account=0`); await settle(page);
+  check("OAuth : jetons invalides → message « Impossible de finaliser la connexion Google »", /Impossible de finaliser la connexion Google/.test(await page.evaluate(() => document.body.innerText)));
+  await page.goto(`${BASE}/oauth-callback`); await settle(page);
+  check("OAuth : sans jetons → message « Connexion Google incomplète »", /Connexion Google incomplète/.test(await page.evaluate(() => document.body.innerText)));
+  check("OAuth : aucune erreur JavaScript", errors.length === 0, errors.join(" | "));
+  await ctx.close();
+}
+if (PARTS.includes("reset")) {
+  // Compte dédié (créé par l'interface d'inscription dans la partie « register », ou ici par l'API) : mot de passe changé puis vérifié.
+  const email = `erin.${Date.now()}@example.com`; const NEWPW = "Nouveau-pass-456";
+  await fetch(`${BASE}/api/v1/auth/register`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ name: "Erin Test", email, password: PASS }) });
+  // Pas de code d'inscription ici : le mot de passe oublié fonctionne pour tout compte actif. Le backend limite /auth/otp/request
+  // à 6 demandes par minute : si les parties « otp » et « register » viennent de tourner, on attend la fenêtre suivante.
+  if (PARTS.includes("otp") || PARTS.includes("register")) { console.log("… limite OTP du backend (6/min) : attente 61 s"); await sleep(61000); }
+  let off;
+  const { ctx, page, log, errors } = await newCtx();
+  off = logSize();
+  await page.goto(BASE + "/mot-de-passe-oublie"); await page.waitForSelector('input[type="email"]', { timeout: 20000 });
+  await page.locator('input[type="email"]').fill(email); await page.locator('button[type="submit"]').click();
+  await page.waitForURL((u) => u.pathname === "/verifier", { timeout: 20000 }).catch(() => {}); await settle(page);
+  const got = await otpFor(email, off);
+  check("mot de passe oublié : code demandé (purpose reset_password) puis /verifier", !!got && new URL(page.url()).pathname === "/verifier", page.url());
+  if (got) {
+    await typeCode(page, got.code);
+    await page.waitForURL((u) => u.pathname === "/nouveau-mot-de-passe", { timeout: 20000 }).catch(() => {}); await settle(page);
+    check("mot de passe oublié : code valide → /nouveau-mot-de-passe (vraie page, plus d'aperçu)", new URL(page.url()).pathname === "/nouveau-mot-de-passe" && !/Aperçu de conception/.test(await page.evaluate(() => document.body.innerText)), page.url());
+    const pw = page.locator('input[type="password"]');
+    await pw.nth(0).fill(NEWPW); await pw.nth(1).fill(NEWPW);
+    const n0 = log.length;
+    await page.locator('button[type="submit"]').click();
+    await page.waitForResponse((r) => r.url().endsWith("/api/v1/auth/reset-password"), { timeout: 20000 }).catch(() => {});
+    const rp = log.slice(n0).find((x) => x.path === "/api/v1/auth/reset-password");
+    check("nouveau mot de passe : reset-password 200 avec le jeton de session", rp?.status === 200 && rp.auth, JSON.stringify(rp));
+    await page.waitForURL((u) => u.pathname !== "/nouveau-mot-de-passe", { timeout: 8000 }).catch(() => {}); await settle(page);
+    check("nouveau mot de passe : retour par « / » vers l'espace de l'utilisateur (/app)", /^\/(fr|en)\/app$/.test(new URL(page.url()).pathname), page.url());
+    check("nouveau mot de passe : l'ancien est refusé, le nouveau accepté", (await apiTokens(email, PASS)).status === 401 && (await apiTokens(email, NEWPW)).status === 200);
+  }
+  await page.goto(BASE + "/nouveau-mot-de-passe?token=FAKE"); // sans session (nouveau contexte plus bas) : renvoi vers mot de passe oublié
+  check("mot de passe oublié : aucune erreur JavaScript", errors.length === 0, errors.join(" | "));
+  await ctx.close();
+  const b = await newCtx();
+  await b.page.goto(BASE + "/nouveau-mot-de-passe?token=FAKE");
+  await b.page.waitForURL((u) => u.pathname !== "/nouveau-mot-de-passe", { timeout: 20000 }).catch(() => {}); await settle(b.page);
+  check("/nouveau-mot-de-passe sans session (même avec ?token=) → /mot-de-passe-oublie, aucun jeton d'URL utilisé", new URL(b.page.url()).pathname === "/mot-de-passe-oublie", b.page.url());
+  await b.ctx.close();
+}
+if (PARTS.includes("partner")) {
+  // Partenaire créé par le vrai circuit du backend de test (invitation → candidature → agent → admin) : /tmp/fixtures/seed_partner.py.
+  const a = await newCtx();
+  await a.page.goto(BASE + "/fr/dashboard"); await settle(a.page); await sleep(800);
+  const t0 = await a.page.evaluate(() => document.body.innerText);
+  // Comportement de Vite conservé tel quel (fichier identique) : sans session, la page reste sur son squelette de chargement
+  // (pageStatus n'est mis à jour que pour un utilisateur connecté). Défaut préexistant de Vite, signalé dans le rapport, non corrigé ici.
+  check("/dashboard sans session : aucune donnée fictive ni donnée partenaire demandée (comportement Vite : squelette)", !/Aperçu de conception|données fictives|Pat Resto/i.test(t0) && !a.log.some((x) => x.path?.startsWith("/api/v1/partners/me")), t0.slice(0, 120));
+  await a.ctx.close();
+  const { ctx, page, log, errors } = await newCtx();
+  await uiLogin(page, "pat@example.com");
+  await page.waitForURL((u) => /\/dashboard$/.test(u.pathname), { timeout: 20000 }).catch(() => {});
+  await page.waitForResponse((r) => r.url().includes("/api/v1/partners/me"), { timeout: 20000 }).catch(() => {}); await settle(page);
+  check("partenaire : connexion → espace partenaire (/fr/dashboard, rôle partner)", /^\/(fr|en)\/dashboard$/.test(new URL(page.url()).pathname), page.url());
+  const me = log.filter((x) => x.path?.startsWith("/api/v1/partners/me")).map((x) => `${x.path} ${x.status}`);
+  check("partenaire : données réelles chargées avec le jeton (partners/me… 200)", log.some((x) => x.path === "/api/v1/partners/me" && x.status === 200 && x.auth), me.join(", "));
+  const txt = await page.evaluate(() => document.body.innerText);
+  check("partenaire : la société du backend est affichée (« Pat Resto (test) »), pas de données fictives", /Pat Resto/.test(txt) && !/Aperçu de conception/.test(txt), txt.slice(0, 160));
+  check("partenaire : aucune réponse 5xx de l'API", !log.some((x) => x.status >= 500), log.filter((x) => x.status >= 500).map((x) => x.path).join(", "));
+  check("partenaire : aucune erreur JavaScript", errors.length === 0, errors.join(" | "));
+  await ctx.close();
+}
+if (PARTS.includes("settings")) {
+  const a = await newCtx();
+  await a.page.goto(BASE + "/fr/settings"); await settle(a.page); await sleep(800);
+  const t0 = await a.page.evaluate(() => document.body.innerText);
+  check("/settings sans session : pas de formulaire fictif, invitation à se connecter", !/Aperçu de conception|données fictives/i.test(t0) && /connect/i.test(t0), t0.slice(0, 120));
+  await a.ctx.close();
+  const { ctx, page, log, errors } = await newCtx();
+  await uiLogin(page, "alice@example.com");
+  await page.goto(BASE + "/fr/settings"); await settle(page); await sleep(800);
+  const txt = await page.evaluate(() => document.body.innerText);
+  check("/settings connecté : vraie page (compte d'Alice affiché, appels API authentifiés)", /alice@example\.com|Alice/.test(txt) && log.some((x) => x.auth && x.status === 200), txt.slice(0, 160));
+  check("/settings : aucune erreur JavaScript", errors.length === 0, errors.join(" | "));
   await ctx.close();
 }
 

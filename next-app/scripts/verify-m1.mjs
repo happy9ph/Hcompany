@@ -78,7 +78,7 @@ for (const p of ["/fr", "/en", "/fr/app/money", "/en/app/factures", "/fr/restaur
 }
 // --- F. « / » et routes historiques inchangés (C-03) ---
 { const r = await get("/", { "accept-language": "en" }); const h = await r.text();
-  check("« / » : 200, aucune redirection, page technique temporaire", r.status === 200 && !r.headers.get("location") && /TEMPORAIRE|temporaire|M1|Next/i.test(h), `${r.status}`);
+  check("« / » : 200 sans redirection serveur ; lot 2 : RootGate de Vite (redirection côté client), plus la page technique M1", r.status === 200 && !r.headers.get("location") && !/fondation/i.test(h), `${r.status}`);
   check("« / » : <html lang> suit Accept-Language (mécanisme historique inchangé)", lang(h) === "en", String(lang(h)));
   const a = await get("/app/money"); check("/app/money : 200 sans redirection (non migré ; /app seule est migrée en M2-A T5)", a.status === 200 && !a.headers.get("location"), String(a.status)); }
 // --- G. N-6a : portée de dynamicParams ---

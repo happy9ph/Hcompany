@@ -1,7 +1,7 @@
 // GÉNÉRÉ à partir de src/App.jsx (Vite) lors de la mission M2 — inventaire des routes et statut de migration.
 // access = règle PROVISOIRE (scan statique + nommage) à confirmer en M3 ; aucune garde réelle n'est branchée en M2.
 export const ROUTES = [
-  {"vite": "/", "next": "/", "kind": "temporary", "layout": null, "access": "public", "module": "racine", "title": "Root Gate", "source": null, "note": "RootGate (redirection selon session) différé : nécessite UserProvider (M3). En M2, '/' reste la page technique M1, TEMPORAIRE."},
+  {"vite": "/", "next": "/", "kind": "temporary", "layout": null, "access": "public", "module": "racine", "title": "Root Gate", "source": "App.jsx (RootGate)", "note": "Lot 2 (20 déc. 2026) : RootGate de Vite porté (src/port/RootGate.jsx), redirection côté client selon la session. Reste « temporary » dans ce registre tant que la bascule n'a pas fixé une redirection serveur."},
   {"vite": "/infos", "next": "/infos", "kind": "page", "layout": "home", "access": "public", "module": "infos", "title": "Home", "source": "pages/Home.jsx", "note": ""},
   {"vite": "/partenaires", "next": "/infos", "kind": "redirect", "layout": null, "access": "public", "module": "partenaires", "title": "Old Infos Redirect", "source": null, "note": "redirection déclarée dans next.config.mjs (307)"},
   {"vite": "/dashboard", "next": "/dashboard", "kind": "page", "layout": "console", "access": "partner", "module": "dashboard", "title": "Partner Dashboard", "source": "pages/PartnerDashboard.jsx", "note": ""},

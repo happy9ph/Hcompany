@@ -1,3 +1,8 @@
-// Gabarits de la Phase 1 : contenu en français uniquement (non traduit) ; la langue du contenu est déclarée (WCAG 3.1.2).
-import ConsoleShell from "@/components/shells/ConsoleShell.jsx";
-export default function Layout({ children }) { return <div lang="fr" className="contents"><ConsoleShell>{children}</ConsoleShell></div>; }
+// Lot 2 : les pages de ce groupe sont les vraies pages Vite portées (plus les aperçus de la Phase 1) : mêmes fournisseurs que le groupe (port)
+// (langue, région, toasts, session, panier, assistant), rendu 100 % client.
+import { Suspense } from "react";
+import PortProviders from "@/port/PortProviders.jsx";
+import { getRequestLang } from "@/lib/lang-server.js";
+export default async function Layout({ children }) {
+  return <PortProviders clientOnly lang={await getRequestLang()}><Suspense fallback={null}>{children}</Suspense></PortProviders>;
+}

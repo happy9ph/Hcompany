@@ -14,16 +14,12 @@ const walk = (dir, out = []) => {
 };
 const rel = (p) => path.relative(SRC, p).split(path.sep).join("/");
 
-// D-09 : seules les 4 routes d'aperçu dépendent du système générique. Toute autre dépendance est une régression à signaler.
-const PREVIEW_PAGES = [
-  "app/(legacy)/(console)/dashboard/page.jsx",
-  "app/(legacy)/(site)/settings/page.jsx",
-  "app/(legacy)/(auth)/nouveau-mot-de-passe/page.jsx",
-  "app/(legacy)/(auth)/oauth-callback/page.jsx",
-];
+// D-09, révisé au lot 2 (20 déc. 2026) : les 4 aperçus de la Phase 1 sont remplacés par les vraies pages Vite portées.
+// Plus AUCUNE route ne dépend du système générique (PageRenderer ne sert plus qu'à /admin/apercu… s'il l'importe : voir la liste).
+const PREVIEW_PAGES = [];
 describe("D-09 — dépendances du système générique (PageRenderer / page-specs)", () => {
   const files = walk(SRC);
-  it("seules les 4 routes d'aperçu importent PageRenderer", () => {
+  it("aucune route n'importe plus PageRenderer (lot 2 : plus d'aperçu à données fictives)", () => {
     const users = files.filter((f) => /PageRenderer/.test(fs.readFileSync(f, "utf8")) && !rel(f).endsWith("components/PageRenderer.jsx")).map(rel).sort();
     expect(users).toEqual([...PREVIEW_PAGES].sort());
   });
@@ -49,8 +45,8 @@ describe("D-10 — routes techniques temporaires", () => {
   });
   it("aucun code métier n'importe les pages techniques", () => {
     const users = walk(SRC).filter((f) => !/^app\/\(legacy\)\/(m1-check|m2-check)\//.test(rel(f)) && /["'`]\/?(m1|m2)-check/.test(fs.readFileSync(f, "utf8"))).map(rel).sort();
-    // /page.jsx (M1) et m2-check/page.jsx pointent vers les autres pages techniques ; rien d'autre ne doit le faire.
-    expect(users).toEqual(["app/(legacy)/page.jsx"]);
+    // Lot 2 : « / » n'est plus la page technique M1 (RootGate de Vite) ; seules les pages techniques se citent entre elles.
+    expect(users).toEqual([]);
   });
 });
 
