@@ -4,7 +4,7 @@ import { Link } from "@/port/router.jsx";
 import { Check, ChevronDown, Lock, MapPin, ShieldCheck } from "lucide-react";
 import { consent } from "../../lib/memStore.js";
 import { useLanguage } from "../../context/LanguageContext.jsx";
-import { REGION_LIST, useRegion } from "../../context/RegionContext.jsx";
+import { CURRENCIES, useRegion } from "../../context/RegionContext.jsx";
 
 const COPY = {
   fr: {
@@ -87,7 +87,7 @@ export default function CookieNotice() {
       <div className="hidden sm:flex mt-4 items-center gap-2 rounded-xl bg-latte-soft px-3.5 py-2.5 text-[13px] text-ink">
         <MapPin size={15} className="text-coffee shrink-0" aria-hidden="true" />
         <span className="text-ink-soft">{c.region} :</span>
-        <span className="font-medium">{region.info.flag} {region.info.name[lang === "en" ? "en" : "fr"]} · {region.currency}</span>
+        <span className="font-medium">{region.info.name[lang === "en" ? "en" : "fr"]} · {region.currency}</span>
         <button type="button" onClick={() => setPanel(true)} className="ml-auto text-xs underline underline-offset-2">{c.customize}</button>
       </div>
 
@@ -106,12 +106,13 @@ export default function CookieNotice() {
             <p className="text-xs text-ink-soft mt-0.5">{c.regionHelp}</p>
             <div className="mt-2 grid grid-cols-[1fr_auto] gap-2">
               <label className="block"><span className="sr-only">{c.country}</span>
-                <select value={region.country} onChange={(e) => region.setCountry(e.target.value)} className={selectCls}>
-                  {REGION_LIST.map((r) => <option key={r.code} value={r.code}>{r.flag} {r.name[lang === "en" ? "en" : "fr"]}</option>)}
+                <select value={region.country || ""} onChange={(e) => region.setCountry(e.target.value)} className={selectCls}>
+                  {!region.country && <option value="" disabled>…</option>}
+                  {region.countries.map((r) => <option key={r.code} value={r.code}>{r.name}</option>)}
                 </select></label>
               <label className="block"><span className="sr-only">{c.currency}</span>
                 <select value={region.currency} onChange={(e) => region.setCurrency(e.target.value)} className={selectCls}>
-                  {["ZMW", "USD", "CDF", "EUR", "ZAR", "GBP"].map((cu) => <option key={cu} value={cu}>{cu}</option>)}
+                  {CURRENCIES.map((cu) => <option key={cu} value={cu}>{cu}</option>)}
                 </select></label>
             </div>
           </div>

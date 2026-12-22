@@ -5,7 +5,7 @@ import { Link } from "@/port/router.jsx";
 import { Check, ChevronLeft, Cookie, Lock, MapPin, SlidersHorizontal, Sparkles } from "lucide-react";
 import { consent } from "@/port/lib/memStore.js";
 import { useLanguage } from "@/port/context/LanguageContext.jsx";
-import { REGION_LIST, useRegion } from "@/port/context/RegionContext.jsx";
+import { CURRENCIES, useRegion } from "@/port/context/RegionContext.jsx";
 import s from "../assistant/assistant.module.css";
 
 const COPY = {
@@ -75,7 +75,6 @@ export default function CookieConsent() {
 
   if (!open) return null;
   const choose = (v) => { consent.set(v); setOpen(false); window.dispatchEvent(new Event("hc:consent")); };
-  const L = lang === "en" ? "en" : "fr";
   const selectCls = "w-full appearance-none rounded-xl border border-line bg-surface px-3 py-2.5 text-[13.5px] text-ink focus-visible:outline-2 focus-visible:outline-coffee";
   const primary = "inline-flex items-center justify-center gap-1.5 rounded-full bg-coffee text-on-coffee text-[14px] font-semibold px-4 py-2.5 hover:brightness-110 active:scale-[0.98] transition";
   const secondary = "inline-flex items-center justify-center gap-1.5 rounded-full bg-latte-soft text-ink text-[14px] font-semibold px-4 py-2.5 hover:bg-latte-light active:scale-[0.98] transition";
@@ -127,12 +126,13 @@ export default function CookieConsent() {
                     <p className="text-[12px] leading-snug text-ink-soft mt-0.5">{c.regionHelp}</p>
                     <div className="mt-2.5 grid grid-cols-[1fr_auto] gap-2">
                       <label className="block"><span className="sr-only">{c.country}</span>
-                        <select value={region.country} onChange={(e) => region.setCountry(e.target.value)} className={selectCls}>
-                          {REGION_LIST.map((r) => <option key={r.code} value={r.code}>{r.name[L]}</option>)}
+                        <select value={region.country || ""} onChange={(e) => region.setCountry(e.target.value)} className={selectCls}>
+                          {!region.country && <option value="" disabled>…</option>}
+                          {region.countries.map((r) => <option key={r.code} value={r.code}>{r.name}</option>)}
                         </select></label>
                       <label className="block"><span className="sr-only">{c.currency}</span>
                         <select value={region.currency} onChange={(e) => region.setCurrency(e.target.value)} className={selectCls}>
-                          {["ZMW", "USD", "CDF", "EUR", "ZAR", "GBP"].map((cu) => <option key={cu} value={cu}>{cu}</option>)}
+                          {CURRENCIES.map((cu) => <option key={cu} value={cu}>{cu}</option>)}
                         </select></label>
                     </div>
                   </div>

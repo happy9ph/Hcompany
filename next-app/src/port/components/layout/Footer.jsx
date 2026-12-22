@@ -1,10 +1,10 @@
 "use client";
 import { Link } from "@/port/router.jsx";
-import { ArrowUp, Languages, MapPin, Moon, Sun } from "lucide-react";
+import { ArrowUp, ChevronDown, Languages, MapPin, Moon, Sun } from "lucide-react";
 import { useLanguage } from "../../context/LanguageContext.jsx";
 import { useTheme } from "../../context/ThemeContext.jsx";
 import BrandName from "@/components/brand/BrandName.jsx";
-import { REGION_LIST, useRegion } from "../../context/RegionContext.jsx";
+import { CURRENCIES, useRegion } from "../../context/RegionContext.jsx";
 
 // Icônes de marques (SVG 24×24, une seule couleur héritée du texte).
 const ICONS = {
@@ -28,13 +28,13 @@ const COPY = {
     help: "Aide et contact", join: "Devenir partenaire", host: "Devenir hôte", sell: "Vendre en ligne", resto: "Ajouter mon restaurant", signup: "Connexion ou inscription",
     bus: "Transport · Bus", parcel: "Transport · Colis", lodge: "Logement", food: "Restaurants", learn: "Formations", shop: "Shopping", about: "À propos",
     privacy: "Confidentialité", terms: "Conditions d'utilisation", rights: "Tous droits réservés.", top: "Haut de page",
-    language: "Langue", theme: "Thème", light: "Clair", dark: "Sombre", country: "Pays", currency: "Devise", social: "Réseaux sociaux", links: "Liens du pied de page",
+    language: "Langue", theme: "Thème", light: "Clair", dark: "Sombre", country: "Pays", choose: "Choisir un pays", currency: "Devise", social: "Réseaux sociaux", links: "Liens du pied de page",
   },
   en: {
     help: "Help and contact", join: "Become a partner", host: "Become a host", sell: "Sell online", resto: "Add your restaurant", signup: "Sign in or sign up",
     bus: "Transport · Bus", parcel: "Transport · Parcels", lodge: "Lodging", food: "Restaurants", learn: "Courses", shop: "Shopping", about: "About",
     privacy: "Privacy", terms: "Terms of service", rights: "All rights reserved.", top: "Back to top",
-    language: "Language", theme: "Theme", light: "Light", dark: "Dark", country: "Country", currency: "Currency", social: "Social media", links: "Footer links",
+    language: "Language", theme: "Theme", light: "Light", dark: "Dark", country: "Country", choose: "Choose a country", currency: "Currency", social: "Social media", links: "Footer links",
   },
 };
 
@@ -62,6 +62,7 @@ export default function Footer() {
   const region = useRegion();
   const { mode, setMode } = useTheme();
   const c = COPY[lang] || COPY.fr;
+  const countryLabel = region.country ? region.info.name[lang] || region.info.name.fr : region.resolved ? c.choose : "…";
   const selectCls = "bg-transparent text-ink text-[13px] outline-none cursor-pointer";
   return (
     <footer className="bg-surface text-ink border-t border-line" aria-label="H-Company">
@@ -98,17 +99,22 @@ export default function Footer() {
             <SegBtn active={lang === "fr"} onClick={() => switchLanguage("fr")} label="Français"><Languages size={13} className="mr-1.5" aria-hidden="true" />FR</SegBtn>
             <SegBtn active={lang === "en"} onClick={() => switchLanguage("en")} label="English">EN</SegBtn>
           </Segmented>
-          <label className="inline-flex items-center gap-2 rounded-full bg-latte-soft pl-3.5 pr-2.5 py-1.5">
-            <MapPin size={13} aria-hidden="true" className="text-coffee" />
-            <span className="sr-only">{c.country}</span>
-            <select value={region.country} onChange={(e) => region.setCountry(e.target.value)} className={`${selectCls} max-w-[9rem]`}>
-              {REGION_LIST.map((r) => <option key={r.code} value={r.code}>{r.name[lang] || r.name.fr}</option>)}
-            </select>
+          <div className="inline-flex items-center gap-2 rounded-full bg-latte-soft pl-3.5 pr-2.5 py-1.5">
+            <MapPin size={13} aria-hidden="true" className="text-coffee shrink-0" />
+            {/* Le nom affiché donne la largeur (un select prendrait celle du plus long pays) ; le select, transparent, est posé dessus. */}
+            <span className="relative inline-flex items-center gap-1 text-[13px] text-ink rounded focus-within:outline-2 focus-within:outline-coffee focus-within:outline-offset-2">
+              <span aria-hidden="true">{countryLabel}</span>
+              <ChevronDown size={12} aria-hidden="true" className="shrink-0" />
+              <select value={region.country || ""} onChange={(e) => region.setCountry(e.target.value)} aria-label={c.country} className="absolute inset-0 w-full opacity-0 cursor-pointer text-ink bg-surface">
+                {!region.country && <option value="" disabled>{countryLabel}</option>}
+                {region.countries.map((r) => <option key={r.code} value={r.code}>{r.name}</option>)}
+              </select>
+            </span>
             <span className="text-ink/40" aria-hidden="true">·</span>
             <select value={region.currency} onChange={(e) => region.setCurrency(e.target.value)} aria-label={c.currency} className={selectCls}>
-              {["ZMW", "USD", "CDF", "EUR", "ZAR", "GBP"].map((cu) => <option key={cu} value={cu}>{cu}</option>)}
+              {CURRENCIES.map((cu) => <option key={cu} value={cu}>{cu}</option>)}
             </select>
-          </label>
+          </div>
           <Segmented label={c.theme}>
             <SegBtn active={mode === "light"} onClick={() => setMode("light")} label={c.light}><Sun size={13} /></SegBtn>
             <SegBtn active={mode === "dark"} onClick={() => setMode("dark")} label={c.dark}><Moon size={13} /></SegBtn>

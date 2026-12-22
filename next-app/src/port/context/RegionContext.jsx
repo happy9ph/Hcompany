@@ -3,60 +3,61 @@ import { cookie } from "../lib/memStore.js";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { api } from "../lib/api.js";
 import { useLanguage } from "./LanguageContext.jsx";
+import { countryCurrency, countryList, countryName } from "@/lib/countries.js";
+import { ipCountry, timeZoneCountry } from "@/lib/geo.js";
 
 const RegionContext = createContext(null);
 const KEY = "hc_region";
 
-const FALLBACK = {
-  ZM: { name: { fr: "Zambie", en: "Zambia" }, currency: "ZMW" },
-  CD: { name: { fr: "RD Congo", en: "DR Congo" }, currency: "USD" },
-  ZA: { name: { fr: "Afrique du Sud", en: "South Africa" }, currency: "ZAR" },
-  FR: { name: { fr: "France", en: "France" }, currency: "EUR" },
-  BE: { name: { fr: "Belgique", en: "Belgium" }, currency: "EUR" },
-  GB: { name: { fr: "Royaume-Uni", en: "United Kingdom" }, currency: "GBP" },
-  US: { name: { fr: "États-Unis", en: "United States" }, currency: "USD" },
-};
-export const REGION_LIST = Object.entries(FALLBACK).map(([code, v]) => ({ code, ...v }));
-export const regionInfo = (code) => FALLBACK[code] || { name: { fr: code, en: code }, currency: "USD" };
+/** Devises que le site sait afficher. */
+export const CURRENCIES = ["ZMW", "USD", "CDF", "EUR", "ZAR", "GBP"];
+const TZ_DELAY = 2500; // au-delà, on affiche le fuseau horaire en attendant la réponse du réseau
 
-// Secours quand l'IP n'est pas disponible (dev local, hébergeur sans en-tête) : le fuseau horaire du navigateur.
-const TZ = { "Africa/Lusaka": "ZM", "Africa/Lubumbashi": "CD", "Africa/Kinshasa": "CD", "Africa/Johannesburg": "ZA", "Europe/Paris": "FR", "Europe/Brussels": "BE", "Europe/London": "GB", "America/New_York": "US" };
-
+// Choix fait à la main : { v: 2, country?, currency?, detected }. « detected » = pays où la personne se trouvait à ce moment-là :
+// dès qu'elle se trouve dans un autre pays, le pays choisi ne vaut plus et le pays réel reprend la main.
+// L'ancien format (sans v) pouvait figer « Zambie » par défaut : il est ignoré.
 function readStored() {
-  try { return JSON.parse(cookie.get(KEY) || "null"); } catch { return null; }
+  try { const c = JSON.parse(cookie.get(KEY) || "null"); return c?.v === 2 ? c : null; } catch { return null; }
 }
 
 export function RegionProvider({ children }) {
   const { lang } = useLanguage();
-  const stored = readStored();
-  const [country, setCountryState] = useState(stored?.country || "ZM");
-  const [manual, setManual] = useState(Boolean(stored?.manual));
-  const [currency, setCurrencyState] = useState(stored?.currency || regionInfo(stored?.country || "ZM").currency);
+  // Premier rendu identique au HTML serveur : pays inconnu (null), aucun pays affiché par défaut. Tout se résout après le montage.
+  const [mounted, setMounted] = useState(false);
+  const [detected, setDetected] = useState(null);
+  const [resolved, setResolved] = useState(false);
+  const [choice, setChoice] = useState(null);
   const [rates, setRates] = useState(null);
 
-  // Détection (une seule fois, et seulement si le visiteur n'a rien choisi lui-même).
   useEffect(() => {
-    if (manual) return undefined;
     let alive = true;
-    (async () => {
-      let code = null;
-      // Port Next (Phase 1) : aucune requête réseau (/api/geo de Vite non branché) ; on se base sur le fuseau horaire.
-      if (!code) { try { code = TZ[Intl.DateTimeFormat().resolvedOptions().timeZone] || null; } catch { code = null; } }
-      if (alive && code && FALLBACK[code]) { setCountryState(code); setCurrencyState(FALLBACK[code].currency); }
-    })();
-    return () => { alive = false; };
-  }, [manual]);
+    setMounted(true);
+    setChoice(readStored());
+    const settle = (code) => { if (alive) { if (code) setDetected(code); setResolved(true); } };
+    const timer = setTimeout(() => settle(timeZoneCountry()), TZ_DELAY);
+    ipCountry().then((code) => { clearTimeout(timer); settle(code || timeZoneCountry()); });
+    return () => { alive = false; clearTimeout(timer); };
+  }, []);
+
+  const keepsChoice = Boolean(choice?.country) && (choice.fresh || !detected || !choice.detected || choice.detected === detected);
+  const country = !resolved && !choice?.fresh ? null : keepsChoice ? choice.country : detected;
+  const currency = choice?.currency || (country ? countryCurrency(country) : "ZMW");
+  const manual = Boolean(choice?.currency || keepsChoice);
 
   useEffect(() => { api.geo.rates().then((r) => setRates(r?.rates || null)).catch(() => {}); }, []);
 
-  const persist = (next) => { cookie.set(KEY, JSON.stringify(next)); };
-  const setCountry = useCallback((code) => {
-    const cur = regionInfo(code).currency;
-    setCountryState(code); setCurrencyState(cur); setManual(true); persist({ country: code, currency: cur, manual: true });
+  const choose = useCallback((next) => {
+    setChoice({ ...next, fresh: true }); // fresh : choisi pendant cette visite, affiché sans attendre la détection
+    cookie.set(KEY, JSON.stringify({ v: 2, ...next }));
   }, []);
-  const setCurrency = useCallback((cur) => {
-    setCurrencyState(cur); setManual(true); persist({ country, currency: cur, manual: true });
-  }, [country]);
+  // Pays réel connu (ou corrigé par le réseau) après un choix fait pendant cette visite : on le note avec ce choix.
+  useEffect(() => {
+    if (!choice?.fresh || !detected || choice.detected === detected) return;
+    const { fresh, ...rest } = choice;
+    choose({ ...rest, detected });
+  }, [choice, detected, choose]);
+  const setCountry = useCallback((code) => choose({ country: code, detected }), [choose, detected]);
+  const setCurrency = useCallback((cur) => choose({ ...(keepsChoice ? { country: choice.country } : {}), currency: cur, detected }), [choose, keepsChoice, choice, detected]);
 
   // Conversion d'affichage (sans marge : le prix payé reste celui de la devise du vendeur).
   const convert = useCallback((amount, from) => {
@@ -72,7 +73,9 @@ export function RegionProvider({ children }) {
     } catch { return `${Math.round(amount * 100) / 100} ${cur}`; }
   }, [lang, currency]);
 
-  const value = useMemo(() => ({ country, currency, manual, setCountry, setCurrency, convert, format, ratesReady: Boolean(rates), info: regionInfo(country) }), [country, currency, manual, setCountry, setCurrency, convert, format, rates]);
+  const info = useMemo(() => ({ name: { fr: countryName(country, "fr"), en: countryName(country, "en") }, currency }), [country, currency]);
+  const countries = useMemo(() => (mounted ? countryList(lang) : []), [mounted, lang]);
+  const value = useMemo(() => ({ country, currency, manual, resolved, countries, setCountry, setCurrency, convert, format, ratesReady: Boolean(rates), info }), [country, currency, manual, resolved, countries, setCountry, setCurrency, convert, format, rates, info]);
   return <RegionContext.Provider value={value}>{children}</RegionContext.Provider>;
 }
 
