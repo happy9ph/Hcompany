@@ -40,38 +40,9 @@
 /* Voile de lisibilité sur les tuiles illustrées (texte clair par-dessus). */
 .tileShade { background: linear-gradient(180deg, rgba(10, 8, 6, 0.3) 0%, transparent 28%, rgba(10, 8, 6, 0.55) 55%, rgba(10, 8, 6, 0.94) 82%); }
 
-/* ── v3 : palette « bleu ardoise » propre à cette page ─────────────────────
-   Les utilitaires Tailwind (bg-cream, text-ink, text-coffee...) lisent des variables CSS.
-   On les redéfinit sur le conteneur de la page seulement : l'en-tête et le pied de page
-   prennent la même teinte ici, sans rien changer ailleurs sur le site. */
-.slate {
-  --color-ink: #15202D;
-  --color-ink-soft: #4B5A6B;
-  --color-ink-faint: #5F6E80;
-  --color-cream: #F3F6F9;
-  --color-line: #DCE3EB;
-  --color-stone: #5F6E80;
-  --color-coffee: #3B5A7D;
-  --color-coffee-light: #8AA4C1;
-  --color-coffee-dark: #2A4462;
-  --color-on-coffee: #FFFFFF;
-  --color-surface: #FFFFFF;
-  --color-ink-fixed: #111B27;
-  --color-cream-fixed: #F3F6F9;
-  --color-chocolate: #0D1520;
-  --color-latte: #7891AE;
-  --color-latte-light: #D3DEEA;
-  --color-latte-soft: #E6EDF5;
-  --sl-glow: #CFDDEC;
-  --sl-accent-dark: #A9C3E0;
-}
-/* Thème sombre (choisi par le visiteur) : on garde le mode sombre du site, celui de /app
-   (variables .dark de globals.css), sans teinte bleue. Seuls les deux tons propres à ces pages
-   sont redéfinis, dans la même famille graphite et ambre. */
-.appDark {
-  --sl-glow: #2A2520;
-  --sl-accent-dark: #E6C294;
-}
+/* Palette : aucune ici. Le clair (bleu ardoise) et le sombre (graphite et ambre) viennent de globals.css, pilotés par la
+   classe .dark posée sur <html> avant la première peinture. Ne pas redéfinir ces variables sur le conteneur de la page :
+   le HTML du serveur s'afficherait en clair chez une personne en mode sombre, puis changerait au chargement. */
 
 /* Scène du hero : demi-cercles concentriques et halo derrière le téléphone. */
 .arc {
@@ -179,7 +150,7 @@
 @keyframes infos-drift { from { translate: -12% 0; } to { translate: 12% 0; } }
 
 /* Accordéon : ouverture/fermeture animée là où le navigateur le permet (amélioration progressive). */
-.slate, .appDark { interpolate-size: allow-keywords; }
+.slate { interpolate-size: allow-keywords; }
 .faq::details-content { block-size: 0; overflow: clip; transition: block-size 0.4s cubic-bezier(0.22, 1, 0.36, 1), content-visibility 0.4s allow-discrete; }
 .faq[open]::details-content { block-size: auto; }
 @media (prefers-reduced-motion: reduce) { .faq::details-content { transition: none; } }

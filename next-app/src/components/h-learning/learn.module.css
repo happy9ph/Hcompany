@@ -24,10 +24,10 @@
 .hue1 { --cv-a: #4B6A86; --cv-b: #17222F; }
 .hue2 { --cv-a: #2F5D73; --cv-b: #0F1C24; }
 .hue3 { --cv-a: #55617F; --cv-b: #161A28; }
-.page[data-theme="dark"] .hue0 { --cv-a: #6B5236; --cv-b: #1A1612; }
-.page[data-theme="dark"] .hue1 { --cv-a: #5A4A38; --cv-b: #171411; }
-.page[data-theme="dark"] .hue2 { --cv-a: #6A5A3E; --cv-b: #1A1712; }
-.page[data-theme="dark"] .hue3 { --cv-a: #5E4C3C; --cv-b: #181412; }
+:global(html.dark) .page .hue0 { --cv-a: #6B5236; --cv-b: #1A1612; }
+:global(html.dark) .page .hue1 { --cv-a: #5A4A38; --cv-b: #171411; }
+:global(html.dark) .page .hue2 { --cv-a: #6A5A3E; --cv-b: #1A1712; }
+:global(html.dark) .page .hue3 { --cv-a: #5E4C3C; --cv-b: #181412; }
 .coverRings {
   background:
     radial-gradient(circle at 80% 18%, rgba(255, 255, 255, 0.22), transparent 42%),
@@ -43,7 +43,7 @@
     #111B27;
   color: #F3F6F9;
 }
-.page[data-theme="dark"] .night {
+:global(html.dark) .page .night {
   background: radial-gradient(60% 70% at 85% 0%, rgba(214, 165, 108, 0.16), transparent 70%), #1A1918;
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
 }
