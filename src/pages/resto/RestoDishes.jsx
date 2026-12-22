@@ -4,7 +4,8 @@ import { Crosshair, Search, Truck, UtensilsCrossed, X } from "lucide-react";
 import RestoLayout, { EmptyState, ErrorState, Spinner, RestoImage, Rating, inputCls, useRestoUi } from "../../components/restaurant/Shared.jsx";
 import DishModal from "../../components/restaurant/DishModal.jsx";
 import MapView from "../../components/app/MapView.jsx";
-import { useShopMoney } from "../../data/shop.js";
+import { foodMoney } from "../../lib/foodMoney.js";
+import { useLanguage } from "../../context/LanguageContext.jsx";
 import { usePageMeta } from "../../components/ui/HeadManager.jsx";
 import { api } from "../../lib/api.js";
 import { coordOf } from "../../lib/cities.js";
@@ -48,7 +49,7 @@ function Tile({ dish, vendor, money, ui, onOpen, dist }) {
 export default function RestoDishes() {
   const ui = useRestoUi(); const d = ui.dishes;
   usePageMeta({ title: `${d.title} · H-Food`, description: d.sub });
-  const { money } = useShopMoney();
+  const { lang } = useLanguage();
   const [sp, setSp] = useSearchParams();
   const [q, setQ] = useState(sp.get("q") || "");
   const city = sp.get("city") || "", deliv = sp.get("delivery") === "1", cat = sp.get("cat") || "", rid = Number(sp.get("rid")) || 0, platId = Number(sp.get("plat")) || 0;
@@ -94,6 +95,7 @@ export default function RestoDishes() {
     ...(near ? [{ id: "me", lat: near.lat, lng: near.lng, label: `● ${d.you}`, active: true }] : []),
   ], [data, picked, rid, near]); // eslint-disable-line react-hooks/exhaustive-deps
   const approx = (data?.restaurants || []).some((r) => r.lat == null || r.lng == null);
+  const moneyOf = (vendor) => (n) => foodMoney(n, vendor?.currency, lang);
   const pickedR = picked ? vById[picked] : null;
   const onPin = (id) => { if (id !== "me") setPicked(id); };
   const feat = useMemo(() => { // « recette du moment » : un plat avec photo, stable pour la journée
@@ -178,7 +180,7 @@ export default function RestoDishes() {
               <span className="inline-block rounded-full bg-[#C89A3D] text-[#2A1A10] text-[11px] font-semibold uppercase tracking-wider px-3 py-1">{d.featured}</span>
               <span className="block font-display text-2xl sm:text-3xl mt-2 leading-tight">{feat.name}</span>
               {feat.description && <span className="block text-sm text-white/85 mt-1 line-clamp-2 max-w-md">{feat.description}</span>}
-              <span className="mt-3 inline-flex items-center gap-2 rounded-full bg-white text-ink text-sm font-medium px-4 py-2">{d.seeRecipe} · {money(feat.price)}</span>
+              <span className="mt-3 inline-flex items-center gap-2 rounded-full bg-white text-ink text-sm font-medium px-4 py-2">{d.seeRecipe} · {moneyOf(vById[feat.restaurant_id])(feat.price)}</span>
             </span>
           </button>
         )}
@@ -189,7 +191,7 @@ export default function RestoDishes() {
               <div className="w-16 h-16 shrink-0 rounded-xl overflow-hidden bg-latte-soft">{pickedR.image && <RestoImage path={pickedR.image} alt="" ratio="aspect-square" />}</div>
               <div className="min-w-0 flex-1">
                 <p className="font-medium truncate">{pickedR.name}</p>
-                <p className="text-xs text-ink-soft truncate">{[pickedR.area, pickedR.city].filter(Boolean).join(", ")} · {feeText(pickedR, d, money)}{near && dist[pickedR.id] ? ` · ${distLabel(pickedR.id)}` : ""}</p>
+                <p className="text-xs text-ink-soft truncate">{[pickedR.area, pickedR.city].filter(Boolean).join(", ")} · {feeText(pickedR, d, moneyOf(pickedR))}{near && dist[pickedR.id] ? ` · ${distLabel(pickedR.id)}` : ""}</p>
                 {pickedR.rating_count > 0 && <Rating value={pickedR.rating_avg} count={pickedR.rating_count} className="text-xs" />}
                 <div className="flex flex-wrap gap-x-3 gap-y-1 mt-1.5 text-xs font-medium">
                   <button type="button" onClick={() => { set({ rid: String(pickedR.id) }); setPicked(null); }} className="underline">{d.only}</button>
@@ -222,14 +224,14 @@ export default function RestoDishes() {
             {groups.map(([k, items]) => (
               <section key={slug(k)} data-cat={k} ref={(el) => { refs.current[k] = el; }} aria-labelledby={`c-${slug(k)}`} className="scroll-mt-40">
                 <h2 id={`c-${slug(k)}`} className="font-display text-2xl text-ink mb-4">{label(k)}</h2>
-                <ul className="grid sm:grid-cols-2 gap-4">{items.map((x) => <Tile key={x.id} dish={x} vendor={vById[x.restaurant_id]} money={money} ui={ui} onOpen={setOpen} dist={near ? distLabel(x.restaurant_id) : ""} />)}</ul>
+                <ul className="grid sm:grid-cols-2 gap-4">{items.map((x) => <Tile key={x.id} dish={x} vendor={vById[x.restaurant_id]} money={moneyOf(vById[x.restaurant_id])} ui={ui} onOpen={setOpen} dist={near ? distLabel(x.restaurant_id) : ""} />)}</ul>
               </section>
             ))}
             {data.truncated && <p className="text-sm text-ink-soft text-center">{d.truncated}</p>}
           </div>
         </div>
       )}
-      {open && <DishModal dish={open} vendor={vById[open.restaurant_id]} money={money} onClose={close} />}
+      {open && <DishModal dish={open} vendor={vById[open.restaurant_id]} money={moneyOf(vById[open.restaurant_id])} onClose={close} />}
     </RestoLayout>
   );
 }

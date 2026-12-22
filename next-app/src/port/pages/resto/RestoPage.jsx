@@ -6,11 +6,12 @@ import RestoLayout, { Card, ErrorState, Field, Rating, Spinner, useRestoUi, inpu
 import StoreFront from "../../components/restaurant/StoreFront.jsx";
 import { ContactBar, DeliveryBlock, PracticalInfo } from "../../components/restaurant/SellerInfo.jsx";
 import { TABLE_COLORS } from "../../three/models/dining.js";
-import { useLoad, useShopMoney, errMessage } from "../../data/shop.js";
+import { useLoad, errMessage } from "../../data/shop.js";
 import { useLanguage } from "../../context/LanguageContext.jsx";
 import { useUser } from "../../context/Usercontext.jsx";
 import { useToast } from "../../context/ToastContext.jsx";
 import { api } from "../../lib/api.js";
+import { useFoodMoney } from "../../lib/foodMoney.js";
 import { canReserve, fmtDay, indexMenu, isIndividual, isoToday, preorderTotal, slotPassed, weekday } from "../../lib/resto.js";
 import { osmEmbedUrl, osmLink } from "../../lib/lodge.js";
 import { usePageMeta } from "../../components/ui/HeadManager.jsx";
@@ -35,10 +36,10 @@ export default function RestoPage() {
   const loc = useLocation();
   const toast = useToast();
   const { isAuthenticated, user, withAuth } = useUser();
-  const { money } = useShopMoney();
   const [sp] = useSearchParams();
 
   const { data: r, error, loading, reload } = useLoad(() => api.resto.detail(slug), [slug]);
+  const money = useFoodMoney(r?.currency);
   usePageMeta(r ? { title: `${r.name} · H-Food`, description: r.summary } : null);
 
   const [day, setDay] = useState(sp.get("day") || isoToday());

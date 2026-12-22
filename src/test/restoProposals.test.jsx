@@ -82,4 +82,27 @@ describe("propositions de modification D2", () => {
     expect(await screen.findByText("À valider")).toBeInTheDocument();
     api.resto.order.mockImplementation(async () => ({ code: "HF-1", status: "accepted", grand_total: 30, suborders: [sub({ open_proposal: null, proposals: [{ ...PROP, status: "accepted" }] })] }));
   });
+  it("commande réglée en ligne : trois montants, aucune déclaration de paiement à la main", async () => {
+    const s = sub({ payment: "online", currency: "USD", items_total: 6 });
+    api.resto.order.mockImplementation(async () => ({ code: "HF-1", status: "accepted", currency: "USD", payment: "online", items_total: 6, service_fee: 0.96, grand_total: 6.96, fees_known_total: 0, suborders: [s] }));
+    render(<MemoryRouter initialEntries={["/restaurant/commandes/HF-1"]}><LanguageProvider><Routes><Route path="/restaurant/commandes/:code" element={<OrderDetail />} /></Routes></LanguageProvider></MemoryRouter>);
+    expect(await screen.findByText("Frais Hcompany")).toBeInTheDocument();
+    expect(screen.getByText(/^\$ 6[.,]96$/)).toBeInTheDocument();
+    expect(screen.queryByText("J'ai payé")).toBeNull();
+    expect(screen.getByText(/Paiement en ligne, vérifié par Hcompany/)).toBeInTheDocument();
+  });
+  it("ancienne commande avec livraison comptée : son montant reste affiché tel quel", async () => {
+    const s = sub({ payment: "manual", currency: "ZMW", items_total: 40, delivery_fee: 15, fulfilment: "delivery" });
+    api.resto.order.mockImplementation(async () => ({ code: "HF-1", status: "accepted", currency: "ZMW", payment: "manual", items_total: 40, service_fee: null, grand_total: 55, fees_known_total: 15, suborders: [s] }));
+    render(<MemoryRouter initialEntries={["/restaurant/commandes/HF-1"]}><LanguageProvider><Routes><Route path="/restaurant/commandes/:code" element={<OrderDetail />} /></Routes></LanguageProvider></MemoryRouter>);
+    expect(await screen.findByText("K 55")).toBeInTheDocument();
+    expect(screen.getByText("K 15")).toBeInTheDocument();
+    expect(screen.queryByText(/Les frais de livraison ne sont pas inclus/)).toBeNull();
+  });
+  it("vendeur : ne peut pas confirmer à la main une commande réglée en ligne", async () => {
+    api.resto.sellerOrders.mockImplementation(async () => ({ orders: [sub({ payment: "online", currency: "USD" })] }));
+    wrap(<SellerOrders />);
+    await screen.findByText("HS-AAAA1111");
+    expect(screen.queryByRole("button", { name: "Confirmer le paiement reçu" })).toBeNull();
+  });
 });

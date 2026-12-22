@@ -100,4 +100,29 @@ describe("panier H-Food (un seul vendeur)", () => {
     expect(tk).toBe("tk"); expect(key).toMatch(/^[A-Za-z0-9_-]{8,64}$/); expect(body.vendors[0].lines[0]).toEqual({ item_id: 5, qty: 1, price: 10 }); expect(body).not.toHaveProperty("grand_total");
     await waitFor(() => expect(foodCart.getState().lines.length).toBe(0));
   });
+  it("frais, total et devise viennent du serveur, sans conversion ni détail des frais ; la livraison se paie à part", async () => {
+    foodCart.add({ rid: 1, iid: 5, price: 6 }, 1); foodCart.setOpt(1, { fulfilment: "delivery", address: "12 avenue du Port" });
+    api.resto.quote.mockResolvedValue({ ...Q({ offers_delivery: true, zones: [], fulfilment: "delivery", fee_pending: true, fee: null }), items_total: 6, service_fee: 0.96, grand_total: 6.96, currency: "USD", payment: "online", fees_pending: true });
+    api.resto.checkout.mockResolvedValue({ code: "HF-USD" });
+    const { container } = view();
+    await screen.findByText("Total à payer");
+    const box = container.querySelector("[data-order-totals]").textContent;
+    expect(box.replace(/(\d)\.(\d)/g, "$1,$2")).toBe("Sous-total des produits$ 6Frais Hcompany$ 0,96Total à payer$ 6,96Les frais de livraison ne sont pas inclus dans ce paiement. Ils seront convenus avec le vendeur et payés séparément lors de la livraison.");
+    expect(screen.getByText(/Le total se règle en ligne/)).toBeInTheDocument();
+    const btn = screen.getByRole("button", { name: /Passer la commande/ });
+    await waitFor(() => expect(btn).not.toBeDisabled());
+    fireEvent.click(btn);
+    await waitFor(() => expect(api.resto.checkout).toHaveBeenCalled());
+    const body = api.resto.checkout.mock.calls[0][1];
+    expect(body.expected_total).toBe(6.96); expect(body).not.toHaveProperty("service_fee"); // le montant vu sert de contrôle, jamais de prix
+  });
+  it("paiement en ligne fermé : aucun Frais Hcompany annoncé, règlement direct au vendeur", async () => {
+    foodCart.add({ rid: 1, iid: 5, price: 10 }, 1); foodCart.setOpt(1, { fulfilment: "pickup" });
+    api.resto.quote.mockResolvedValue({ ...Q(), service_fee: null, currency: "ZMW", payment: "manual" });
+    view();
+    await screen.findByText("Total à payer");
+    expect(screen.queryByText("Frais Hcompany")).toBeNull();
+    expect(screen.queryByText(/Les frais de livraison ne sont pas inclus/)).toBeNull(); // retrait
+    expect(screen.getByText(/vous réglez directement le vendeur/)).toBeInTheDocument();
+  });
 });

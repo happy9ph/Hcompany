@@ -2,11 +2,12 @@ import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { Check, Circle, Eye, EyeOff, Pencil, Plus, Trash2, X } from "lucide-react";
 import { Card, EmptyState, Field, RestoImage, RestoUploader, Spinner, StatusPill, useRestoUi, inputCls } from "../../components/restaurant/Shared.jsx";
 import TablePlan2D from "../../components/restaurant/TablePlan2D.jsx";
-import { useLoad, useShopMoney, errMessage } from "../../data/shop.js";
+import { useLoad, errMessage } from "../../data/shop.js";
 import { useUser } from "../../context/Usercontext.jsx";
 import { useToast } from "../../context/ToastContext.jsx";
 import { useLanguage } from "../../context/LanguageContext.jsx";
 import { api } from "../../lib/api.js";
+import { useFoodMoney } from "../../lib/foodMoney.js";
 import { CUISINES, DISH_TAGS, RES_STATUSES, TABLE_SHAPES, TABLE_ZONES, fmtDay, isIndividual, isoToday, nextLabel } from "../../lib/resto.js";
 import { TypePicker, useProT } from "../../components/restaurant/ProUi.jsx";
 
@@ -37,7 +38,7 @@ function useCall() {
 function Overview({ r, goTab }) {
   const ui = useRestoUi();
   const s = ui.pro.stats;
-  const { money } = useShopMoney();
+  const money = useFoodMoney(r.currency);
   const [days, setDays] = useState(30);
   const { withAuth } = useUser();
   const { data } = useLoad(() => withAuth((t) => api.resto.owner.stats(t, r.id, days)), [r.id, days]);
@@ -85,7 +86,7 @@ function Reservations({ r }) {
   const ui = useRestoUi();
   const t = ui.pro.res;
   const { lang } = useLanguage();
-  const { money } = useShopMoney();
+  const money = useFoodMoney(r.currency);
   const call = useCall();
   const [f, setF] = useState({ day: "", status: "", upcoming: true });
   const { data, loading, reload } = useLoad(() => call((tk) => api.resto.owner.reservations(tk, r.id, { day: f.day || undefined, status: f.status || undefined, upcoming: f.upcoming && !f.day ? 1 : undefined })), [r.id, f.day, f.status, f.upcoming]);
@@ -166,7 +167,7 @@ function DishForm({ r, item, categoryId, onDone, onCancel, refresh }) {
 function MenuTab({ r, refresh }) {
   const ui = useRestoUi();
   const m = ui.pro.menuTab;
-  const { money } = useShopMoney();
+  const money = useFoodMoney(r.currency);
   const call = useCall();
   const [catName, setCatName] = useState("");
   const [edit, setEdit] = useState(null); // {item?, categoryId}

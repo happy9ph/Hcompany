@@ -80,7 +80,7 @@ export function DeliveryBlock({ r, money }) {
       <Card className="space-y-4">
         <p className="inline-flex items-center gap-2 text-ink font-medium"><Truck size={18} className="text-coffee" aria-hidden="true" />{d.offers ? `${t.delivery.offers} · ${feeLabel(d, money, t)}` : t.delivery.none}</p>
         {rows.length > 0 && <dl className="space-y-3 text-sm">{rows.map(([k, v]) => <div key={k}><dt className="text-ink-faint text-xs uppercase tracking-wide">{k}</dt><dd className="text-ink-soft whitespace-pre-line mt-0.5">{v}</dd></div>)}</dl>}
-        <p className="text-xs text-ink-faint border-t border-line pt-3">{t.delivery.manual}</p>
+        <p className="text-xs text-ink-faint border-t border-line pt-3">{r.payment === "online" ? t.delivery.online : t.delivery.manual}</p>
       </Card>
     </section>
   );

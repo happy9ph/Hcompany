@@ -2,8 +2,9 @@
 import { useState } from "react";
 import { useUser } from "../../context/Usercontext.jsx";
 import { useToast } from "../../context/ToastContext.jsx";
-import { useShopMoney, errMessage } from "../../data/shop.js";
+import { errMessage } from "../../data/shop.js";
 import { api } from "../../lib/api.js";
+import { useFoodMoney } from "../../lib/foodMoney.js";
 import { inputCls, useRestoUi } from "./Shared.jsx";
 
 const fmtDate = (iso) => { try { return new Date(iso.endsWith("Z") ? iso : iso + "Z").toLocaleString(); } catch { return iso; } };
@@ -24,7 +25,7 @@ export function proposalLines(p, money, pr) {
 /** Côté CLIENT : proposition en attente (accepter / refuser) + historique. */
 export function ClientProposal({ s, onDone }) {
   const ui = useRestoUi(); const pr = ui.orders.prop;
-  const { withAuth } = useUser(); const toast = useToast(); const { money } = useShopMoney();
+  const { withAuth } = useUser(); const toast = useToast(); const money = useFoodMoney(s.currency);
   const [note, setNote] = useState(""), [busy, setBusy] = useState(false);
   const p = s.open_proposal;
   const past = (s.proposals || []).filter((x) => x.status !== "pending");
@@ -40,6 +41,7 @@ export function ClientProposal({ s, onDone }) {
           {p.message && <p className="text-sm text-ink"><span className="text-ink-soft">{pr.sellerMsg} :</span> {p.message}</p>}
           {proposalLines(p, money, pr)}
           <p className="flex justify-between text-sm font-medium border-t border-amber-200 pt-2"><span>{pr.subtotal}</span><span><span className="line-through text-ink-faint mr-2">{money(p.items_total_before)}</span>{money(p.items_total_after)}</span></p>
+          {p.grand_total_after != null && <p className="flex justify-between text-sm font-medium"><span>{pr.newTotal}</span><span>{money(p.grand_total_after)}</span></p>}
           <p className="text-xs text-ink-soft">{pr.expires} {fmtDate(p.expires_at)}</p>
           <input aria-label={pr.note} placeholder={pr.note} maxLength={300} value={note} onChange={(e) => setNote(e.target.value)} className={inputCls} />
           <div className="flex flex-wrap gap-2">
@@ -61,7 +63,7 @@ export function ClientProposal({ s, onDone }) {
 /** Côté VENDEUR : proposer (réduire / retirer), voir l'attente, retirer la proposition. */
 export function SellerProposal({ s, onDone }) {
   const ui = useRestoUi(); const pr = ui.orders.prop;
-  const { withAuth } = useUser(); const toast = useToast(); const { money } = useShopMoney();
+  const { withAuth } = useUser(); const toast = useToast(); const money = useFoodMoney(s.currency);
   const [open, setOpen] = useState(false), [qty, setQty] = useState({}), [msg, setMsg] = useState(""), [busy, setBusy] = useState(false), [err, setErr] = useState("");
   const p = s.open_proposal;
   const can = ["pending", "accepted", "preparing"].includes(s.status) && s.payment_status === "unpaid";

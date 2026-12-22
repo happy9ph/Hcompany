@@ -2,10 +2,12 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import { ShoppingBag, Minus, Plus, AlertTriangle } from "lucide-react";
 import RestoLayout, { EmptyState, Card, Field, inputCls, useRestoUi } from "../../components/restaurant/Shared.jsx";
-import { useShopMoney, errMessage } from "../../data/shop.js";
+import OrderTotals from "../../components/restaurant/OrderTotals.jsx";
+import { errMessage } from "../../data/shop.js";
 import { useUser } from "../../context/Usercontext.jsx";
 import { useToast } from "../../context/ToastContext.jsx";
 import { api } from "../../lib/api.js";
+import { useFoodMoney } from "../../lib/foodMoney.js";
 import { foodCart, useFoodCart, groupByVendor, toVendors, cartCount } from "../../lib/foodCart.js";
 import { usePageMeta } from "../../components/ui/HeadManager.jsx";
 
@@ -13,23 +15,17 @@ const ISSUE = { item_unavailable: "unavailableItem", item_not_found: "itemNotFou
 
 const ISSUE_BY_KEY = { fulfilmentMissing: "fulfilmentMissing", addressRequired: "addressRequired", zoneRequired: "zoneRequired" };
 
-function feeText(v, c, money) {
-  if (v.fulfilment !== "delivery") return null;
-  if (v.fee_pending) return c.feeToArrange;
-  return v.fee ? `${c.fee} : ${money(v.fee)}` : c.feeFree;
-}
-
 export default function RestoCart() {
   const ui = useRestoUi();
   const c = ui.cart;
   usePageMeta({ title: `${c.title} · H-Food` });
-  const { money } = useShopMoney();
   const { isAuthenticated, withAuth, user } = useUser();
   const toast = useToast();
   const nav = useNavigate();
   const loc = useLocation();
   const cart = useFoodCart();
   const [quote, setQuote] = useState(null);
+  const money = useFoodMoney(quote?.currency);
   const [checking, setChecking] = useState(false);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
@@ -97,7 +93,7 @@ export default function RestoCart() {
     if (!isAuthenticated) { nav("/connexion", { state: { redirectTo: loc.pathname } }); return; }
     setBusy(true); setErr("");
     try {
-      const body = { contact_name: contact.name, phone: contact.phone, note: contact.note, accept_price_changes: acceptPrices, vendors: toVendors(foodCart.getState()) };
+      const body = { contact_name: contact.name, phone: contact.phone, note: contact.note, accept_price_changes: acceptPrices, expected_total: quote.grand_total, vendors: toVendors(foodCart.getState()) };
       const res = await withAuth((tk) => api.resto.checkout(tk, body, foodCart.checkoutKey()));
       foodCart.clear(); toast?.success?.(c.sent);
       nav(`/restaurant/commandes/${res.code}`, { state: { placed: true } });
@@ -168,7 +164,7 @@ export default function RestoCart() {
                 <div className="mt-3 space-y-3">
                   {v?.zones?.length > 0 && <Field label={c.zone} htmlFor={`z${g.rid}`}><select id={`z${g.rid}`} value={o.zone || ""} onChange={(e) => foodCart.setOpt(g.rid, { zone: e.target.value })} className={inputCls}><option value="">{c.zoneChoose}</option>{v.zones.map((z) => <option key={z} value={z}>{z}</option>)}</select></Field>}
                   <Field label={c.address} htmlFor={`a${g.rid}`}><input id={`a${g.rid}`} value={o.address || ""} maxLength={200} placeholder={c.addressHint} onChange={(e) => foodCart.setOpt(g.rid, { address: e.target.value })} className={inputCls} /></Field>
-                  {v && <p className="text-xs text-ink-soft">{feeText(v, c, money)}{v.fee_note ? ` · ${v.fee_note}` : ""}{v.terms ? ` · ${c.terms} : ${v.terms}` : ""}</p>}
+                  {v && (v.fee_note || v.terms) && <p className="text-xs text-ink-soft">{[v.fee_note, v.terms && `${c.terms} : ${v.terms}`].filter(Boolean).join(" · ")}</p>}
                 </div>
               )}
               {(v?.issues || []).filter((i) => ["address_required", "zone_required", "zone_unsupported", "fulfilment_missing", "delivery_unavailable"].includes(i.code)).map((i) => <p key={i.code} className="mt-2 text-xs text-red-600">{c[ISSUE[i.code]]}</p>)}
@@ -176,11 +172,7 @@ export default function RestoCart() {
               {(v?.issues || []).some((i) => i.code === "vendor_unavailable") && <p className="mt-2 text-xs text-red-600">{c.vendorUnavailable}</p>}
               <Field label={c.note} htmlFor={`n${g.rid}`} className="mt-3"><input id={`n${g.rid}`} value={o.note || ""} maxLength={300} onChange={(e) => foodCart.setOpt(g.rid, { note: e.target.value })} className={inputCls} /></Field>
 
-              {v && <dl className="mt-4 border-t border-line pt-3 text-sm space-y-1">
-                <div className="flex justify-between text-ink-soft"><dt>{c.subtotal}</dt><dd>{money(v.items_total)}</dd></div>
-                {v.fulfilment === "delivery" && <div className="flex justify-between text-ink-soft"><dt>{c.delivery}</dt><dd>{feeText(v, c, money)}</dd></div>}
-                <div className="flex justify-between font-medium text-ink"><dt>{c.totalAll}</dt><dd>{money(v.total_known)}</dd></div>
-              </dl>}
+              {v && <dl className="mt-4 border-t border-line pt-3 text-sm"><div className="flex justify-between font-medium text-ink"><dt>{c.subtotal}</dt><dd>{money(v.items_total)}</dd></div></dl>}
             </Card>
           );
         })}
@@ -191,13 +183,8 @@ export default function RestoCart() {
         <Field label={c.name} htmlFor="cn"><input id="cn" value={contact.name} onChange={(e) => setContact({ ...contact, name: e.target.value })} className={inputCls} autoComplete="name" /></Field>
         <Field label={c.phone} htmlFor="cp"><input id="cp" value={contact.phone} onChange={(e) => setContact({ ...contact, phone: e.target.value })} className={inputCls} inputMode="tel" autoComplete="tel" /></Field>
         <Field label={c.orderNote} htmlFor="co"><textarea id="co" rows={2} maxLength={500} value={contact.note} onChange={(e) => setContact({ ...contact, note: e.target.value })} className={inputCls} /></Field>
-        {quote && <dl className="border-t border-line pt-3 text-sm space-y-1">
-          <div className="flex justify-between text-ink-soft"><dt>{c.itemsTotal}</dt><dd>{money(quote.items_total)}</dd></div>
-          {quote.fees_known_total > 0 && <div className="flex justify-between text-ink-soft"><dt>{c.fees}</dt><dd>{money(quote.fees_known_total)}</dd></div>}
-          <div className="flex justify-between font-medium text-ink text-base"><dt>{quote.fees_pending ? c.total : c.totalAll}</dt><dd>{money(quote.grand_total)}</dd></div>
-          {quote.fees_pending && <p className="text-xs text-ink-soft pt-1">{c.feesPending}</p>}
-        </dl>}
-        <p className="text-xs text-ink-faint">{c.pay}</p>
+        {quote && <div className="border-t border-line pt-3"><OrderTotals o={quote} delivery={quote.vendors.some((v) => v.fulfilment === "delivery")} /></div>}
+        <p className="text-xs text-ink-faint">{quote?.payment === "online" ? c.payOnline : c.pay}</p>
         {!isAuthenticated && <p className="text-xs text-ink-soft">{c.needSignin}</p>}
         {isAuthenticated && !checking && todo.length > 0 && <div role="status" className="rounded-xl bg-amber-50 border border-amber-200 p-3 text-sm text-amber-900"><p className="font-medium">{c.todo}</p><ul className="list-disc pl-5 mt-1">{todo.map((x) => <li key={x}>{x}</li>)}</ul></div>}
         <button onClick={place} disabled={busy || (isAuthenticated && !canSend)} className="w-full rounded-full bg-ink text-cream text-sm font-medium py-3.5 disabled:opacity-45">{busy ? c.placing : checking ? c.checking : isAuthenticated ? c.place : c.signin}</button>
