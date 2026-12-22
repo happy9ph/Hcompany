@@ -5,7 +5,6 @@
 import { motion } from "framer-motion";
 import { ArrowLeft } from "lucide-react";
 import { Link } from "@/port/router.jsx";
-import { useTheme } from "@/port/context/ThemeContext.jsx";
 import BrandName from "@/components/brand/BrandName.jsx";
 import { PHOTOS } from "../afrique-photos.js";
 import s from "../infos/infos.module.css";
@@ -31,12 +30,11 @@ export function Kicker({ children }) {
  * @param width     largeur max du contenu (classe Tailwind)
  */
 export default function AuthFrame({ photo = "money", photoPos = "48% 40%", panel = {}, back, top, footer, width = "max-w-[26rem]", children }) {
-  const { effective } = useTheme();
   const p = PHOTOS[photo] || PHOTOS.money;
   const chips = panel.chips || [];
   const Badge = panel.badge?.Icon;
   return (
-    <div className={`${effective === "dark" ? s.appDark : s.slate} min-h-screen bg-cream text-ink`}>
+    <div className={`${s.slate} min-h-screen bg-cream text-ink`}>
       <main className="mx-auto grid min-h-screen max-w-[90rem] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
         <section className="flex flex-col px-5 pb-8 pt-5 sm:px-10 lg:px-16 xl:px-24">
           <header className="flex items-center justify-between gap-4">

@@ -11,7 +11,6 @@ import InfosHero from "./InfosHero.jsx";
 import Footer from "@/port/components/layout/Footer.jsx";
 import { Link } from "@/port/router.jsx";
 import { useLanguage } from "@/port/context/LanguageContext.jsx";
-import { useTheme } from "@/port/context/ThemeContext.jsx";
 import Carousel from "@/port/components/sections/Carousel.jsx";
 import ServiceRequestPanel from "@/port/components/services/ServiceRequestPanel.jsx";
 import DemoPlayer from "@/port/components/sections/DemoPlayer.jsx";
@@ -42,7 +41,6 @@ function Kicker({ children, dark = false, className = "" }) {
 
 export default function InfosPage() {
   const { lang, t } = useLanguage();
-  const { effective } = useTheme();
   const c = INFOS_COPY[lang] || INFOS_COPY.fr;
   const { list } = resolveServices(useServiceCatalog());
   const partners = PARTNER_META.map((m) => ({ ...m, ...getPartnerContent(t, m) }));
@@ -118,7 +116,7 @@ export default function InfosPage() {
   ];
 
   return (
-    <div id="top" ref={root} className={`${effective === "dark" ? s.appDark : s.slate} min-h-screen bg-cream text-ink`}>
+    <div id="top" ref={root} className={`${s.slate} min-h-screen bg-cream text-ink`}>
       <InfosNav links={c.nav} cta={c.heroSecondary} menuLabel={c.toc} closeLabel={c.close} />
       <main>
         <InfosHero t={t} c={c} list={list} labelsFor={labelsFor} partners={partners} facts={facts} langs={LANGS} ready={ready} />

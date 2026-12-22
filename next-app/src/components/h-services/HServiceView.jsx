@@ -11,7 +11,6 @@ import Footer from "@/port/components/layout/Footer.jsx";
 import ServiceRequestPanel from "@/port/components/services/ServiceRequestPanel.jsx";
 import { usePageMeta } from "@/port/components/ui/HeadManager.jsx";
 import { useLanguage } from "@/port/context/LanguageContext.jsx";
-import { useTheme } from "@/port/context/ThemeContext.jsx";
 import { iconFor } from "@/port/data/serviceIcons.js";
 import { DEFAULT_SOON, KEY_BY_SLUG, SERVICE_ORDER, getServicePage, servicePath } from "@/port/data/hServicePages.js";
 import { useServiceCatalog, resolveServices } from "@/port/hooks/useServiceCatalog.js";
@@ -63,7 +62,6 @@ function useReveal(root, deps) {
 export default function HServiceView() {
   const { slug } = useParams();
   const { lang } = useLanguage();
-  const { effective } = useTheme();
   const c = H_COPY[lang] || H_COPY.fr;
   const catalogState = useServiceCatalog();
   const [panelOpen, setPanelOpen] = useState(false);
@@ -106,7 +104,7 @@ export default function HServiceView() {
   const words = page.tagline.split(" ");
 
   return (
-    <div id="top" ref={root} className={`${effective === "dark" ? x.appDark : x.slate} min-h-screen bg-cream text-ink`}>
+    <div id="top" ref={root} className={`${x.slate} min-h-screen bg-cream text-ink`}>
       <HNav links={navLinks} cta={page.cta} ctaTo={page.ctaTo} onCta={open} menuLabel={c.menu} closeLabel={c.close} servicesLabel={c.allServices} />
 
       <main>

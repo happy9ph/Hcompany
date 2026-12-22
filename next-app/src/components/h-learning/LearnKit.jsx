@@ -7,7 +7,6 @@ import { ArrowUpRight, Clock, Lock, Play } from "lucide-react";
 import { Link } from "@/port/router.jsx";
 import Footer from "@/port/components/layout/Footer.jsx";
 import { useLanguage } from "@/port/context/LanguageContext.jsx";
-import { useTheme } from "@/port/context/ThemeContext.jsx";
 import { themeFor } from "@/port/components/learning/CourseCover.jsx";
 import { formatDuration } from "@/port/data/courses.js";
 import HNav from "../h-services/HNav.jsx";
@@ -49,12 +48,11 @@ export function useReveal(root, deps) {
 
 /** Cadre commun : palette scopée, barre flottante (HNav), contenu, pied de page. */
 export function LearnFrame({ links = [], cta, ctaTo, onCta, backTo = "/formations", backLabel, revealKey, children }) {
-  const { effective } = useTheme();
   const c = useLearnCopy();
   const root = useRef(null);
   useReveal(root, [revealKey]);
   return (
-    <div id="top" ref={root} data-theme={effective === "dark" ? "dark" : "light"} className={`${effective === "dark" ? x.appDark : x.slate} ${l.page} min-h-screen bg-cream text-ink`}>
+    <div id="top" ref={root} className={`${x.slate} ${l.page} min-h-screen bg-cream text-ink`}>
       <HNav links={links} cta={cta} ctaTo={ctaTo} onCta={onCta} menuLabel={c.menu} closeLabel={c.close} servicesLabel={backLabel || c.formations} backTo={backTo} />
       <main>{children}</main>
       <Footer />

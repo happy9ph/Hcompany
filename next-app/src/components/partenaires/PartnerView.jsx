@@ -12,7 +12,6 @@ import StoreBadges from "@/port/components/ui/StoreBadges.jsx";
 import ContactModal from "@/port/components/sections/ContactModal.jsx";
 import { usePageMeta } from "@/port/components/ui/HeadManager.jsx";
 import { useLanguage } from "@/port/context/LanguageContext.jsx";
-import { useTheme } from "@/port/context/ThemeContext.jsx";
 import { useLearningUi } from "@/port/components/learning/Shared.jsx";
 import { PARTNER_META, findPartnerBySlug, getPartnerContent } from "@/port/data/partners.js";
 import { SERVICE_PAGES, getServicePage, servicePath } from "@/port/data/hServicePages.js";
@@ -58,7 +57,6 @@ export default function PartnerView({ slug: fixedSlug }) {
   const params = useParams();
   const slug = fixedSlug || params?.slug;
   const { t, lang } = useLanguage();
-  const { effective } = useTheme();
   const c = PARTNER_COPY[lang] || PARTNER_COPY.fr;
   const lui = useLearningUi();
   const [contactOpen, setContactOpen] = useState(false);
@@ -85,7 +83,7 @@ export default function PartnerView({ slug: fixedSlug }) {
   ];
 
   return (
-    <div id="top" ref={root} className={`${effective === "dark" ? x.appDark : x.slate} min-h-screen bg-cream text-ink`}>
+    <div id="top" ref={root} className={`${x.slate} min-h-screen bg-cream text-ink`}>
       <HNav links={navLinks} cta={contactable ? `${t("partners.contactThis")} ${meta.name}` : c.join} ctaTo={contactable ? null : "/infos#rejoindre"} onCta={openContact}
         menuLabel={c.menu} closeLabel={c.close} servicesLabel={c.allPartners} backTo="/infos#partenaires" />
 
