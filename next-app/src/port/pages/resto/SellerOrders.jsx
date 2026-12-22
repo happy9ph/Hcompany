@@ -3,17 +3,20 @@ import { useState } from "react";
 import { Link } from "@/port/router.jsx";
 import { Inbox } from "lucide-react";
 import RestoLayout, { EmptyState, ErrorState, RestoAuthGate, Spinner, Card, inputCls, useRestoUi } from "../../components/restaurant/Shared.jsx";
-import { useLoad, useShopMoney, errMessage } from "../../data/shop.js";
+import { useLoad, errMessage } from "../../data/shop.js";
 import { useUser } from "../../context/Usercontext.jsx";
 import { useToast } from "../../context/ToastContext.jsx";
 import { api } from "../../lib/api.js";
+import { foodMoney } from "../../lib/foodMoney.js";
+import { useLanguage } from "../../context/LanguageContext.jsx";
 import { usePageMeta } from "../../components/ui/HeadManager.jsx";
 import { Pill } from "./MyOrders.jsx";
 import { SellerProposal } from "../../components/restaurant/Proposals.jsx";
 
 export default function SellerOrders() {
   const ui = useRestoUi(); const t = ui.sellerOrders; const o = ui.orders;
-  const { withAuth } = useUser(); const toast = useToast(); const { money } = useShopMoney();
+  const { withAuth } = useUser(); const toast = useToast(); const { lang } = useLanguage();
+  const money = (n, s) => foodMoney(n, s.currency, lang);
   const [f, setF] = useState("");
   const [declining, setDeclining] = useState(null), [reason, setReason] = useState(""), [busy, setBusy] = useState(false);
   usePageMeta({ title: `${t.title} · H-Food` });
@@ -44,13 +47,13 @@ export default function SellerOrders() {
             <li key={s.code}><Card className="space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2"><span className="font-mono text-ink">{s.code}</span><Pill s={s.status} label={o.status[s.status] || s.status} /></div>
               {s.customer && <p className="text-sm text-ink-soft">{t.customer} : {s.customer.name} · <a href={`tel:${s.customer.phone}`} className="underline">{s.customer.phone}</a></p>}
-              <ul className="text-sm text-ink-soft space-y-1">{s.items.map((i, k) => <li key={k} className="flex justify-between"><span>{i.qty} × {i.name}</span><span>{money(i.line_total)}</span></li>)}</ul>
-              <p className="text-xs text-ink-soft">{s.fulfilment === "delivery" ? `${o.delivery} · ${s.delivery_address}${s.delivery_zone ? ` (${s.delivery_zone})` : ""} · ${s.fee_pending ? o.feeToArrange : s.delivery_fee ? money(s.delivery_fee) : o.feeFree}` : o.pickup}</p>
+              <ul className="text-sm text-ink-soft space-y-1">{s.items.map((i, k) => <li key={k} className="flex justify-between"><span>{i.qty} × {i.name}</span><span>{money(i.line_total, s)}</span></li>)}</ul>
+              <p className="text-xs text-ink-soft">{s.fulfilment === "delivery" ? `${o.delivery} · ${s.delivery_address}${s.delivery_zone ? ` (${s.delivery_zone})` : ""} · ${s.fee_pending ? o.feeToArrange : s.delivery_fee ? money(s.delivery_fee, s) : o.feeFree}` : o.pickup}</p>
               {s.note && <p className="text-sm text-ink-soft">{o.note} : {s.note}</p>}
               <SellerProposal s={s} onDone={reload} />
-              <p className="flex justify-between text-sm font-medium text-ink border-t border-line pt-2"><span>{o.total}</span><span>{money(s.total_known)}</span></p>
-              <p className="text-xs text-ink-faint">{t.noPayment} · {o.payment[s.payment_status]}{s.payment_method || s.payment_ref ? ` (${s.payment_method || ""}${s.payment_ref ? ` ${o.pay.ref} ${s.payment_ref}` : ""})` : ""}</p>
-              {["accepted", "preparing", "ready", "completed"].includes(s.status) && s.payment_status !== "confirmed" && (
+              <p className="flex justify-between text-sm font-medium text-ink border-t border-line pt-2"><span>{t.total}</span><span>{money(s.total_known, s)}</span></p>
+              <p className="text-xs text-ink-faint">{s.payment === "online" ? o.paymentOnline : t.noPayment} · {o.payment[s.payment_status]}{s.payment_method || s.payment_ref ? ` (${s.payment_method || ""}${s.payment_ref ? ` ${o.pay.ref} ${s.payment_ref}` : ""})` : ""}</p>
+              {s.payment !== "online" && ["accepted", "preparing", "ready", "completed"].includes(s.status) && s.payment_status !== "confirmed" && (
                 <div className="flex flex-wrap gap-2">
                   {s.payment_status === "declared" && <p className="w-full text-xs text-ink-soft">{t.payDeclared}</p>}
                   <button disabled={busy} onClick={() => payAct(s.code, "confirm")} className="rounded-full bg-emerald-700 text-white text-sm px-4 py-2 disabled:opacity-45">{t.confirmPay}</button>

@@ -36,7 +36,7 @@ describe("page plats H-Food", () => {
     const dlg = await screen.findByRole("dialog", { name: "Poulet mayo" });
     expect(dlg).toBeInTheDocument();
     fireEvent.click(screen.getByLabelText("Augmenter"));
-    expect(screen.getByText("K200")).toBeInTheDocument();
+    expect(screen.getByText("K 200")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /Ajouter au panier/ }));
     expect(foodCart.getState().lines.find((l) => l.iid === 10).qty).toBe(2);
     expect(screen.queryByRole("dialog")).toBeNull();
