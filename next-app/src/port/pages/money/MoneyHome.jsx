@@ -1,9 +1,7 @@
 "use client";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { useLocation } from "@/port/router.jsx";
-import { Loader2, ScanLine, Send, HandCoins } from "lucide-react";
-import NavBar from "../../components/layout/NavBar.jsx";
-import Footer from "../../components/layout/Footer.jsx";
+import { Link, useLocation } from "@/port/router.jsx";
+import { ArrowLeft, Loader2, ScanLine, Send, HandCoins } from "lucide-react";
 import { api } from "../../lib/api.js";
 import { useUser } from "../../context/Usercontext.jsx";
 import { usePageMeta } from "../../components/ui/HeadManager.jsx";
@@ -78,7 +76,7 @@ export default function MoneyHome({ embedded = false }) {
   else if (view === "change") body = (
     <Frame onBack={home} progress={0} wide>
       <H>Échanger USD ⇄ ZMW</H>
-      <div className="mb-6 rounded-xl border border-line bg-latte-soft/60 p-4 flex gap-3 items-start"><ScanLine className="shrink-0 mt-0.5 text-coffee-dark" size={22} /><p className="text-sm text-ink"><strong>Échange avec scan : bientôt disponible.</strong> En attendant, le simulateur ci-dessous montre le taux H-Money (aucune opération n'est exécutée).</p></div>
+      <div className="mb-6 rounded-xl border border-line bg-latte-soft/60 p-4 flex gap-3 items-start"><ScanLine className="shrink-0 mt-0.5 text-coffee-dark" size={22} /><p className="text-sm text-ink"><strong>Échange avec scan — bientôt disponible.</strong> En attendant, le simulateur ci-dessous montre le taux H-Money (aucune opération n'est exécutée).</p></div>
       <ChangeForm cor={cor} />
     </Frame>
   );
@@ -86,10 +84,9 @@ export default function MoneyHome({ embedded = false }) {
   else body = <Landing onStart={start} recent={recent} dueCount={dueCount} onContact={(c) => { setPreset({ ...c, key: c.key }); setView("send"); }} />;
 
   return (
-    <div className={embedded ? "pb-6" : "min-h-screen bg-cream"}>
-      {!embedded && <NavBar />}
-      <main className={`max-w-5xl mx-auto px-4 sm:px-6 ${embedded ? "pt-8" : "pt-[92px] pb-20"}`}>{body}</main>
-      {!embedded && <Footer />}
+    <div className={embedded ? "pb-6" : "min-h-screen bg-cream pb-16"}>
+      {!embedded && <header className="border-b border-line bg-surface/80 backdrop-blur sticky top-0 z-20"><div className="max-w-5xl mx-auto px-5 h-14 flex items-center justify-between"><Link to="/" className="inline-flex items-center gap-1.5 text-sm text-ink-soft hover:text-ink"><ArrowLeft size={15} />Accueil</Link><p className="font-display text-lg text-ink">H-Money</p><span className="w-16" /></div></header>}
+      <main className="max-w-5xl mx-auto px-4 sm:px-6 pt-8">{body}</main>
       {modal}
       {gate && <LoginGateModal onClose={() => setGate(false)} redirectTo={embedded ? "/app/money" : "/money"} />}
     </div>

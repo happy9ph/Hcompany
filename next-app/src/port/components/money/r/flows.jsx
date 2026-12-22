@@ -232,7 +232,7 @@ export function RequestFlow({ cor, onExit, requireAuth }) {
           <p className="font-bold text-3xl text-ink tabular-nums mt-1">{nf(Number(usd), "USD")}</p>
           <p className="mt-3 rounded-lg bg-latte-soft/70 px-3 py-2 text-xs break-all text-ink-soft">{link}</p>
           <div className="mt-4 flex gap-3">
-            <button onClick={() => { navigator.clipboard?.writeText(link); toast?.success?.("Lien copié"); }} className="flex-1 inline-flex items-center justify-center gap-2 rounded-full text-cream font-medium h-12" style={{ background: NAVY }}><Copy size={16} />Copier le lien</button>
+            <button onClick={() => { navigator.clipboard?.writeText(link); toast?.success?.("Lien copié"); }} className="flex-1 inline-flex items-center justify-center gap-2 rounded-full text-cream font-bold h-12" style={{ background: NAVY }}><Copy size={16} />Copier le lien</button>
             <a href={`https://wa.me/?text=${encodeURIComponent(`Bonjour, voici ma demande H-Money : ${link}`)}`} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="w-12 h-12 rounded-full bg-[#25D366] text-white flex items-center justify-center"><MessageCircle size={20} /></a>
           </div>
         </div>
