@@ -16,7 +16,7 @@ export default function RelatedGrid({ eyebrow, heading, items }) {
     <section className="px-6 py-20 md:py-24 border-t border-line max-w-content mx-auto">
       <div className="mb-10">
         {eyebrow && <p className="text-sm font-medium text-coffee mb-3">{eyebrow}</p>}
-        <h2 className="font-display italic text-2xl sm:text-3xl text-ink">{heading}</h2>
+        <h2 className="font-display text-3xl sm:text-4xl tracking-[-0.015em] text-ink">{heading}</h2>
       </div>
       <div className="grid sm:grid-cols-3 gap-6">
         {items.map((item, i) => (
@@ -27,7 +27,7 @@ export default function RelatedGrid({ eyebrow, heading, items }) {
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.5, delay: i * 0.08 }}
           >
-            <Link to={item.to} className="group block rounded-2xl overflow-hidden border border-line bg-surface">
+            <Link to={item.to} className="group block rounded-3xl overflow-hidden bg-surface ring-1 ring-line">
               <div className="relative h-44 overflow-hidden">
                 {item.art ? (
                   <div className="w-full h-full group-hover:scale-110 transition-transform duration-700 ease-out">{item.art}</div>

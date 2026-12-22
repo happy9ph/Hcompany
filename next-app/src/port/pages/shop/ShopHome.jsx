@@ -1,6 +1,7 @@
 "use client";
 import { Link } from "@/port/router.jsx";
-import { ArrowRight, Banknote, ShieldCheck, Store, Truck, Tag, Shirt, Smartphone, Sofa, Sparkles, Utensils, Palette, Baby, Dumbbell, BookOpen, Car } from "lucide-react";
+import { ArrowRight, Banknote, ShieldCheck, ShoppingBag, Store, Truck, Tag, Shirt, Smartphone, Sofa, Sparkles, Utensils, Palette, Baby, Dumbbell, BookOpen, Car } from "lucide-react";
+import { CtaBand, Perks, PhotoHero, glassBtn, lightBtn } from "@/components/site/SiteKit.jsx";
 import ShopLayout from "../../components/shop/ShopLayout.jsx";
 import { EmptyState, ErrorState, ProductGrid, SectionTitle, ShopImage, Spinner, Stars, useShopUi } from "../../components/shop/Shared.jsx";
 import { useLoad, useShopMoney } from "../../data/shop.js";
@@ -37,40 +38,13 @@ export default function ShopHome() {
 
   return (
     <ShopLayout>
-      <section className="relative overflow-hidden rounded-[2rem] bg-[#2E1D12] text-cream-fixed px-6 sm:px-12 py-12 sm:py-16 mb-12">
-        <svg className="absolute -right-24 -top-24 w-[420px] h-[420px] opacity-40" viewBox="0 0 400 400" aria-hidden="true">
-          <circle cx="200" cy="200" r="190" fill="none" stroke="#C49A6C" strokeOpacity="0.35" />
-          <circle cx="200" cy="200" r="140" fill="none" stroke="#C49A6C" strokeOpacity="0.25" strokeDasharray="4 8" />
-          <circle cx="200" cy="200" r="90" fill="none" stroke="#C49A6C" strokeOpacity="0.2" />
-        </svg>
-        <div className="relative max-w-2xl">
-          <p className="text-xs font-semibold uppercase tracking-widest text-[#C49A6C] mb-4">{h.eyebrow}</p>
-          <h1 className="font-display text-4xl sm:text-5xl leading-tight mb-5">{h.title}</h1>
-          <p className="text-cream-fixed/75 leading-relaxed mb-8">{h.lead}</p>
-          <div className="flex flex-wrap gap-3">
-            <Link to="/shopping/produits" className="inline-flex items-center gap-2 rounded-full bg-cream-fixed text-ink-fixed text-sm font-medium px-6 py-3.5 hover:bg-white transition-colors">
-              {h.ctaShop} <ArrowRight size={16} />
-            </Link>
-            <Link to="/shopping/vendre" className="inline-flex items-center gap-2 rounded-full border border-white/25 text-cream-fixed text-sm font-medium px-6 py-3.5 hover:bg-white/10 transition-colors">
-              {h.ctaSell}
-            </Link>
-          </div>
-          {data && <p className="mt-8 text-xs text-cream-fixed/60">{h.stats(data.stats.products, data.stats.shops, data.stats.agencies).join(" · ")}</p>}
-        </div>
-      </section>
+      <PhotoHero photo="fabric" kicker={h.eyebrow} Icon={ShoppingBag} title={h.title} lead={h.lead}
+        note={data && h.stats(data.stats.products, data.stats.shops, data.stats.agencies).join(" · ")}>
+        <Link to="/shopping/produits" className={lightBtn}>{h.ctaShop}<ArrowRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" /></Link>
+        <Link to="/shopping/vendre" className={glassBtn}>{h.ctaSell}</Link>
+      </PhotoHero>
 
-      <section className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-14" aria-label="H-Shopping">
-        {h.trust.map((t, i) => {
-          const Icon = TRUST_ICONS[i];
-          return (
-            <div key={t.t} className="rounded-3xl border border-line bg-surface p-5">
-              <span className="w-10 h-10 rounded-2xl bg-latte-soft text-coffee flex items-center justify-center mb-3"><Icon size={18} /></span>
-              <p className="font-medium text-ink mb-1">{t.t}</p>
-              <p className="text-sm text-ink-soft leading-relaxed">{t.d}</p>
-            </div>
-          );
-        })}
-      </section>
+      <Perks items={h.trust} icons={TRUST_ICONS} label="H-Shopping" className="mb-14" />
 
       {loading && <Spinner label={ui.common.loading} />}
       {error && <ErrorState onRetry={reload} />}
@@ -132,17 +106,7 @@ export default function ShopHome() {
         </>
       )}
 
-      <section className="rounded-[2rem] bg-latte-soft border border-line p-8 sm:p-12 grid md:grid-cols-[1.4fr_1fr] gap-6 items-center">
-        <div>
-          <h2 className="font-display text-2xl sm:text-3xl text-ink mb-3">{h.sellBandTitle}</h2>
-          <p className="text-ink-soft leading-relaxed">{h.sellBandText}</p>
-        </div>
-        <div className="md:text-right">
-          <Link to="/shopping/vendre" className="inline-flex items-center gap-2 rounded-full bg-ink text-cream text-sm font-medium px-6 py-3.5 hover:bg-coffee-dark transition-colors">
-            {h.ctaSell} <ArrowRight size={16} />
-          </Link>
-        </div>
-      </section>
+      <CtaBand photo="market" title={h.sellBandTitle} text={h.sellBandText} to="/shopping/vendre" cta={h.ctaSell} />
     </ShopLayout>
   );
 }

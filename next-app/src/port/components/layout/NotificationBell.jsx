@@ -90,7 +90,7 @@ export default function NotificationBell() {
       >
         <Bell size={18} strokeWidth={1.8} />
         {unreadCount > 0 && (
-          <span className="absolute top-1 right-1 min-w-[16px] h-4 px-1 rounded-full bg-[#C89A3D] text-ink text-[10px] font-bold flex items-center justify-center">
+          <span className="absolute top-1 right-1 min-w-[16px] h-4 px-1 rounded-full bg-coffee text-on-coffee text-[10px] font-bold flex items-center justify-center">
             {unreadCount > 9 ? "9+" : unreadCount}
           </span>
         )}
@@ -134,11 +134,11 @@ export default function NotificationBell() {
                     key={notif.id}
                     onClick={() => handleItemClick(notif)}
                     className={`w-full text-left px-4 py-3 border-b border-line last:border-b-0 transition-colors hover:bg-ink/[0.03] ${
-                      !notif.read ? "bg-[#C89A3D]/[0.06]" : ""
+                      !notif.read ? "bg-latte-soft/50" : ""
                     }`}
                   >
                     <div className="flex items-start gap-2">
-                      {!notif.read && <span className="w-1.5 h-1.5 rounded-full bg-[#C89A3D] mt-1.5 shrink-0" />}
+                      {!notif.read && <span className="w-1.5 h-1.5 rounded-full bg-coffee mt-1.5 shrink-0" />}
                       <div className={`min-w-0 ${notif.read ? "pl-3.5" : ""}`}>
                         <p className="text-sm font-medium text-ink truncate">{notif.title}</p>
                         <p className="text-xs text-ink-soft mt-0.5 line-clamp-2">{notif.body}</p>

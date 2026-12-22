@@ -47,7 +47,7 @@ export default function DemoPlayer() {
   return (
     <div
       ref={wrap}
-      className="relative aspect-[4/3] rounded-3xl overflow-hidden bg-cream border border-line shadow-[0_30px_60px_-35px_rgba(30,26,23,0.35)]"
+      className="relative aspect-[4/3] rounded-3xl overflow-hidden bg-cream border border-line shadow-[0_30px_60px_-35px_rgba(17,27,39,0.35)]"
     >
       <video
         ref={ref}
@@ -91,7 +91,7 @@ export default function DemoPlayer() {
           type="button"
           onClick={toggle}
           aria-label={en ? "Pause the demo" : "Mettre la démo en pause"}
-          className="absolute bottom-4 right-4 w-9 h-9 rounded-full bg-white/90 text-ink flex items-center justify-center shadow-md hover:bg-white"
+          className="absolute bottom-4 right-4 w-9 h-9 rounded-full bg-white/90 text-ink-fixed flex items-center justify-center shadow-md hover:bg-white"
         >
           <Pause size={14} fill="currentColor" />
         </button>

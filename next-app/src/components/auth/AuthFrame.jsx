@@ -6,7 +6,7 @@ import { motion } from "framer-motion";
 import { ArrowLeft } from "lucide-react";
 import { Link } from "@/port/router.jsx";
 import { useTheme } from "@/port/context/ThemeContext.jsx";
-import Logo from "@/components/brand/Logo.jsx";
+import BrandName from "@/components/brand/BrandName.jsx";
 import { PHOTOS } from "../afrique-photos.js";
 import s from "../infos/infos.module.css";
 
@@ -40,9 +40,8 @@ export default function AuthFrame({ photo = "money", photoPos = "48% 40%", panel
       <main className="mx-auto grid min-h-screen max-w-[90rem] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
         <section className="flex flex-col px-5 pb-8 pt-5 sm:px-10 lg:px-16 xl:px-24">
           <header className="flex items-center justify-between gap-4">
-            <Link to="/" className="flex items-center gap-2.5 font-display text-xl tracking-tight text-ink">
-              <Logo size={32} title="" className="shrink-0" />
-              H-Company
+            <Link to="/" className="flex items-center text-[1.4rem] text-ink">
+              <BrandName />
             </Link>
             {top || (back && (
               <Link to={back.to} className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-medium text-ink-soft ring-1 ring-line transition-colors hover:text-ink hover:ring-coffee-light">

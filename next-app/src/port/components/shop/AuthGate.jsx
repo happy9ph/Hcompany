@@ -1,12 +1,12 @@
 "use client";
-import { Link, useLocation } from "@/port/router.jsx";
-import { Lock } from "lucide-react";
+import { useLocation } from "@/port/router.jsx";
+import { SignInCard } from "@/components/site/SiteKit.jsx";
 import ShopLayout from "./ShopLayout.jsx";
 import { Spinner, useShopUi } from "./Shared.jsx";
 import { useUser } from "../../context/Usercontext.jsx";
 
 /** Affiche `children` uniquement pour un utilisateur connecté, sinon invite à se connecter. */
-export default function AuthGate({ children, message, width = "max-w-xl" }) {
+export default function AuthGate({ children, message }) {
   const ui = useShopUi().common;
   const { isAuthenticated, isLoading } = useUser();
   const loc = useLocation();
@@ -14,15 +14,8 @@ export default function AuthGate({ children, message, width = "max-w-xl" }) {
   if (!isAuthenticated) {
     const redirectTo = loc.pathname + loc.search;
     return (
-      <ShopLayout width={width}>
-        <div className="rounded-3xl border border-line bg-surface p-10 text-center">
-          <Lock className="mx-auto text-coffee mb-4" />
-          <p className="text-ink mb-6">{message || ui.signInRequired}</p>
-          <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <Link to="/connexion" state={{ redirectTo }} className="rounded-full bg-ink text-cream text-sm font-medium px-6 py-3.5">{ui.signIn}</Link>
-            <Link to="/creer-un-compte" state={{ redirectTo }} className="rounded-full border border-line text-ink text-sm font-medium px-6 py-3.5">{ui.createAccount}</Link>
-          </div>
-        </div>
+      <ShopLayout width="max-w-5xl">
+        <SignInCard photo="fabric" message={message || ui.signInRequired} redirectTo={redirectTo} />
       </ShopLayout>
     );
   }

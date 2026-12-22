@@ -93,5 +93,5 @@ function Space() {
 
 export default function OperatorApp() {
   const ui = useTransportUi().op;
-  return <TransportAuthGate message={ui.signInMessage} width="max-w-2xl"><Space /></TransportAuthGate>;
+  return <TransportAuthGate message={ui.signInMessage}><Space /></TransportAuthGate>;
 }

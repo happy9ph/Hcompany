@@ -47,7 +47,7 @@ export default function LukondoRouteMap() {
         {/* Bus animé qui parcourt Lubumbashi → Likasi → Kolwezi en boucle */}
         <motion.circle
           r="4.5"
-          fill="#C89A3D"
+          fill="#8AA4C1"
           initial={{ offsetDistance: "0%" }}
           animate={{ offsetDistance: "100%" }}
           transition={{ duration: 3.5, repeat: Infinity, ease: "linear" }}
@@ -63,7 +63,7 @@ export default function LukondoRouteMap() {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.4, delay: 0.3 + i * 0.1 }}
           >
-            <circle cx={c.x} cy={c.y} r="5" fill="#1E1A17" stroke="#C89A3D" strokeWidth="1.5" />
+            <circle cx={c.x} cy={c.y} r="5" fill="#111B27" stroke="var(--color-coffee)" strokeWidth="1.5" />
             <text
               x={c.x}
               y={c.y - 12}

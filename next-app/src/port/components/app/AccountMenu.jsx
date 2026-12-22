@@ -50,7 +50,7 @@ export default function AccountMenu({ onPartner = true }) {
   return (
     <div className="relative" ref={ref}>
       <button onClick={() => setOpen((v) => !v)} aria-haspopup="menu" aria-expanded={open} aria-label={fr ? "Mon profil" : "My profile"}
-        className="w-10 h-10 rounded-full bg-[#F4C9C0] text-[#7A2E22] text-xs font-semibold flex items-center justify-center hover:ring-4 hover:ring-latte-soft transition-shadow">{initials(shownUser)}</button>
+        className="w-10 h-10 rounded-full bg-coffee text-on-coffee text-xs font-semibold flex items-center justify-center hover:ring-4 hover:ring-latte-soft transition-shadow">{initials(shownUser)}</button>
       <AnimatePresence>
         {open && (
           <motion.div role="menu" initial={{ opacity: 0, y: -6, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -6, scale: 0.97 }} transition={{ duration: 0.14 }}

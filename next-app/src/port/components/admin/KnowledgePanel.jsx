@@ -30,7 +30,7 @@ export default function KnowledgePanel({ withAuth, api }) {
           <li key={e.id} className={`rounded-2xl border border-line bg-surface p-4 ${e.active ? "" : "opacity-60"}`}>
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0"><p className="font-medium text-ink">{e.question}</p><p className="text-sm text-ink-soft mt-1 whitespace-pre-line">{e.answer}</p>
-                <p className="text-[11px] text-ink-faint mt-2">{SRC[e.source] || e.source} · {e.lang.toUpperCase()} · utilisée {e.uses}× · 👍 {e.helpful} · 👎 {e.unhelpful}{e.active ? "" : " · en pause"}</p></div>
+                <p className="text-[11px] text-ink-faint mt-2">{SRC[e.source] || e.source} · {e.lang.toUpperCase()} · utilisée {e.uses}× · {e.helpful} utile · {e.unhelpful} pas utile{e.active ? "" : " · en pause"}</p></div>
               <div className="flex gap-1 shrink-0">
                 <button disabled={busy} onClick={() => run((t) => api.assistant.admin.update(t, e.id, { question: e.question, answer: e.answer, lang: e.lang, active: !e.active }))} aria-label={e.active ? "Mettre en pause" : "Réactiver"} className="w-9 h-9 rounded-lg hover:bg-latte-soft flex items-center justify-center">{e.active ? <Pause size={15} /> : <Play size={15} />}</button>
                 <button disabled={busy} onClick={() => window.confirm("Supprimer cette réponse ?") && run((t) => api.assistant.admin.remove(t, e.id))} aria-label="Supprimer" className="w-9 h-9 rounded-lg hover:bg-[#9B2C2C]/10 text-[#9B2C2C] flex items-center justify-center"><Trash2 size={15} /></button>

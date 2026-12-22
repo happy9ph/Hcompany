@@ -1,22 +1,20 @@
 @import "tailwindcss";
 
+/* Décembre 2026 (demande du propriétaire) : la palette « bleu ardoise » de /infos v4 devient celle de TOUT le site en
+   thème clair. Les noms de variables (coffee, latte…) sont historiques : ils sont gardés pour ne pas toucher aux
+   composants. Le thème sombre (.dark, plus bas) reste graphite et ambre. */
 @theme {
-  --color-ink: #1E1A17;
-  --color-ink-soft: #726A60;
-  /* Assombri par rapport à #A79E92 d'origine — l'ancienne valeur ne
-     passait pas le seuil de contraste WCAG AA (2.5:1 environ au lieu du
-     4.5:1 requis pour du texte normal), confirmé par un audit axe-core. */
-  --color-ink-faint: #7A705F;
-  --color-cream: #FAF7F2;
-  --color-line: #E7E0D6;
-  /* Assombri par rapport à #87807A d'origine, même raison (3.9:1 avant,
-     sous le seuil requis). */
-  --color-stone: #6E675F;
+  --color-ink: #15202D;
+  --color-ink-soft: #4B5A6B;
+  --color-ink-faint: #5F6E80;
+  --color-cream: #F3F6F9;
+  --color-line: #DCE3EB;
+  --color-stone: #5F6E80;
 
-  --color-coffee: #6F4A34;
-  --color-coffee-light: #B08968;
-  --color-coffee-dark: #4A3226;
-  --color-on-coffee: #FAF7F2; /* identique à cream en clair */
+  --color-coffee: #3B5A7D;
+  --color-coffee-light: #8AA4C1;
+  --color-coffee-dark: #2A4462;
+  --color-on-coffee: #FFFFFF; /* identique à cream en clair */
 
   /* Surface des cartes/blocs blancs posés sur le fond — séparé de "cream"
      (qui est le fond de PAGE) pour pouvoir assombrir les cartes sans
@@ -30,8 +28,8 @@
      intentionnel), pas une question de thème : ils doivent rester sombres
      même quand le reste du site est en mode clair, et ne pas devenir
      clairs quand le reste du site passe en mode sombre. */
-  --color-ink-fixed: #1E1A17;
-  --color-cream-fixed: #FAF7F2;
+  --color-ink-fixed: #111B27;
+  --color-cream-fixed: #F3F6F9;
 
   /* Deux familles seulement, auto-hébergées (@fontsource) : Fraunces (titres,
      chiffres clés, citations) et Inter (interface, texte courant). « Inter Fallback » limite le décalage
@@ -41,11 +39,11 @@
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
 
   --max-width-content: 73.75rem; /* 1180px */
-    /* Chocolat & café au lait */
-  --color-chocolate: #3B271C;
-  --color-latte: #C49A6C;
-  --color-latte-light: #E4D2BC;
-  --color-latte-soft: #F3EBE0;
+  /* Panneaux profonds et teintes douces */
+  --color-chocolate: #0D1520;
+  --color-latte: #7891AE;
+  --color-latte-light: #D3DEEA;
+  --color-latte-soft: #E6EDF5;
 }
 
 /* Thème sombre — mêmes teintes café/crème de la marque, inversées pour
@@ -54,6 +52,10 @@
    les classes Tailwind générées à partir de ces variables (bg-cream,
    text-ink, border-line...), rien d'autre à changer dans les composants :
    les mêmes classes changent de valeur automatiquement. */
+/* Halos et accents des panneaux sombres : mêmes valeurs que infos.module.css, disponibles partout. */
+:root { --map-a: #F3F6F9; --map-b: #E1E9F1; --map-line: #B9C6D4; --map-ring: #7891AE; --map-mute: #4B5A6B; --map-ink: #15202D; --map-mark: #111B27; --map-active: #3B5A7D; --scrim: 17 27 39; --sl-glow: #CFDDEC; --sl-accent-dark: #A9C3E0; }
+.dark { --map-a: #1A1918; --map-b: #121110; --map-line: #3A3631; --map-ring: #6B6358; --map-mute: #A9A39A; --map-ink: #ECE8E2; --map-mark: #3A3631; --map-active: #A8763E; --scrim: 18 17 16; --sl-glow: #2A2520; --sl-accent-dark: #E6C294; }
+
 .dark {
   /* Mode sombre « pro » : graphite chaud quasi neutre (plus de brun boueux),
      trois niveaux d'élévation nets (fond < surface < survol), bordures fines,
@@ -72,6 +74,8 @@
 
   --color-surface: #1A1918;    /* cartes et panneaux */
   --color-chocolate: #0B0A09;  /* panneaux profonds */
+  --color-ink-fixed: #1F1C19;  /* bandeaux et voiles sur photo : graphite, jamais ardoise */
+  --color-cream-fixed: #F3EFE9;
 
   --color-on-coffee: #17130F;
 
@@ -226,7 +230,7 @@ body {
   --color-on-svc: var(--on-svc);
   --color-svc-accent: var(--svc-accent);
 }
-:root, [data-service="brand"] { --svc:#6F4A34; --svc-soft:#F3EBE0; --svc-ink:#4A3226; --on-svc:#FAF7F2; --svc-accent:#C49A6C; }
+:root, [data-service="brand"] { --svc:#3B5A7D; --svc-soft:#E6EDF5; --svc-ink:#2A4462; --on-svc:#FFFFFF; --svc-accent:#7891AE; }
 [data-service="food"]      { --svc:#F2C230; --svc-soft:#FFF6D8; --svc-ink:#6B4A00; --on-svc:#2A1A10; --svc-accent:#2A1A10; }
 [data-service="stays"]     { --svc:#2F5D46; --svc-soft:#E6F1E9; --svc-ink:#16261E; --on-svc:#FFFFFF; --svc-accent:#A8D5B5; }
 [data-service="learning"]  { --svc:#2E1D12; --svc-soft:#F5F0E4; --svc-ink:#2E1D12; --on-svc:#F5F0E4; --svc-accent:#C49A6C; }

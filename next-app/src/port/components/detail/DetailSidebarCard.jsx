@@ -14,7 +14,7 @@ export default function DetailSidebarCard({ children, className = "" }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.5, delay: 0.15 }}
-      className={`rounded-3xl border border-line bg-surface p-7 shadow-[0_30px_60px_-30px_rgba(30,26,23,0.18)] ${className}`}
+      className={`rounded-3xl border border-line bg-surface p-7 shadow-[0_30px_60px_-30px_rgba(17,27,39,0.28)] ${className}`}
     >
       {children}
     </motion.div>

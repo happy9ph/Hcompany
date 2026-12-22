@@ -37,7 +37,7 @@ function SeatModal({ id, onClose }) {
       ) : (
         <div className="grid grid-cols-5 gap-2">{Array.from({ length: trip.seats_total }, (_, i) => i + 1).map((s) => {
           const taken = trip.taken_seats.includes(s), on = sel.includes(s);
-          return <button key={s} disabled={taken || !trip.bookable} onClick={() => setSel((c) => toggleSeat(c, s, trip.max_per_booking))} className={`rounded-lg py-2 text-sm border ${taken ? "bg-latte-soft text-ink-faint line-through" : on ? "bg-[#C89A3D] border-[#C89A3D] text-ink-fixed font-semibold" : "bg-surface border-line"}`}>{s}</button>;
+          return <button key={s} disabled={taken || !trip.bookable} onClick={() => setSel((c) => toggleSeat(c, s, trip.max_per_booking))} className={`rounded-lg py-2 text-sm border ${taken ? "bg-latte-soft text-ink-faint line-through" : on ? "bg-coffee border-coffee text-ink-fixed font-semibold" : "bg-surface border-line"}`}>{s}</button>;
         })}</div>
       )}
       <p className="text-xs text-ink-faint mt-3">Touchez un siège pour le choisir (glissez pour tourner la vue). Sans choix, les sièges sont attribués à l'embarquement.</p>
@@ -67,7 +67,7 @@ export default function TransportMap() {
       const a = coordOf(r.origin), b = coordOf(r.destination); if (!a || !b) return;
       const on = route && key(route) === key(r);
       ls.push({ id: key(r), from: a, to: b, active: on });
-      [[r.origin, a], [r.destination, b]].forEach(([name, c]) => { const prev = m.get(name); m.set(name, { id: name, lat: c[0], lng: c[1], label: name, emoji: "🚌", active: prev?.active || (on && (route.origin === name || route.destination === name)) }); });
+      [[r.origin, a], [r.destination, b]].forEach(([name, c]) => { const prev = m.get(name); m.set(name, { id: name, lat: c[0], lng: c[1], label: name, active: prev?.active || (on && (route.origin === name || route.destination === name)) }); });
     });
     return { markers: [...m.values()], lines: ls };
   }, [routes, route]);
@@ -96,7 +96,7 @@ export default function TransportMap() {
           {trips === null ? <Skel /> : !trips.length ? <Empty>Pas de départ à venir sur cette ligne.</Empty> : trips.map((t) => (
             <div key={t.id} className="rounded-2xl border border-line bg-surface p-4">
               <div className="flex items-start justify-between gap-3">
-                <div><p className="font-medium">{fmtDay(t.departure_at)} · {fmtTime(t.departure_at)}</p><p className="text-xs text-ink-soft mt-0.5">{t.operator?.name} · {t.bus_type}{t.operator?.promoted && <span className="ml-2 rounded-full bg-[#C89A3D]/20 text-[#8a6a1f] text-[0.65rem] font-semibold px-2 py-0.5">Recommandé</span>}</p></div>
+                <div><p className="font-medium">{fmtDay(t.departure_at)} · {fmtTime(t.departure_at)}</p><p className="text-xs text-ink-soft mt-0.5">{t.operator?.name} · {t.bus_type}{t.operator?.promoted && <span className="ml-2 rounded-full bg-latte-soft text-coffee-dark text-[0.65rem] font-semibold px-2 py-0.5">Recommandé</span>}</p></div>
                 <p className="font-display text-xl">{money(t.price)}</p>
               </div>
               <div className="mt-3 flex items-center justify-between gap-3">

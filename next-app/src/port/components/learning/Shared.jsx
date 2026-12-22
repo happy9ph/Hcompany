@@ -60,11 +60,11 @@ export function InPersonBand({ courseId, className = "" }) {
   const to = courseId ? `/formations/inscription?cours=${courseId}` : "/formations/inscription";
   return (
     <section className={`px-6 py-6 ${className}`}>
-      <div className="max-w-content mx-auto relative overflow-hidden rounded-[2rem] bg-[#2E1D12] text-cream-fixed p-8 sm:p-12 grid lg:grid-cols-[1.3fr_1fr] gap-10">
+      <div className="max-w-content mx-auto relative overflow-hidden rounded-[2rem] bg-ink-fixed text-cream-fixed p-8 sm:p-12 grid lg:grid-cols-[1.3fr_1fr] gap-10">
         <svg className="absolute -right-24 -top-24 w-[420px] h-[420px] opacity-40" viewBox="0 0 400 400" aria-hidden="true">
-          <circle cx="200" cy="200" r="190" fill="none" stroke="#C49A6C" strokeOpacity="0.35" />
-          <circle cx="200" cy="200" r="140" fill="none" stroke="#C49A6C" strokeOpacity="0.25" strokeDasharray="4 8" />
-          <circle cx="200" cy="200" r="90" fill="none" stroke="#C49A6C" strokeOpacity="0.2" />
+          <circle cx="200" cy="200" r="190" fill="none" stroke="#8AA4C1" strokeOpacity="0.35" />
+          <circle cx="200" cy="200" r="140" fill="none" stroke="#8AA4C1" strokeOpacity="0.25" strokeDasharray="4 8" />
+          <circle cx="200" cy="200" r="90" fill="none" stroke="#8AA4C1" strokeOpacity="0.2" />
         </svg>
         <div className="relative">
           <p className="text-sm font-medium text-latte uppercase tracking-widest mb-3">{ui.eyebrow}</p>
@@ -124,7 +124,7 @@ export function PlansTeaser() {
             <Link
               to={p.per_seat ? "/formations/bouquets?plan=equipe#equipe" : `/formations/bouquets#${p.code}`}
               className={`group block h-full rounded-3xl p-7 transition-all hover:-translate-y-1 ${
-                p.highlight ? "bg-[#2E1D12] text-cream-fixed" : "bg-surface border border-line text-ink hover:border-coffee-light"
+                p.highlight ? "bg-ink-fixed text-cream-fixed" : "bg-surface border border-line text-ink hover:border-coffee-light"
               }`}
             >
               <p className="font-display text-xl mb-1">{p.name}</p>

@@ -1,3 +1,4 @@
+import BrandName from "@/components/brand/BrandName.jsx";
 import Link from "@/components/LocalLink.jsx"; // M2-A T6 : liens localisés sous /fr|/en (routes migrées seulement)
 import NavLink from "@/components/NavLink.jsx";
 import Logo from "@/components/brand/Logo.jsx";
@@ -11,7 +12,7 @@ export default function ConsoleShell({ children }) {
   return (
     <div className={`${s.slate} min-h-screen lg:grid lg:grid-cols-[15.5rem_1fr]`}>
       <aside aria-label="Menu des espaces de gestion" className={`${s.side} hidden lg:block`}><div className="sticky top-0 flex h-screen flex-col p-4">
-        <Link href="/" className="flex items-center gap-2.5 px-2 py-1.5"><Logo size={28} /><span className="whitespace-nowrap text-[1.05rem] font-semibold tracking-tight">H-Company</span></Link>
+        <Link href="/" className="flex items-center gap-2.5 px-2 py-1.5"><BrandName className="text-[1.05rem]" /></Link>
         <p className={`${s.sideLabel} mt-8 px-3`}>Espaces de gestion</p>
         <nav aria-label="Espaces de gestion" className="mt-2 space-y-1">{CONSOLE_NAV.map((n) => <NavLink key={n.href} href={n.href} exact icon={n.icon} variant="dark-side">{n.label}</NavLink>)}</nav>
         <div className="mt-auto rounded-xl border border-white/10 bg-white/[0.04] p-3.5">

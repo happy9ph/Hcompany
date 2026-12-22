@@ -36,9 +36,9 @@ export default function ForgotPassword() {
       visual={
         <div className="text-center max-w-xs">
           <div className="w-16 h-16 rounded-2xl bg-white/10 flex items-center justify-center mx-auto mb-6">
-            <KeyRound className="text-[#C89A3D]" size={28} />
+            <KeyRound className="text-cream-fixed" size={28} />
           </div>
-          <h2 className="font-display italic text-2xl text-cream-fixed mb-3">{t("auth.forgotTitle")}</h2>
+          <h2 className="font-display text-2xl text-cream-fixed mb-3">{t("auth.forgotTitle")}</h2>
           <p className="text-cream-fixed/60 text-sm leading-relaxed">{t("auth.forgotLead")}</p>
         </div>
       }

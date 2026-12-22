@@ -1,4 +1,5 @@
 "use client";
+import BrandName from "@/components/brand/BrandName.jsx";
 import { useEffect, useState, useCallback, useMemo, useRef } from "react";
 import { Link } from "@/port/router.jsx";
 import {
@@ -425,7 +426,7 @@ export default function AdminDashboard() {
     return (
       <div className="min-h-screen bg-ink-fixed flex items-center justify-center">
         <div className="flex flex-col items-center gap-4 text-cream-fixed">
-          <p className="font-display text-2xl">H-Company<span style={{ color: GOLD }}>.</span></p>
+          <p><BrandName className="text-2xl" /></p>
           <Loader2 className="animate-spin text-cream-fixed/50" size={18} />
         </div>
       </div>
@@ -472,10 +473,7 @@ export default function AdminDashboard() {
       <div className="flex-1 min-w-0">
         {/* Header mobile */}
         <header className="md:hidden sticky top-0 z-20 bg-ink-fixed text-cream-fixed px-4 py-3.5 flex items-center justify-between">
-          <Link to="/" className="flex items-center gap-2 font-display text-lg">
-            <span className="w-2 h-2 rounded-full" style={{ backgroundColor: GOLD }} />
-            H-Company
-          </Link>
+          <Link to="/" className="flex items-center"><BrandName className="text-xl" /></Link>
           <div className="flex items-center gap-1">
             <button onClick={() => setPaletteOpen(true)} aria-label="Rechercher" className="w-9 h-9 rounded-lg flex items-center justify-center text-cream-fixed/70 hover:bg-white/10">
               <Search size={17} />

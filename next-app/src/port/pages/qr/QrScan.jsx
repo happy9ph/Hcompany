@@ -1,4 +1,6 @@
 "use client";
+import { SignInCard } from "@/components/site/SiteKit.jsx";
+import BrandName from "@/components/brand/BrandName.jsx";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "@/port/router.jsx";
 import { CheckCircle2, Loader2, Monitor, ScanLine, ShieldCheck, XCircle } from "lucide-react";
@@ -93,11 +95,10 @@ export default function QrScan() {
   if (isLoading) return <main className="min-h-screen bg-cream flex items-center justify-center"><Loader2 className="animate-spin" /></main>;
   if (!isAuthenticated) {
     return (
-      <main className="min-h-screen bg-cream px-5 flex items-center justify-center">
-        <div className="max-w-sm text-center space-y-5">
-          <ShieldCheck className="mx-auto text-coffee" size={36} />
-          <p className="text-ink">{t.signIn}</p>
-          <Link to="/connexion" state={{ redirectTo: routeCode ? `/qr/${routeCode}` : "/scanner" }} className="inline-block rounded-full bg-ink text-cream text-sm font-medium px-7 py-3">{t.signInCta}</Link>
+      <main className="min-h-screen bg-cream px-4 py-10 sm:px-6">
+        <div className="mx-auto max-w-5xl">
+          <Link to="/" className="mb-8 inline-flex text-ink"><BrandName className="text-[1.4rem]" /></Link>
+          <SignInCard photo="money" Icon={ShieldCheck} message={t.signIn} redirectTo={routeCode ? `/qr/${routeCode}` : "/scanner"} />
         </div>
       </main>
     );
@@ -105,7 +106,7 @@ export default function QrScan() {
   return (
     <main className="min-h-screen bg-cream px-5 py-10">
       <div className="max-w-md mx-auto">
-        <Link to="/dashboard" className="font-display text-lg text-ink">H-Company</Link>
+        <Link to="/dashboard" className="inline-flex text-ink"><BrandName className="text-[1.4rem]" /></Link>
         <h1 className="font-display text-3xl text-ink mt-6 mb-2">{t.title}</h1>
         {phase === "confirm" && info && (
           <div className="mt-6 rounded-3xl bg-surface border border-line p-6 space-y-5">

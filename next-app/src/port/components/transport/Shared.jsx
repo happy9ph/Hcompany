@@ -4,11 +4,12 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, NavLink, useLocation } from "@/port/router.jsx";
 import { motion } from "framer-motion";
 import {
-  ArrowLeftRight, ArrowRight, Armchair, BadgeCheck, Bus, Droplets, Loader2, Lock, Luggage, Plug, Search, Snowflake, Star, Ticket, Toilet, Tv, Wifi, Coffee,
+  ArrowLeftRight, ArrowRight, Armchair, BadgeCheck, Bus, Droplets, Loader2, Luggage, Plug, Search, Snowflake, Star, Ticket, Toilet, Tv, Wifi, Coffee,
   Briefcase, MoveRight, Check, Package,
 } from "lucide-react";
 import QRCode from "qrcode";
 import NavBar from "../layout/NavBar.jsx";
+import { ServiceMark, SignInCard } from "@/components/site/SiteKit.jsx";
 import Footer from "../layout/Footer.jsx";
 import { TRANSPORT_UI } from "../../i18n/transportUi.js";
 import { useLanguage } from "../../context/LanguageContext.jsx";
@@ -129,7 +130,7 @@ export default function TransportLayout({ children, width = "max-w-content", hid
         {!hideBar && (
           <div className="sticky top-[68px] z-40 bg-cream/95 backdrop-blur border-b border-line print:hidden">
             <div className="max-w-content mx-auto px-4 sm:px-6 py-3 flex items-center gap-3 justify-between">
-              <Link to="/transport" className="font-display text-lg text-ink whitespace-nowrap inline-flex items-center gap-2"><Bus size={18} className="text-coffee" />H-Transport</Link>
+              <ServiceMark to="/transport" Icon={Bus}>H-Transport</ServiceMark>
               <nav className="flex items-center gap-0.5" aria-label="H-Transport">
                 <BarLink to="/transport/recherche" icon={Search} label={ui.search} />
                 <BarLink to="/transport/mes-billets" icon={Ticket} label={ui.tickets} />
@@ -146,7 +147,7 @@ export default function TransportLayout({ children, width = "max-w-content", hid
   );
 }
 
-export function TransportAuthGate({ children, message, width = "max-w-xl" }) {
+export function TransportAuthGate({ children, message }) {
   const ui = useTransportUi().common;
   const { isAuthenticated, isLoading } = useUser();
   const loc = useLocation();
@@ -154,15 +155,8 @@ export function TransportAuthGate({ children, message, width = "max-w-xl" }) {
   if (!isAuthenticated) {
     const redirectTo = loc.pathname + loc.search;
     return (
-      <TransportLayout width={width}>
-        <div className="rounded-3xl border border-line bg-surface p-10 text-center">
-          <Lock className="mx-auto text-coffee mb-4" />
-          <p className="text-ink mb-6">{message || ui.signInRequired}</p>
-          <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <Link to="/connexion" state={{ redirectTo }} className="rounded-full bg-ink text-cream text-sm font-medium px-6 py-3.5">{ui.signIn}</Link>
-            <Link to="/creer-un-compte" state={{ redirectTo }} className="rounded-full border border-line text-ink text-sm font-medium px-6 py-3.5">{ui.createAccount}</Link>
-          </div>
-        </div>
+      <TransportLayout width="max-w-5xl">
+        <SignInCard photo="bus" message={message || ui.signInRequired} redirectTo={redirectTo} Icon={Ticket} />
       </TransportLayout>
     );
   }

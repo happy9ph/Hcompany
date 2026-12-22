@@ -45,15 +45,15 @@ export default function NewPassword() {
       visual={
         <div className="text-center max-w-xs">
           <div className="w-16 h-16 rounded-2xl bg-white/10 flex items-center justify-center mx-auto mb-6">
-            <ShieldCheck className="text-[#C89A3D]" size={28} />
+            <ShieldCheck className="text-cream-fixed" size={28} />
           </div>
-          <h2 className="font-display italic text-2xl text-cream-fixed mb-3">{t("auth.resetSubmit")}</h2>
+          <h2 className="font-display text-2xl text-cream-fixed mb-3">{t("auth.resetSubmit")}</h2>
         </div>
       }
     >
       {done ? (
         <div className="text-center py-8">
-          <div className="w-14 h-14 rounded-full bg-[#C89A3D]/15 flex items-center justify-center mx-auto mb-4">
+          <div className="w-14 h-14 rounded-full bg-latte-soft flex items-center justify-center mx-auto mb-4">
             <ShieldCheck className="text-coffee-dark" size={26} />
           </div>
           <p className="text-ink font-medium">{t("auth.resetSuccess")}</p>

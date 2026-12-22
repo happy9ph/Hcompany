@@ -1,12 +1,13 @@
 "use client";
 import { useEffect, useState } from "react";
-import { Link } from "@/port/router.jsx";
 import { motion } from "framer-motion";
 import { Eye, EyeOff, Copy, Check } from "lucide-react";
 import { useUser } from "../context/Usercontext.jsx";
 import { useLanguage } from "../context/LanguageContext.jsx";
 import { useToast } from "../context/ToastContext.jsx";
 import { api } from "../lib/api.js";
+import NavBar from "../components/layout/NavBar.jsx";
+import { SignInCard } from "@/components/site/SiteKit.jsx";
 import DashboardSidebar from "../components/dashboard/DashboardSidebar.jsx";
 import { Skeleton } from "../components/ui/Skeleton.jsx";
 
@@ -20,7 +21,7 @@ function maskCode(code) {
 }
 
 const STATUS_TONE = {
-  active: "bg-[#F1EAE0] text-coffee-dark border-coffee-light",
+  active: "bg-latte-soft text-coffee-dark border-coffee-light",
   disabled: "bg-amber-50 text-amber-700 border-amber-200",
   blocked: "bg-red-50 text-red-700 border-red-200",
 };
@@ -89,13 +90,9 @@ export default function Settings() {
 
   if (!isAuthenticated) {
     return (
-      <div className="min-h-screen bg-cream flex flex-col items-center justify-center gap-4 px-6 text-center">
-        <p className="text-ink text-lg font-medium">
-          {t("nav.signin")}
-        </p>
-        <Link to="/" className="text-sm underline underline-offset-4 text-ink-soft">
-          H-Company
-        </Link>
+      <div className="min-h-screen bg-cream">
+        <NavBar />
+        <main className="mx-auto max-w-5xl px-4 pb-20 pt-[100px] sm:px-6"><SignInCard photo="meeting" redirectTo="/settings" /></main>
       </div>
     );
   }

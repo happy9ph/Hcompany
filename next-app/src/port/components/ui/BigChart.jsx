@@ -30,11 +30,11 @@ export default function BigChart({ data = [], title, subtitle, unit = "", height
       <svg viewBox={`0 0 ${W} ${H}`} className="w-full mt-3 touch-none" style={{ height }} role="img" aria-label={title || "Graphique"} preserveAspectRatio="none"
         onMouseLeave={() => setHover(null)}
         onPointerMove={(e) => { const r = e.currentTarget.getBoundingClientRect(); const x = ((e.clientX - r.left) / r.width) * W; let b = 0; pts.forEach((p, i) => { if (Math.abs(p.x - x) < Math.abs(pts[b].x - x)) b = i; }); setHover(b); }}>
-        <defs><linearGradient id={gid} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#C89A3D" stopOpacity=".45" /><stop offset="1" stopColor="#C89A3D" stopOpacity="0" /></linearGradient></defs>
+        <defs><linearGradient id={gid} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="var(--color-coffee)" stopOpacity=".45" /><stop offset="1" stopColor="var(--color-coffee)" stopOpacity="0" /></linearGradient></defs>
         {[0.25, 0.5, 0.75].map((g) => <line key={g} x1={P.l} x2={W - P.r} y1={P.t + g * (H - P.t - P.b)} y2={P.t + g * (H - P.t - P.b)} stroke="currentColor" className="text-line" strokeDasharray="3 5" />)}
         {area && <path d={area} fill={`url(#${gid})`} />}
-        {line && <path d={line} fill="none" stroke="#C89A3D" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />}
-        {cur && <><line x1={cur.x} x2={cur.x} y1={P.t} y2={H - P.b} stroke="#C89A3D" strokeOpacity=".5" /><circle cx={cur.x} cy={cur.y} r="5" fill="#C89A3D" stroke="#fff" strokeWidth="2" /></>}
+        {line && <path d={line} fill="none" stroke="var(--color-coffee)" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />}
+        {cur && <><line x1={cur.x} x2={cur.x} y1={P.t} y2={H - P.b} stroke="var(--color-coffee)" strokeOpacity=".5" /><circle cx={cur.x} cy={cur.y} r="5" fill="#8AA4C1" stroke="#fff" strokeWidth="2" /></>}
         {pts.length > 0 && [0, Math.floor((pts.length - 1) / 2), pts.length - 1].map((i) => <text key={i} x={pts[i].x} y={H - 6} fontSize="11" textAnchor={i === 0 ? "start" : i === pts.length - 1 ? "end" : "middle"} className="fill-current text-ink-faint">{pts[i].label}</text>)}
       </svg>
     </section>

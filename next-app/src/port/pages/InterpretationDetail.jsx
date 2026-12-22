@@ -1,8 +1,8 @@
 "use client";
-import ServicePhoto from "../components/art/ServicePhoto.jsx";
+import { PhotoHero, lightBtn } from "@/components/site/SiteKit.jsx";
 import { Link } from "@/port/router.jsx";
 import { motion } from "framer-motion";
-import { ArrowLeft, ArrowRight, Languages, CheckCircle2 } from "lucide-react";
+import { ArrowRight, Languages, CheckCircle2 } from "lucide-react";
 import NavBar from "../components/layout/NavBar.jsx";
 import Footer from "../components/layout/Footer.jsx";
 import FAQ from "../components/sections/FAQ.jsx";
@@ -23,30 +23,15 @@ export default function InterpretationDetail() {
     <div className="min-h-screen bg-cream">
       <NavBar />
 
-      {/* --- Hero --- */}
-      <section className="relative h-[46vh] min-h-[380px] overflow-hidden pt-16">
-        <ServicePhoto name="h_translate" className="absolute inset-0 w-full h-full" />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink-fixed via-ink-fixed/50 to-ink-fixed/20" />
-        <div className="relative h-full max-w-content mx-auto px-6 flex flex-col justify-end pb-12">
-          <Link to="/infos#interpretation" className="inline-flex items-center gap-1.5 text-cream-fixed/70 text-sm hover:text-cream-fixed transition-colors mb-4 w-fit">
-            <ArrowLeft size={14} />
-            {t("interpretation.eyebrow")}
-          </Link>
-          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
-            <div className="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center text-[#C89A3D] mb-4">
-              <Languages size={22} />
-            </div>
-            <h1 className="font-display italic text-3xl sm:text-5xl text-cream-fixed max-w-xl">
-              {t("interpretation.heading")}
-            </h1>
-          </motion.div>
-        </div>
-      </section>
+      <div className="mx-auto max-w-content px-4 pt-[92px] sm:px-6">
+        <PhotoHero photo="meeting" kicker={t("interpretation.eyebrow")} Icon={Languages} title={t("interpretation.heading")} lead={t("interpretation.heroLead")} className="!mb-0">
+          <Link to="/infos#rejoindre" className={lightBtn}>{t("interpretation.cta")}<ArrowRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" /></Link>
+        </PhotoHero>
+      </div>
 
       {/* --- Description + fonctionnalités --- */}
       <section className="px-6 py-16 max-w-content mx-auto grid lg:grid-cols-[1.4fr_1fr] gap-12">
         <div>
-          <p className="text-lg text-stone leading-relaxed mb-10">{t("interpretation.heroLead")}</p>
           <ul className="space-y-4">
             {features.map((f, i) => (
               <motion.li
@@ -65,7 +50,7 @@ export default function InterpretationDetail() {
         </div>
 
         <div className="lg:sticky lg:top-24 h-fit">
-          <div className="rounded-2xl border border-line bg-surface p-7">
+          <div className="rounded-3xl bg-surface p-7 ring-1 ring-line">
             <div className="flex items-center gap-1.5 mb-6 flex-wrap">
               {["FR", "EN", "SW", "BEM", "LIN", "NYA"].map((lg) => (
                 <span key={lg} className="text-[0.65rem] font-medium text-ink-soft bg-cream border border-line rounded-full px-2.5 py-1">
@@ -87,7 +72,7 @@ export default function InterpretationDetail() {
       {/* --- Interprètes disponibles --- */}
       <section className="px-6 py-16 border-t border-line max-w-content mx-auto">
         <div className="max-w-xl mb-10">
-          <h2 className="font-display italic text-2xl sm:text-3xl text-ink mb-3">
+          <h2 className="font-display text-3xl sm:text-4xl tracking-[-0.015em] text-ink mb-3">
             {t("interpretation.teamHeading")}
           </h2>
           <p className="text-stone leading-relaxed">{t("interpretation.teamLead")}</p>
@@ -101,15 +86,15 @@ export default function InterpretationDetail() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.5, delay: i * 0.08 }}
-              className="rounded-2xl border border-line bg-surface overflow-hidden"
+              className="rounded-3xl bg-surface overflow-hidden ring-1 ring-line"
             >
               <div className="relative h-48 overflow-hidden">
                 <div className="w-full h-full flex items-center justify-center bg-latte-soft" aria-hidden="true">
-                  <span className="w-20 h-20 rounded-full bg-[#F4C9C0] text-[#7A2E22] font-display text-2xl flex items-center justify-center">
+                  <span className="w-20 h-20 rounded-full bg-coffee text-on-coffee font-display text-2xl flex items-center justify-center">
                     {t(`interpretation.${interp.key}Name`).split(/\s+/).map((w) => w[0]).slice(0, 2).join("").toUpperCase()}
                   </span>
                 </div>
-                <span className="absolute top-3 right-3 flex items-center gap-1.5 text-[0.65rem] font-medium bg-surface/90 text-emerald-700 px-2.5 py-1 rounded-full">
+                <span className="absolute top-3 right-3 flex items-center gap-1.5 text-[0.65rem] font-medium bg-surface/90 text-emerald-700 dark:text-emerald-300 px-2.5 py-1 rounded-full">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                   {t("interpretation.availableNow")}
                 </span>

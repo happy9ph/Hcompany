@@ -52,5 +52,5 @@ function List() {
 }
 
 export default function MyTickets() {
-  return <TransportAuthGate width="max-w-3xl"><List /></TransportAuthGate>;
+  return <TransportAuthGate><List /></TransportAuthGate>;
 }

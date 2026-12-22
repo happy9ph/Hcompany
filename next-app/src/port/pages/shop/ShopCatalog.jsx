@@ -1,7 +1,8 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "@/port/router.jsx";
-import { SlidersHorizontal, SearchX, X } from "lucide-react";
+import { ShoppingBag, SlidersHorizontal, SearchX, X } from "lucide-react";
+import { PhotoHero } from "@/components/site/SiteKit.jsx";
 import ShopLayout from "../../components/shop/ShopLayout.jsx";
 import { EmptyState, ErrorState, Pagination, ProductGrid, Spinner, useShopUi } from "../../components/shop/Shared.jsx";
 import { useCategories, useLoad, useShopMoney } from "../../data/shop.js";
@@ -15,6 +16,7 @@ const field = "w-full rounded-xl border border-line bg-surface px-3 py-2.5 text-
 export default function ShopCatalog() {
   const ui = useShopUi();
   const c = ui.catalog;
+  const h = ui.home;
   const { lang } = useLanguage();
   const { token } = useUser();
   const { currency } = useShopMoney();
@@ -99,9 +101,12 @@ export default function ShopCatalog() {
 
   return (
     <ShopLayout>
+      {!q && !category && page === 1 && <PhotoHero compact photo="fabric" kicker="H-Shopping" Icon={ShoppingBag} title={h.title} lead={h.lead} className="!mb-10" />}
       <div className="flex items-end justify-between gap-4 mb-6 flex-wrap">
         <div>
-          <h1 className="font-display text-3xl sm:text-4xl text-ink">{q ? c.resultsFor(q) : activeCat ? label(activeCat) : c.title}</h1>
+          {!q && !category && page === 1
+            ? <h2 className="font-display text-3xl tracking-[-0.015em] text-ink">{c.title}</h2>
+            : <h1 className="font-display text-3xl sm:text-4xl tracking-[-0.015em] text-ink">{q ? c.resultsFor(q) : activeCat ? label(activeCat) : c.title}</h1>}
           {data && <p className="text-sm text-ink-soft mt-1">{c.count(data.total)}</p>}
         </div>
         <div className="flex items-center gap-3">

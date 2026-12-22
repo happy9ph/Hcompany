@@ -480,9 +480,8 @@ if (PARTS.includes("partner")) {
   const a = await newCtx();
   await a.page.goto(BASE + "/fr/dashboard"); await settle(a.page); await sleep(800);
   const t0 = await a.page.evaluate(() => document.body.innerText);
-  // Comportement de Vite conservé tel quel (fichier identique) : sans session, la page reste sur son squelette de chargement
-  // (pageStatus n'est mis à jour que pour un utilisateur connecté). Défaut préexistant de Vite, signalé dans le rapport, non corrigé ici.
-  check("/dashboard sans session : aucune donnée fictive ni donnée partenaire demandée (comportement Vite : squelette)", !/Aperçu de conception|données fictives|Pat Resto/i.test(t0) && !a.log.some((x) => x.path?.startsWith("/api/v1/partners/me")), t0.slice(0, 120));
+  // Depuis le 2026-12-22 : sans session, /dashboard invite à se connecter (avant : squelette de chargement sans fin).
+  check("/dashboard sans session : aucune donnée fictive ni donnée partenaire demandée (invitation à se connecter)", !/Aperçu de conception|données fictives|Pat Resto/i.test(t0) && !a.log.some((x) => x.path?.startsWith("/api/v1/partners/me")), t0.slice(0, 120));
   await a.ctx.close();
   const { ctx, page, log, errors } = await newCtx();
   await uiLogin(page, "pat@example.com");

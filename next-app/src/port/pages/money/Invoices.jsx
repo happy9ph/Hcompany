@@ -8,7 +8,7 @@ import { useLanguage } from "../../context/LanguageContext.jsx";
 import { useToast } from "../../context/ToastContext.jsx";
 import { usePageMeta } from "../../components/ui/HeadManager.jsx";
 import LoginGateModal from "../../components/ui/LoginGateModal.jsx";
-import { COUNTRY, FLAG, input, msgOf, nf, useCorridors } from "../../components/money/parts.jsx";
+import { COUNTRY, input, msgOf, nf, useCorridors } from "../../components/money/parts.jsx";
 
 const ST = { open: ["En attente", "Pending", "bg-amber-500/15 text-amber-700"], paid: ["Payée", "Paid", "bg-emerald-500/15 text-emerald-700"], cancelled: ["Annulée", "Cancelled", "bg-ink/10 text-ink-soft"], expired: ["Expirée", "Expired", "bg-ink/10 text-ink-soft"], declined: ["Refusée", "Declined", "bg-red-500/15 text-red-700"], refunded: ["Remboursée", "Refunded", "bg-ink/10 text-ink-soft"], rejected: ["Refusée", "Declined", "bg-red-500/15 text-red-700"] };
 export function InvoicePill({ status, fr }) { const [a, b, c] = ST[status] || ST.open; return <span className={`inline-flex rounded-full px-2.5 py-0.5 text-[11px] font-medium ${c}`}>{fr ? a : b}</span>; }
@@ -55,8 +55,8 @@ function CreateForm({ onCreated, fr }) {
       <div className="grid sm:grid-cols-2 gap-4">
         {!picked && <label className="block"><span className="text-xs text-ink-soft">{fr ? "Nom du client" : "Client name"}</span><input required className={input} value={f.client_name} onChange={set("client_name")} /></label>}
         {!picked && <label className="block"><span className="text-xs text-ink-soft">{fr ? "E-mail du client (il verra la facture dans son compte)" : "Client email (they'll see the invoice in their account)"}</span><input type="email" className={input} value={f.client_email} onChange={set("client_email")} /></label>}
-        <label className="block"><span className="text-xs text-ink-soft">{fr ? "Le client paie depuis" : "Client pays from"}</span><select className={input} value={f.client_country} onChange={set("client_country")}>{["ZM", "CD"].map((c) => <option key={c} value={c}>{FLAG[c]} {COUNTRY[c].fr}</option>)}</select></label>
-        <label className="block"><span className="text-xs text-ink-soft">{fr ? "Je reçois en" : "I receive in"}</span><select className={input} value={f.receive_country} onChange={set("receive_country")}>{["ZM", "CD"].map((c) => <option key={c} value={c}>{FLAG[c]} {COUNTRY[c].fr}</option>)}</select></label>
+        <label className="block"><span className="text-xs text-ink-soft">{fr ? "Le client paie depuis" : "Client pays from"}</span><select className={input} value={f.client_country} onChange={set("client_country")}>{["ZM", "CD"].map((c) => <option key={c} value={c}>{COUNTRY[c].fr}</option>)}</select></label>
+        <label className="block"><span className="text-xs text-ink-soft">{fr ? "Je reçois en" : "I receive in"}</span><select className={input} value={f.receive_country} onChange={set("receive_country")}>{["ZM", "CD"].map((c) => <option key={c} value={c}>{COUNTRY[c].fr}</option>)}</select></label>
         <label className="block"><span className="text-xs text-ink-soft">{fr ? "Mon numéro mobile money" : "My mobile money number"}</span><input required className={input} value={f.receive_phone} onChange={set("receive_phone")} inputMode="tel" /></label>
         <label className="block"><span className="text-xs text-ink-soft">{fr ? "Opérateur" : "Operator"}</span><select className={input} value={op} onChange={set("receive_operator")}>{ops.map((o) => <option key={o.key} value={o.key}>{o.label}</option>)}</select></label>
       </div>
@@ -78,7 +78,7 @@ function CreateForm({ onCreated, fr }) {
         <label className="block"><span className="text-xs text-ink-soft">{fr ? "Note (facultatif)" : "Note (optional)"}</span><input className={input} value={f.note} onChange={set("note")} maxLength={300} /></label>
         <label className="block"><span className="text-xs text-ink-soft">{fr ? "Échéance (jours)" : "Due in (days)"}</span><input type="number" min="1" max="90" className={input} value={f.due_days} onChange={set("due_days")} /></label>
       </div>
-      <div className="rounded-2xl bg-ink-fixed text-cream-fixed p-5 flex items-baseline justify-between"><span className="text-sm text-cream-fixed/70">{fr ? "Total que vous recevrez" : "Total you'll receive"}</span><span className="font-display text-3xl tabular-nums" style={{ color: "#C89A3D" }}>{nf(total, cur)}</span></div>
+      <div className="rounded-2xl bg-ink-fixed text-cream-fixed p-5 flex items-baseline justify-between"><span className="text-sm text-cream-fixed/70">{fr ? "Total que vous recevrez" : "Total you'll receive"}</span><span className="font-display text-3xl tabular-nums" style={{ color: "var(--sl-accent-dark)" }}>{nf(total, cur)}</span></div>
       <p className="text-xs text-ink-faint">{fr ? "Les frais H-Money sont ajoutés au montant que paie votre client : vous recevez le total de la facture." : "H-Money fees are added to what your client pays: you receive the invoice total."}</p>
       {err && <p role="alert" className="rounded-xl bg-red-500/10 text-red-700 text-sm p-3">{err}</p>}
       <button disabled={busy || !total || !user} className="inline-flex items-center gap-2 rounded-full bg-ink text-cream text-sm font-medium px-7 py-3.5 hover:bg-coffee-dark disabled:opacity-50">{busy ? <Loader2 size={15} className="animate-spin" /> : <FilePlus2 size={15} />}{fr ? "Générer la facture" : "Generate invoice"}</button>

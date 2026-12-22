@@ -62,7 +62,7 @@ export default function DetailHero({ image, art, overlay, backLabel, backTo, bad
           {(badge || Icon) && (
             <div className="flex items-center gap-3 mb-5">
               {Icon && (
-                <span className="w-11 h-11 rounded-2xl bg-white/10 backdrop-blur-sm flex items-center justify-center text-[#C89A3D] shrink-0">
+                <span className="w-11 h-11 rounded-2xl bg-white/10 backdrop-blur-sm flex items-center justify-center text-[color:var(--sl-accent-dark)] shrink-0">
                   <Icon size={20} />
                 </span>
               )}
@@ -70,7 +70,7 @@ export default function DetailHero({ image, art, overlay, backLabel, backTo, bad
             </div>
           )}
           <h1
-            className="font-display italic text-cream-fixed max-w-2xl"
+            className="font-display text-cream-fixed max-w-2xl"
             style={{ fontSize: "clamp(2.1rem, 1.5rem + 2.6vw, 3.6rem)", lineHeight: 1.08 }}
           >
             {title}

@@ -1,4 +1,5 @@
 "use client";
+import BrandName from "@/components/brand/BrandName.jsx";
 import { mem } from "../../lib/memStore.js";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, NavLink, Outlet, useLocation, useNavigate } from "@/port/router.jsx";
@@ -131,7 +132,7 @@ export default function AppShell() {
       <aside data-app-sidebar ref={aside} aria-label={fr ? "Navigation" : "Navigation"} data-testid="sidebar"
         className={`hidden md:flex fixed inset-y-0 left-0 z-30 flex-col bg-surface text-ink border-r border-line overflow-hidden ${dragging ? "" : "transition-[width] duration-200"}`} style={{ width: w }}>
         <div className={`h-16 shrink-0 flex items-center ${prefs.rail ? "justify-center" : "justify-between px-4"} border-b border-line`}>
-          <Link to="/" className="flex items-center gap-2.5 min-w-0"><Logo size={30} />{!prefs.rail && <span className="font-display text-lg truncate">H-Company</span>}</Link>
+          <Link to="/" className="flex items-center gap-2.5 min-w-0">{prefs.rail ? <Logo size={30} /> : <BrandName className="text-xl" />}</Link>
           {!prefs.rail && <button onClick={() => set({ rail: true })} aria-label={fr ? "Réduire la barre latérale" : "Collapse sidebar"} className="w-8 h-8 rounded-lg text-ink-soft hover:bg-latte-soft flex items-center justify-center"><ChevronsLeft size={16} /></button>}
         </div>
         <div className={`px-3 pt-4 ${prefs.rail ? "flex justify-center" : ""}`}>
@@ -156,7 +157,7 @@ export default function AppShell() {
         {/* Poignée d'étirement */}
         <div role="separator" aria-orientation="vertical" aria-label={fr ? "Redimensionner la barre latérale" : "Resize sidebar"} aria-valuenow={w} aria-valuemin={RAIL} aria-valuemax={MAX} tabIndex={0}
           onPointerDown={startDrag} onKeyDown={keyResize} onDoubleClick={() => set({ rail: false, width: DEF })}
-          className="absolute top-0 right-0 h-full w-1.5 cursor-col-resize hover:bg-[#C89A3D]/60 focus:bg-[#C89A3D]/60 focus:outline-none touch-none" />
+          className="absolute top-0 right-0 h-full w-1.5 cursor-col-resize hover:bg-latte/60 focus:bg-latte/60 focus:outline-none touch-none" />
       </aside>
 
       {/* Tiroir — mobile */}
@@ -164,7 +165,7 @@ export default function AppShell() {
         <div className="md:hidden fixed inset-0 z-50">
           <button aria-label="Fermer" className="absolute inset-0 bg-black/50" onClick={() => setDrawer(false)} />
           <div role="dialog" aria-modal="true" className="absolute inset-y-0 left-0 w-[82%] max-w-xs bg-surface text-ink flex flex-col">
-            <div className="h-16 px-4 flex items-center justify-between border-b border-line"><span className="flex items-center gap-2.5"><Logo size={28} /><span className="font-display text-lg">H-Company</span></span><button onClick={() => setDrawer(false)} aria-label="Fermer" className="w-9 h-9 rounded-lg hover:bg-latte-soft flex items-center justify-center"><X size={18} /></button></div>
+            <div className="h-16 px-4 flex items-center justify-between border-b border-line"><BrandName className="text-xl" /><button onClick={() => setDrawer(false)} aria-label="Fermer" className="w-9 h-9 rounded-lg hover:bg-latte-soft flex items-center justify-center"><X size={18} /></button></div>
             <nav className="flex-1 overflow-y-auto px-3 py-5"><NavItems lang={lang} rail={false} onNavigate={() => setDrawer(false)} /></nav>
             {isAuthenticated && <div className="p-3 border-t border-line"><button onClick={() => signOut()} className="w-full flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-ink-soft hover:bg-latte-soft"><LogOut size={18} />{fr ? "Se déconnecter" : "Sign out"}</button></div>}
           </div>
@@ -177,11 +178,11 @@ export default function AppShell() {
           <button onClick={() => setDrawer(true)} aria-label="Menu" className="md:hidden w-10 h-10 rounded-xl hover:bg-latte-soft flex items-center justify-center"><Menu size={20} /></button>
           <button onClick={() => set({ hidden: !prefs.hidden })} aria-pressed={prefs.hidden} aria-label={prefs.hidden ? (fr ? "Afficher la barre latérale" : "Show sidebar") : (fr ? "Masquer la barre latérale" : "Hide sidebar")} className="hidden md:flex w-10 h-10 rounded-xl hover:bg-latte-soft items-center justify-center text-ink-soft"><PanelLeft size={19} /></button>
           {location.pathname !== "/" ? <BackButton fallback="/" compact className="md:hidden" /> : <Link to="/" className="md:hidden flex items-center gap-2"><Logo size={26} /></Link>}
-          {location.pathname !== "/" && <BackButton fallback="/" className="hidden md:inline-flex" />}
+          {location.pathname !== "/" && <span className="hidden md:block"><BackButton fallback="/" /></span>}
           <button onClick={() => setPalette(true)} className="hidden md:flex flex-1 min-w-0 max-w-xl items-center gap-2.5 whitespace-nowrap overflow-hidden rounded-xl bg-latte-soft/60 hover:bg-latte-soft px-4 py-2.5 text-sm text-ink-soft text-left"><Search size={16} />{fr ? "Rechercher un service, une page…" : "Search a service, a page…"}</button>
           <div className="flex-1" />
-          <span className="hidden sm:inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1.5 text-xs text-ink-soft" title={fr ? "Modifiable en bas du site" : "Change it in the site footer"}>{region.info.flag} {region.currency}</span>
-          <Link to="/infos#rejoindre" className="hidden sm:inline-flex md:hidden xl:inline-flex shrink-0 whitespace-nowrap items-center gap-2 rounded-full bg-[#2F6B3F] text-white text-sm font-medium px-4 py-2 hover:bg-[#265733] transition-colors"><Handshake size={15} />{fr ? "Devenir partenaire" : "Become a partner"}</Link>
+          <span className="hidden sm:inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1.5 text-xs text-ink-soft" title={fr ? "Modifiable en bas du site" : "Change it in the site footer"}>{region.info.name[lang] || region.info.name.fr} · {region.currency}</span>
+          <Link to="/infos#rejoindre" className="hidden sm:inline-flex md:hidden xl:inline-flex shrink-0 whitespace-nowrap items-center gap-2 rounded-full bg-surface text-ink ring-1 ring-line text-sm font-medium px-4 py-2 hover:ring-coffee-light transition"><Handshake size={15} />{fr ? "Devenir partenaire" : "Become a partner"}</Link>
           {isAuthenticated ? (<><NotificationBell /><AccountMenu /></>) : (<>
             <Link to="/connexion" state={{ redirectTo: location.pathname }} className="inline-flex shrink-0 whitespace-nowrap items-center rounded-full bg-ink text-cream text-sm font-medium px-4 py-2 hover:bg-coffee-dark">{fr ? "Se connecter" : "Sign in"}</Link>
           </>)}

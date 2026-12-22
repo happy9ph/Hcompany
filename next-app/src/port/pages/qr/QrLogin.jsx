@@ -1,4 +1,5 @@
 "use client";
+import BrandName from "@/components/brand/BrandName.jsx";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "@/port/router.jsx";
 import { Loader2, RefreshCw, Smartphone, CheckCircle2, ScanLine } from "lucide-react";
@@ -63,7 +64,7 @@ export default function QrLogin() {
     <main className="min-h-screen bg-cream px-5 py-10 flex items-center justify-center">
       <div className="w-full max-w-4xl grid md:grid-cols-2 gap-8 md:gap-14 items-center rounded-3xl bg-surface border border-line p-6 sm:p-10">
         <div>
-          <Link to="/" className="font-display text-lg text-ink">H-Company</Link>
+          <Link to="/" className="inline-flex text-ink"><BrandName className="text-[1.4rem]" /></Link>
           <h1 className="font-display text-3xl sm:text-4xl text-ink mt-6 mb-3 leading-tight">{t.title}</h1>
           <p className="text-ink-soft leading-relaxed mb-6">{t.lead}</p>
           <ol className="space-y-3 mb-8">

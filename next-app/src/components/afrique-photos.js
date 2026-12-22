@@ -1,5 +1,5 @@
-// Photos libres de droits (licence Unsplash : usage commercial autorisé, sans attribution obligatoire), toutes prises
-// en Afrique. Fichiers optimisés dans public/images/afrique ; crédits dans public/images/PHOTOS.md.
+// Photos libres de droits (licence Unsplash : usage commercial autorisé, sans attribution obligatoire), prises en
+// Afrique sauf food, meeting, laptop (lieu non précisé par leur auteur). Fichiers optimisés dans public/images/afrique ; crédits dans public/images/PHOTOS.md.
 // Clés historiques : tincan = échanger, ground = apprendre, hands = avancer ensemble, bus, kitchen, phone = étudier.
 export const PHOTOS = {
   tincan: { src: "/images/afrique/enfants-ensemble-senegal.jpg", w: 1200, h: 900, pos: "50% 45%" },
@@ -13,6 +13,10 @@ export const PHOTOS = {
   falls: { src: "/images/afrique/chutes-victoria-zambie.jpg", w: 1200, h: 900, pos: "50% 55%" },
   money: { src: "/images/afrique/paiement-mobile-lagos.jpg", w: 1200, h: 900, pos: "50% 40%" },
   market: { src: "/images/afrique/marche-accra-ghana.jpg", w: 1200, h: 900, pos: "70% 50%" },
+  // Accueils des services et interprétation (refonte générale de décembre 2026).
+  food: { src: "/images/afrique/riz-jollof-brochettes.jpg", w: 1400, h: 934, pos: "50% 60%" },
+  fabric: { src: "/images/afrique/tissus-wax-ghana.jpg", w: 1200, h: 801, pos: "50% 60%" },
+  meeting: { src: "/images/afrique/reunion-professionnelles.jpg", w: 1400, h: 935, pos: "60% 45%" },
   // H-Learning et U-Study (refonte de décembre 2026).
   code: { src: "/images/afrique/code-lagos-nigeria.jpg", w: 1200, h: 799, pos: "55% 45%" },
   classroom: { src: "/images/afrique/classe-port-harcourt-nigeria.jpg", w: 1200, h: 801, pos: "40% 40%" },

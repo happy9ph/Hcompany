@@ -127,5 +127,5 @@ function Form() {
 }
 
 export default function TransportBook() {
-  return <TransportAuthGate width="max-w-xl"><Form /></TransportAuthGate>;
+  return <TransportAuthGate><Form /></TransportAuthGate>;
 }

@@ -1,6 +1,7 @@
 "use client";
-import { Link, useNavigate } from "@/port/router.jsx";
+import { useNavigate } from "@/port/router.jsx";
 import { ArrowRight, Bus, ShieldCheck, Ticket, Undo2 } from "lucide-react";
+import { CtaBand, Perks, PhotoHero } from "@/components/site/SiteKit.jsx";
 import TransportLayout, { SearchForm, Spinner, useTransportUi } from "../../components/transport/Shared.jsx";
 import { useLoad, useShopMoney } from "../../data/shop.js";
 import { api } from "../../lib/api.js";
@@ -20,15 +21,10 @@ export default function TransportHome() {
 
   return (
     <TransportLayout>
-      <section className="pt-4 pb-10">
-        <p className="text-xs uppercase tracking-[0.18em] text-coffee mb-3">{h.eyebrow}</p>
-        <h1 className="font-display text-4xl sm:text-5xl text-ink max-w-3xl leading-tight">{h.title}</h1>
-        <p className="text-ink-soft mt-4 max-w-2xl">{h.lead}</p>
-        <div className="mt-8"><SearchForm onSubmit={go} /></div>
-      </section>
+      <PhotoHero photo="bus" kicker={h.eyebrow} Icon={Bus} title={h.title} lead={h.lead} dock={<SearchForm onSubmit={go} />} />
 
       <section className="py-8">
-        <h2 className="font-display text-2xl text-ink">{h.popular}</h2>
+        <h2 className="font-display text-3xl tracking-[-0.015em] text-ink">{h.popular}</h2>
         <p className="text-sm text-ink-soft mt-1 mb-5">{h.popularLead}</p>
         {loading ? <Spinner label={ui.common.loading} /> : !routes?.length ? (
           <p className="rounded-3xl border border-dashed border-line p-8 text-sm text-ink-soft">{h.noPopular}</p>
@@ -45,27 +41,9 @@ export default function TransportHome() {
         )}
       </section>
 
-      <section className="py-8 grid md:grid-cols-3 gap-4">
-        {h.trust.map((t, i) => {
-          const Icon = ICONS[i];
-          return (
-            <div key={t.t} className="rounded-3xl border border-line bg-surface p-6">
-              <Icon className="text-coffee mb-3" size={22} />
-              <p className="font-medium text-ink">{t.t}</p>
-              <p className="text-sm text-ink-soft mt-1.5">{t.d}</p>
-            </div>
-          );
-        })}
-      </section>
+      <Perks items={h.trust} icons={ICONS} label="H-Transport" className="py-8" />
 
-      <section className="mt-8 rounded-3xl bg-latte-soft p-8 sm:p-10 flex flex-col sm:flex-row sm:items-center gap-6 justify-between">
-        <div className="max-w-xl">
-          <Bus className="text-coffee mb-3" />
-          <h2 className="font-display text-2xl text-ink">{h.operatorTitle}</h2>
-          <p className="text-sm text-ink-soft mt-2">{h.operatorText}</p>
-        </div>
-        <Link to="/transport/agence" className="rounded-full bg-ink text-cream text-sm font-medium px-6 py-3.5 whitespace-nowrap self-start sm:self-auto">{h.operatorCta}</Link>
-      </section>
+      <CtaBand photo="parcel" title={h.operatorTitle} text={h.operatorText} to="/transport/agence" cta={h.operatorCta} className="mt-6" />
     </TransportLayout>
   );
 }

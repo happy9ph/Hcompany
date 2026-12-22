@@ -29,7 +29,7 @@ function CountryPick({ from, setFrom, label }) {
   return (
     <div className="flex items-center gap-2 mb-5">
       <span className="text-sm text-ink-soft">{label}</span>
-      {CC.map((c) => <button key={c} type="button" onClick={() => setFrom(c)} className={`rounded-full border px-3 py-1.5 text-sm font-semibold ${from === c ? "text-white border-transparent" : "border-line text-ink bg-surface"}`} style={from === c ? { background: NAVY } : undefined}>{FLAG[c]} {COUNTRY[c].fr}</button>)}
+      {CC.map((c) => <button key={c} type="button" onClick={() => setFrom(c)} className={`rounded-full border px-3 py-1.5 text-sm font-semibold ${from === c ? "text-cream border-transparent" : "border-line text-ink bg-surface"}`} style={from === c ? { background: NAVY } : undefined}>{COUNTRY[c].fr}</button>)}
     </div>
   );
 }
@@ -103,7 +103,7 @@ export function SendFlow({ cor, onExit, onDone, requireAuth, preset }) {
         {!preset && <CountryPick from={from} setFrom={(c) => { setFrom(c); setBenOp(""); setPayOp(""); }} label="Je pars de" />}
         <label className="block text-sm text-ink mb-1.5">Vous envoyez</label>
         <div className="flex items-center rounded-lg border-2 h-14 px-3 gap-3 bg-surface" style={{ borderColor: NAVY }}>
-          <span className="text-xl">🇺🇸</span>
+          <span className="rounded-md bg-latte-soft px-1.5 py-0.5 text-xs font-semibold text-coffee-dark">US</span>
           <input autoFocus inputMode="decimal" type="number" min="0" step="0.01" value={usd} onChange={(e) => setUsd(e.target.value)} placeholder="0" className={bare} />
           <span className="font-bold text-ink">USD</span>
         </div>
@@ -112,7 +112,7 @@ export function SendFlow({ cor, onExit, onDone, requireAuth, preset }) {
         </div>
         <label className="block text-sm text-ink mt-5 mb-1.5">Ils reçoivent</label>
         <div className="flex items-center rounded-lg border border-line h-14 px-3 gap-3 bg-surface">
-          <span className="text-xl">{FLAG[to]}</span><span className="flex-1 text-lg text-ink tabular-nums">{q ? nf(q.receive_amount, "").trim() : "—"}</span>
+          <span className="rounded-md bg-latte-soft px-1.5 py-0.5 text-xs font-semibold text-coffee-dark">{FLAG[to]}</span><span className="flex-1 text-lg text-ink tabular-nums">{q ? nf(q.receive_amount, "").trim() : "—"}</span>
           <span className="font-bold text-sm border border-line rounded px-2 py-1">{q?.receive_currency || cor?.currencies?.[to] || ""}</span>
         </div>
         {qErr && <p role="alert" className="text-sm text-red-600 mt-3">{qErr}</p>}
@@ -232,7 +232,7 @@ export function RequestFlow({ cor, onExit, requireAuth }) {
           <p className="font-bold text-3xl text-ink tabular-nums mt-1">{nf(Number(usd), "USD")}</p>
           <p className="mt-3 rounded-lg bg-latte-soft/70 px-3 py-2 text-xs break-all text-ink-soft">{link}</p>
           <div className="mt-4 flex gap-3">
-            <button onClick={() => { navigator.clipboard?.writeText(link); toast?.success?.("Lien copié"); }} className="flex-1 inline-flex items-center justify-center gap-2 rounded-full text-white font-bold h-12" style={{ background: NAVY }}><Copy size={16} />Copier le lien</button>
+            <button onClick={() => { navigator.clipboard?.writeText(link); toast?.success?.("Lien copié"); }} className="flex-1 inline-flex items-center justify-center gap-2 rounded-full text-cream font-medium h-12" style={{ background: NAVY }}><Copy size={16} />Copier le lien</button>
             <a href={`https://wa.me/?text=${encodeURIComponent(`Bonjour, voici ma demande H-Money : ${link}`)}`} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="w-12 h-12 rounded-full bg-[#25D366] text-white flex items-center justify-center"><MessageCircle size={20} /></a>
           </div>
         </div>
@@ -247,7 +247,7 @@ export function RequestFlow({ cor, onExit, requireAuth }) {
         <CountryPick from={mine} setFrom={(c) => { setMine(c); setOp(""); }} label="Je reçois en" />
         <label className="block text-sm text-ink mb-1.5">{typeA ? "Je veux recevoir exactement" : "La personne doit payer exactement"}</label>
         <div className="flex items-center rounded-lg border-2 h-14 px-3 gap-3 bg-surface" style={{ borderColor: NAVY }}>
-          <span className="text-xl">🇺🇸</span>
+          <span className="rounded-md bg-latte-soft px-1.5 py-0.5 text-xs font-semibold text-coffee-dark">US</span>
           <input autoFocus inputMode="decimal" type="number" min="0" step="0.01" value={usd} onChange={(e) => setUsd(e.target.value)} placeholder="0" className={bare} />
           <span className="font-bold text-ink">USD</span>
         </div>

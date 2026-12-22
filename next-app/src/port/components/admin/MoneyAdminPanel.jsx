@@ -26,7 +26,7 @@ function OperatorRow({ r, onSave }) {
   const save = async () => { setBusy(true); setMsg(""); try { await onSave({ country: r.country, operator: r.operator, direction: r.direction, enabled: v.enabled, pct: Number(v.pct), tiers: parseTiers(v.tiers), confirmed: v.confirmed, note: v.note }); setMsg("✓"); } catch (e) { setMsg(msgOf(e)); } finally { setBusy(false); } };
   return (
     <tr className="border-b border-line last:border-0 align-top">
-      <td className={cell}>{r.country === "ZM" ? "🇿🇲" : "🇨🇩"} <strong>{r.label}</strong><span className="block text-[11px] text-ink-faint">{r.code}</span></td>
+      <td className={cell}><span className="mr-1 rounded bg-latte-soft px-1 py-0.5 text-[10px] font-semibold text-coffee-dark">{r.country}</span><strong>{r.label}</strong><span className="block text-[11px] text-ink-faint">{r.code}</span></td>
       <td className={cell}>{r.direction === "in" ? "Encaisser" : "Verser"}</td>
       <td className={cell}><input type="checkbox" checked={v.enabled} onChange={(e) => setV({ ...v, enabled: e.target.checked })} aria-label="Actif" /></td>
       <td className={cell}><input type="number" step="0.01" min="0" value={v.pct} onChange={(e) => setV({ ...v, pct: e.target.value })} className="w-20 rounded-lg border border-line bg-cream px-2 py-1 tabular-nums" /> %</td>
@@ -146,7 +146,7 @@ export default function MoneyAdminPanel({ withAuth, api }) {
           {!tx ? <Loader2 className="animate-spin text-ink-faint" /> : (
             <div className="rounded-2xl border border-line bg-surface overflow-x-auto">
               <table className="w-full text-left"><thead><tr className="text-xs text-ink-faint border-b border-line"><th className={cell}>Code</th><th className={cell}>Type</th><th className={cell}>Sens</th><th className={cell}>Payé</th><th className={cell}>Reçu</th><th className={cell}>Statut</th><th className={cell}>Date</th></tr></thead>
-                <tbody>{tx.map((t) => <tr key={t.code} className="border-b border-line last:border-0"><td className={cell}>{t.code}{t.flagged && <span title={t.review_note} className="ml-1">🚩</span>}</td><td className={cell}>{t.kind === "send" ? "Envoi" : "Demande"}</td><td className={cell}>{t.from_country}→{t.to_country}</td><td className={`${cell} tabular-nums`}>{nf(t.total_paid, t.send_currency)}</td><td className={`${cell} tabular-nums`}>{nf(t.receive_amount, t.receive_currency)}</td><td className={cell}><StatusPill status={t.status} /></td><td className={cell}>{new Date(t.created_at).toLocaleString("fr-FR")}</td></tr>)}
+                <tbody>{tx.map((t) => <tr key={t.code} className="border-b border-line last:border-0"><td className={cell}>{t.code}{t.flagged && <span title={t.review_note} className="ml-1.5 rounded bg-red-500/10 px-1.5 py-0.5 text-[10px] font-semibold text-red-700 dark:text-red-300">Signalée</span>}</td><td className={cell}>{t.kind === "send" ? "Envoi" : "Demande"}</td><td className={cell}>{t.from_country}→{t.to_country}</td><td className={`${cell} tabular-nums`}>{nf(t.total_paid, t.send_currency)}</td><td className={`${cell} tabular-nums`}>{nf(t.receive_amount, t.receive_currency)}</td><td className={cell}><StatusPill status={t.status} /></td><td className={cell}>{new Date(t.created_at).toLocaleString("fr-FR")}</td></tr>)}
                   {!tx.length && <tr><td colSpan={7} className="p-5 text-sm text-ink-soft">Aucune transaction.</td></tr>}</tbody></table>
             </div>)}
         </div>

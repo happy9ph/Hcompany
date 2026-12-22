@@ -1,4 +1,7 @@
 "use client";
+import { SignInCard } from "@/components/site/SiteKit.jsx";
+import NavBar from "../components/layout/NavBar.jsx";
+import BrandName from "@/components/brand/BrandName.jsx";
 import { mem } from "../lib/memStore.js";
 import { useEffect, useState, useCallback } from "react";
 import { Link } from "@/port/router.jsx";
@@ -46,7 +49,7 @@ function StatusBadge({ status }) {
   const info = STATUS_LABELS[status] || { label: status, tone: "pending" };
   const toneClasses = {
     pending: "bg-amber-50 text-amber-700 border-amber-200",
-    approved: "bg-[#F1EAE0] text-coffee-dark border-coffee-light",
+    approved: "bg-latte-soft text-coffee-dark border-coffee-light",
     rejected: "bg-red-50 text-red-700 border-red-200",
   };
   return (
@@ -168,6 +171,16 @@ export default function PartnerDashboard() {
     toast.success("Demande envoyée : l'équipe H-Company va l'examiner.");
   }
 
+  // Sans session : invitation à se connecter (avant, la page restait sur son squelette de chargement).
+  if (!isLoading && !isAuthenticated) {
+    return (
+      <div className="min-h-screen bg-cream">
+        <NavBar />
+        <main className="mx-auto max-w-5xl px-4 pb-20 pt-[100px] sm:px-6"><SignInCard photo="meeting" message="Connectez-vous pour accéder à votre espace partenaire." redirectTo="/dashboard" /></main>
+      </div>
+    );
+  }
+
   if (isLoading || pageStatus === "loading") {
     return (
       <div className="min-h-screen bg-cream md:flex">
@@ -183,17 +196,6 @@ export default function PartnerDashboard() {
             <div className="lg:col-span-3"><SkeletonCard /></div>
           </div>
         </div>
-      </div>
-    );
-  }
-
-  if (!isAuthenticated) {
-    return (
-      <div className="min-h-screen bg-cream flex flex-col items-center justify-center gap-4 px-6 text-center">
-        <p className="text-ink text-lg font-medium">Connectez-vous pour accéder à votre espace partenaire.</p>
-        <Link to="/" className="text-sm underline underline-offset-4 text-ink-soft">
-          Retour à l'accueil
-        </Link>
       </div>
     );
   }
@@ -218,7 +220,7 @@ export default function PartnerDashboard() {
     return (
       <div className="min-h-screen bg-cream">
         <header className="border-b border-line px-6 py-5 flex items-center justify-between">
-          <Link to="/" className="font-display text-xl text-ink">H-Company</Link>
+          <Link to="/" className="inline-flex text-ink"><BrandName className="text-[1.4rem]" /></Link>
           <button onClick={signOut} className="text-sm text-ink-soft hover:text-ink">Se déconnecter</button>
         </header>
         <main className="max-w-2xl mx-auto px-6 py-16">
@@ -264,7 +266,7 @@ export default function PartnerDashboard() {
     return (
       <div className="min-h-screen bg-cream">
         <header className="border-b border-line px-6 py-5 flex items-center justify-between">
-          <Link to="/" className="font-display text-xl text-ink">H-Company</Link>
+          <Link to="/" className="inline-flex text-ink"><BrandName className="text-[1.4rem]" /></Link>
           <button onClick={signOut} className="text-sm text-ink-soft hover:text-ink">Se déconnecter</button>
         </header>
         <main className="max-w-2xl mx-auto px-6 py-16 text-center">
@@ -306,7 +308,7 @@ export default function PartnerDashboard() {
     <div className="min-h-screen bg-cream md:flex" style={accent ? { "--partner-accent": accent } : undefined}>
       {splash && (
         <div className="fixed inset-0 z-[600] bg-ink-fixed text-cream-fixed flex flex-col items-center justify-center gap-3 animate-pulse" role="status" aria-live="polite">
-          <p className="font-display italic text-4xl sm:text-5xl text-center px-6">{brandName || application.company}</p>
+          <p className="font-display text-4xl sm:text-5xl text-center px-6">{brandName || application.company}</p>
           <p className="text-xs tracking-[0.3em] uppercase text-cream-fixed/50">{hub?.branding?.tagline || "Espace partenaire"}</p>
         </div>
       )}
@@ -316,7 +318,7 @@ export default function PartnerDashboard() {
         {/* Barre mobile : la sidebar est cachée sous md, on remplace par des onglets horizontaux */}
         <header className="md:hidden sticky top-0 z-10 bg-cream/95 backdrop-blur-sm border-b border-line">
           <div className="flex items-center justify-between px-4 py-4">
-            <Link to="/" className="font-display text-lg text-ink">H-Company</Link>
+            <Link to="/" className="inline-flex text-ink"><BrandName className="text-[1.4rem]" /></Link>
             <div className="flex items-center gap-1"><NotificationBell /><AccountMenu onPartner={false} /></div>
           </div>
           <div className="flex px-2 pb-2 gap-1 overflow-x-auto">

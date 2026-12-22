@@ -1,4 +1,6 @@
 "use client";
+import BrandName from "@/components/brand/BrandName.jsx";
+import { Photo } from "@/components/site/SiteKit.jsx";
 import { motion } from "framer-motion";
 import { Link } from "@/port/router.jsx";
 
@@ -12,9 +14,7 @@ export default function AuthLayout({ children, visual }) {
   return (
     <main className="min-h-screen grid lg:grid-cols-2 bg-cream">
       <div className="flex flex-col justify-center px-6 sm:px-12 lg:px-20 py-16">
-        <Link to="/" className="font-display text-2xl text-ink mb-12 inline-block w-fit">
-          H-Company
-        </Link>
+        <Link to="/" className="mb-12 inline-flex w-fit text-[1.6rem] text-ink"><BrandName /></Link>
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
@@ -25,19 +25,10 @@ export default function AuthLayout({ children, visual }) {
         </motion.div>
       </div>
 
-      <div className="hidden lg:block relative bg-ink overflow-hidden" aria-hidden="true">
-        <div
-          className="absolute inset-0 opacity-90"
-          style={{ background: "radial-gradient(circle at 30% 20%, #4A3020 0%, #1E1A17 70%)" }}
-        />
-        {/* Motif de points en fond, décoratif uniquement */}
-        <svg className="absolute inset-0 w-full h-full opacity-[0.07]" aria-hidden="true">
-          <pattern id="auth-dots" width="28" height="28" patternUnits="userSpaceOnUse">
-            <circle cx="2" cy="2" r="1.4" fill="#C89A3D" />
-          </pattern>
-          <rect width="100%" height="100%" fill="url(#auth-dots)" />
-        </svg>
-        <div className="relative h-full flex items-center justify-center p-16">{visual}</div>
+      <div className="relative m-4 hidden overflow-hidden rounded-[2rem] bg-ink-fixed lg:block" aria-hidden="true">
+        <Photo name="money" eager className="absolute inset-0 h-full w-full" />
+        <div className="absolute inset-0 bg-gradient-to-t from-ink-fixed/95 via-ink-fixed/40 to-ink-fixed/10" />
+        <div className="relative flex h-full items-end justify-center p-12">{visual}</div>
       </div>
     </main>
   );

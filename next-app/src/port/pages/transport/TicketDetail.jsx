@@ -135,5 +135,5 @@ function Detail() {
 }
 
 export default function TicketDetail() {
-  return <TransportAuthGate width="max-w-3xl"><Detail /></TransportAuthGate>;
+  return <TransportAuthGate><Detail /></TransportAuthGate>;
 }

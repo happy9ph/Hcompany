@@ -1,9 +1,9 @@
 "use client";
 import { Link } from "@/port/router.jsx";
-import { ArrowUp, Languages, Moon, Sun } from "lucide-react";
+import { ArrowUp, Languages, MapPin, Moon, Sun } from "lucide-react";
 import { useLanguage } from "../../context/LanguageContext.jsx";
 import { useTheme } from "../../context/ThemeContext.jsx";
-import Logo from "../ui/Logo.jsx";
+import BrandName from "@/components/brand/BrandName.jsx";
 import { REGION_LIST, useRegion } from "../../context/RegionContext.jsx";
 
 // Icônes de marques (SVG 24×24, une seule couleur héritée du texte).
@@ -25,13 +25,13 @@ const SOCIALS = [
 
 const COPY = {
   fr: {
-    help: "Aide et contact", join: "Devenir partenaire", host: "Devenir hôte", sell: "Vendre en ligne", resto: "Ajouter mon restaurant", signup: "Créer un compte",
+    help: "Aide et contact", join: "Devenir partenaire", host: "Devenir hôte", sell: "Vendre en ligne", resto: "Ajouter mon restaurant", signup: "Connexion ou inscription",
     bus: "Transport · Bus", parcel: "Transport · Colis", lodge: "Logement", food: "Restaurants", learn: "Formations", shop: "Shopping", about: "À propos",
     privacy: "Confidentialité", terms: "Conditions d'utilisation", rights: "Tous droits réservés.", top: "Haut de page",
     language: "Langue", theme: "Thème", light: "Clair", dark: "Sombre", country: "Pays", currency: "Devise", social: "Réseaux sociaux", links: "Liens du pied de page",
   },
   en: {
-    help: "Help and contact", join: "Become a partner", host: "Become a host", sell: "Sell online", resto: "Add your restaurant", signup: "Create an account",
+    help: "Help and contact", join: "Become a partner", host: "Become a host", sell: "Sell online", resto: "Add your restaurant", signup: "Sign in or sign up",
     bus: "Transport · Bus", parcel: "Transport · Parcels", lodge: "Lodging", food: "Restaurants", learn: "Courses", shop: "Shopping", about: "About",
     privacy: "Privacy", terms: "Terms of service", rights: "All rights reserved.", top: "Back to top",
     language: "Language", theme: "Theme", light: "Light", dark: "Dark", country: "Country", currency: "Currency", social: "Social media", links: "Footer links",
@@ -69,8 +69,7 @@ export default function Footer() {
         {/* Haut : logo à gauche, deux colonnes de liens à droite (sans titres) */}
         <div className="grid gap-10 lg:grid-cols-2">
           <Link to="/" className="inline-flex items-center gap-2.5 self-start" aria-label="H-Company">
-            <Logo size={30} />
-            <span className="font-display italic text-3xl">H-Company</span>
+            <BrandName className="text-[2rem]" />
           </Link>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 lg:pl-8" role="navigation" aria-label={c.links}>
             <ul>
@@ -79,7 +78,7 @@ export default function Footer() {
               <li><FootLink to="/logement/hote">{c.host}</FootLink></li>
               <li><FootLink to="/shopping/vendre">{c.sell}</FootLink></li>
               <li><FootLink to="/restaurant/pro">{c.resto}</FootLink></li>
-              <li><FootLink to="/creer-un-compte">{c.signup}</FootLink></li>
+              <li><FootLink to="/connexion">{c.signup}</FootLink></li>
             </ul>
             <ul>
               <li><FootLink to="/h/restaurant">{c.food}</FootLink></li>
@@ -100,7 +99,7 @@ export default function Footer() {
             <SegBtn active={lang === "en"} onClick={() => switchLanguage("en")} label="English">EN</SegBtn>
           </Segmented>
           <label className="inline-flex items-center gap-2 rounded-full bg-latte-soft pl-3.5 pr-2.5 py-1.5">
-            <span aria-hidden="true">{region.info.flag}</span>
+            <MapPin size={13} aria-hidden="true" className="text-coffee" />
             <span className="sr-only">{c.country}</span>
             <select value={region.country} onChange={(e) => region.setCountry(e.target.value)} className={`${selectCls} max-w-[9rem]`}>
               {REGION_LIST.map((r) => <option key={r.code} value={r.code}>{r.name[lang] || r.name.fr}</option>)}

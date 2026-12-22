@@ -71,7 +71,7 @@ export default function LogementMap() {
     return [c[0] + Math.sin((a * Math.PI) / 180) * r, c[1] + Math.cos((a * Math.PI) / 180) * r];
   };
   const located = items.map((p) => ({ p, pos: spot(p) })).filter((x) => x.pos).map((x) => ({ ...x.p, latitude: x.pos[0], longitude: x.pos[1] }));
-  const markers = useMemo(() => located.map((p) => ({ id: String(p.id), lat: p.latitude, lng: p.longitude, label: price(p), emoji: "🏠", active: sel?.id === p.id })), [located.length, sel, money]); // eslint-disable-line react-hooks/exhaustive-deps
+  const markers = useMemo(() => located.map((p) => ({ id: String(p.id), lat: p.latitude, lng: p.longitude, label: price(p), active: sel?.id === p.id })), [located.length, sel, money]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <div className="max-w-[1500px] mx-auto px-4 sm:px-6 pt-5">
@@ -88,7 +88,7 @@ export default function LogementMap() {
         {!loading && !items.length && <div className="absolute inset-x-4 top-4"><Empty>Aucun logement pour le moment.</Empty></div>}
 
         {!help && (
-          <button onClick={(e) => { e.stopPropagation(); setHelp(true); }} className="absolute top-3 left-3 z-10 inline-flex items-center gap-1.5 rounded-full bg-white/95 text-ink text-xs font-medium px-3 py-2 shadow-md hover:bg-white">
+          <button onClick={(e) => { e.stopPropagation(); setHelp(true); }} className="absolute top-3 left-3 z-10 inline-flex items-center gap-1.5 rounded-full bg-white/95 text-ink-fixed text-xs font-medium px-3 py-2 shadow-md hover:bg-white">
             <HelpCircle size={14} /> Comment ça marche ?
           </button>
         )}
@@ -99,9 +99,9 @@ export default function LogementMap() {
             <button onClick={() => setSel(null)} aria-label="Fermer la fiche" className="absolute top-2 right-2 z-10 w-8 h-8 rounded-full bg-black/55 text-white flex items-center justify-center hover:bg-black/75"><X size={15} /></button>
             <LodgeImage path={sel.image} alt={sel.title} ratio="aspect-[16/6] sm:aspect-[16/8]" />
             <div className="p-4">
-              <p className="font-medium leading-snug">{sel.title}{sel.is_featured && <span className="ml-2 align-middle rounded-full bg-[#C89A3D]/20 text-[#8a6a1f] text-[0.65rem] font-semibold px-2 py-0.5">Recommandé</span>}</p>
+              <p className="font-medium leading-snug">{sel.title}{sel.is_featured && <span className="ml-2 align-middle rounded-full bg-latte-soft text-coffee-dark text-[0.65rem] font-semibold px-2 py-0.5">Recommandé</span>}</p>
               <p className="text-xs text-ink-soft mt-0.5">{sel.city}{sel.area ? ` · ${sel.area}` : ""} · {sel.bedrooms} ch.</p>
-              <p className="mt-2 flex items-center gap-2 text-sm"><b>{price(sel)}</b>{sel.price_per_night > 0 && <span className="text-xs text-ink-faint">/ nuit</span>}{sel.rating_count > 0 && <span className="inline-flex items-center gap-0.5 text-xs"><Star size={11} className="text-[#C89A3D]" fill="currentColor" />{sel.rating_avg.toFixed(1)}</span>}</p>
+              <p className="mt-2 flex items-center gap-2 text-sm"><b>{price(sel)}</b>{sel.price_per_night > 0 && <span className="text-xs text-ink-faint">/ nuit</span>}{sel.rating_count > 0 && <span className="inline-flex items-center gap-0.5 text-xs"><Star size={11} className="text-[color:var(--sl-accent-dark)]" fill="currentColor" />{sel.rating_avg.toFixed(1)}</span>}</p>
               <div className="mt-3 flex gap-2">
                 <button onClick={() => setTour(sel)} className="flex-1 rounded-full border border-line text-sm py-2.5 hover:bg-latte-soft">Visite 3D</button>
                 <Link to={`/logement/s/${sel.slug}`} className="flex-1 text-center rounded-full bg-ink text-cream text-sm font-medium py-2.5">Voir et réserver</Link>

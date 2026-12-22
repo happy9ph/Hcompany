@@ -5,7 +5,7 @@ import { ArrowUpRight, Megaphone, Minus } from "lucide-react";
 import { api } from "../../lib/api.js";
 import { consent } from "../../lib/memStore.js";
 
-const THEME = { coffee: "linear-gradient(135deg,#4A3020,#2A1A10)", gold: "linear-gradient(135deg,#D9B05A,#B8862C)", ink: "linear-gradient(135deg,#2A1A10,#120A05)", cream: "linear-gradient(135deg,#F3E9D6,#E4D3B3)" };
+const THEME = { coffee: "var(--color-coffee)", gold: "var(--color-latte)", ink: "var(--color-ink)", cream: "var(--color-latte-light)" };
 const SHOW_ON = ["/shopping", "/transport", "/logement", "/restaurant", "/tourisme", "/formations", "/interpretation", "/money"];
 const REAPPEAR_MS = 45000; // une pub réduite revient d'elle-même, avec l'annonce suivante
 const FIRST_MS = 1200;
@@ -49,9 +49,18 @@ export default function FloatingPromo() {
     setOpen(false); setReady(false); setIdx(0);
     if (!eligible || !answered) return undefined;
     let on = true, t;
-    api.promos.serve(placement, 6).then((rows) => on && setAds(rows.length ? rows : HOUSE)).catch(() => on && setAds(HOUSE)).finally(() => { t = setTimeout(() => on && (setReady(true), setOpen(true)), FIRST_MS); });
+    api.promos.serve(placement, 6).then((rows) => on && setAds(rows.length ? rows : HOUSE)).catch(() => on && setAds(HOUSE)).finally(() => { t = setTimeout(() => on && setReady(true), FIRST_MS); });
     return () => { on = false; clearTimeout(t); };
   }, [eligible, placement, answered]);
+
+  // L'ouverture du service (photo + recherche) reste libre : l'annonce se déploie une fois la personne descendue dans la page.
+  useEffect(() => {
+    if (!ready) return undefined;
+    const on = () => { if (window.scrollY > 420) { setOpen(true); window.removeEventListener("scroll", on); } };
+    on();
+    window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
+  }, [ready]);
 
   // mobile : l'annonce est une barre fine ancrée en bas (jamais par-dessus le contenu) ; la page réserve sa hauteur
   const [mobile, setMobile] = useState(() => typeof window !== "undefined" && !!window.matchMedia?.("(max-width: 639px)").matches);
@@ -77,7 +86,7 @@ export default function FloatingPromo() {
   // réduite → revient après un moment, avec la pub suivante
   useEffect(() => {
     if (!ready || open || !ads.length) return undefined;
-    const t = setTimeout(() => { setIdx((i) => (i + 1) % ads.length); setOpen(true); }, REAPPEAR_MS);
+    const t = setTimeout(() => { setIdx((i) => (i + 1) % ads.length); setOpen(window.scrollY > 420); }, REAPPEAR_MS);
     return () => clearTimeout(t);
   }, [ready, open, ads.length]);
 
@@ -94,6 +103,7 @@ export default function FloatingPromo() {
       <span aria-hidden="true" className="absolute inset-y-0 left-0 w-1.5 rounded-l-2xl" style={{ background: accent }} />
       <span className="flex items-start gap-3 pl-2">
         <span className="min-w-0 flex-1">
+          <span className="mb-1 block text-[11px] font-medium text-ink-faint">{ad.sponsored ? "Sponsorisé" : "H-Company"}</span>
           <span className="block text-[15px] font-semibold leading-snug text-ink pr-7">{ad.title}</span>
           {ad.body && <span className="hidden sm:block text-xs text-ink-soft mt-1 line-clamp-2">{ad.body}</span>}
           <span className="mt-2 sm:mt-3 inline-flex items-center gap-1.5 rounded-full bg-ink text-cream text-xs font-semibold px-4 py-2">{ad.cta_label}<ArrowUpRight size={12} /></span>
@@ -113,23 +123,22 @@ export default function FloatingPromo() {
           {ext
             ? <a href={ad.link} target="_blank" rel="noopener noreferrer sponsored" onClick={click} className="flex min-w-0 flex-1 items-center gap-3"><AdLine ad={ad} /></a>
             : <Link to={ad.link} onClick={click} className="flex min-w-0 flex-1 items-center gap-3"><AdLine ad={ad} /></Link>}
-          <button onClick={() => setOpen(false)} aria-label="Réduire la publicité" className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/10 text-ink flex items-center justify-center"><Minus size={14} /></button>
+          <button onClick={() => setOpen(false)} aria-label="Réduire la publicité" className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-latte-soft text-ink flex items-center justify-center"><Minus size={14} /></button>
         </div>
       </aside>
     </>
   );
   if (!open) return (
-    <button onClick={() => setOpen(true)} aria-label="Afficher la publicité" className={`${pos} left-3 sm:left-auto sm:right-24 inline-flex items-center gap-2 rounded-full bg-surface border border-line shadow-lg px-3.5 py-2 text-xs text-ink-soft hover:text-ink`}><Megaphone size={14} className="text-[#C89A3D]" />{ad.sponsored ? "Sponsorisé" : "H-Company"}</button>
+    <button onClick={() => setOpen(true)} aria-label="Afficher la publicité" className={`${pos} left-3 sm:left-auto sm:right-24 inline-flex items-center gap-2 rounded-full bg-surface border border-line shadow-lg px-3.5 py-2 text-xs text-ink-soft hover:text-ink`}><Megaphone size={14} className="text-coffee" />{ad.sponsored ? "Sponsorisé" : "H-Company"}</button>
   );
   return (
     <aside aria-label="Publicité" role="complementary" className={`${pos} right-3 left-3 sm:left-auto sm:right-24 sm:w-80 animate-[hcfloat_.35s_ease-out]`}>
       <style>{"@keyframes hcfloat{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}"}</style>
       <div className="relative">
-        <p className="absolute -top-2 left-3 z-10 rounded-full bg-surface border border-line text-[9px] uppercase tracking-widest text-ink-faint px-2 py-0.5">{ad.sponsored ? "Sponsorisé" : "H-Company"}</p>
         {ext
           ? <a href={ad.link} target="_blank" rel="noopener noreferrer sponsored" onClick={click} className={cls}>{body}</a>
           : <Link to={ad.link} onClick={click} className={cls}>{body}</Link>}
-        <button onClick={() => setOpen(false)} aria-label="Réduire la publicité" className="absolute top-2 right-2 w-7 h-7 rounded-full bg-black/35 text-white flex items-center justify-center hover:bg-black/55"><Minus size={14} /></button>
+        <button onClick={() => setOpen(false)} aria-label="Réduire la publicité" className="absolute top-2 right-2 w-7 h-7 rounded-full bg-latte-soft text-ink flex items-center justify-center hover:bg-latte-light"><Minus size={14} /></button>
       </div>
     </aside>
   );

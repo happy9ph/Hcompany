@@ -1,7 +1,9 @@
 "use client";
+import { PhotoHero } from "@/components/site/SiteKit.jsx";
+import BrandName from "@/components/brand/BrandName.jsx";
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "@/port/router.jsx";
-import { Loader2, Paperclip, ShieldCheck } from "lucide-react";
+import { Handshake, Loader2, Paperclip, ShieldCheck } from "lucide-react";
 import { api } from "../lib/api.js";
 import { useUser } from "../context/Usercontext.jsx";
 import { useToast } from "../context/ToastContext.jsx";
@@ -56,10 +58,7 @@ export default function PartnerApply() {
   else if (!isAuthenticated) body = (
     <div className="text-center">
       <p className="text-ink-soft mb-6">Ce lien est réservé à <strong className="text-ink">{invite.email}</strong>. Connectez-vous (ou créez un compte) avec cette adresse pour continuer.</p>
-      <div className="flex flex-col sm:flex-row gap-3 justify-center">
-        <Link to="/connexion" state={{ redirectTo: here }} className="rounded-full bg-ink text-cream text-sm font-medium px-6 py-3">Se connecter</Link>
-        <Link to="/creer-un-compte" state={{ redirectTo: here }} className="rounded-full border border-line text-ink text-sm font-medium px-6 py-3">Créer un compte</Link>
-      </div>
+      <Link to="/connexion" state={{ redirectTo: here }} className="inline-block rounded-full bg-ink text-cream text-sm font-medium px-6 py-3.5">Se connecter</Link>
     </div>
   );
   else if (user?.email?.toLowerCase() !== invite.email.toLowerCase()) body = <p className="text-center text-ink-soft">Ce lien est réservé à <strong className="text-ink">{invite.email}</strong>, mais vous êtes connecté avec {user?.email}. Déconnectez-vous puis revenez sur ce lien.</p>;
@@ -88,13 +87,12 @@ export default function PartnerApply() {
   );
 
   return (
-    <div className="min-h-screen bg-cream px-5 py-12">
-      <div className="max-w-xl mx-auto">
-        <Link to="/" className="font-display text-xl text-ink">H-Company</Link>
-        <h1 className="font-display text-3xl text-ink mt-8 mb-2">Demande de partenariat</h1>
-        <p className="text-sm text-ink-soft mb-8">Un seul formulaire. Après validation, vous recevez votre code partenaire et votre mot de passe, et vous gérez tout depuis un seul dashboard.</p>
-        <div className="rounded-2xl border border-line bg-surface p-6 sm:p-8">{body}</div>
-      </div>
+    <div className="min-h-screen bg-cream">
+      <main className="mx-auto max-w-content px-4 pb-20 pt-6 sm:px-6">
+        <Link to="/" className="mb-6 inline-flex text-[1.4rem] text-ink"><BrandName /></Link>
+        <PhotoHero compact photo="meeting" kicker="Partenaires" Icon={Handshake} title="Demande de partenariat" lead="Un seul formulaire. Après validation, vous recevez votre code partenaire et votre mot de passe, et vous gérez tout depuis un seul dashboard." className="!mb-8" />
+        <div className="mx-auto max-w-2xl rounded-[2rem] bg-surface p-6 ring-1 ring-line sm:p-10">{body}</div>
+      </main>
     </div>
   );
 }

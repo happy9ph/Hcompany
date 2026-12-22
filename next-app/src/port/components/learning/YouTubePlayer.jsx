@@ -81,7 +81,7 @@ export default function YouTubePlayer({ videoId, startAt = 0, onEnded, onProgres
   }, [videoId]);
 
   return (
-    <div className="relative w-full aspect-video rounded-2xl overflow-hidden bg-black shadow-[0_30px_60px_-30px_rgba(30,26,23,0.6)]">
+    <div className="relative w-full aspect-video rounded-2xl overflow-hidden bg-black shadow-[0_30px_60px_-30px_rgba(17,27,39,0.6)]">
       {fallback ? (
         <>
           <iframe

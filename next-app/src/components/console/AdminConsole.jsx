@@ -1,4 +1,5 @@
 "use client";
+import BrandName from "@/components/brand/BrandName.jsx";
 import LocalLink from "@/components/LocalLink.jsx";
 // Console d'administration — aperçu de conception « bleu ardoise » (données fictives, aucune action).
 // La vraie page /admin (composants portés de Vite, verrou AdminConfirmGate) reste inchangée ; elle reçoit seulement la palette.
@@ -8,7 +9,6 @@ import {
   UtensilsCrossed, Mountain, GraduationCap, ShieldCheck, Search, Bell, Menu, X, Download, RefreshCw, Inbox, CheckCircle2,
   Timer, Percent, ArrowRight, ChevronRight, LogOut,
 } from "lucide-react";
-import Logo from "@/components/brand/Logo.jsx";
 import ThemeToggle from "@/components/layout/ThemeToggle.jsx";
 import { Card, Kpi, BarChart, Status, Avatar, PreviewBar, styles as s, cx } from "./widgets.jsx";
 
@@ -48,7 +48,7 @@ function Sidebar({ view, setView, onClose }) {
   return (
     <div className="flex h-full flex-col">
       <div className="flex h-14 shrink-0 items-center justify-between border-b border-white/10 px-4">
-        <LocalLink href="/" className="flex items-center gap-2.5"><Logo size={28} /><span className="text-[1.05rem] font-semibold tracking-tight">H-Company</span><span className="rounded-md bg-white/10 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white/70">Admin</span></LocalLink>
+        <LocalLink href="/" className="flex items-center gap-2.5"><BrandName className="text-xl" /><span className="rounded-md bg-white/10 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white/70">Admin</span></LocalLink>
         {onClose && <button type="button" onClick={onClose} aria-label="Fermer le menu" className="grid h-9 w-9 place-items-center rounded-lg text-white/70 hover:bg-white/10"><X size={18} /></button>}
       </div>
       <nav aria-label="Navigation admin" className="flex-1 space-y-6 overflow-y-auto px-3 py-5">

@@ -1,13 +1,12 @@
 "use client";
-import { Link } from "@/port/router.jsx";
-import { ArrowLeft } from "lucide-react";
+import { PhotoHero } from "@/components/site/SiteKit.jsx";
 import NavBar from "../components/layout/NavBar.jsx";
 import Footer from "../components/layout/Footer.jsx";
 
 function Section({ title, children }) {
   return (
     <div className="mb-10">
-      <h2 className="font-display text-xl text-ink mb-3">{title}</h2>
+      <h2 className="font-display text-2xl tracking-[-0.01em] text-ink mb-3">{title}</h2>
       <div className="text-stone leading-relaxed space-y-3">{children}</div>
     </div>
   );
@@ -17,14 +16,9 @@ export default function PrivacyPolicy() {
   return (
     <div className="min-h-screen bg-cream">
       <NavBar />
-      <div className="px-6 pt-32 pb-24 max-w-2xl mx-auto">
-        <Link to="/" className="inline-flex items-center gap-1.5 text-sm text-ink-soft hover:text-ink mb-8 transition-colors">
-          <ArrowLeft size={14} />
-          Retour à l'accueil
-        </Link>
-
-        <h1 className="font-display italic text-3xl text-ink mb-2">Politique de confidentialité</h1>
-        <p className="text-sm text-ink-faint mb-12">Dernière mise à jour : {new Date().toLocaleDateString("fr-FR", { year: "numeric", month: "long" })}</p>
+      <div className="mx-auto max-w-content px-4 pb-24 pt-[92px] sm:px-6">
+        <PhotoHero compact photo="laptop" kicker="Vos données" title="Politique de confidentialité" lead={`Dernière mise à jour : ${new Date().toLocaleDateString("fr-FR", { year: "numeric", month: "long" })}`} className="!mb-8" />
+        <article className="mx-auto max-w-3xl rounded-[2rem] bg-surface p-7 ring-1 ring-line sm:p-12 [&>div:last-child]:mb-0">
 
         <Section title="Ce que nous collectons">
           <p>
@@ -84,6 +78,7 @@ export default function PrivacyPolicy() {
             </a>.
           </p>
         </Section>
+        </article>
       </div>
       <Footer />
     </div>

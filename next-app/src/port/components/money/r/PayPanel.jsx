@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Link } from "@/port/router.jsx";
 import { ShieldCheck } from "lucide-react";
 import PhoneField from "../PhoneField.jsx";
-import { COUNTRY, FLAG, nf } from "../parts.jsx";
+import { COUNTRY, nf } from "../parts.jsx";
 import { NAVY, OpRow, Primary, Row } from "./ui.jsx";
 
 /** Écran de paiement d'une demande ou d'une facture : la personne choisit son opérateur, saisit son numéro et paie. */
@@ -23,7 +23,7 @@ export default function PayPanel({ head, amount, sub, children, q, payCountry, o
               <div className="rounded-xl bg-latte-soft/70 p-4 text-sm">
                 <Row k="Frais H-Money" v={nf(q.fee, q.send_currency)} />
                 <div className="border-t border-line my-2" />
-                <Row k={`Vous payez (${FLAG[payCountry]} ${COUNTRY[payCountry]?.fr})`} v={nf(q.total_paid, q.send_currency)} strong />
+                <Row k={`Vous payez (${COUNTRY[payCountry]?.fr})`} v={nf(q.total_paid, q.send_currency)} strong />
               </div>
               <h3 className="font-bold text-ink mt-6 mb-3">Payer avec</h3>
               <div role="radiogroup" className="space-y-3">{ops.map((o) => <OpRow key={o.key} op={o.key} label={o.label} selected={opKey === o.key} onClick={() => setOp(o.key)} />)}</div>

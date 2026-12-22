@@ -27,7 +27,7 @@ export default function ColisMap() {
       const a = coordOf(t.origin), b = coordOf(t.destination); if (!a || !b) return;
       const on = sel?.id === t.id;
       ls.push({ id: `t${t.id}`, from: a, to: b, active: on });
-      [[t.origin, a], [t.destination, b]].forEach(([n, c]) => { const p = m.get(n); m.set(n, { id: n, lat: c[0], lng: c[1], label: n, emoji: "📦", active: p?.active || (on && (sel.origin === n || sel.destination === n)) }); });
+      [[t.origin, a], [t.destination, b]].forEach(([n, c]) => { const p = m.get(n); m.set(n, { id: n, lat: c[0], lng: c[1], label: n, active: p?.active || (on && (sel.origin === n || sel.destination === n)) }); });
     });
     return { markers: [...m.values()], lines: ls };
   }, [trips, sel]);
@@ -45,7 +45,7 @@ export default function ColisMap() {
         {tracked && <p className="text-sm mt-2 text-ink-soft">Statut : <b className="text-ink">{tracked.status}</b>{tracked.current_location ? ` · ${tracked.current_location}` : ""}</p>}
       </form>
       {loading ? <Skel /> : !trips?.length ? <Empty>Aucun trajet de fret pour le moment.</Empty> : trips.map((t) => (
-        <div key={t.id} className={`rounded-2xl border bg-surface p-4 ${sel?.id === t.id ? "border-[#C89A3D]" : "border-line"}`}>
+        <div key={t.id} className={`rounded-2xl border bg-surface p-4 ${sel?.id === t.id ? "border-coffee" : "border-line"}`}>
           <button onClick={() => setSel(t)} className="w-full text-left">
             <p className="font-medium flex items-center gap-2">{t.origin}<ArrowRight size={14} className="text-ink-faint" />{t.destination}</p>
             <p className="text-xs text-ink-soft mt-1">{fmtDay(t.departure_at)} · {fmtTime(t.departure_at)} · {t.operator_name}</p>

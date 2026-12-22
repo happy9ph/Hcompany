@@ -1,7 +1,8 @@
 "use client";
 import { useState } from "react";
 import { Link, useNavigate } from "@/port/router.jsx";
-import { Package, Search, Truck } from "lucide-react";
+import { MoveRight, Package, Search, Truck } from "lucide-react";
+import { PhotoHero } from "@/components/site/SiteKit.jsx";
 import TransportLayout, { BusyButton, Card, EmptyState, ErrorState, Field, Spinner, StatusPill, inputCls, useTransportMeta, useTransportUi } from "../../components/transport/Shared.jsx";
 import { useCargoUi } from "../../i18n/cargoUi.js";
 import { useLoad, useShopMoney } from "../../data/shop.js";
@@ -16,7 +17,7 @@ export function TripRow({ trip, money, c, lang }) {
     <Card className="flex flex-wrap items-center gap-4">
       <span className="w-12 h-12 rounded-2xl bg-latte-soft text-coffee flex items-center justify-center shrink-0"><Truck size={22} /></span>
       <div className="min-w-0 flex-1">
-        <p className="font-medium text-ink">{trip.origin} → {trip.destination}</p>
+        <p className="font-medium text-ink">{trip.origin} <MoveRight size={14} aria-hidden="true" className="inline text-ink-faint" /> {trip.destination}</p>
         <p className="text-xs text-ink-soft">{k} · {c.cap(trip.vehicle.capacity_kg, trip.vehicle.capacity_m3)}{trip.vehicle.refrigerated ? ` · ${c.cold}` : ""} · {trip.operator_name}</p>
         <p className="text-xs text-ink-faint capitalize">{c.departs} {fmtDateTime(trip.departure_at, lang)} · {Math.round(trip.kg_left)} {c.kgLeft}</p>
       </div>
@@ -51,14 +52,15 @@ export default function CargoHome() {
   const set = (k) => (e) => setQ((s) => ({ ...s, [k]: e.target.value }));
   return (
     <TransportLayout>
-      <div className="mb-8"><h1 className="font-display text-4xl text-ink mb-2">{c.title}</h1><p className="text-ink-soft max-w-2xl">{c.lead}</p></div>
-      <form onSubmit={(e) => { e.preventDefault(); setApplied(q); }} className="rounded-3xl border border-line bg-surface p-5 grid sm:grid-cols-4 gap-3 items-end mb-8">
-        <Field label={c.from}><input list="cg-cities" className={inputCls} value={q.origin} onChange={set("origin")} /></Field>
-        <Field label={c.to}><input list="cg-cities" className={inputCls} value={q.destination} onChange={set("destination")} /></Field>
-        <Field label={c.kind}><select className={inputCls} value={q.kind} onChange={set("kind")}><option value="">{c.allKinds}</option>{(meta?.kinds || []).map((k) => <option key={k.key} value={k.key}>{c.kinds[k.key] || k.key}</option>)}</select></Field>
-        <button className="rounded-full bg-ink text-cream text-sm font-medium px-6 py-3 inline-flex items-center justify-center gap-2"><Search size={16} />{c.search}</button>
-        <datalist id="cg-cities">{cities.map((x) => <option key={x} value={x} />)}</datalist>
-      </form>
+      <PhotoHero photo="parcel" kicker="H-Colis" Icon={Package} title={c.title} lead={c.lead} dock={(
+        <form onSubmit={(e) => { e.preventDefault(); setApplied(q); }} className="rounded-3xl border border-line bg-surface p-5 grid sm:grid-cols-4 gap-3 items-end">
+          <Field label={c.from}><input list="cg-cities" className={inputCls} value={q.origin} onChange={set("origin")} /></Field>
+          <Field label={c.to}><input list="cg-cities" className={inputCls} value={q.destination} onChange={set("destination")} /></Field>
+          <Field label={c.kind}><select className={inputCls} value={q.kind} onChange={set("kind")}><option value="">{c.allKinds}</option>{(meta?.kinds || []).map((k) => <option key={k.key} value={k.key}>{c.kinds[k.key] || k.key}</option>)}</select></Field>
+          <button className="rounded-full bg-ink text-cream text-sm font-medium px-6 py-3 inline-flex items-center justify-center gap-2"><Search size={16} />{c.search}</button>
+          <datalist id="cg-cities">{cities.map((x) => <option key={x} value={x} />)}</datalist>
+        </form>
+      )} />
       <div className="grid lg:grid-cols-[1fr_340px] gap-8 items-start">
         <div className="space-y-3">
           {loading ? <Spinner label={ui.common.loading} /> : error ? <ErrorState onRetry={reload} /> : !data?.length ? <EmptyState icon={Package} title={c.none} hint={c.noneHint} /> : (
@@ -75,7 +77,7 @@ export default function CargoHome() {
             {trErr && <p role="alert" className="text-xs text-red-600 mt-2">{trErr}</p>}
             {tracked && (
               <div className="mt-4 text-sm">
-                <p className="text-ink font-medium">{tracked.origin} → {tracked.destination} <StatusPill status={tracked.status} /></p>
+                <p className="text-ink font-medium">{tracked.origin} <MoveRight size={14} aria-hidden="true" className="inline text-ink-faint" /> {tracked.destination} <StatusPill status={tracked.status} /></p>
                 {tracked.current_location && <p className="text-xs text-ink-soft mt-1">{c.mine.where} : {tracked.current_location}</p>}
                 <ol className="mt-3 border-l border-line pl-4 space-y-2">{(tracked.events || []).map((ev, i) => <li key={i} className="text-xs"><span className="text-ink">{ev.label}</span><span className="block text-ink-faint">{fmtDateTime(ev.created_at, lang)}</span></li>)}</ol>
               </div>

@@ -35,13 +35,13 @@ export default function ConfismilaGalette() {
           <path
             d="M110 55 L165 100 L55 100 Z"
             fill="#E4C08A"
-            stroke="#C89A3D"
+            stroke="var(--color-coffee)"
             strokeWidth="2"
             strokeLinejoin="round"
           />
           <path
             d="M110 55 L138 100 M110 55 L82 100"
-            stroke="#C89A3D"
+            stroke="var(--color-coffee)"
             strokeWidth="1.2"
             opacity="0.5"
           />

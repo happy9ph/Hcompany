@@ -1,16 +1,19 @@
 "use client";
 import { useParams, Navigate, Link } from "@/port/router.jsx";
 import { motion } from "framer-motion";
-import { ArrowRight, Check, Sparkles } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import NavBar from "../components/layout/NavBar.jsx";
 import Footer from "../components/layout/Footer.jsx";
-import DetailHero from "../components/detail/DetailHero.jsx";
+import { PhotoHero, lightBtn } from "@/components/site/SiteKit.jsx";
+import { PHOTOS } from "@/components/afrique-photos.js";
 import DetailSidebarCard from "../components/detail/DetailSidebarCard.jsx";
 import RelatedGrid from "../components/detail/RelatedGrid.jsx";
 import { useLanguage } from "../context/LanguageContext.jsx";
 import { usePageMeta } from "../components/ui/HeadManager.jsx";
-import { TradeArt } from "../components/art/ServiceArt.jsx";
 import { SERVICES_META, UNIT_LABEL, findServiceBySlug } from "../data/services.js";
+
+// Une photo du registre par métier (public/images/PHOTOS.md).
+const SERVICE_VISUAL = { cybersecurite: "laptop", developpement: "code", design: "meeting", infrastructure: "campus", maintenance: "phone" };
 
 export default function ServiceDetail() {
   const { slug } = useParams();
@@ -34,28 +37,20 @@ export default function ServiceDetail() {
     <div className="min-h-screen bg-cream">
       <NavBar />
 
-      <DetailHero
-        art={<TradeArt name={meta.categoryKey} className="w-full h-full" />}
-        overlay="linear-gradient(0deg, rgba(30,26,23,0.92) 5%, rgba(30,26,23,0.55) 55%, rgba(30,26,23,0.15) 100%)"
-        backTo="/infos#marketplace"
-        backLabel={t("services.heading")}
-        icon={Sparkles}
-        badge={
-          <span className="text-xs font-medium uppercase tracking-widest text-[#C89A3D]">{category}</span>
-        }
-        title={name}
-      />
+      <div className="mx-auto max-w-content px-4 pt-[92px] sm:px-6">
+        <PhotoHero photo={SERVICE_VISUAL[slug]} kicker={category} title={name} lead={text} className="!mb-0">
+          <Link to="/infos#rejoindre" className={lightBtn}>{t("services.request")}<ArrowRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" /></Link>
+        </PhotoHero>
+      </div>
 
       <section className="px-6 py-20 max-w-content mx-auto grid lg:grid-cols-[1.6fr_1fr] gap-14">
         <div>
-          <p className="text-xl text-stone leading-relaxed mb-12 max-w-2xl">{text}</p>
-
           {featureList.length > 0 && (
             <>
-              <p className="text-sm font-medium text-coffee uppercase tracking-widest mb-2">
+              <p className="text-sm font-semibold text-coffee mb-2">
                 {lang === "fr" ? "Détail de la prestation" : "Service breakdown"}
               </p>
-              <h2 className="font-display italic text-2xl text-ink mb-7">
+              <h2 className="font-display text-3xl tracking-[-0.015em] text-ink mb-7">
                 {lang === "fr" ? "Ce qui est inclus" : "What's included"}
               </h2>
               <div className="grid sm:grid-cols-2 gap-4">
@@ -68,7 +63,7 @@ export default function ServiceDetail() {
                     transition={{ duration: 0.4, delay: i * 0.07 }}
                     className="flex items-start gap-3 rounded-2xl border border-line bg-surface p-4"
                   >
-                    <span className="w-7 h-7 rounded-full bg-[#C89A3D]/15 flex items-center justify-center text-coffee-dark shrink-0">
+                    <span className="w-7 h-7 rounded-full bg-latte-soft flex items-center justify-center text-coffee-dark shrink-0">
                       <Check size={13} />
                     </span>
                     <span className="text-stone text-sm leading-relaxed pt-0.5">{f}</span>
@@ -105,7 +100,7 @@ export default function ServiceDetail() {
         items={otherServices.map((s) => ({
           key: s.slug,
           to: `/services/${s.slug}`,
-          art: <TradeArt name={s.categoryKey} className="w-full h-full" />,
+          image: PHOTOS[SERVICE_VISUAL[s.slug]].src,
           title: t(`services.${s.key}n`),
           subtitle: t(`services.categories.${s.categoryKey}`),
         }))}

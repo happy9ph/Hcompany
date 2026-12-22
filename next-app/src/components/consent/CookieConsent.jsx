@@ -128,7 +128,7 @@ export default function CookieConsent() {
                     <div className="mt-2.5 grid grid-cols-[1fr_auto] gap-2">
                       <label className="block"><span className="sr-only">{c.country}</span>
                         <select value={region.country} onChange={(e) => region.setCountry(e.target.value)} className={selectCls}>
-                          {REGION_LIST.map((r) => <option key={r.code} value={r.code}>{r.flag} {r.name[L]}</option>)}
+                          {REGION_LIST.map((r) => <option key={r.code} value={r.code}>{r.name[L]}</option>)}
                         </select></label>
                       <label className="block"><span className="sr-only">{c.currency}</span>
                         <select value={region.currency} onChange={(e) => region.setCurrency(e.target.value)} className={selectCls}>

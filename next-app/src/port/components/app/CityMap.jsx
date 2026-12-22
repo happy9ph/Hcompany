@@ -5,7 +5,7 @@ import { coordOf } from "../../lib/cities.js";
 import { areasOf } from "../../lib/cityAreas.js";
 
 const KM_LAT = 110.574;
-const GOLD = "#C89A3D";
+const ACTIVE = "var(--map-active)";
 
 /** Carte schématique d'une ville, dessinée en SVG (aucun fond externe) : anneaux de distance, quartiers, annonces, épingle à poser.
  *  Glisser = déplacer · molette / pincer = zoom · toucher (mode « poser ») = placer l'épingle. */
@@ -73,17 +73,17 @@ export default function CityMap({ city, center, markers = [], onSelect, pin = nu
   const pp = pin ? proj(pin.lat, pin.lng) : null;
 
   return (
-    <div ref={box} className={`relative overflow-hidden select-none touch-none ${className}`} style={{ background: "linear-gradient(180deg,#F4EFE6,#EAE2D3)" }}>
+    <div ref={box} className={`relative overflow-hidden select-none touch-none ${className}`} style={{ background: "linear-gradient(180deg,var(--map-a),var(--map-b))" }}>
       <svg ref={svg} width={size.w} height={size.h} className={`absolute inset-0 ${onPick ? "cursor-crosshair" : "cursor-grab"}`} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} role="application" aria-label={`Carte de ${city || "la ville"}`}>
-        {lines.map(([t, v], i) => (t === "v" ? <line key={i} x1={v} x2={v} y1={0} y2={size.h} stroke="#CDBFA6" strokeWidth=".6" opacity=".55" /> : <line key={i} y1={v} y2={v} x1={0} x2={size.w} stroke="#CDBFA6" strokeWidth=".6" opacity=".55" />))}
-        {rings.map((r) => (<g key={r}><circle cx={cx} cy={cy} r={r * k} fill="none" stroke="#B99A68" strokeWidth="1.2" strokeDasharray="5 6" opacity=".7" /><text x={cx + r * k * 0.707 + 4} y={cy - r * k * 0.707 - 4} fontSize="10" fill="#8A6B3A">{r} km</text></g>))}
+        {lines.map(([t, v], i) => (t === "v" ? <line key={i} x1={v} x2={v} y1={0} y2={size.h} stroke="var(--map-line)" strokeWidth=".6" opacity=".55" /> : <line key={i} y1={v} y2={v} x1={0} x2={size.w} stroke="var(--map-line)" strokeWidth=".6" opacity=".55" />))}
+        {rings.map((r) => (<g key={r}><circle cx={cx} cy={cy} r={r * k} fill="none" stroke="var(--map-ring)" strokeWidth="1.2" strokeDasharray="5 6" opacity=".7" /><text x={cx + r * k * 0.707 + 4} y={cy - r * k * 0.707 - 4} fontSize="10" fill="var(--map-mute)">{r} km</text></g>))}
         {areas.map(([n, la, ln]) => { const [x, y] = proj(la, ln); if (x < -40 || y < -20 || x > size.w + 40 || y > size.h + 20) return null; return (
-          <g key={n} pointerEvents="none"><circle cx={x} cy={y} r="3.5" fill="#8A6B3A" opacity=".75" /><text x={x + 7} y={y + 3.5} fontSize="11" fontWeight="600" fill="#5A3A20" stroke="#F4EFE6" strokeWidth="3" paintOrder="stroke">{n}</text></g>); })}
-        <g pointerEvents="none"><circle cx={cx} cy={cy} r="5" fill="#2E1D12" /><circle cx={cx} cy={cy} r="9" fill="none" stroke="#2E1D12" opacity=".4" /></g>
+          <g key={n} pointerEvents="none"><circle cx={x} cy={y} r="3.5" fill="var(--map-mute)" opacity=".75" /><text x={x + 7} y={y + 3.5} fontSize="11" fontWeight="600" fill="var(--map-ink)" stroke="var(--map-a)" strokeWidth="3" paintOrder="stroke">{n}</text></g>); })}
+        <g pointerEvents="none"><circle cx={cx} cy={cy} r="5" fill="var(--map-mark)" /><circle cx={cx} cy={cy} r="9" fill="none" stroke="var(--map-mark)" opacity=".4" /></g>
         {pts.map((m) => (
           <g key={m.id} transform={`translate(${m.p[0]} ${m.p[1]})`} role="button" tabIndex={0} aria-label={m.label} className="cursor-pointer" onPointerDown={(e) => e.stopPropagation()} onPointerUp={(e) => e.stopPropagation()} onClick={(e) => { e.stopPropagation(); onSelect?.(m.id); }} onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && onSelect?.(m.id)}>
-            <path d="M0 0l-6-9h12z" fill={m.active ? GOLD : "#2E1D12"} /><rect x={-Math.max(26, String(m.label).length * 3.6 + 10)} y="-33" width={Math.max(52, String(m.label).length * 7.2 + 20)} height="24" rx="12" fill={m.active ? GOLD : "#2E1D12"} stroke="#fff" strokeWidth="2" />
-            <text y="-17" textAnchor="middle" fontSize="12" fontWeight="700" fill={m.active ? "#2E1D12" : "#fff"}>{m.label}</text>
+            <path d="M0 0l-6-9h12z" fill={m.active ? ACTIVE : "var(--map-mark)"} /><rect x={-Math.max(26, String(m.label).length * 3.6 + 10)} y="-33" width={Math.max(52, String(m.label).length * 7.2 + 20)} height="24" rx="12" fill={m.active ? ACTIVE : "var(--map-mark)"} stroke="#fff" strokeWidth="2" />
+            <text y="-17" textAnchor="middle" fontSize="12" fontWeight="700" fill="#fff">{m.label}</text>
           </g>))}
         {pp && <g transform={`translate(${pp[0]} ${pp[1]})`} pointerEvents="none"><path d="M0 0c-13-15-16-21-16-28a16 16 0 0132 0c0 7-3 13-16 28z" fill="#D2452E" stroke="#fff" strokeWidth="2" /><circle cy="-28" r="6" fill="#fff" /></g>}
       </svg>
@@ -92,7 +92,7 @@ export default function CityMap({ city, center, markers = [], onSelect, pin = nu
         <button type="button" onClick={() => zoom(1 / 1.4)} aria-label="Zoom arrière" className="w-9 h-9 rounded-lg bg-surface border border-line shadow flex items-center justify-center hover:bg-latte-soft"><Minus size={16} /></button>
         <button type="button" onClick={() => setView({ x: 0, y: 0, k: 0 })} aria-label="Recentrer" className="w-9 h-9 rounded-lg bg-surface border border-line shadow flex items-center justify-center hover:bg-latte-soft"><LocateFixed size={16} /></button>
       </div>
-      <p className="absolute z-10 left-3 bottom-2 text-[10px] text-[#8A6B3A] pointer-events-none">Carte schématique · quartiers indicatifs · pas {step < 1 ? `${step * 1000} m` : `${step} km`}</p>
+      <p className="absolute z-10 left-3 bottom-2 text-[10px] text-[var(--map-mute)] pointer-events-none">Carte schématique · quartiers indicatifs · pas {step < 1 ? `${step * 1000} m` : `${step} km`}</p>
     </div>
   );
 }

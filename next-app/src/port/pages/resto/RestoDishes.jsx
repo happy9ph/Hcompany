@@ -146,7 +146,7 @@ export default function RestoDishes() {
           </>
         )}
         <div className="relative">
-        <p className={`text-[11px] font-semibold uppercase tracking-widest ${hero ? "text-amber-300" : "text-coffee"}`}>H-Food</p>
+        <p className={`text-[11px] font-semibold uppercase tracking-widest ${hero ? "text-cream-fixed/80" : "text-coffee"}`}>H-Food</p>
         <h1 id="dishes-title" className={`font-display text-3xl sm:text-5xl leading-tight mt-1 ${hero ? "text-white" : "text-ink"}`}>{d.title}</h1>
         <p className={`mt-2 max-w-xl ${hero ? "text-white/90" : "text-ink-soft"}`}>{d.sub}</p>
         <form role="search" onSubmit={(e) => e.preventDefault()} className="mt-5 flex flex-col sm:flex-row gap-2 max-w-3xl">
@@ -177,10 +177,10 @@ export default function RestoDishes() {
             {feat.image ? <RestoImage path={feat.image} alt="" ratio="h-full" className="absolute inset-0 w-full h-full group-hover:scale-[1.03] transition-transform duration-500" /> : <span className="absolute inset-0 bg-gradient-to-br from-latte-soft to-[#E4D3B3]" aria-hidden="true" />}
             <span className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent" aria-hidden="true" />
             <span className="absolute inset-x-0 bottom-0 p-5 sm:p-6 text-white">
-              <span className="inline-block rounded-full bg-[#C89A3D] text-[#2A1A10] text-[11px] font-semibold uppercase tracking-wider px-3 py-1">{d.featured}</span>
+              <span className="inline-block rounded-full bg-cream-fixed text-ink-fixed text-[11px] font-semibold uppercase tracking-wider px-3 py-1">{d.featured}</span>
               <span className="block font-display text-2xl sm:text-3xl mt-2 leading-tight">{feat.name}</span>
               {feat.description && <span className="block text-sm text-white/85 mt-1 line-clamp-2 max-w-md">{feat.description}</span>}
-              <span className="mt-3 inline-flex items-center gap-2 rounded-full bg-white text-ink text-sm font-medium px-4 py-2">{d.seeRecipe} · {money(feat.price)}</span>
+              <span className="mt-3 inline-flex items-center gap-2 rounded-full bg-white text-ink-fixed text-sm font-medium px-4 py-2">{d.seeRecipe} · {money(feat.price)}</span>
             </span>
           </button>
         )}

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation, useNavigate, useSearchParams } from "@/port/router.jsx";
 import { Heart, Package, Search, ShoppingBag, Store, Truck } from "lucide-react";
 import NavBar from "../layout/NavBar.jsx";
+import { ServiceMark } from "@/components/site/SiteKit.jsx";
 import Footer from "../layout/Footer.jsx";
 import { useCart } from "../../context/CartContext.jsx";
 import { useCategories } from "../../data/shop.js";
@@ -52,9 +53,7 @@ export function ShopBar() {
   return (
     <div className="sticky top-[68px] z-40 bg-cream/95 backdrop-blur border-b border-line">
       <div className="max-w-content mx-auto px-4 sm:px-6 py-3 flex items-center gap-3">
-        <Link to="/shopping" className="font-display text-lg text-ink hidden sm:block whitespace-nowrap pr-1">
-          H-Shopping
-        </Link>
+        <ServiceMark to="/shopping" Icon={ShoppingBag} hideOnMobile>H-Shopping</ServiceMark>
         <form onSubmit={submit} role="search" className="flex-1 relative">
           <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-ink-faint" aria-hidden="true" />
           <input

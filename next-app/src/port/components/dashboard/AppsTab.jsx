@@ -5,7 +5,7 @@ import { Plus, Package, X, Bus, BedDouble, UtensilsCrossed, GraduationCap, Bankn
 
 const STATUS_TONE = {
   requested: "bg-amber-50 text-amber-700 border-amber-200",
-  active: "bg-[#F1EAE0] text-coffee-dark border-coffee-light",
+  active: "bg-latte-soft text-coffee-dark border-coffee-light",
   suspended: "bg-red-50 text-red-700 border-red-200",
   rejected: "bg-line text-ink-faint border-line",
 };

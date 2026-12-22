@@ -1,4 +1,5 @@
 "use client";
+import BrandName from "@/components/brand/BrandName.jsx";
 import { mem } from "../../lib/memStore.js";
 import { useState } from "react";
 import { Link } from "@/port/router.jsx";
@@ -49,8 +50,7 @@ export default function AdminSidebar({ user, onSignOut, view, onViewChange, coun
       >
         <div className={`h-14 shrink-0 flex items-center border-b border-white/10 ${rail ? "justify-center" : "justify-between px-4"}`}>
           <Link to="/" className="flex items-center gap-2.5 min-w-0" title="H-Company">
-            <Logo size={28} />
-            {!rail && <span className="font-display text-lg leading-none truncate">H-Company</span>}
+            {rail ? <Logo size={28} /> : <BrandName className="text-xl" />}
           </Link>
           {!rail && (
             <button onClick={toggle} aria-label="Réduire le menu" className="w-8 h-8 rounded-md text-cream-fixed/50 hover:bg-white/10 hover:text-cream-fixed flex items-center justify-center">

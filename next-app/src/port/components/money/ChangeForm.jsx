@@ -42,7 +42,7 @@ export default function ChangeForm() {
       {err && <p role="alert" className="rounded-xl bg-red-500/10 text-red-700 text-sm p-3">{err}</p>}
       <div className="rounded-2xl bg-ink-fixed text-cream-fixed p-6">
         <p className="text-[11px] uppercase tracking-[0.18em] text-cream-fixed/50">{fr ? "Vous recevez" : "You receive"}</p>
-        <p className="font-display text-4xl mt-1 tabular-nums" style={{ color: "#C89A3D" }}>{q ? nf(q.receive, q.to) : "—"}</p>
+        <p className="font-display text-4xl mt-1 tabular-nums" style={{ color: "var(--sl-accent-dark)" }}>{q ? nf(q.receive, q.to) : "—"}</p>
         {q && <p className="text-xs text-cream-fixed/60 mt-3">1 {q.from} = {q.rate.toLocaleString(fr ? "fr-FR" : "en-GB", { maximumFractionDigits: 4 })} {q.to} · {fr ? "taux du marché" : "market rate"} {q.mid_rate.toLocaleString(fr ? "fr-FR" : "en-GB", { maximumFractionDigits: 4 })}</p>}
       </div>
       <p className="flex gap-2 text-xs text-ink-faint"><Info size={14} className="shrink-0 mt-0.5" />{fr ? "Taux indicatif H-Money (marge incluse), mis à jour par l'équipe. Pour envoyer de l'argent à quelqu'un, utilisez l'onglet Envoyer ; ici, c'est un simulateur de change." : "Indicative H-Money rate (margin included), updated by the team. To send money to someone use the Send tab; this is a currency-exchange calculator."}</p>

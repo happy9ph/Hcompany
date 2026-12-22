@@ -11,7 +11,7 @@ const CATEGORY_LABELS = {
 
 // Palette cohérente avec l'identité H-Company (café/or/vert forêt) plutôt
 // que les couleurs par défaut de recharts.
-const COLORS = ["#4A3020", "#C89A3D", "#A94B32", "#8B927E", "#2E1D12"];
+const COLORS = ["#3B5A7D", "#8AA4C1", "#C2703D", "#5E8C7A", "#15202D"];
 
 export default function ActivityDonutChart({ data }) {
   const chartData = data

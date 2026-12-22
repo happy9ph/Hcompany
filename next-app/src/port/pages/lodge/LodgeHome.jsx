@@ -1,6 +1,7 @@
 "use client";
 import { Link } from "@/port/router.jsx";
 import { ArrowRight, BadgeCheck, Banknote, Building2, CalendarCheck, Home, Hotel, ShieldCheck, Tent, BedDouble, Castle, Key, DoorOpen, Footprints } from "lucide-react";
+import { CtaBand, Perks, PhotoHero } from "@/components/site/SiteKit.jsx";
 import LodgeLayout from "../../components/lodge/LodgeLayout.jsx";
 import SearchForm from "../../components/lodge/SearchForm.jsx";
 import { EmptyState, ErrorState, LodgeImage, PropertyGrid, SectionTitle, Spinner, useLodgeUi } from "../../components/lodge/Shared.jsx";
@@ -26,40 +27,15 @@ export default function LodgeHome() {
 
   return (
     <LodgeLayout>
-      <section className="relative overflow-hidden rounded-[2rem] bg-[#16261E] text-cream-fixed px-5 sm:px-12 pt-12 sm:pt-16 pb-8 sm:pb-10 mb-12">
-        <svg className="absolute -right-24 -top-24 w-[440px] h-[440px] opacity-40" viewBox="0 0 400 400" aria-hidden="true">
-          <circle cx="200" cy="200" r="190" fill="none" stroke="#A8D5B5" strokeOpacity="0.3" />
-          <circle cx="200" cy="200" r="140" fill="none" stroke="#A8D5B5" strokeOpacity="0.22" strokeDasharray="4 8" />
-          <circle cx="200" cy="200" r="90" fill="none" stroke="#A8D5B5" strokeOpacity="0.18" />
-        </svg>
-        <div className="relative max-w-3xl mb-10">
-          <p className="text-xs font-semibold uppercase tracking-widest text-[#A8D5B5] mb-4">{h.eyebrow}</p>
-          <h1 className="font-display text-4xl sm:text-5xl leading-tight mb-5">{h.title}</h1>
-          <p className="text-cream-fixed/75 leading-relaxed max-w-2xl">{h.lead}</p>
-        </div>
-        <div className="relative">
-          <SearchForm />
-          {data && !empty && <p className="mt-5 text-xs text-cream-fixed/60">{h.stats(data.totals.properties, data.totals.hosts).join(" · ")}</p>}
-        </div>
-      </section>
+      <PhotoHero photo="stay" kicker={h.eyebrow} Icon={BedDouble} title={h.title} lead={h.lead} dock={<SearchForm />}
+        note={data && !empty && h.stats(data.totals.properties, data.totals.hosts).join(" · ")} />
 
-      <Link to="/app/logement" className="group mb-10 flex items-center justify-between gap-4 rounded-3xl border border-line bg-gradient-to-r from-latte-soft to-cream p-6 hover:border-coffee-light transition">
-        <span className="flex items-center gap-4"><span className="w-12 h-12 rounded-2xl bg-coffee text-cream-fixed flex items-center justify-center"><Footprints size={22} /></span><span><span className="block font-display text-xl text-ink">{ui.walk.link}</span><span className="block text-sm text-ink-soft">{ui.walk.linkLead}</span></span></span>
-        <ArrowRight className="text-coffee group-hover:translate-x-1 transition" size={20} />
+      <Link to="/app/logement" className="group mb-10 flex items-center justify-between gap-4 rounded-3xl bg-surface p-5 ring-1 ring-line transition-shadow hover:shadow-[0_30px_60px_-36px_rgba(17,27,39,0.45)] sm:p-6">
+        <span className="flex items-center gap-4"><span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-ink text-cream"><Footprints size={22} aria-hidden="true" /></span><span><span className="block font-semibold tracking-tight text-ink">{ui.walk.link}</span><span className="mt-0.5 block text-sm text-ink-soft">{ui.walk.linkLead}</span></span></span>
+        <ArrowRight className="shrink-0 text-coffee transition-transform group-hover:translate-x-1" size={20} aria-hidden="true" />
       </Link>
 
-      <section className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-16" aria-label="H-Logement">
-        {h.trust.map((t, i) => {
-          const Icon = TRUST_ICONS[i];
-          return (
-            <div key={t.t} className="rounded-3xl border border-line bg-surface p-5">
-              <span className="w-10 h-10 rounded-2xl bg-latte-soft text-coffee flex items-center justify-center mb-3"><Icon size={18} /></span>
-              <p className="font-medium text-ink mb-1">{t.t}</p>
-              <p className="text-sm text-ink-soft leading-relaxed">{t.d}</p>
-            </div>
-          );
-        })}
-      </section>
+      <Perks items={h.trust} icons={TRUST_ICONS} label="H-Logement" className="mb-16" />
 
       {loading && <Spinner label={ui.common.loading} />}
       {error && <ErrorState onRetry={reload} />}
@@ -111,15 +87,7 @@ export default function LodgeHome() {
         </div>
       )}
 
-      <section className="relative overflow-hidden rounded-[2rem] bg-latte-soft px-6 sm:px-12 py-12 flex flex-col md:flex-row md:items-center gap-8 justify-between">
-        <div className="max-w-xl">
-          <h2 className="font-display text-3xl text-ink mb-3">{h.hostTitle}</h2>
-          <p className="text-ink-soft leading-relaxed">{h.hostLead}</p>
-        </div>
-        <Link to="/logement/hote" className="inline-flex items-center gap-2 rounded-full bg-ink text-cream text-sm font-medium px-7 py-4 hover:bg-coffee-dark transition-colors self-start md:self-auto whitespace-nowrap">
-          {h.hostCta} <ArrowRight size={16} />
-        </Link>
-      </section>
+      <CtaBand photo="meeting" title={h.hostTitle} text={h.hostLead} to="/logement/hote" cta={h.hostCta} />
     </LodgeLayout>
   );
 }

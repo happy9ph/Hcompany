@@ -1,6 +1,6 @@
+import BrandName from "@/components/brand/BrandName.jsx";
 import Link from "@/components/LocalLink.jsx"; // M2-A T6 : liens localisés sous /fr|/en (routes migrées seulement)
 import NavLink from "@/components/NavLink.jsx";
-import Logo from "@/components/brand/Logo.jsx";
 import ThemeToggle from "@/components/layout/ThemeToggle.jsx";
 import MobileMenu from "@/components/layout/MobileMenu.jsx";
 import Button from "@/components/ui/Button.jsx";
@@ -14,7 +14,7 @@ export default function SiteShell({ children }) {
     <div className="flex min-h-screen flex-col">
       <header className="sticky top-0 z-40 border-b border-line bg-surface/90 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-content items-center gap-3 px-4 sm:px-6">
-          <Link href="/" className="flex items-center gap-2 rounded-lg" aria-label="H-Company, accueil"><Logo size={30} /><span className="whitespace-nowrap font-display text-xl font-semibold">H-Company</span></Link>
+          <Link href="/" className="flex items-center gap-2 rounded-lg" aria-label="H-Company, accueil"><BrandName className="text-xl" /></Link>
           <nav aria-label="Navigation principale" className="ml-4 hidden items-center gap-0.5 lg:flex">
             {SITE_NAV.map((n) => <NavLink key={n.href} href={n.href}>{n.label}</NavLink>)}
           </nav>
@@ -29,7 +29,7 @@ export default function SiteShell({ children }) {
       <footer className="border-t border-line bg-surface">
         <div className="mx-auto grid max-w-content gap-8 px-4 py-10 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
-            <div className="flex items-center gap-2"><Logo size={28} /><span className="font-display text-lg font-semibold">H-Company</span></div>
+            <div className="flex items-center gap-2"><BrandName className="text-lg" /></div>
             <p className="mt-3 max-w-xs text-sm text-ink-soft">Une plateforme pour payer, voyager, se loger, manger, apprendre et acheter, au même endroit.</p>
           </div>
           <nav aria-label="Services"><h2 className="text-sm font-semibold">Services</h2><ul className="mt-3 space-y-2 text-sm text-ink-soft">{SITE_NAV.map((n) => <li key={n.href}><Link className="hover:text-ink hover:underline" href={n.href}>{n.label}</Link></li>)}</ul></nav>

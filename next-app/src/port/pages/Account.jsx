@@ -88,19 +88,19 @@ export default function Account() {
   ];
   const field = "w-full border border-line rounded-xl px-3.5 py-2.5 text-sm bg-surface outline-none focus:border-coffee-light";
   const label = "block text-xs text-ink-faint uppercase tracking-wide mb-1.5";
-  const card = "bg-surface border border-line rounded-2xl p-6";
+  const card = "bg-surface ring-1 ring-line rounded-3xl p-6 sm:p-7";
 
   return (
     <div className="min-h-screen bg-cream">
       <NavBar />
       <main className="max-w-4xl mx-auto px-5 sm:px-6 pt-28 pb-20">
         <header className="flex items-center gap-4 mb-8">
-          <span className="w-16 h-16 rounded-full bg-[#F4C9C0] text-[#7A2E22] text-lg font-semibold flex items-center justify-center shrink-0">{initials(shown)}</span>
+          <span className="w-16 h-16 rounded-full bg-coffee text-on-coffee ring-4 ring-latte-soft text-lg font-semibold flex items-center justify-center shrink-0">{initials(shown)}</span>
           <div className="min-w-0">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-coffee mb-1">{L("Gérer mon compte", "Manage my account")}</p>
+            <p className="text-sm font-medium text-ink-soft mb-1">{L("Gérer mon compte", "Manage my account")}</p>
             <div className="flex items-center gap-2 flex-wrap">
-              <h1 className="font-display text-2xl sm:text-3xl text-ink truncate">{displayName(shown) || L("Mon compte", "My account")}</h1>
-              {role && <span className="rounded-full bg-[#F6E2A8] text-[#6B4E0C] text-[10px] font-semibold px-2 py-0.5">{fr ? role[0] : role[1]}</span>}
+              <h1 className="font-display text-3xl sm:text-4xl tracking-[-0.015em] text-ink truncate">{displayName(shown) || L("Mon compte", "My account")}</h1>
+              {role && <span className="rounded-full bg-latte-soft text-coffee-dark text-[10px] font-semibold px-2 py-0.5">{fr ? role[0] : role[1]}</span>}
             </div>
             <p className="text-sm text-ink-soft truncate">{user?.email}</p>
           </div>
@@ -177,7 +177,7 @@ export default function Account() {
             })}
           </ul>
           {!isPartner && !role && (
-            <Link to="/infos#rejoindre" className="mt-4 flex items-center gap-3 rounded-xl bg-[#E3F0E5] text-[#1F4D2E] px-4 py-3 text-sm hover:bg-[#d7e9da]">
+            <Link to="/infos#rejoindre" className="mt-4 flex items-center gap-3 rounded-xl bg-ink text-cream px-4 py-3 text-sm hover:bg-coffee-dark">
               <Handshake size={18} />
               <span><strong className="block font-semibold">{L("Devenir partenaire", "Become a partner")}</strong><span className="text-xs opacity-80">{L("Pour proposer vos services sur H-Company.", "To offer your services on H-Company.")}</span></span>
             </Link>

@@ -8,16 +8,16 @@ const RegionContext = createContext(null);
 const KEY = "hc_region";
 
 const FALLBACK = {
-  ZM: { name: { fr: "Zambie", en: "Zambia" }, currency: "ZMW", flag: "🇿🇲" },
-  CD: { name: { fr: "RD Congo", en: "DR Congo" }, currency: "USD", flag: "🇨🇩" },
-  ZA: { name: { fr: "Afrique du Sud", en: "South Africa" }, currency: "ZAR", flag: "🇿🇦" },
-  FR: { name: { fr: "France", en: "France" }, currency: "EUR", flag: "🇫🇷" },
-  BE: { name: { fr: "Belgique", en: "Belgium" }, currency: "EUR", flag: "🇧🇪" },
-  GB: { name: { fr: "Royaume-Uni", en: "United Kingdom" }, currency: "GBP", flag: "🇬🇧" },
-  US: { name: { fr: "États-Unis", en: "United States" }, currency: "USD", flag: "🇺🇸" },
+  ZM: { name: { fr: "Zambie", en: "Zambia" }, currency: "ZMW" },
+  CD: { name: { fr: "RD Congo", en: "DR Congo" }, currency: "USD" },
+  ZA: { name: { fr: "Afrique du Sud", en: "South Africa" }, currency: "ZAR" },
+  FR: { name: { fr: "France", en: "France" }, currency: "EUR" },
+  BE: { name: { fr: "Belgique", en: "Belgium" }, currency: "EUR" },
+  GB: { name: { fr: "Royaume-Uni", en: "United Kingdom" }, currency: "GBP" },
+  US: { name: { fr: "États-Unis", en: "United States" }, currency: "USD" },
 };
 export const REGION_LIST = Object.entries(FALLBACK).map(([code, v]) => ({ code, ...v }));
-export const regionInfo = (code) => FALLBACK[code] || { name: { fr: code, en: code }, currency: "USD", flag: "🌍" };
+export const regionInfo = (code) => FALLBACK[code] || { name: { fr: code, en: code }, currency: "USD" };
 
 // Secours quand l'IP n'est pas disponible (dev local, hébergeur sans en-tête) : le fuseau horaire du navigateur.
 const TZ = { "Africa/Lusaka": "ZM", "Africa/Lubumbashi": "CD", "Africa/Kinshasa": "CD", "Africa/Johannesburg": "ZA", "Europe/Paris": "FR", "Europe/Brussels": "BE", "Europe/London": "GB", "America/New_York": "US" };

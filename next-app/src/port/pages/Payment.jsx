@@ -21,7 +21,7 @@ const METHODS = [
     label: "Carte bancaire",
     sub: "Visa, Mastercard",
     Icon: CreditCard,
-    gradient: "linear-gradient(135deg, #1E1A17, #4A3020)",
+    gradient: "linear-gradient(135deg, #111B27, #2A4462)",
   },
   {
     key: "airtel_money",
@@ -44,7 +44,7 @@ function StepDot({ active, done }) {
     <div className="flex items-center gap-1.5">
       <motion.div
         animate={{
-          backgroundColor: done ? "#C89A3D" : active ? "#1E1A17" : "#E7E0D6",
+          backgroundColor: done ? "#3B5A7D" : active ? "#15202D" : "#DCE3EB",
           scale: active ? 1.15 : 1,
         }}
         className="w-2 h-2 rounded-full"
@@ -76,19 +76,19 @@ function CardForm({ onSubmit, loading }) {
       {/* Aperçu de carte animé */}
       <motion.div
         className="relative h-40 rounded-2xl p-5 text-cream-fixed overflow-hidden mb-2"
-        style={{ background: "linear-gradient(135deg, #1E1A17, #4A3020)" }}
+        style={{ background: "linear-gradient(135deg, #111B27, #2A4462)" }}
         initial={{ rotateY: -8 }}
         animate={{ rotateY: 0 }}
       >
         <svg className="absolute inset-0 w-full h-full opacity-[0.08]" aria-hidden="true">
           <pattern id="pay-dots" width="20" height="20" patternUnits="userSpaceOnUse">
-            <circle cx="2" cy="2" r="1.2" fill="#C89A3D" />
+            <circle cx="2" cy="2" r="1.2" fill="#8AA4C1" />
           </pattern>
           <rect width="100%" height="100%" fill="url(#pay-dots)" />
         </svg>
         <div className="relative h-full flex flex-col justify-between">
           <div className="flex items-center justify-between">
-            <div className="w-9 h-6 rounded bg-[#C89A3D]/30" />
+            <div className="w-9 h-6 rounded bg-white/25" />
             <CreditCard size={20} className="text-cream-fixed/50" />
           </div>
           <p className="font-mono text-lg tracking-widest">
@@ -280,11 +280,11 @@ export default function Payment() {
       <div className="relative bg-ink-fixed overflow-hidden px-6 sm:px-12 lg:px-16 py-16 flex flex-col">
         <div
           className="absolute inset-0 opacity-90"
-          style={{ background: "radial-gradient(circle at 20% 10%, #4A3020 0%, #1E1A17 65%)" }}
+          style={{ background: "radial-gradient(circle at 20% 10%, #2A4462 0%, #111B27 65%)" }}
         />
         <svg className="absolute inset-0 w-full h-full opacity-[0.06]" aria-hidden="true">
           <pattern id="pay-bg-dots" width="28" height="28" patternUnits="userSpaceOnUse">
-            <circle cx="2" cy="2" r="1.4" fill="#C89A3D" />
+            <circle cx="2" cy="2" r="1.4" fill="#8AA4C1" />
           </pattern>
           <rect width="100%" height="100%" fill="url(#pay-bg-dots)" />
         </svg>
@@ -296,8 +296,8 @@ export default function Payment() {
           </Link>
 
           <div className="flex-1 flex flex-col justify-center max-w-sm">
-            <p className="text-xs text-[#C89A3D] uppercase tracking-wide mb-3">Récapitulatif</p>
-            <h1 className="font-display italic text-3xl text-cream-fixed mb-6">{offer.title}</h1>
+            <p className="text-xs text-[color:var(--sl-accent-dark)] uppercase tracking-wide mb-3">Récapitulatif</p>
+            <h1 className="font-display text-3xl text-cream-fixed mb-6">{offer.title}</h1>
 
             <div className="flex items-baseline gap-2 mb-8">
               <span className="font-display text-5xl text-cream-fixed">{offer.price.toFixed(0)}</span>
@@ -351,7 +351,7 @@ export default function Payment() {
                   initial={{ scale: 0, rotate: -20 }}
                   animate={{ scale: 1, rotate: 0 }}
                   transition={{ type: "spring", stiffness: 260, damping: 16, delay: 0.1 }}
-                  className="w-16 h-16 rounded-2xl bg-[#C89A3D]/15 flex items-center justify-center mx-auto mb-6"
+                  className="w-16 h-16 rounded-2xl bg-latte-soft flex items-center justify-center mx-auto mb-6"
                 >
                   <Check size={28} className="text-coffee-dark" />
                 </motion.div>

@@ -6,7 +6,7 @@ import { Loader2 } from "lucide-react";
 import { api } from "../../lib/api.js";
 import { useUser } from "../../context/Usercontext.jsx";
 import { usePageMeta } from "../../components/ui/HeadManager.jsx";
-import { FLAG, StatusPill, msgOf, newKey, nf, useCorridors } from "../../components/money/parts.jsx";
+import { StatusPill, msgOf, newKey, nf, useCorridors } from "../../components/money/parts.jsx";
 import TransferStatus from "../../components/money/r/TransferStatus.jsx";
 
 /** Page ouverte par le lien reçu : « Jean vous demande 250 ZMW » → on paie depuis chez soi. */
@@ -53,7 +53,7 @@ export default function MoneyRequestPay() {
   if (track) return <div className="min-h-screen bg-cream px-4 py-8"><div className="max-w-[520px] mx-auto"><TransferStatus initial={track} onClose={() => navigate("/app/money")} /></div></div>;
   const open = r.status === "awaiting_payer";
   return (
-    <PayPanel head={<>{FLAG[r.to_country]} {r.asker_name} vous demande</>} amount={r.request_type === "B" ? nf(r.requested_amount, r.requested_currency) : nf(r.receive_amount, r.receive_currency)} sub={[r.request_type === "B" ? "Montant exact que vous payez (hors frais)." : "Montant exact que cette personne doit recevoir. Les frais s'ajoutent à votre paiement.", r.note ? `« ${r.note} »` : ""].filter(Boolean).join(" ")}
+    <PayPanel head={<>{r.asker_name} vous demande</>} amount={r.request_type === "B" ? nf(r.requested_amount, r.requested_currency) : nf(r.receive_amount, r.receive_currency)} sub={[r.request_type === "B" ? "Montant exact que vous payez (hors frais)." : "Montant exact que cette personne doit recevoir. Les frais s'ajoutent à votre paiement.", r.note ? `« ${r.note} »` : ""].filter(Boolean).join(" ")}
       q={open ? q : null} payCountry={r.from_country} ops={payable} opKey={opKey} setOp={setOp} onPay={pay} onDecline={decline} busy={busy} err={err} simulated={cor?.simulated}>
       <div className="mt-3"><StatusPill status={r.status} /></div>
       {!open && <p className="mt-5 text-sm text-ink-soft">{r.status === "completed" ? "Merci, le paiement est effectué." : r.failure_reason || "Cette demande n'est plus en attente."}</p>}

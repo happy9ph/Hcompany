@@ -16,9 +16,9 @@ export default function FAQ({ eyebrow, heading, items, dark = false }) {
       <div className="max-w-content mx-auto max-w-3xl">
         <div className="text-center mb-12">
           {eyebrow && (
-            <p className={`text-sm font-medium mb-4 ${dark ? "text-[#C89A3D]" : "text-coffee"}`}>{eyebrow}</p>
+            <p className={`text-sm font-medium mb-4 ${dark ? "text-[color:var(--sl-accent-dark)]" : "text-coffee"}`}>{eyebrow}</p>
           )}
-          <h2 className={`font-display italic text-3xl sm:text-4xl leading-tight ${dark ? "text-cream" : "text-ink"}`}>
+          <h2 className={`font-display text-3xl sm:text-4xl leading-tight ${dark ? "text-cream" : "text-ink"}`}>
             {heading}
           </h2>
         </div>

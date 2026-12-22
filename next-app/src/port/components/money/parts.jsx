@@ -2,7 +2,8 @@
 import { useEffect, useState } from "react";
 import { api } from "../../lib/api.js";
 
-export const FLAG = { ZM: "🇿🇲", CD: "🇨🇩" };
+// Codes pays (aucun drapeau emoji dans l'interface).
+export const FLAG = { ZM: "ZM", CD: "CD" };
 export const COUNTRY = { ZM: { fr: "Zambie", en: "Zambia" }, CD: { fr: "RD Congo", en: "DR Congo" } };
 export const input = "w-full rounded-xl border border-line bg-surface px-4 py-3 text-sm text-ink placeholder:text-ink-faint focus:outline-none focus:border-coffee focus:ring-2 focus:ring-coffee/15";
 export const msgOf = (e) => e?.data?.detail || e?.message || "Une erreur est survenue.";

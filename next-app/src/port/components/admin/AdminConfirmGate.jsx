@@ -45,7 +45,7 @@ export default function AdminConfirmGate({ children }) {
       {!unlocked && (
         <div className="min-h-screen bg-ink-fixed flex items-center justify-center px-5" role="dialog" aria-modal="true" aria-labelledby="gate-title">
           <form onSubmit={submit} className="w-full max-w-sm rounded-3xl bg-cream p-7 shadow-2xl">
-            <span className="w-12 h-12 rounded-2xl bg-ink text-[#C89A3D] flex items-center justify-center"><Lock size={21} /></span>
+            <span className="w-12 h-12 rounded-2xl bg-ink text-cream flex items-center justify-center"><Lock size={21} /></span>
             <h1 id="gate-title" className="font-display text-2xl text-ink mt-5">Zone protégée</h1>
             <p className="text-sm text-ink-soft mt-2">{mode === "code" ? `Un code a été envoyé à ${user?.email || "votre e-mail"}. Saisissez-le ci-dessous.` : `Confirmez votre mot de passe${user?.email ? ` (${user.email})` : ""} pour voir les chiffres et réglages.`} L'accès reste ouvert 10 minutes.</p>
             <input type={mode === "code" ? "text" : "password"} required autoFocus autoComplete={mode === "code" ? "one-time-code" : "current-password"} inputMode={mode === "code" ? "numeric" : undefined} value={pw} onChange={(e) => setPw(e.target.value)} aria-label={mode === "code" ? "Code reçu par e-mail" : "Mot de passe"} className="mt-5 w-full rounded-xl border border-line bg-surface px-4 py-3 text-sm focus:outline-none focus:border-coffee focus:ring-2 focus:ring-coffee/15" />

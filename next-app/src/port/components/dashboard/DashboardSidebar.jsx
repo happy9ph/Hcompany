@@ -1,5 +1,5 @@
 "use client";
-import Logo from "../ui/Logo.jsx";
+import BrandName from "@/components/brand/BrandName.jsx";
 import { Link, useLocation } from "@/port/router.jsx";
 import { LayoutGrid, FileText, Activity, Tag, Boxes, Compass, Settings as SettingsIcon, LogOut } from "lucide-react";
 
@@ -22,7 +22,7 @@ export default function DashboardSidebar({ active, onSelect, user, onSignOut, it
   return (
     <aside className="hidden md:flex md:w-64 shrink-0 flex-col border-r border-line bg-surface h-screen sticky top-0">
       <div className="px-6 py-6 border-b border-line">
-        <Link to="/" className="flex items-center gap-2 font-display text-xl text-ink"><Logo size={26} />H-Company</Link>
+        <Link to="/" className="flex items-center text-[1.35rem] text-ink"><BrandName /></Link>
         <p className="text-xs text-ink-soft mt-1">Espace partenaire</p>
       </div>
 
@@ -66,7 +66,7 @@ export default function DashboardSidebar({ active, onSelect, user, onSignOut, it
 
       <div className="px-3 py-4 border-t border-line">
         <div className="flex items-center gap-2.5 px-3 py-2 mb-1">
-          <span className="w-8 h-8 rounded-full bg-[#C89A3D] text-ink flex items-center justify-center text-xs font-semibold shrink-0">
+          <span className="w-8 h-8 rounded-full bg-coffee text-on-coffee flex items-center justify-center text-xs font-semibold shrink-0">
             {initial}
           </span>
           <span className="text-sm text-ink truncate">{displayName}</span>

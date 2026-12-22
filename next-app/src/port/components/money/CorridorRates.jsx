@@ -2,7 +2,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { ArrowRight, Loader2, RotateCcw } from "lucide-react";
 
-const FLAG = { ZM: "🇿🇲", CD: "🇨🇩" };
 const msgOf = (e) => (Array.isArray(e?.data?.detail) ? e.data.detail.map((d) => d.msg).join(" ") : e?.data?.detail) || e?.message || "Une erreur est survenue.";
 const num = (v) => (Number.isFinite(Number(v)) ? Number(v) : 0);
 const fmt = (v) => (v >= 100 ? v.toFixed(0) : v >= 1 ? v.toFixed(2) : v.toFixed(4));
@@ -26,7 +25,7 @@ function Row({ id, r, onSave, maxPct }) {
   );
   return (
     <div className="rounded-2xl border border-line bg-surface p-5">
-      <p className="font-display text-lg flex items-center gap-2">{FLAG[from]} {from} <ArrowRight size={16} className="text-ink-faint" /> {FLAG[to]} {to}</p>
+      <p className="font-display text-lg flex items-center gap-2">{from} <ArrowRight size={16} className="text-ink-faint" /> {to}</p>
       <p className="text-xs text-ink-faint mt-1">1 {r.send_currency} = <b className="text-ink">{fmt(r.market)}</b> {r.receive_currency} au taux du marché</p>
       <div className="grid sm:grid-cols-2 gap-4 mt-4">
         {field("Taux d'envoi (Envoyer)", send, setSend, r.send_custom)}

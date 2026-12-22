@@ -1,4 +1,6 @@
 "use client";
+import { Photo } from "@/components/site/SiteKit.jsx";
+import BrandName from "@/components/brand/BrandName.jsx";
 import { useCallback, useEffect, useState } from "react";
 import { Link } from "@/port/router.jsx";
 import { motion, AnimatePresence } from "framer-motion";
@@ -9,8 +11,6 @@ import {
 import { useUser } from "../context/Usercontext.jsx";
 import { api } from "../lib/api.js";
 import AgentWorkspace, { useHeartbeat } from "../components/agents/AgentWorkspace.jsx";
-
-const GOLD = "var(--color-latte)";
 
 const ID_TYPE_LABELS = {
   national_id: "Carte d'identité nationale",
@@ -256,18 +256,20 @@ export default function AgentDashboard() {
 
   if (!isAgent) {
     return (
-      <div className="min-h-screen bg-ink-fixed flex items-center justify-center px-6">
+      <div className="relative isolate min-h-screen bg-ink-fixed flex items-center justify-center px-6">
+        <Photo name="meeting" eager className="absolute inset-0 -z-20 h-full w-full" />
+        <span aria-hidden="true" className="absolute inset-0 -z-10 bg-ink-fixed/75" />
         <div className="bg-surface rounded-3xl p-8 md:p-10 max-w-md w-full text-center">
           <h1 className="font-display text-3xl text-ink mb-3">Espace agent</h1>
           <p className="text-ink-soft text-sm mb-7">
             {isAuthenticated ? "Ce compte n'a pas accès à l'espace agent." : "Connectez-vous avec un compte agent pour continuer."}
           </p>
           {!isAuthenticated && (
-            <Link to="/connexion" className="block rounded-xl bg-coffee hover:bg-coffee-dark text-white text-sm font-medium py-3 mb-3 transition-colors">
+            <Link to="/connexion" className="block rounded-full bg-ink hover:bg-coffee-dark text-cream text-sm font-medium py-3.5 mb-4 transition-colors">
               Se connecter
             </Link>
           )}
-          <Link to="/" className="text-sm text-ink-soft hover:text-ink">← Retour à l'accueil</Link>
+          <Link to="/" className="text-sm text-ink-soft hover:text-ink">Retour à l'accueil</Link>
         </div>
       </div>
     );
@@ -279,8 +281,7 @@ export default function AgentDashboard() {
     <div className="min-h-screen bg-cream">
       <header className="bg-ink-fixed text-cream-fixed px-6 py-4 flex items-center justify-between sticky top-0 z-20">
         <Link to="/" className="flex items-center gap-2 font-display text-lg">
-          <span className="w-2 h-2 rounded-full" style={{ backgroundColor: GOLD }} />
-          H-Company <span className="text-cream-fixed/50 font-sans text-sm font-normal ml-1">· Espace agent</span>
+          <BrandName className="text-xl" /><span className="text-cream-fixed/50 font-sans text-sm font-normal ml-1">· Espace agent</span>
         </Link>
         <div className="flex items-center gap-3">
           <span className="hidden sm:flex items-center gap-1.5 text-xs text-cream-fixed/60">

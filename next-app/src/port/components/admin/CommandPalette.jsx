@@ -1,4 +1,5 @@
 "use client";
+import BrandName from "@/components/brand/BrandName.jsx";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Search, CornerDownLeft, ArrowUp, ArrowDown } from "lucide-react";
 
@@ -150,7 +151,7 @@ export default function CommandPalette({ open, onClose, applications = [], actio
         <div className="flex items-center gap-4 px-4 py-2.5 border-t border-line bg-cream/40 text-[11px] text-ink-faint">
           <span className="flex items-center gap-1"><ArrowUp size={11} /><ArrowDown size={11} /> naviguer</span>
           <span className="flex items-center gap-1"><CornerDownLeft size={11} /> valider</span>
-          <span className="ml-auto">H-Company<span className="text-latte">.</span></span>
+          <span className="ml-auto"><BrandName /></span>
         </div>
       </div>
     </div>

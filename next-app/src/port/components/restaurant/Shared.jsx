@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation, useNavigate, useSearchParams } from "@/port/router.jsx";
 import { UtensilsCrossed, ShoppingBag, CalendarDays, ImageIcon, Loader2, Search, Star, Store, Truck, Utensils, Zap } from "lucide-react";
 import NavBar from "../layout/NavBar.jsx";
+import { ServiceMark, SignInCard } from "@/components/site/SiteKit.jsx";
 import Footer from "../layout/Footer.jsx";
 import { RESTO_UI } from "../../i18n/restoUi.js";
 import { useLanguage } from "../../context/LanguageContext.jsx";
@@ -63,7 +64,7 @@ export function RestoBar() {
   return (
     <div className="sticky top-[68px] z-40 bg-cream/95 backdrop-blur border-b border-line">
       <div className="max-w-content mx-auto px-4 sm:px-6 py-3 flex items-center gap-3">
-        <Link to="/restaurant" className="font-display text-lg text-ink hidden sm:block whitespace-nowrap pr-1">H-Food</Link>
+        <ServiceMark to="/restaurant" Icon={Utensils} hideOnMobile>H-Food</ServiceMark>
         <form onSubmit={submit} role="search" className="flex-1 relative">
           <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-ink-faint" aria-hidden="true" />
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={ui.where} aria-label={ui.where} className="w-full rounded-full border border-line bg-surface pl-10 pr-4 py-2.5 text-sm text-ink placeholder:text-ink-faint focus:outline-none focus:border-coffee focus:ring-2 focus:ring-coffee/15" />
@@ -93,7 +94,7 @@ export default function RestoLayout({ children, width = "max-w-content", hideBar
   );
 }
 
-export function RestoAuthGate({ children, message, width = "max-w-xl" }) {
+export function RestoAuthGate({ children, message }) {
   const ui = useRestoUi().common;
   const { isAuthenticated, isLoading } = useUser();
   const loc = useLocation();
@@ -101,15 +102,8 @@ export function RestoAuthGate({ children, message, width = "max-w-xl" }) {
   if (!isAuthenticated) {
     const redirectTo = loc.pathname + loc.search;
     return (
-      <RestoLayout width={width}>
-        <div className="rounded-3xl border border-line bg-surface p-10 text-center">
-          <Utensils className="mx-auto text-coffee mb-4" />
-          <p className="text-ink mb-6">{message || ui.signInRequired}</p>
-          <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <Link to="/connexion" state={{ redirectTo }} className="rounded-full bg-ink text-cream text-sm font-medium px-6 py-3.5">{ui.signIn}</Link>
-            <Link to="/creer-un-compte" state={{ redirectTo }} className="rounded-full border border-line text-ink text-sm font-medium px-6 py-3.5">{ui.createAccount}</Link>
-          </div>
-        </div>
+      <RestoLayout width="max-w-5xl">
+        <SignInCard photo="food" message={message || ui.signInRequired} redirectTo={redirectTo} Icon={Utensils} />
       </RestoLayout>
     );
   }

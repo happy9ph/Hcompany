@@ -6,15 +6,15 @@ import { ShieldCheck, Smartphone, PenTool, KanbanSquare, Rocket, Code2, FileSpre
 // choisi par mots-clés dans le titre/la catégorie, comme l'ancien rapprochement
 // de photos, mais le rendu est net, léger et aux couleurs de la marque.
 const THEMES = [
-  { keys: ["cyber", "sécurité", "securite", "security"], from: "#3B271C", to: "#17110D", accent: "#C89A3D", Icon: ShieldCheck },
-  { keys: ["mobile", "flutter", "android", "ios"], from: "#4A3020", to: "#2A1B12", accent: "#E4D2BC", Icon: Smartphone },
+  { keys: ["cyber", "sécurité", "securite", "security"], from: "#2A4462", to: "#111B27", accent: "#8AA4C1", Icon: ShieldCheck },
+  { keys: ["mobile", "flutter", "android", "ios"], from: "#3B5A7D", to: "#15202D", accent: "#D3DEEA", Icon: Smartphone },
   { keys: ["design", "interface", "ui", "ux"], from: "#7A3F2B", to: "#3E1F15", accent: "#F0C49A", Icon: PenTool },
   { keys: ["gestion", "projet", "management"], from: "#4B4A33", to: "#23231A", accent: "#D8CF9A", Icon: KanbanSquare },
   { keys: ["entrepreneur", "startup", "business"], from: "#8A4A2E", to: "#4A2A1A", accent: "#F2D3A4", Icon: Rocket },
   { keys: ["développement", "developpement", "web", "code", "program"], from: "#2F3A3B", to: "#141A1B", accent: "#9FD0C8", Icon: Code2 },
   { keys: ["bureautique", "office", "excel", "word"], from: "#5A4A2A", to: "#2B2412", accent: "#E8D08A", Icon: FileSpreadsheet },
 ];
-const DEFAULT = { from: "#6F4A34", to: "#2E1D12", accent: "#C49A6C", Icon: GraduationCap };
+const DEFAULT = { from: "#3B5A7D", to: "#111B27", accent: "#8AA4C1", Icon: GraduationCap };
 
 export function themeFor(course) {
   const hay = `${course?.title || ""} ${course?.category || ""}`.toLowerCase();

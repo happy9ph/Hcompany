@@ -1,9 +1,9 @@
 "use client";
 import { useMemo } from "react";
 
-const DIALS = { ZM: { dial: "260", flag: "🇿🇲", name: "Zambie" }, CD: { dial: "243", flag: "🇨🇩", name: "RD Congo" } };
+const DIALS = { ZM: { dial: "260", name: "Zambie" }, CD: { dial: "243", name: "RD Congo" } };
 
-/** Numéro mobile avec indicateur du pays (drapeau + +260 / +243) : la personne tape le numéro local, l'indicatif est affiché et ajouté. */
+/** Numéro mobile avec indicatif du pays (code + +260 / +243) : la personne tape le numéro local, l'indicatif est affiché et ajouté. */
 export default function PhoneField({ country = "ZM", value, onChange, required = true, className = "" }) {
   const d = DIALS[country] || DIALS.ZM;
   const local = useMemo(() => {
@@ -16,7 +16,7 @@ export default function PhoneField({ country = "ZM", value, onChange, required =
   return (
     <div className={`flex items-stretch rounded-xl border border-line bg-cream focus-within:border-coffee overflow-hidden ${className}`}>
       <span className="flex items-center gap-1.5 px-3 bg-latte-soft/60 text-sm text-coffee-dark border-r border-line whitespace-nowrap" title={d.name}>
-        <span aria-hidden="true">{d.flag}</span>+{d.dial}
+        <span aria-hidden="true" className="text-xs font-semibold">{DIALS[country] ? country : "ZM"}</span>+{d.dial}
       </span>
       <input required={required} type="tel" inputMode="numeric" autoComplete="tel-national" maxLength={12} placeholder="97 123 4567"
         value={local} onChange={(e) => { const n = e.target.value.replace(/\D/g, "").replace(/^0+/, "").slice(0, 9); onChange(n ? `+${d.dial}${n}` : ""); }}

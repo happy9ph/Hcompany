@@ -18,7 +18,7 @@ export default function UstudyMockup() {
       {/* Cadre de téléphone dessiné en CSS : pas une vraie capture d'écran,
           juste une illustration stylisée cohérente avec l'identité visuelle. */}
       <div className="relative w-[140px] h-[280px] rounded-[22px] bg-white/10 border border-white/20 p-1.5">
-        <div className="w-full h-full rounded-[16px] bg-[#1E1A17] overflow-hidden relative">
+        <div className="w-full h-full rounded-[16px] bg-ink-fixed overflow-hidden relative">
           <div className="absolute top-0 inset-x-0 h-4 flex items-center justify-center">
             <div className="w-10 h-1.5 rounded-full bg-white/20" />
           </div>
@@ -31,7 +31,7 @@ export default function UstudyMockup() {
               transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
               className="absolute inset-0 pt-7 px-3"
             >
-              <p className="text-[0.6rem] text-[#C89A3D] font-medium mb-2">{screens[screen]}</p>
+              <p className="text-[0.6rem] text-[color:var(--sl-accent-dark)] font-medium mb-2">{screens[screen]}</p>
               {screen === 0 ? (
                 <div className="space-y-2">
                   {[70, 45, 90].map((w, i) => (
@@ -43,9 +43,9 @@ export default function UstudyMockup() {
               ) : (
                 <div className="space-y-2">
                   <div className="h-16 rounded-lg bg-white/[0.07] flex items-center justify-center">
-                    <div className="w-8 h-8 rounded-full border-2 border-dashed border-[#C89A3D]/50" />
+                    <div className="w-8 h-8 rounded-full border-2 border-dashed border-coffee/50" />
                   </div>
-                  <div className="h-6 rounded-md bg-[#C89A3D]/80" />
+                  <div className="h-6 rounded-md bg-coffee/80" />
                 </div>
               )}
             </motion.div>

@@ -33,7 +33,7 @@ export default function FormLoadingOverlay({ show, label = "Envoi en cours…", 
             <motion.span
               className="absolute inset-0 rounded-full"
               style={{
-                background: "conic-gradient(from 0deg, transparent 0%, #C89A3D 55%, transparent 100%)",
+                background: "conic-gradient(from 0deg, transparent 0%, var(--color-coffee) 55%, transparent 100%)",
                 WebkitMask: "radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 3px))",
                 mask: "radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 3px))",
               }}
@@ -42,13 +42,13 @@ export default function FormLoadingOverlay({ show, label = "Envoi en cours…", 
             />
             {/* Halo qui pulse */}
             <motion.span
-              className="absolute inset-1.5 rounded-full bg-[#C89A3D]/15"
+              className="absolute inset-1.5 rounded-full bg-latte-soft"
               animate={{ scale: [1, 1.18, 1], opacity: [0.5, 0.9, 0.5] }}
               transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
             />
             {/* H central */}
             <motion.span
-              className="relative font-display italic text-2xl text-ink"
+              className="relative font-display text-2xl text-ink"
               animate={{ scale: [1, 1.1, 1] }}
               transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
             >

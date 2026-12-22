@@ -55,5 +55,8 @@ Clé = nom de fichier `public/images/services/<clé>.jpg`. Contexte visé : **hu
 | `afrique/etudiant-ordinateur.jpg` | https://unsplash.com/photos/DeqswsZEO3Y | Seth Ebenezer Tetteh (@setmultimedia), lieu non précisé (tag « africa ») | Unsplash License | 2026-12-11 |
 | `afrique/diplomes.jpg` | https://unsplash.com/photos/zOt6a59k2BE | Nqobile Vundla (@nqoe), lieu non précisé | Unsplash License | 2026-12-11 |
 | `afrique/etudiante-campus.jpg` | https://unsplash.com/photos/dPQBwZ6d-NU | Oluwaseyi Akinlolu (@seyilostboy), lieu non précisé | Unsplash License | 2026-12-11 |
+| `afrique/riz-jollof-brochettes.jpg` | https://unsplash.com/photos/a-bowl-of-food-woC24wGXsQ8 | Keesha's Kitchen (@keeshasskitchen), lieu non précisé (cuisine ouest-africaine) | Unsplash License | 2026-12-22 |
+| `afrique/tissus-wax-ghana.jpg` | https://unsplash.com/photos/colorful-african-fabrics-displayed-for-sale-toQSUFO1hSA | WyteShot (@wyteshot), Ghana | Unsplash License | 2026-12-22 |
+| `afrique/reunion-professionnelles.jpg` | https://unsplash.com/photos/photography-of-three-women-sits-beside-table-inside-room-during-daytime-UcZcsHSp8o4 | Christina @ wocintechchat.com (@wocintechchat), lieu non précisé (probablement hors d'Afrique) | Unsplash License | 2026-12-22 |
 
-Ces 16 photos (Unsplash, non Unsplash+) sont utilisées par `src/components/afrique-photos.js` (/infos, /h/*, /partenaires/*, /formations/*). Point 2 à valider par le propriétaire : la licence Unsplash couvre la photo, pas une autorisation des personnes visibles (enfants identifiables) pour un usage publicitaire.
+Ces 19 photos (Unsplash, non Unsplash+) sont utilisées par `src/components/afrique-photos.js` (/infos, /h/*, /partenaires/*, /formations/*). Point 2 à valider par le propriétaire : la licence Unsplash couvre la photo, pas une autorisation des personnes visibles (enfants identifiables) pour un usage publicitaire.

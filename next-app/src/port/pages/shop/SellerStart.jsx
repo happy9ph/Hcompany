@@ -1,8 +1,8 @@
 "use client";
 import { useState } from "react";
 import { Link, useNavigate } from "@/port/router.jsx";
-import { motion } from "framer-motion";
-import { BadgeCheck, Loader2, Store, Truck, TrendingUp, Wallet } from "lucide-react";
+import { ArrowRight, BadgeCheck, Loader2, Store, Truck, TrendingUp, Wallet } from "lucide-react";
+import { PhotoHero, lightBtn } from "@/components/site/SiteKit.jsx";
 import ShopLayout from "../../components/shop/ShopLayout.jsx";
 import { ImagePicker, StatusPill, useShopUi, useSellerUi } from "../../components/shop/Shared.jsx";
 import { errMessage, useLoad } from "../../data/shop.js";
@@ -76,13 +76,10 @@ export default function SellerStart() {
   }
 
   return (
-    <ShopLayout width="max-w-5xl">
-      <motion.section initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="text-center max-w-2xl mx-auto pt-4">
-        <p className="text-xs font-semibold uppercase tracking-widest text-coffee mb-4">{s.eyebrow}</p>
-        <h1 className="font-display text-4xl sm:text-5xl text-ink leading-tight">{s.title}</h1>
-        <p className="text-ink-soft mt-5 leading-relaxed">{s.lead}</p>
-        <button onClick={begin} className="mt-8 rounded-full bg-ink text-cream text-sm font-medium px-8 py-4 hover:bg-coffee-dark transition-colors inline-flex items-center gap-2"><Store size={16} /> {s.cta}</button>
-      </motion.section>
+    <ShopLayout>
+      <PhotoHero photo="market" kicker={s.eyebrow} Icon={Store} title={s.title} lead={s.lead} className="!mb-0">
+        <button type="button" onClick={begin} className={lightBtn}>{s.cta}<ArrowRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" /></button>
+      </PhotoHero>
 
       {shops?.length > 0 && (
         <section className="mt-14">

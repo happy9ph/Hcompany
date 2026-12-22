@@ -144,7 +144,7 @@ export default function ServiceRequestPanel({ open, onClose, serviceKey, name, d
                 <p className="text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-[#E4B968] mb-1">
                   {soon ? ui.panelWaitlist : ui.panelRequest}
                 </p>
-                <h2 className="font-display italic text-2xl text-cream-fixed leading-tight">{name}</h2>
+                <h2 className="font-display text-2xl text-cream-fixed leading-tight">{name}</h2>
               </div>
             </div>
 
