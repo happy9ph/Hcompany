@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { AlertCircle, ChevronDown, Loader2, Phone, RefreshCw } from "lucide-react";
+import { money } from "../../lib/money";
 
 /**
  * H-Food au quotidien, pour Hcompany Staff : livraisons, livreurs, paiements en ligne.
@@ -23,7 +24,6 @@ const TONE = { ok: "bg-emerald-50 text-emerald-700 border-emerald-200", wait: "b
 
 const btn = "rounded-lg px-3.5 py-2 text-xs font-medium border transition-colors disabled:opacity-50";
 const card = "bg-surface border border-line rounded-2xl p-4 sm:p-5";
-const money = (n, c) => `${Number(n || 0).toLocaleString("fr-FR", { maximumFractionDigits: 2 })} ${c}`;
 // Le serveur envoie des heures UTC sans fuseau.
 const when = (v) => (v ? new Date(/Z|\+/.test(v) ? v : `${v}Z`).toLocaleString("fr-FR", { dateStyle: "short", timeStyle: "short" }) : "—");
 const msgOf = (e) => {

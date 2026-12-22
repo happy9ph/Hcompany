@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { Check, Loader2, Lock, Pause, Play, Trash2, X } from "lucide-react";
+import { money } from "../../lib/money";
 
 const msgOf = (e) => (Array.isArray(e?.data?.detail) ? e.data.detail.map((d) => d.msg).join(" ") : e?.data?.detail) || e?.message || "Une erreur est survenue.";
 const PLACEMENTS = [["any", "Partout"], ["app_home", "Accueil"], ["app_transport", "Bus"], ["app_colis", "Colis"], ["app_logement", "Logement"], ["app_money", "H-Money"]];
@@ -58,7 +59,7 @@ export default function PromoPanel({ admin = false, withAuth, api }) {
                   {p.image_url && <img src={p.image_url} alt="" className="w-14 h-14 shrink-0 rounded-xl object-cover border border-line" />}
                   <div className="min-w-0">
                   <p className="font-medium truncate">{p.title} <span className={`ml-2 text-[0.68rem] font-semibold rounded-full px-2 py-0.5 ${tone}`}>{label}</span></p>
-                  <p className="text-xs text-ink-faint mt-1">{admin && p.owner ? `${p.owner} · ` : ""}{p.placement} · {p.impressions} vues · {p.clicks} clics ({ctr} %){p.price ? ` · ${p.price} ${p.currency}` : ""}{p.reject_reason ? ` · Motif : ${p.reject_reason}` : ""}</p>
+                  <p className="text-xs text-ink-faint mt-1">{admin && p.owner ? `${p.owner} · ` : ""}{p.placement} · {p.impressions} vues · {p.clicks} clics ({ctr} %){p.price ? ` · ${money(p.price, p.currency)}` : ""}{p.reject_reason ? ` · Motif : ${p.reject_reason}` : ""}</p>
                   {admin && p.owner_id && <p className="text-xs text-ink-soft mt-1 break-words">{p.body ? `${p.body} · ` : ""}{p.link}</p>}
                   {!admin && p.status === "awaiting_payment" && <p className="text-xs text-ink-soft mt-1">Payez cette publicité dans Hpartenaire pour l'envoyer en validation.</p>}
                   </div>
