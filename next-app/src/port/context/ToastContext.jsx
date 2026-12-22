@@ -34,7 +34,7 @@ export function ToastProvider({ children }) {
   return (
     <ToastContext.Provider value={toast}>
       {children}
-      <div className="fixed bottom-5 right-5 z-[200] flex flex-col gap-2.5 items-end pointer-events-none">
+      <div className="fixed bottom-5 inset-x-4 z-[200] flex flex-col gap-2.5 items-end sm:left-auto sm:right-5 pointer-events-none">
         <AnimatePresence>
           {toasts.map((t) => {
             const Icon = ICONS[t.type] || Info;
@@ -45,7 +45,7 @@ export function ToastProvider({ children }) {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, x: 40, transition: { duration: 0.2 } }}
                 transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                className="pointer-events-auto flex items-start gap-3 bg-ink text-cream rounded-2xl shadow-2xl px-4 py-3.5 max-w-sm border border-white/10"
+                className="pointer-events-auto flex items-start gap-3 bg-ink text-cream rounded-2xl shadow-2xl px-4 py-3.5 w-full sm:w-auto sm:max-w-sm border border-white/10"
               >
                 <Icon
                   size={18}
@@ -53,7 +53,7 @@ export function ToastProvider({ children }) {
                     t.type === "success" ? "text-coffee-light" : t.type === "error" ? "text-red-300" : "text-cream/70"
                   }`}
                 />
-                <p className="text-sm leading-snug flex-1">{t.message}</p>
+                <p className="min-w-0 break-words text-sm leading-snug flex-1">{t.message}</p>
                 <button onClick={() => dismiss(t.id)} className="shrink-0 text-cream/50 hover:text-cream transition-colors">
                   <X size={15} />
                 </button>

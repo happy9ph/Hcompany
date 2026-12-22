@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState, useCallback } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, useCallback } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Bell, CheckCheck } from "lucide-react";
 import { useUser } from "../../context/Usercontext.jsx";
@@ -19,6 +19,16 @@ function timeAgo(iso, lang) {
   return lang === "fr" ? `il y a ${days} j` : `${days}d ago`;
 }
 
+const EDGE = 12; // marge minimale entre le panneau et le bord de l'écran
+
+/** Place le panneau sous la cloche (rect = bouton) sans jamais dépasser l'écran : toute la largeur utile sur téléphone,
+ * 320 px alignés à droite de la cloche au-delà. `left` est relatif à la cloche, donc valable dans toutes les barres. */
+export function panelPlacement(rect, vw, vh) {
+  const width = vw < 640 ? Math.min(vw - EDGE * 2, 420) : 320;
+  const x = Math.max(EDGE, Math.min(rect.right - width, vw - EDGE - width));
+  return { left: x - rect.left, width, maxHeight: Math.max(200, Math.min(440, vh - rect.bottom - 10 - EDGE)) };
+}
+
 /** Cloche de notifications dans la navbar — poll léger (pas de websocket
  * pour l'instant) des notifications in-app créées par l'admin ou le
  * backend (statut de demande de service, message admin, etc). */
@@ -28,6 +38,7 @@ export default function NotificationBell() {
   const [open, setOpen] = useState(false);
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [place, setPlace] = useState(null);
   const ref = useRef(null);
 
   const load = useCallback(async () => {
@@ -53,8 +64,25 @@ export default function NotificationBell() {
     function onClickOutside(e) {
       if (ref.current && !ref.current.contains(e.target)) setOpen(false);
     }
+    function onKey(e) {
+      if (e.key === "Escape") setOpen(false);
+    }
     document.addEventListener("mousedown", onClickOutside);
-    return () => document.removeEventListener("mousedown", onClickOutside);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onClickOutside);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  useLayoutEffect(() => {
+    if (!open) return;
+    const update = () => {
+      if (ref.current) setPlace(panelPlacement(ref.current.getBoundingClientRect(), document.documentElement.clientWidth, window.innerHeight));
+    };
+    update();
+    window.addEventListener("resize", update); // rotation du téléphone comprise
+    return () => window.removeEventListener("resize", update);
   }, [open]);
 
   async function handleMarkAllRead() {
@@ -104,14 +132,15 @@ export default function NotificationBell() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: -4 }}
             transition={{ duration: 0.15, ease: "easeOut" }}
-            className="absolute right-0 mt-2.5 w-80 max-w-[90vw] bg-surface border border-line rounded-2xl shadow-xl overflow-hidden origin-top-right"
+            style={place || undefined}
+            className="absolute top-full mt-2.5 flex flex-col bg-surface border border-line rounded-2xl shadow-xl overflow-hidden origin-top"
           >
-            <div className="flex items-center justify-between px-4 py-3 border-b border-line">
+            <div className="flex shrink-0 items-center justify-between gap-3 px-4 py-3 border-b border-line">
               <p className="text-sm font-semibold text-ink">{t("nav.notifications")}</p>
               {unreadCount > 0 && (
                 <button
                   onClick={handleMarkAllRead}
-                  className="flex items-center gap-1 text-xs font-medium text-ink-soft hover:text-ink transition-colors"
+                  className="flex items-center gap-1 whitespace-nowrap py-1 text-xs font-medium text-ink-soft hover:text-ink transition-colors"
                 >
                   <CheckCheck size={13} />
                   {t("nav.markAllRead")}
@@ -119,7 +148,7 @@ export default function NotificationBell() {
               )}
             </div>
 
-            <div className="max-h-96 overflow-y-auto">
+            <div className="min-h-0 overflow-y-auto overscroll-contain">
               {loading ? (
                 <div className="p-4 space-y-2">
                   {[0, 1, 2].map((i) => (
@@ -140,8 +169,8 @@ export default function NotificationBell() {
                     <div className="flex items-start gap-2">
                       {!notif.read && <span className="w-1.5 h-1.5 rounded-full bg-coffee mt-1.5 shrink-0" />}
                       <div className={`min-w-0 ${notif.read ? "pl-3.5" : ""}`}>
-                        <p className="text-sm font-medium text-ink truncate">{notif.title}</p>
-                        <p className="text-xs text-ink-soft mt-0.5 line-clamp-2">{notif.body}</p>
+                        <p className="text-sm font-medium text-ink line-clamp-2 break-words sm:line-clamp-1">{notif.title}</p>
+                        <p className="text-xs text-ink-soft mt-0.5 line-clamp-4 break-words sm:line-clamp-2">{notif.body}</p>
                         <p className="text-[11px] text-ink-faint mt-1">{timeAgo(notif.created_at, lang)}</p>
                       </div>
                     </div>
