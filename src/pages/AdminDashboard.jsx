@@ -19,6 +19,7 @@ import CompanyTrainingPanel from "../components/admin/CompanyTrainingPanel.jsx";
 import LearningAdminPanel from "../components/admin/LearningAdminPanel.jsx";
 import ShoppingAdminPanel from "../components/admin/ShoppingAdminPanel.jsx";
 import LodgeAdminPanel from "../components/admin/LodgeAdminPanel.jsx";
+import FoodOpsPanel from "../components/food/FoodOpsPanel.jsx";
 import RestaurantAdminPanel from "../components/admin/RestaurantAdminPanel.jsx";
 import MoneyAdminPanel from "../components/admin/MoneyAdminPanel.jsx";
 import GeoAdminPanel from "../components/admin/GeoAdminPanel.jsx";
@@ -561,6 +562,15 @@ export default function AdminDashboard() {
                 <p className="text-sm text-ink-soft mt-1">Restaurants à valider, mise à la une, suspension et activité des réservations.</p>
               </div>
               <RestaurantAdminPanel withAuth={withAuth} api={api} onCount={setRestaurantCount} />
+            </>
+          ) : view === "foodOps" ? (
+            <>
+              <div className="mb-8">
+                <p className="text-xs text-ink-faint mb-2">Espace admin <span className="mx-1">/</span> Livraisons et paiements</p>
+                <Title className="text-3xl">Livraisons et paiements</Title>
+                <p className="text-sm text-ink-soft mt-1">Suivi des livraisons H-Food, livreurs et paiements en ligne à traiter.</p>
+              </div>
+              <FoodOpsPanel mode="admin" withAuth={withAuth} api={api} />
             </>
           ) : view === "money" ? (
             <>

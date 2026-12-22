@@ -2,7 +2,7 @@ import { mem } from "../../lib/memStore.js";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import Logo from "../ui/Logo.jsx";
-import { Megaphone, Users, ClipboardList, LogOut, ExternalLink, Search, Compass, Layers, GraduationCap, ShieldCheck, PlayCircle, ShoppingBag, BedDouble, Bus, UtensilsCrossed, Mountain, Crown, Wallet, Globe2, FileCheck2, SlidersHorizontal, ChevronsLeft, ChevronsRight, Bot } from "lucide-react";
+import { Bike, Megaphone, Users, ClipboardList, LogOut, ExternalLink, Search, Compass, Layers, GraduationCap, ShieldCheck, PlayCircle, ShoppingBag, BedDouble, Bus, UtensilsCrossed, Mountain, Crown, Wallet, Globe2, FileCheck2, SlidersHorizontal, ChevronsLeft, ChevronsRight, Bot } from "lucide-react";
 
 const NAV_ITEMS = [
   { key: "dossiers", label: "Dossiers partenaires", icon: FileCheck2 },
@@ -21,6 +21,7 @@ const NAV_ITEMS = [
   { key: "lodging", label: "H-Logement", icon: BedDouble },
   { key: "transport", label: "H-Transport", icon: Bus },
   { key: "restaurant", label: "H-Food", icon: UtensilsCrossed },
+  { key: "foodOps", label: "Livraisons & paiements", icon: Bike },
   { key: "tourism", label: "H-Tourisme", icon: Mountain },
   { key: "trainingRequests", label: "Formations d'équipe", icon: GraduationCap },
   { key: "agents", label: "Agents", icon: ShieldCheck },

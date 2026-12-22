@@ -5,7 +5,7 @@ const msgOf = (e) => (Array.isArray(e?.data?.detail) ? e.data.detail.map((d) => 
 const PLACEMENTS = [["any", "Partout"], ["app_home", "Accueil"], ["app_transport", "Bus"], ["app_colis", "Colis"], ["app_logement", "Logement"], ["app_money", "H-Money"]];
 const THEMES = [["coffee", "Café"], ["gold", "Or"], ["ink", "Nuit"], ["cream", "Crème"]];
 const MODULES = ["internal", "lodging", "transport", "shopping", "learning", "restaurant", "tourism", "money", "translate"];
-const STATUS = { pending: ["En validation", "bg-amber-100 text-amber-800"], active: ["Diffusée", "bg-emerald-100 text-emerald-800"], paused: ["En pause", "bg-latte-soft text-ink-soft"], rejected: ["Refusée", "bg-red-100 text-red-700"], expired: ["Terminée", "bg-latte-soft text-ink-soft"] };
+const STATUS = { draft: ["Brouillon", "bg-latte-soft text-ink-soft"], awaiting_payment: ["À payer", "bg-amber-100 text-amber-800"], suspended: ["Suspendue", "bg-red-100 text-red-700"], scheduled: ["Programmée", "bg-latte-soft text-ink-soft"], ended: ["Terminée", "bg-latte-soft text-ink-soft"], pending: ["En validation", "bg-amber-100 text-amber-800"], active: ["Diffusée", "bg-emerald-100 text-emerald-800"], paused: ["En pause", "bg-latte-soft text-ink-soft"], rejected: ["Refusée", "bg-red-100 text-red-700"], expired: ["Terminée", "bg-latte-soft text-ink-soft"] };
 const field = "w-full rounded-xl border border-line bg-surface px-3 py-2.5 text-sm";
 const EMPTY = { title: "", body: "", link: "", cta_label: "Découvrir", image_url: "", theme: "coffee", placement: "app_home", module: "internal" };
 
@@ -40,7 +40,7 @@ export default function PromoPanel({ admin = false, withAuth, api }) {
   }, [admin, withAuth, api]);
   useEffect(() => { load(); }, [load]);
   const run = async (fn) => { setBusy(true); try { await withAuth(fn); setErr(""); setLocked(false); await load(); return true; } catch (e) { if (e?.status === 402) setLocked(true); else if (e?.status !== 428) setErr(msgOf(e)); return false; } finally { setBusy(false); } };
-  const reject = (p) => { const reason = window.prompt("Motif du refus ?"); if (reason?.trim()) run((t) => api.promos.admin.decide(t, p.id, "rejected", reason)); };
+  const decide = (p, status, question) => { const reason = window.prompt(question); if (reason?.trim()) run((t) => api.promos.admin.decide(t, p.id, status, reason)); };
 
   return (
     <div className="space-y-6">
@@ -50,17 +50,24 @@ export default function PromoPanel({ admin = false, withAuth, api }) {
       {rows === null ? <Loader2 className="animate-spin text-ink-faint" /> : !rows.length ? <p className="text-sm text-ink-soft">Aucune promotion pour l'instant.</p> : (
         <ul className="grid gap-3">
           {rows.map((p) => {
-            const [label, tone] = STATUS[p.status] || [p.status, ""];
+            const [label, tone] = STATUS[p.state] || STATUS[p.status] || [p.status, ""];
             const ctr = p.impressions ? ((p.clicks / p.impressions) * 100).toFixed(1) : "0";
             return (
               <li key={p.id} className="rounded-2xl border border-line bg-surface p-4 flex flex-wrap items-center justify-between gap-3">
-                <div className="min-w-0">
+                <div className="min-w-0 flex items-start gap-3">
+                  {p.image_url && <img src={p.image_url} alt="" className="w-14 h-14 shrink-0 rounded-xl object-cover border border-line" />}
+                  <div className="min-w-0">
                   <p className="font-medium truncate">{p.title} <span className={`ml-2 text-[0.68rem] font-semibold rounded-full px-2 py-0.5 ${tone}`}>{label}</span></p>
-                  <p className="text-xs text-ink-faint mt-1">{admin && p.owner ? `${p.owner} · ` : ""}{p.placement} · {p.impressions} vues · {p.clicks} clics ({ctr} %){p.reject_reason ? ` · Motif : ${p.reject_reason}` : ""}</p>
+                  <p className="text-xs text-ink-faint mt-1">{admin && p.owner ? `${p.owner} · ` : ""}{p.placement} · {p.impressions} vues · {p.clicks} clics ({ctr} %){p.price ? ` · ${p.price} ${p.currency}` : ""}{p.reject_reason ? ` · Motif : ${p.reject_reason}` : ""}</p>
+                  {admin && p.owner_id && <p className="text-xs text-ink-soft mt-1 break-words">{p.body ? `${p.body} · ` : ""}{p.link}</p>}
+                  {!admin && p.status === "awaiting_payment" && <p className="text-xs text-ink-soft mt-1">Payez cette publicité dans Hpartenaire pour l'envoyer en validation.</p>}
+                  </div>
                 </div>
                 <div className="flex gap-2">
-                  {admin && p.status === "pending" && <><button disabled={busy} onClick={() => run((t) => api.promos.admin.decide(t, p.id, "active"))} className="rounded-full bg-emerald-600 text-white text-xs px-3.5 py-2 inline-flex items-center gap-1"><Check size={13} />Valider</button><button disabled={busy} onClick={() => reject(p)} className="rounded-full border border-line text-xs px-3.5 py-2 inline-flex items-center gap-1"><X size={13} />Refuser</button></>}
+                  {admin && p.status === "pending" && <><button disabled={busy} onClick={() => run((t) => api.promos.admin.decide(t, p.id, "active"))} className="rounded-full bg-emerald-600 text-white text-xs px-3.5 py-2 inline-flex items-center gap-1"><Check size={13} />Valider</button><button disabled={busy} onClick={() => decide(p, "rejected", "Motif du refus ? Le partenaire le recevra.")} className="rounded-full border border-line text-xs px-3.5 py-2 inline-flex items-center gap-1"><X size={13} />Refuser</button></>}
                   {(p.status === "active" || p.status === "paused") && <button disabled={busy} onClick={() => run((t) => (admin ? api.promos.admin.decide(t, p.id, p.status === "active" ? "paused" : "active") : api.promos.pause(t, p.id, p.status === "active")))} className="rounded-full border border-line text-xs px-3.5 py-2 inline-flex items-center gap-1">{p.status === "active" ? <><Pause size={13} />Pause</> : <><Play size={13} />Reprendre</>}</button>}
+                  {admin && p.owner_id && ["active", "paused"].includes(p.status) && <button disabled={busy} onClick={() => decide(p, "suspended", "Motif de la suspension ? Le partenaire le recevra.")} className="rounded-full border border-red-200 text-red-700 text-xs px-3.5 py-2">Suspendre</button>}
+                  {admin && p.status === "suspended" && <button disabled={busy} onClick={() => run((t) => api.promos.admin.decide(t, p.id, "active"))} className="rounded-full border border-line text-xs px-3.5 py-2">Remettre en ligne</button>}
                   <button disabled={busy} aria-label="Supprimer" onClick={() => window.confirm("Supprimer cette promotion ?") && run((t) => (admin ? api.promos.admin.remove(t, p.id) : api.promos.remove(t, p.id)))} className="rounded-full border border-line w-9 h-9 flex items-center justify-center text-ink-faint hover:text-red-600"><Trash2 size={14} /></button>
                 </div>
               </li>);

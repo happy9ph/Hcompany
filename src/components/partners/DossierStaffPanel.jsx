@@ -64,6 +64,7 @@ const DOC = {
   expired: { fr: "Expirée", en: "Expired", cls: "bg-red-50 text-red-700" },
 };
 const ENTITY = { individual: { fr: "Personne physique", en: "Individual" }, registered_business: { fr: "Entreprise individuelle", en: "Registered business" }, company: { fr: "Société", en: "Company" } };
+const VEHICLE = { foot: { fr: "À pied", en: "On foot" }, bicycle: { fr: "Vélo", en: "Bicycle" }, motorcycle: { fr: "Moto", en: "Motorcycle" }, car: { fr: "Voiture", en: "Car" } };
 const MODULE_LABEL = { restaurant: "H-Food", shopping: "H-Shopping", lodging: "H-Lodge", transport: "H-Transport", tourism: "H-Tourisme", learning: "H-Learning" };
 const AGENT_QUEUE = ["submitted", "under_review", "needs_information"];
 
@@ -354,6 +355,7 @@ function DossierDetail({ id, mode, t, lang, withAuth, api, catLabel, onBack }) {
               {field(lang === "en" ? "Legal form" : "Forme juridique", d.legal_form)}
               {field(lang === "en" ? "Registration no." : "N° d'enregistrement", d.registration_number)}
               {field(lang === "en" ? "Tax no." : "N° fiscal", d.tax_number)}
+              {d.answers?.vehicle && field(lang === "en" ? "Vehicle" : "Véhicule", [VEHICLE[d.answers.vehicle]?.[lang] || d.answers.vehicle, d.answers.plate].filter(Boolean).join(" · "))}
               {field(lang === "en" ? "Situation" : "Situation", Object.entries(d.answers || {}).filter(([, v]) => v === true).map(([k]) => k).join(", "))}
             </div>
             {d.message && <p className="mt-3 text-sm text-ink-soft bg-cream/50 rounded-lg p-3 leading-relaxed whitespace-pre-line">{d.message}</p>}

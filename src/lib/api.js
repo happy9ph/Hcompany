@@ -695,6 +695,19 @@ export const api = {
     },
   },
 
+  // H-Food au quotidien : livraisons et livreurs (agents en lecture), décisions et paiements en ligne (admin seulement).
+  foodOps: {
+    deliveries: (token, params = {}) => request(`/api/v1/riders/staff/deliveries${qs(params)}`, { token }),
+    deliveryEvents: (token, code) => request(`/api/v1/riders/staff/deliveries/${code}/events`, { token }),
+    deliveryAction: (token, code, action, reason) => request(`/api/v1/riders/admin/deliveries/${code}/action`, { method: "POST", token, body: { action, reason } }),
+    riders: (token, params = {}) => request(`/api/v1/riders/staff${qs(params)}`, { token }),
+    riderDecision: (token, id, action, reason) => request(`/api/v1/riders/admin/${id}/decision`, { method: "POST", token, body: { action, reason } }),
+    payments: (token, params = {}) => request(`/api/v1/payments/admin/all${qs(params)}`, { token }),
+    paymentEvents: (token, id) => request(`/api/v1/payments/admin/${id}/events`, { token }),
+    closePayment: (token, id, reason) => request(`/api/v1/payments/admin/${id}/close`, { method: "POST", token, body: { reason } }),
+    reconcile: (token) => request("/api/v1/payments/admin/reconcile", { method: "POST", token }),
+  },
+
   // Espaces publicitaires (H-Company + partenaires ayant débloqué la promotion)
   promos: {
     serve: (placement = "app_home", limit = 3) => request(`/api/v1/promos${qs({ placement, limit })}`),
