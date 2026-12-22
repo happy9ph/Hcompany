@@ -1,4 +1,4 @@
-// Panier H-Restaurant (multi-vendeurs). Aucun localStorage : l'état vit en mémoire et un cookie fonctionnel `hc_cart`
+// Panier H-Food : un panier = un vendeur = une commande (règle imposée par le serveur). Aucun localStorage : l'état vit en mémoire et un cookie fonctionnel `hc_cart`
 // (identifiants + quantités uniquement, 7 jours, SameSite=Lax) permet de retrouver le panier au retour. Noms et prix ne
 // sont jamais persistés : ils sont revalidés par le serveur (/cart/quote), qui reste l'autorité sur tous les montants.
 import { useSyncExternalStore } from "react";
@@ -9,7 +9,8 @@ export const MAX_LINES = 60;
 export const MAX_QTY = 50;
 const DAYS = 7;
 
-const empty = () => ({ lines: [], opts: {} });
+// `conflict` : { rid } du vendeur déjà au panier quand on vient de refuser le plat d'un autre (affiché par OtherVendorDialog)
+const empty = () => ({ lines: [], opts: {}, conflict: null });
 let state = empty();
 let checkoutKey = null;
 const listeners = new Set();
@@ -34,7 +35,7 @@ export function decode(raw) {
 
 function persist() { cookie.set(CART_COOKIE, encode(state.lines), DAYS); }
 function commit(next, { resetKey = true } = {}) {
-  state = next;
+  state = { ...next, conflict: resetKey ? null : state.conflict }; // modifier le panier referme le message, compléter les noms non
   if (resetKey) checkoutKey = null; // tout changement du panier invalide la clé d'idempotence en cours
   persist();
   listeners.forEach((l) => l());
@@ -52,6 +53,8 @@ export const foodCart = {
   add(item, qty = 1) { // item : {rid, iid, name?, price?, vname?, vslug?, image?}
     const q = clampQty(qty);
     if (!q || !item?.iid || !item?.rid) return false;
+    const other = state.lines.find((l) => l.rid !== item.rid);
+    if (other) { state = { ...state, conflict: { rid: other.rid } }; listeners.forEach((l) => l()); return false; }
     const i = state.lines.findIndex((l) => l.iid === item.iid);
     if (i < 0 && state.lines.length >= MAX_LINES) return false;
     const lines = state.lines.slice();
@@ -65,7 +68,9 @@ export const foodCart = {
     commit({ ...state, lines: q ? state.lines.map((l) => (l.iid === iid ? { ...l, qty: q } : l)) : state.lines.filter((l) => l.iid !== iid) });
   },
   remove(iid) { commit({ ...state, lines: state.lines.filter((l) => l.iid !== iid) }); },
-  clearVendor(rid) { const { [rid]: _o, ...opts } = state.opts; commit({ lines: state.lines.filter((l) => l.rid !== rid), opts }); },
+  dismissConflict() { state = { ...state, conflict: null }; listeners.forEach((l) => l()); },
+  /** Ancien panier à plusieurs vendeurs (cookie d'avant la règle) : ne garde que les plats du vendeur choisi. */
+  keepVendor(rid) { commit({ lines: state.lines.filter((l) => l.rid === rid), opts: state.opts[rid] ? { [rid]: state.opts[rid] } : {} }); },
   clear() { commit(empty()); },
   setOpt(rid, patch) { commit({ ...state, opts: { ...state.opts, [rid]: { ...(state.opts[rid] || {}), ...patch } } }); },
   /** Complète noms/prix/vendeurs depuis le devis serveur (sans toucher aux quantités ; `acceptPrices` = adopter les nouveaux prix). */

@@ -22,8 +22,8 @@ import { api } from "../lib/api.js";
 const Q = (over = {}) => ({ ok: true, items_total: 10, fees_known_total: 0, fees_pending: false, grand_total: 10, vendors: [{ restaurant_id: 1, name: "Chez A", slug: "a", ok: true, issues: [], lines: [{ item_id: 5, name: "Poulet", qty: 1, unit_price: 10, line_total: 10, available: true }], items_total: 10, fulfilment: "pickup", fee: 0, fee_pending: false, offers_delivery: false, zones: [], total_known: 10, ...over }] });
 const view = () => render(<MemoryRouter><LanguageProvider><RestoCart /></LanguageProvider></MemoryRouter>);
 
-describe("panier multi-vendeurs", () => {
-  beforeEach(() => { foodCart._reset(); vi.clearAllMocks(); });
+describe("panier H-Food (un seul vendeur)", () => {
+  beforeEach(() => { document.cookie = "hc_cart=; Max-Age=0; Path=/"; foodCart._reset(); vi.clearAllMocks(); });
   it("panier vide", () => { view(); expect(screen.getByText("Votre panier est vide.")).toBeInTheDocument(); });
   it("affiche le vendeur, le plat revalidé par le serveur et le total", async () => {
     foodCart.add({ rid: 1, iid: 5, price: 10 }, 1); foodCart.setOpt(1, { fulfilment: "pickup" });
@@ -61,22 +61,32 @@ describe("panier multi-vendeurs", () => {
     expect(screen.getByText("Choisissez votre zone.")).toBeInTheDocument();
     expect(await screen.findByRole("button", { name: /Passer la commande/ })).toBeDisabled();
   });
-  it("deux vendeurs (retrait + livraison à domicile) : dit précisément ce qui manque, puis la commande part une fois adresse/zone/contact remplis", async () => {
-    foodCart.add({ rid: 1, iid: 5, price: 10 }, 1); foodCart.add({ rid: 2, iid: 6, price: 20 }, 1);
-    const q = Q(); q.vendors.push({ ...q.vendors[0], restaurant_id: 2, name: "Chez B", slug: "b", offers_delivery: true, zones: [], fulfilment: "delivery", fee_pending: true, lines: [{ item_id: 6, name: "Pizza", qty: 1, unit_price: 20, line_total: 20, available: true }] });
-    q.vendors[0].offers_delivery = false;
-    api.resto.quote.mockResolvedValue(q); api.resto.checkout.mockResolvedValue({ code: "HF-XYZ" });
+  it("livraison : dit précisément ce qui manque, puis la commande part une fois l'adresse remplie", async () => {
+    foodCart.add({ rid: 2, iid: 6, price: 20 }, 1);
+    api.resto.quote.mockResolvedValue(Q({ restaurant_id: 2, name: "Chez B", slug: "b", offers_delivery: true, zones: [], fulfilment: "delivery", fee_pending: true, lines: [{ item_id: 6, name: "Pizza", qty: 1, unit_price: 20, line_total: 20, available: true }] }));
+    api.resto.checkout.mockResolvedValue({ code: "HF-XYZ" });
     view();
     await screen.findByText("Pour envoyer la commande, il manque :");
-    fireEvent.click(screen.getAllByLabelText(/^Livraison/).find((el) => !el.disabled));
+    fireEvent.click(screen.getByLabelText(/^Livraison/));
     expect(await screen.findByText(/Indiquez votre adresse de livraison/, { selector: "li" })).toBeInTheDocument();
     fireEvent.change(screen.getByPlaceholderText("Rue, quartier, repère"), { target: { value: "12 rue des Fleurs, Roma" } });
     const btn = await screen.findByRole("button", { name: /Passer la commande/ });
     await waitFor(() => expect(btn).not.toBeDisabled());
     fireEvent.click(btn);
     await waitFor(() => expect(api.resto.checkout).toHaveBeenCalled());
-    const body = api.resto.checkout.mock.calls[0][1];
-    expect(body.vendors.map((v) => v.fulfilment).sort()).toEqual(["delivery", "pickup"]);
+    expect(api.resto.checkout.mock.calls[0][1].vendors.map((v) => [v.restaurant_id, v.fulfilment])).toEqual([[2, "delivery"]]);
+  });
+  it("ancien panier à deux vendeurs : devis vendeur par vendeur, commande impossible avant d'en garder un seul", async () => {
+    document.cookie = `hc_cart=${encodeURIComponent("1.5.1~2.6.1")}; Path=/`; foodCart.restore();
+    api.resto.quote.mockImplementation(async ([v]) => Q({ restaurant_id: v.restaurant_id, name: `Chez ${v.restaurant_id}`, slug: `s${v.restaurant_id}`, lines: [{ item_id: v.lines[0].item_id, name: `Plat ${v.lines[0].item_id}`, qty: 1, unit_price: 10, line_total: 10, available: true }] }));
+    view();
+    expect(await screen.findByText(/Votre panier contient 2 vendeurs/)).toBeInTheDocument();
+    await screen.findByText("Plat 5"); expect(screen.getByText("Plat 6")).toBeInTheDocument();
+    expect(api.resto.quote.mock.calls.every(([vs]) => vs.length === 1)).toBe(true); // jamais de mélange envoyé au serveur
+    expect(screen.queryByRole("button", { name: /Passer la commande/ })).toBeNull();
+    fireEvent.click(screen.getAllByRole("button", { name: "Garder ce vendeur" })[1]);
+    expect(await screen.findByRole("button", { name: /Passer la commande/ })).toBeInTheDocument();
+    expect(foodCart.getState().lines.map((l) => l.rid)).toEqual([2]); expect(screen.queryByText("Plat 5")).toBeNull();
   });
   it("checkout : clé d'idempotence, panier vidé au succès", async () => {
     foodCart.add({ rid: 1, iid: 5, price: 10 }, 1); foodCart.setOpt(1, { fulfilment: "pickup" });
