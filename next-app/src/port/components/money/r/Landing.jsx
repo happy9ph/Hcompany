@@ -3,10 +3,11 @@ import { useEffect, useState } from "react";
 import { ChevronRight, FileText, HandCoins, History, Repeat2, Send, X } from "lucide-react";
 import { api } from "../../../lib/api.js";
 import { FLAG } from "../parts.jsx";
-import { IlloGift, IlloRates, IlloSafe, IlloTrack, NAVY, SoonChips, btnOutline } from "./ui.jsx";
+import { Photo } from "@/components/site/SiteKit.jsx";
+import { NAVY, SoonChips, btnOutline } from "./ui.jsx";
 
-function Feature({ Illo, title, text }) {
-  return <div className="text-center"><div className="flex justify-center"><Illo /></div><h3 className="font-bold text-lg text-ink mt-3">{title}</h3><p className="text-sm text-ink-soft mt-1 max-w-[280px] mx-auto">{text}</p></div>;
+function Feature({ photo, title, text }) {
+  return <div className="text-center"><Photo name={photo} className="mx-auto h-36 w-full max-w-[320px] rounded-2xl" /><h3 className="font-bold text-lg text-ink mt-3">{title}</h3><p className="text-sm text-ink-soft mt-1 max-w-[280px] mx-auto">{text}</p></div>;
 }
 
 /** Page d'accueil H-Money : trois promesses à gauche, offre + taux à droite, puis raccourcis et contacts récents. */
@@ -21,15 +22,15 @@ export default function Landing({ onStart, recent = [], onContact, dueCount = 0,
       {dueCount > 0 && <button onClick={() => onStart("invoice", "pay")} className="w-full mb-6 rounded-xl border border-line bg-latte-soft text-ink px-4 py-3 text-sm text-left font-medium">Vous avez {dueCount} facture{dueCount > 1 ? "s" : ""} à régler : voir et payer</button>}
       <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-start">
         <div className="space-y-9 order-2 lg:order-1">
-          <Feature Illo={IlloRates} title="Taux affichés d'avance" text="Le montant exact reçu et les frais sont visibles avant de payer. Aucune surprise." />
-          <Feature Illo={IlloTrack} title="Suivez votre transfert" text="Des mises à jour du début à la fin, par mobile money, entre la Zambie et la RD Congo." />
-          <Feature Illo={IlloSafe} title="Sûr et sécurisé" text="Vos informations restent confidentielles et vos fonds sont protégés jusqu'au contrôle." />
+          <Feature photo="fabric" title="Taux affichés d'avance" text="Le montant exact reçu et les frais sont visibles avant de payer. Aucune surprise." />
+          <Feature photo="laptop" title="Suivez votre transfert" text="Des mises à jour du début à la fin, par mobile money, entre la Zambie et la RD Congo." />
+          <Feature photo="meeting" title="Sûr et sécurisé" text="Vos informations restent confidentielles et vos fonds sont protégés jusqu'au contrôle." />
           <div className="text-center"><button onClick={() => onStart(home ? "invoice" : "send")} className={btnOutline} style={{ borderColor: NAVY, color: NAVY }}>{home ? "Facture" : "Commencer"}</button></div>
         </div>
         <div className="space-y-8 order-1 lg:order-2">
           {promo && (
             <div className="relative rounded-xl border border-line bg-surface overflow-hidden flex">
-              <div className="w-[110px] sm:w-[150px] shrink-0"><IlloGift /></div>
+              <div className="relative w-[110px] sm:w-[170px] shrink-0"><Photo name="money" eager className="absolute inset-0 h-full w-full" /></div>
               <div className="p-4 pr-10 flex-1 min-w-0">
                 <p className="font-bold text-ink leading-snug">Votre premier envoi H-Money</p>
                 <p className="text-xs text-ink-soft mt-1">Taux et frais affichés avant de payer.</p>
