@@ -27,6 +27,8 @@ import PartnerHubAdminPanel from "../components/admin/PartnerHubAdminPanel.jsx";
 import TourismAdminPanel from "../components/admin/TourismAdminPanel.jsx";
 import TransportAdminPanel from "../components/admin/TransportAdminPanel.jsx";
 import AgentsPanel from "../components/admin/AgentsPanel.jsx";
+import DossierStaffPanel from "../components/partners/DossierStaffPanel.jsx";
+import PartnerConfigPanel from "../components/admin/PartnerConfigPanel.jsx";
 import CommandPalette from "../components/admin/CommandPalette.jsx";
 import { SkeletonTable, SkeletonCard } from "../components/ui/Skeleton.jsx";
 
@@ -355,6 +357,7 @@ export default function AdminDashboard() {
     { id: "go-shopping", label: "Aller à H-Shopping", icon: Users, run: () => { setView("shopping"); closeDetail(); } },
     { id: "go-transport", label: "Aller à H-Transport", icon: Users, run: () => { setView("transport"); closeDetail(); } },
     { id: "go-lodging", label: "Aller à H-Logement", icon: Users, run: () => { setView("lodging"); closeDetail(); } },
+    { id: "go-dossiers", label: "Dossiers partenaires", icon: Users, run: () => { setView("dossiers"); closeDetail(); } },
     { id: "go-agents", label: "Gérer les agents", icon: Users, run: () => { setView("agents"); closeDetail(); } },
     { id: "f-pending", label: "Filtrer : en attente", icon: Filter, run: () => { setView("applications"); setFilter("pending"); } },
     { id: "f-all", label: "Afficher toutes les candidatures", icon: Filter, run: () => { setView("applications"); setFilter("all"); } },
@@ -634,6 +637,24 @@ export default function AdminDashboard() {
                 </p>
               </div>
               <CompanyTrainingPanel withAuth={withAuth} api={api} />
+            </>
+          ) : view === "dossiers" ? (
+            <>
+              <div className="mb-8">
+                <p className="text-xs text-ink-faint mb-2">Espace admin <span className="mx-1">/</span> Dossiers partenaires</p>
+                <Title className="text-3xl">Dossiers partenaires</Title>
+                <p className="text-sm text-ink-soft mt-1">Pièces, avis de l'agent, décision finale, accès et historique.</p>
+              </div>
+              <DossierStaffPanel mode="admin" withAuth={withAuth} api={api} />
+            </>
+          ) : view === "partnerConfig" ? (
+            <>
+              <div className="mb-8">
+                <p className="text-xs text-ink-faint mb-2">Espace admin <span className="mx-1">/</span> Matrice & demandes</p>
+                <Title className="text-3xl">Matrice documentaire et demandes</Title>
+                <p className="text-sm text-ink-soft mt-1">Demandes de modules, activités, types de pièces et règles par pays.</p>
+              </div>
+              <PartnerConfigPanel withAuth={withAuth} api={api} />
             </>
           ) : view === "agents" ? (
             <>

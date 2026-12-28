@@ -845,6 +845,43 @@ export const api = {
     },
   },
 
+  // Dossiers partenaires v2 (DP-2) : revue par les agents, décision finale et configuration par l'admin.
+  // Les routes /admin reçoivent automatiquement le jeton X-Admin-Confirm (voir request()).
+  partnerDossier: {
+    // Catalogue public (activités, pays, statuts) : libellés et filtres.
+    catalog: () => request("/api/v1/partner-dossier/catalog"),
+    staff: {
+      list: (token, params = {}) => {
+        const qs = new URLSearchParams(Object.entries(params).filter(([, v]) => v !== undefined && v !== null && v !== "")).toString();
+        return request(`/api/v1/partner-dossier/staff/applications${qs ? `?${qs}` : ""}`, { token });
+      },
+      get: (token, id) => request(`/api/v1/partner-dossier/staff/applications/${id}`, { token }),
+      startReview: (token, id) => request(`/api/v1/partner-dossier/staff/applications/${id}/start-review`, { method: "POST", token }),
+      reviewDocument: (token, docId, body) => request(`/api/v1/partner-dossier/staff/documents/${docId}`, { method: "PATCH", token, body }),
+      requestInformation: (token, id, body) => request(`/api/v1/partner-dossier/staff/applications/${id}/request-information`, { method: "POST", token, body }),
+      recommend: (token, id, body) => request(`/api/v1/partner-dossier/staff/applications/${id}/recommend`, { method: "POST", token, body }),
+      // Pièce privée : lue avec le jeton (jamais d'URL publique), affichée via une URL objet locale.
+      documentBlobUrl: async (token, docId) => {
+        const res = await fetch(`${BASE_URL}/api/v1/partner-dossier/staff/documents/${docId}/file`, { headers: { Authorization: `Bearer ${token}` } });
+        if (!res.ok) throw new ApiError("Document introuvable.", res.status, null);
+        const blob = await res.blob();
+        return { url: URL.createObjectURL(blob), contentType: blob.type };
+      },
+    },
+    admin: {
+      decide: (token, id, body) => request(`/api/v1/partner-dossier/admin/applications/${id}/decision`, { method: "POST", token, body }),
+      access: (token, id) => request(`/api/v1/partner-dossier/admin/applications/${id}/access`, { token }),
+      setAccess: (token, userId, kind, body) => request(`/api/v1/partner-dossier/admin/users/${userId}/access/${kind}`, { method: "PUT", token, body }),
+      moduleRequests: (token, status = "requested") => request(`/api/v1/partner-dossier/admin/module-requests?status=${encodeURIComponent(status)}`, { token }),
+      decideModuleRequest: (token, id, body) => request(`/api/v1/partner-dossier/admin/module-requests/${id}/decision`, { method: "POST", token, body }),
+      config: (token) => request("/api/v1/partner-dossier/admin/config", { token }),
+      putCategory: (token, key, body) => request(`/api/v1/partner-dossier/admin/categories/${encodeURIComponent(key)}`, { method: "PUT", token, body }),
+      putDocumentType: (token, key, body) => request(`/api/v1/partner-dossier/admin/document-types/${encodeURIComponent(key)}`, { method: "PUT", token, body }),
+      addRequirement: (token, body) => request("/api/v1/partner-dossier/admin/requirements", { method: "POST", token, body }),
+      putRequirement: (token, id, body) => request(`/api/v1/partner-dossier/admin/requirements/${id}`, { method: "PUT", token, body }),
+    },
+  },
+
   // Notifications de l'utilisateur connecté (cloche navbar)
   notifications: {
     mine: (token) => request("/api/v1/notifications/me", { token }),

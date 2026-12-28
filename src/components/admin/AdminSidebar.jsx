@@ -2,10 +2,12 @@ import { mem } from "../../lib/memStore.js";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import Logo from "../ui/Logo.jsx";
-import { Megaphone, Users, ClipboardList, LogOut, ExternalLink, Search, Compass, Layers, GraduationCap, ShieldCheck, PlayCircle, ShoppingBag, BedDouble, Bus, UtensilsCrossed, Mountain, Crown, Wallet, Globe2, ChevronsLeft, ChevronsRight, Bot } from "lucide-react";
+import { Megaphone, Users, ClipboardList, LogOut, ExternalLink, Search, Compass, Layers, GraduationCap, ShieldCheck, PlayCircle, ShoppingBag, BedDouble, Bus, UtensilsCrossed, Mountain, Crown, Wallet, Globe2, FileCheck2, SlidersHorizontal, ChevronsLeft, ChevronsRight, Bot } from "lucide-react";
 
 const NAV_ITEMS = [
-  { key: "applications", label: "Candidatures", icon: Users },
+  { key: "dossiers", label: "Dossiers partenaires", icon: FileCheck2 },
+  { key: "partnerConfig", label: "Matrice & demandes", icon: SlidersHorizontal },
+  { key: "applications", label: "Candidatures (v1)", icon: Users },
   { key: "money", label: "H-Money", icon: Wallet },
   { key: "geo", label: "Pays & taux", icon: Globe2 },
   { key: "promos", label: "Publicités", icon: Megaphone },
