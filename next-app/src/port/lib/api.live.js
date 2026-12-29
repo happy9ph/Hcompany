@@ -848,6 +848,9 @@ export const api = {
     mine: (token) => request("/api/v1/notifications/me", { token }),
     markRead: (token, id) => request(`/api/v1/notifications/me/${id}/read`, { method: "POST", token }),
     markAllRead: (token) => request("/api/v1/notifications/me/read-all", { method: "POST", token }),
+    pushConfig: (token) => request("/api/v1/notifications/push/config", { token }),
+    registerDevice: (token, device) => request("/api/v1/notifications/devices", { method: "POST", token, body: device }),
+    revokeDevice: (token, endpoint) => request("/api/v1/notifications/devices/revoke", { method: "POST", token, body: { token: endpoint } }),
   },
 
   // Mes demandes (contact) — utilisateur connecté
