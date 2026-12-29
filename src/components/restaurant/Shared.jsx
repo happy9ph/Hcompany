@@ -1,5 +1,5 @@
 import { PageBack } from "../ui/BackButton.jsx";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { UtensilsCrossed, ShoppingBag, CalendarDays, ImageIcon, Loader2, Search, Star, Store, Truck, Utensils, Zap } from "lucide-react";
 import NavBar from "../layout/NavBar.jsx";
@@ -9,7 +9,7 @@ import { useLanguage } from "../../context/LanguageContext.jsx";
 import { useUser } from "../../context/Usercontext.jsx";
 import { useToast } from "../../context/ToastContext.jsx";
 import { api } from "../../lib/api.js";
-import { foodCart, useFoodCart, cartCount } from "../../lib/foodCart.js";
+import { foodCart, useFoodCart, cartCount, toVendors } from "../../lib/foodCart.js";
 import { isIndividual, priceSigns, resTone, restoTone } from "../../lib/resto.js";
 import { LodgeImage as RestoImage, Spinner, ErrorState, EmptyState, Pagination } from "../lodge/Shared.jsx";
 import { Card, Field, Modal, inputCls } from "../lodge/HostUi.jsx";
@@ -79,6 +79,41 @@ export function RestoBar() {
   );
 }
 
+/** Un panier = un vendeur : s'ouvre quand un plat d'un autre vendeur vient d'être refusé, quel que soit l'écran d'origine. */
+export function OtherVendorDialog() {
+  const c = useRestoUi().cart;
+  const navigate = useNavigate();
+  const cart = useFoodCart();
+  const { conflict } = cart;
+  const name = (conflict && cart.lines.find((l) => l.rid === conflict.rid)?.vname) || "";
+  const viewRef = useRef(null);
+  useEffect(() => {
+    if (!conflict) return undefined;
+    viewRef.current?.focus();
+    const onKey = (e) => e.key === "Escape" && foodCart.dismissConflict();
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [conflict]);
+  useEffect(() => { // au retour sur le site, le cookie ne contient que des identifiants : le serveur donne le nom du vendeur
+    if (!conflict || name) return;
+    api.resto.quote(toVendors(foodCart.getState()).filter((v) => v.restaurant_id === conflict.rid)).then((q) => foodCart.enrich(q)).catch(() => {});
+  }, [conflict, name]);
+  if (!conflict) return null;
+  return (
+    <div className="fixed inset-0 z-[210] flex items-center justify-center p-4" role="alertdialog" aria-modal="true" aria-labelledby="ov-title" aria-describedby="ov-body">
+      <button type="button" tabIndex={-1} className="absolute inset-0 bg-black/55" aria-label={c.other.close} onClick={() => foodCart.dismissConflict()} />
+      <div className="relative w-full max-w-md rounded-3xl bg-cream p-6 shadow-2xl">
+        <h2 id="ov-title" className="font-display text-xl text-ink">{c.other.title}</h2>
+        <p id="ov-body" className="mt-2 text-sm text-ink-soft">{c.other.body(name)}</p>
+        <div className="mt-5 flex flex-col sm:flex-row-reverse gap-3">
+          <button ref={viewRef} type="button" onClick={() => { foodCart.dismissConflict(); navigate("/restaurant/panier"); }} className="flex-1 rounded-full bg-ink text-cream text-sm font-medium px-5 py-3">{c.other.view}</button>
+          <button type="button" onClick={() => foodCart.clear()} className="flex-1 rounded-full border border-line text-ink text-sm font-medium px-5 py-3">{c.clear}</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function RestoLayout({ children, width = "max-w-content", hideBar = false, className = "" }) {
   return (
     <div className="min-h-screen bg-cream">
@@ -88,6 +123,7 @@ export default function RestoLayout({ children, width = "max-w-content", hideBar
         <main className={`${width} mx-auto px-4 sm:px-6 py-8 sm:py-10 ${className}`}><PageBack root="/restaurant" />{children}</main>
       </div>
       <Footer />
+      <OtherVendorDialog />
     </div>
   );
 }

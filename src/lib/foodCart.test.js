@@ -14,30 +14,42 @@ describe("panier H-Food", () => {
     expect(foodCart.add(dish(1, 12), 0)).toBe(false);
   });
   it("modifie, retire (quantité 0) et vide", () => {
-    foodCart.add(dish(1, 11)); foodCart.add(dish(2, 21), 2);
-    foodCart.setQty(21, 5); expect(cartCount(foodCart.getState())).toBe(6);
-    foodCart.setQty(11, 0); expect(foodCart.getState().lines.map((l) => l.iid)).toEqual([21]);
+    foodCart.add(dish(1, 11)); foodCart.add(dish(1, 12), 2);
+    foodCart.setQty(12, 5); expect(cartCount(foodCart.getState())).toBe(6);
+    foodCart.setQty(11, 0); expect(foodCart.getState().lines.map((l) => l.iid)).toEqual([12]);
     foodCart.clear(); expect(foodCart.getState().lines).toEqual([]);
   });
-  it("groupe par vendeur sans mélanger les options de livraison", () => {
-    foodCart.add(dish(1, 11)); foodCart.add(dish(2, 21)); foodCart.add(dish(1, 12));
+  it("un seul vendeur : second plat de A accepté, plat de B refusé avec le nom du vendeur du panier", () => {
+    expect(foodCart.add(dish(1, 11))).toBe(true); expect(foodCart.add(dish(1, 12))).toBe(true);
+    const k = foodCart.checkoutKey();
+    expect(foodCart.add(dish(2, 21))).toBe(false);
+    expect(foodCart.getState().lines.map((l) => l.iid)).toEqual([11, 12]); // rien n'est remplacé sans accord
+    expect(foodCart.getState().conflict).toEqual({ rid: 1 });
+    expect(foodCart.checkoutKey()).toBe(k); // un refus ne change pas la commande en cours
+    foodCart.dismissConflict(); expect(foodCart.getState().conflict).toBeNull();
+    foodCart.clear(); expect(foodCart.add(dish(2, 21))).toBe(true); // panier vidé : l'autre vendeur redevient possible
+    expect(foodCart.getState().conflict).toBeNull();
+  });
+  it("ancien cookie à deux vendeurs : relu, jamais complété, réduit au vendeur gardé", () => {
+    document.cookie = `${CART_COOKIE}=${encodeURIComponent("1.11.1~2.21.1~1.12.1")}; Path=/`; foodCart.restore();
     foodCart.setOpt(1, { fulfilment: "delivery", address: "12 Rue A", zone: "Roma" }); foodCart.setOpt(2, { fulfilment: "pickup" });
     expect(groupByVendor(foodCart.getState()).map((g) => [g.rid, g.lines.length])).toEqual([[1, 2], [2, 1]]);
     const v = toVendors(foodCart.getState());
     expect(v[0]).toMatchObject({ restaurant_id: 1, fulfilment: "delivery", address: "12 Rue A", zone: "Roma" });
     expect(v[1]).toMatchObject({ restaurant_id: 2, fulfilment: "pickup", address: "" });
     expect(JSON.stringify(v)).not.toMatch(/total/); // aucun total envoyé au serveur
-    foodCart.clearVendor(1); expect(foodCart.getState().lines.map((l) => l.rid)).toEqual([2]); expect(foodCart.getState().opts[1]).toBeUndefined();
+    expect(foodCart.add(dish(1, 13))).toBe(false);
+    foodCart.keepVendor(2); expect(foodCart.getState().lines.map((l) => l.rid)).toEqual([2]); expect(foodCart.getState().opts).toEqual({ 2: { fulfilment: "pickup" } });
   });
   it("se retrouve via le cookie (ids et quantités seulement)", () => {
-    foodCart.add(dish(3, 31, { image: "x.jpg" }), 2); foodCart.add(dish(4, 41));
+    foodCart.add(dish(3, 31, { image: "x.jpg" }), 2); foodCart.add(dish(3, 41));
     const raw = document.cookie.split("; ").find((c) => c.startsWith(`${CART_COOKIE}=`));
-    expect(decodeURIComponent(raw.split("=")[1])).toBe("3.31.2~4.41.1");
+    expect(decodeURIComponent(raw.split("=")[1])).toBe("3.31.2~3.41.1");
     expect(raw).not.toMatch(/P31|x\.jpg|price/);
     foodCart._reset(); // simule un rechargement : mémoire vide, cookie conservé ? _reset ne touche pas le cookie
-    document.cookie = `${CART_COOKIE}=${encodeURIComponent("3.31.2~4.41.1")}; Path=/`;
+    document.cookie = `${CART_COOKIE}=${encodeURIComponent("3.31.2~3.41.1")}; Path=/`;
     foodCart.restore();
-    expect(foodCart.getState().lines.map((l) => [l.rid, l.iid, l.qty])).toEqual([[3, 31, 2], [4, 41, 1]]);
+    expect(foodCart.getState().lines.map((l) => [l.rid, l.iid, l.qty])).toEqual([[3, 31, 2], [3, 41, 1]]);
   });
   it("décode défensivement un cookie altéré", () => {
     expect(decode("1.2.3~abc~..~9.9.0~1.2.4~5.6.999999999")).toEqual([{ rid: 1, iid: 2, qty: 3 }]);

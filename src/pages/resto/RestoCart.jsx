@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
-import { ShoppingBag, Trash2, Minus, Plus, AlertTriangle } from "lucide-react";
+import { ShoppingBag, Minus, Plus, AlertTriangle } from "lucide-react";
 import RestoLayout, { EmptyState, Card, Field, inputCls, useRestoUi } from "../../components/restaurant/Shared.jsx";
 import { useShopMoney, errMessage } from "../../data/shop.js";
 import { useUser } from "../../context/Usercontext.jsx";
@@ -44,7 +44,9 @@ export default function RestoCart() {
     setChecking(true);
     const t = setTimeout(async () => {
       try {
-        const q = await api.resto.quote(toVendors(foodCart.getState()));
+        const vendors = toVendors(foodCart.getState());
+        // ancien panier à plusieurs vendeurs : le serveur refuse ce mélange, on relit donc chaque vendeur séparément pour l'afficher
+        const q = vendors.length > 1 ? { vendors: (await Promise.all(vendors.map((v) => api.resto.quote([v])))).flatMap((x) => x.vendors) } : await api.resto.quote(vendors);
         if (n !== seq.current) return;
         setQuote(q); foodCart.enrich(q); setErr("");
       } catch (e) { if (n === seq.current) setErr(errMessage(e, c.error)); } finally { if (n === seq.current) setChecking(false); }
@@ -61,6 +63,7 @@ export default function RestoCart() {
   );
 
   const groups = groupByVendor(cart);
+  const several = groups.length > 1;
   const qv = (rid) => quote?.vendors?.find((v) => v.restaurant_id === rid);
   const qline = (rid, iid) => qv(rid)?.lines?.find((l) => l.item_id === iid);
   const changes = (quote?.vendors || []).flatMap((v) => (v.issues || []).filter((i) => i.code === "price_changed"));
@@ -77,7 +80,7 @@ export default function RestoCart() {
   const incomplete = groups.some((g) => missing(g).length > 0);
   const blocking = !quote || quote.vendors.some((v) => (v.issues || []).some((i) => ISSUE[i.code]));
   const needsPrices = changes.length > 0 && !acceptPrices;
-  const canSend = quote && !checking && !blocking && !incomplete && !needsPrices && contact.name.trim().length > 1 && contact.phone.trim().length >= 6;
+  const canSend = quote && !several && !checking && !blocking && !incomplete && !needsPrices && contact.name.trim().length > 1 && contact.phone.trim().length >= 6;
 
   // pourquoi le bouton est grisé : toujours dit clairement, vendeur par vendeur
   const todo = [
@@ -118,6 +121,7 @@ export default function RestoCart() {
           <button onClick={accept} className="mt-3 rounded-full bg-ink text-cream text-sm font-medium px-5 py-2.5">{c.acceptPrices}</button>
         </div>
       )}
+      {several && <p role="alert" className="mb-6 rounded-2xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">{c.chooseVendor(groups.length)}</p>}
       {err && <p role="alert" className="mb-4 text-sm text-red-600">{err}</p>}
 
       <div className="space-y-6">
@@ -129,7 +133,7 @@ export default function RestoCart() {
               <div className="flex items-start justify-between gap-3 mb-3">
                 <div className="min-w-0"><p className="text-xs uppercase tracking-wide text-ink-faint">{c.vendor}</p>
                   {g.slug ? <Link to={`/restaurant/r/${g.slug}`} className="font-display text-xl text-ink">{g.name || v?.name}</Link> : <p className="font-display text-xl text-ink">{g.name || v?.name}</p>}</div>
-                <button onClick={() => foodCart.clearVendor(g.rid)} aria-label={c.clearVendor} className="text-ink-soft hover:text-red-600 p-2"><Trash2 size={16} /></button>
+                {several && <button onClick={() => foodCart.keepVendor(g.rid)} className="shrink-0 rounded-full border border-line px-4 py-2 text-sm text-ink hover:bg-latte-soft">{c.keepVendor}</button>}
               </div>
               {(v?.issues || []).filter((i) => ISSUE[i.code] && !["address_required", "zone_required", "zone_unsupported", "fulfilment_missing", "delivery_unavailable"].includes(i.code)).length > 0 && null}
               <ul className="divide-y divide-line">
@@ -182,7 +186,7 @@ export default function RestoCart() {
         })}
       </div>
 
-      <Card className="mt-6 space-y-4">
+      {!several && <Card className="mt-6 space-y-4">
         <h2 className="font-display text-xl text-ink">{c.contact}</h2>
         <Field label={c.name} htmlFor="cn"><input id="cn" value={contact.name} onChange={(e) => setContact({ ...contact, name: e.target.value })} className={inputCls} autoComplete="name" /></Field>
         <Field label={c.phone} htmlFor="cp"><input id="cp" value={contact.phone} onChange={(e) => setContact({ ...contact, phone: e.target.value })} className={inputCls} inputMode="tel" autoComplete="tel" /></Field>
@@ -197,7 +201,7 @@ export default function RestoCart() {
         {!isAuthenticated && <p className="text-xs text-ink-soft">{c.needSignin}</p>}
         {isAuthenticated && !checking && todo.length > 0 && <div role="status" className="rounded-xl bg-amber-50 border border-amber-200 p-3 text-sm text-amber-900"><p className="font-medium">{c.todo}</p><ul className="list-disc pl-5 mt-1">{todo.map((x) => <li key={x}>{x}</li>)}</ul></div>}
         <button onClick={place} disabled={busy || (isAuthenticated && !canSend)} className="w-full rounded-full bg-ink text-cream text-sm font-medium py-3.5 disabled:opacity-45">{busy ? c.placing : checking ? c.checking : isAuthenticated ? c.place : c.signin}</button>
-      </Card>
+      </Card>}
     </RestoLayout>
   );
 }
