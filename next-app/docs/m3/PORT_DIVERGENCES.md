@@ -52,7 +52,7 @@ Environ 250 fichiers ne diffèrent que par : la directive `"use client";` en tê
 | `components/detail/RelatedGrid.jsx` | Modifié (design) | Bruns et dorés codés en dur remplacés par les couleurs du thème (ardoise en clair, graphite et ambre en sombre) | Refonte générale (22 déc. 2026, demande du propriétaire) |
 | `components/layout/Footer.jsx` | Modifié (design) | Nom de marque avec le logo, drapeau emoji retiré, « Créer un compte » devient « Connexion ou inscription » vers `/connexion` ; pays réel du visiteur, liste de tous les pays | Refonte générale (22 déc. 2026, demande du propriétaire) ; Pays exact (22 déc. 2026, demande du propriétaire) |
 | `components/layout/NavBar.jsx` | Modifié (design) | Réexport de `src/components/layout/SiteNav.jsx` : nouvelle barre commune (nom de marque, menu des services, compte, menu mobile) | Refonte générale (22 déc. 2026, demande du propriétaire) |
-| `components/layout/NotificationBell.jsx` | Modifié (design) | Bruns et dorés codés en dur remplacés par les couleurs du thème (ardoise en clair, graphite et ambre en sombre) ; panneau placé d'après la largeur de l'écran (il sortait à gauche sur téléphone), Échap pour fermer | Refonte générale (22 déc. 2026, demande du propriétaire) |
+| `components/layout/NotificationBell.jsx` | Modifié (design) | Bruns et dorés codés en dur remplacés par les couleurs du thème (ardoise en clair, graphite et ambre en sombre) ; panneau placé d'après la largeur de l'écran (il sortait à gauche sur téléphone), Échap pour fermer ; notifications push (réglage `PushSwitch`, ouverture au clic sur la notification) | Refonte générale (22 déc. 2026, demande du propriétaire) |
 | `context/ToastContext.jsx` | Modifié (mise en page) | Messages en pleine largeur utile sur téléphone (ils pouvaient dépasser à gauche) ; inchangés à partir de 640 px | Notifications sur mobile (22 déc. 2026, demande du propriétaire) |
 | `components/learning/CourseCover.jsx` | Modifié (design) | Bruns et dorés codés en dur remplacés par les couleurs du thème (ardoise en clair, graphite et ambre en sombre) | Refonte générale (22 déc. 2026, demande du propriétaire) |
 | `components/learning/Shared.jsx` | Modifié (design) | Bruns et dorés codés en dur remplacés par les couleurs du thème (ardoise en clair, graphite et ambre en sombre) | Refonte générale (22 déc. 2026, demande du propriétaire) |
@@ -125,6 +125,8 @@ Environ 250 fichiers ne diffèrent que par : la directive `"use client";` en tê
 | `data/photos.js` | Registre des photos de service réellement présentes (vide) |
 | `lib/api.live.js` | Auth Next / H-Money : copie de `src/lib/api.js` (Vite), contrat identique ; seule différence `BASE_URL = ""` (même origine, rewrites `/api/v1/*` vers `API_ORIGIN`), sans `import.meta.env` |
 | `lib/api.stub.js` | Adaptateur sans réseau de la Phase 1 (ancien `lib/api.js`, contenu inchangé) |
+| `lib/push.js` | Notifications push du navigateur (Web Push) : accord, appareil rattaché au compte, déconnexion |
+| `components/layout/PushSwitch.jsx` | Réglage « Recevoir sur cet appareil » au pied de la cloche |
 | `context/session.js` | Auth Next : état de session au niveau du module (restauration unique par `/auth/refresh`, `withAuth` avec rejeu après 401, connexion/déconnexion) |
 
 ## Fichiers de Vite non copiés

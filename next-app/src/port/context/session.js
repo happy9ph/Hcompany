@@ -6,6 +6,7 @@
 // Le jeton d'accès ne vit qu'en mémoire : jamais dans le stockage du navigateur ni dans l'URL.
 import { api, ApiError } from "@/port/lib/api.js";
 import { clearLoadCache } from "@/port/lib/loadCache.js";
+import { detachPush } from "@/port/lib/push.js";
 
 const INITIAL = Object.freeze({ user: null, token: null, status: "loading" }); // "loading" | "ready"
 let state = INITIAL;
@@ -44,6 +45,7 @@ export const adoptSession = (data) => apply(data); // session ouverte par QR : j
 
 export async function signOutSession() {
   clearLoadCache();
+  await detachPush(withAuth); // avant la fin de session : la révocation est authentifiée
   try { await api.auth.logout(); } catch { /* le cookie est de toute façon effacé côté serveur ou expirera */ }
   set({ token: null, user: null, status: "ready" });
 }

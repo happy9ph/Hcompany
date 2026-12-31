@@ -5,6 +5,8 @@ import { Bell, CheckCheck } from "lucide-react";
 import { useUser } from "../../context/Usercontext.jsx";
 import { useLanguage } from "../../context/LanguageContext.jsx";
 import { api } from "../../lib/api.js";
+import { resumePush } from "../../lib/push.js";
+import PushSwitch from "./PushSwitch.jsx";
 
 const POLL_MS = 45000;
 
@@ -57,6 +59,23 @@ export default function NotificationBell() {
     load();
     const interval = setInterval(load, POLL_MS);
     return () => clearInterval(interval);
+  }, [isAuthenticated, load]);
+
+  useEffect(() => {
+    if (isAuthenticated) resumePush(withAuth, lang);
+  }, [isAuthenticated, withAuth, lang]);
+
+  // Notification push : reçue, la liste se met à jour ; touchée, la cloche s'ouvre (site déjà ouvert, ou lancé avec /#notifications).
+  useEffect(() => {
+    if (!isAuthenticated) return;
+    const show = () => { load(); if (ref.current?.offsetParent) setOpen(true); }; // seulement la cloche visible (ordinateur ou téléphone)
+    if (window.location.hash === "#notifications" && ref.current?.offsetParent) {
+      window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
+      show();
+    }
+    const onMessage = (e) => { if (e.data === "push") load(); else if (e.data === "open-notifications") show(); };
+    navigator.serviceWorker?.addEventListener("message", onMessage);
+    return () => navigator.serviceWorker?.removeEventListener("message", onMessage);
   }, [isAuthenticated, load]);
 
   useEffect(() => {
@@ -178,6 +197,7 @@ export default function NotificationBell() {
                 ))
               )}
             </div>
+            <PushSwitch />
           </motion.div>
         )}
       </AnimatePresence>
